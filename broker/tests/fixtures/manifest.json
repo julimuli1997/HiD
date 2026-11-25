@@ -1,0 +1,406 @@
+{
+  "$comment": "Synthetic fixtures: generated, non-personal, no recorded speech.",
+  "version": 1,
+  "generator": "tests/fixtures/generate_audio.py",
+  "sampleRate": 16000,
+  "channels": 1,
+  "format": "pcm_s16le",
+  "frameBytes": 640,
+  "prefixBytes": 8000,
+  "audio": [
+    {
+      "id": "hu_01_greeting",
+      "file": "audio/hu_01_greeting.pcm",
+      "locale": "hu-HU",
+      "sha256": "ef5b922279470d50dec7dac08248ce948a105e483071486a5d469c722eec3a2d",
+      "prefixSha256": "59a152b1ea9b261d616a99b0f8ed2683b4e1520b66efb1bbc5c4ebf7dabf2607",
+      "bytes": 102400,
+      "frames": 160,
+      "durationMs": 3200,
+      "finalText": "Jó napot kívánok, hogy van?",
+      "partials": [
+        {
+          "atFrame": 40,
+          "text": "Jó"
+        },
+        {
+          "atFrame": 80,
+          "text": "Jó napot"
+        },
+        {
+          "atFrame": 120,
+          "text": "Jó napot kívánok"
+        }
+      ],
+      "translations": {
+        "de-DE": "Guten Tag, wie geht es Ihnen?"
+      },
+      "faults": {}
+    },
+    {
+      "id": "de_01_greeting",
+      "file": "audio/de_01_greeting.pcm",
+      "locale": "de-DE",
+      "sha256": "79540c6c28bca00e0526d90d996bea373b387f4329a161d16aabeb69ce37aa39",
+      "prefixSha256": "9151f162ae83693043591b1f8cd33e12aa942fd84df46fca9b522aabf597239d",
+      "bytes": 89600,
+      "frames": 140,
+      "durationMs": 2800,
+      "finalText": "Guten Morgen, ich brauche einen Termin.",
+      "partials": [
+        {
+          "atFrame": 30,
+          "text": "Guten Morgen"
+        },
+        {
+          "atFrame": 70,
+          "text": "Guten Morgen, ich brauche"
+        }
+      ],
+      "translations": {
+        "hu-HU": "Jó reggelt, időpontra van szükségem."
+      },
+      "faults": {}
+    },
+    {
+      "id": "hu_02_train",
+      "file": "audio/hu_02_train.pcm",
+      "locale": "hu-HU",
+      "sha256": "160867d63730dab74efcaeb52a60779bd0b980f6681918cb90bb8457b2baeb38",
+      "prefixSha256": "f15e62cc98608cbf658d71edcedc2ce985e89e62059cb260d579f697a10c9c4a",
+      "bytes": 128000,
+      "frames": 200,
+      "durationMs": 4000,
+      "finalText": "A vonat tíz órakor indul.",
+      "partials": [
+        {
+          "atFrame": 60,
+          "text": "A vonat"
+        },
+        {
+          "atFrame": 130,
+          "text": "A vonat tíz órakor"
+        }
+      ],
+      "translations": {
+        "de-DE": "Der Zug fährt um zehn Uhr ab."
+      },
+      "faults": {}
+    },
+    {
+      "id": "de_02_train",
+      "file": "audio/de_02_train.pcm",
+      "locale": "de-DE",
+      "sha256": "71b53d2129f20d0bed6cfc28df38d73716a8a581af9926df739e5c037ceb6e8a",
+      "prefixSha256": "9a67876d7a717039f06f997f531f8b33f6c15141a1e94774d56eced28c7f1f5d",
+      "bytes": 115200,
+      "frames": 180,
+      "durationMs": 3600,
+      "finalText": "Der Zug fährt um zehn Uhr ab.",
+      "partials": [
+        {
+          "atFrame": 50,
+          "text": "Der Zug"
+        },
+        {
+          "atFrame": 110,
+          "text": "Der Zug fährt um"
+        }
+      ],
+      "translations": {
+        "hu-HU": "A vonat tíz órakor indul."
+      },
+      "faults": {}
+    },
+    {
+      "id": "silence_2s",
+      "file": "audio/silence_2s.pcm",
+      "locale": "hu-HU",
+      "sha256": "4f7988030a00d082fe445e00a2ac5dab502300ff1b80e8592dd569867b60ef74",
+      "prefixSha256": "668946bab9868b28489bb906205ee1026045c8bcd3ca62a1bdf733c65491351b",
+      "bytes": 64000,
+      "frames": 100,
+      "durationMs": 2000,
+      "finalText": "",
+      "partials": [],
+      "translations": {},
+      "faults": {}
+    },
+    {
+      "id": "hu_03_fault_asr_timeout",
+      "file": "audio/hu_03_fault_asr_timeout.pcm",
+      "locale": "hu-HU",
+      "sha256": "1ef24d016af9fdefc17518ec4d41be848705a5f97b56531efbd6a8c3ba6dbc55",
+      "prefixSha256": "b78a5ef41c21af890eea6e2ce5067a560fb7ed6dc5c24f500f4fc4e237f96745",
+      "bytes": 64000,
+      "frames": 100,
+      "durationMs": 2000,
+      "finalText": "Ez a mondat nem számít.",
+      "partials": [
+        {
+          "atFrame": 40,
+          "text": "Ez a mondat"
+        }
+      ],
+      "translations": {
+        "de-DE": "Dieser Satz zählt nicht."
+      },
+      "faults": {
+        "asr": "timeout"
+      }
+    },
+    {
+      "id": "hu_04_fault_asr_unavailable",
+      "file": "audio/hu_04_fault_asr_unavailable.pcm",
+      "locale": "hu-HU",
+      "sha256": "1fef22db3b3d7ba32ea74c3dfaf7960afefffd6a0955bcfdb709aef1c01a519b",
+      "prefixSha256": "012ab31615446f09917e1fb99ef5d7f95f1945682e7a4d919ac0d98ff507f3bf",
+      "bytes": 64000,
+      "frames": 100,
+      "durationMs": 2000,
+      "finalText": "A szolgáltatás nem elérhető.",
+      "partials": [],
+      "translations": {
+        "de-DE": "Der Dienst ist nicht erreichbar."
+      },
+      "faults": {
+        "asr": "unavailable"
+      }
+    },
+    {
+      "id": "hu_05_fault_mt_timeout",
+      "file": "audio/hu_05_fault_mt_timeout.pcm",
+      "locale": "hu-HU",
+      "sha256": "b28f689bcf7d9c6243eb67954aeb3bbc2d033f40415f489e1c95bfef2c3ab70f",
+      "prefixSha256": "3612c0d0eaa51234a3be8d868037c3ee7666c46904ce078dd9c62faeeae04548",
+      "bytes": 76800,
+      "frames": 120,
+      "durationMs": 2400,
+      "finalText": "Kérem, ismételje meg.",
+      "partials": [
+        {
+          "atFrame": 50,
+          "text": "Kérem"
+        }
+      ],
+      "translations": {
+        "de-DE": "Bitte wiederholen Sie das."
+      },
+      "faults": {
+        "mt": "timeout"
+      }
+    },
+    {
+      "id": "hu_06_fault_mt_transient",
+      "file": "audio/hu_06_fault_mt_transient.pcm",
+      "locale": "hu-HU",
+      "sha256": "d392ebff2735746195dbeacb4d2a32ca8253e3fc6f1e45222743707c5aacab6b",
+      "prefixSha256": "5b460e862d9e7a2d0a4ee29789fe5773fafecf6f74bfe0c83bbfcb1b3ff1c847",
+      "bytes": 76800,
+      "frames": 120,
+      "durationMs": 2400,
+      "finalText": "Köszönöm szépen.",
+      "partials": [
+        {
+          "atFrame": 50,
+          "text": "Köszönöm"
+        }
+      ],
+      "translations": {
+        "de-DE": "Vielen Dank."
+      },
+      "faults": {
+        "mt": "transient_then_ok"
+      }
+    },
+    {
+      "id": "de_03_fault_tts_first_frame",
+      "file": "audio/de_03_fault_tts_first_frame.pcm",
+      "locale": "de-DE",
+      "sha256": "114b9dde21c5402aceb26421433f49a7b52cca4c413b81b30075cc5ad3fe29b0",
+      "prefixSha256": "bc4174d18e6c700e8e06c596af10dce07c42c6fedc52c048d12a0cdd60a6b66b",
+      "bytes": 76800,
+      "frames": 120,
+      "durationMs": 2400,
+      "finalText": "Bitte wiederholen Sie das.",
+      "partials": [
+        {
+          "atFrame": 50,
+          "text": "Bitte wiederholen"
+        }
+      ],
+      "translations": {
+        "hu-HU": "Kérem, ismételje meg."
+      },
+      "faults": {
+        "tts": "first_frame_timeout"
+      }
+    },
+    {
+      "id": "hu_07_short",
+      "file": "audio/hu_07_short.pcm",
+      "locale": "hu-HU",
+      "sha256": "7f15533af9190f6db9734e1b2c94d479538d802beb449fc59d5875383cb77c4c",
+      "prefixSha256": "4998c961f8fb7597f95cc75f7f853730ae44a4be70acfe9e5aac89973e895337",
+      "bytes": 38400,
+      "frames": 60,
+      "durationMs": 1200,
+      "finalText": "Igen.",
+      "partials": [
+        {
+          "atFrame": 20,
+          "text": "I"
+        }
+      ],
+      "translations": {
+        "de-DE": "Ja."
+      },
+      "faults": {}
+    },
+    {
+      "id": "hu_08_fault_duplicate_final",
+      "file": "audio/hu_08_fault_duplicate_final.pcm",
+      "locale": "hu-HU",
+      "sha256": "d3bc4f98aa14c5a2ada523fd54b18eb8aa55412bb356b2aadb889ecbf0425228",
+      "prefixSha256": "8a159ed64351ab572c841a55caccb38af38314d6c92f8a1619056be234d37899",
+      "bytes": 64000,
+      "frames": 100,
+      "durationMs": 2000,
+      "finalText": "Ismétlés tilos.",
+      "partials": [
+        {
+          "atFrame": 30,
+          "text": "Ismétlés"
+        }
+      ],
+      "translations": {
+        "de-DE": "Wiederholung verboten."
+      },
+      "faults": {
+        "asr": "duplicate_final"
+      }
+    },
+    {
+      "id": "hu_09_fault_late_partial",
+      "file": "audio/hu_09_fault_late_partial.pcm",
+      "locale": "hu-HU",
+      "sha256": "9af2f34282716f3fc08b78ceb7d7ba94bbb6eabb71c8b8ef235f6d2d1b30f525",
+      "prefixSha256": "1602463cce724edf1574d05217361466a67cd421cef3a6b950161235b12d7a4f",
+      "bytes": 64000,
+      "frames": 100,
+      "durationMs": 2000,
+      "finalText": "Késői hívás.",
+      "partials": [],
+      "translations": {
+        "de-DE": "Verspäteter Aufruf."
+      },
+      "faults": {
+        "asr": "late_partial"
+      }
+    },
+    {
+      "id": "long_25s",
+      "file": "audio/long_25s.pcm",
+      "locale": "hu-HU",
+      "sha256": "a85b8c7761186a106e9baa25371360cdbaa3add14077274af99688edb4e8fc56",
+      "prefixSha256": "10b4c7fe6d8dbe45e300f0e18f8f9bfc4fc8a10b291ae728e396a7f1a6a61184",
+      "bytes": 800000,
+      "frames": 1250,
+      "durationMs": 25000,
+      "finalText": "Hosszú beszéd a határérték túllépéséhez.",
+      "partials": [
+        {
+          "atFrame": 100,
+          "text": "Hosszú"
+        }
+      ],
+      "translations": {
+        "de-DE": "Lange Rede für den Grenzwerttest."
+      },
+      "faults": {}
+    }
+  ],
+  "textCases": [
+    {
+      "id": "typed_hu_01",
+      "locale": "hu-HU",
+      "text": "Szeretnék egy asztalt foglalni holnapra.",
+      "translations": {
+        "de-DE": "Ich möchte einen Tisch für morgen reservieren."
+      },
+      "faults": {}
+    },
+    {
+      "id": "typed_de_01",
+      "locale": "de-DE",
+      "text": "Ich möchte einen Tisch für morgen reservieren.",
+      "translations": {
+        "hu-HU": "Szeretnék egy asztalt foglalni holnapra."
+      },
+      "faults": {}
+    },
+    {
+      "id": "typed_fault_mt_timeout",
+      "locale": "hu-HU",
+      "text": "Hiba: időtúllépés.",
+      "translations": {
+        "de-DE": "Fehler: Zeitüberschreitung."
+      },
+      "faults": {
+        "mt": "timeout"
+      }
+    },
+    {
+      "id": "typed_fault_mt_transient",
+      "locale": "hu-HU",
+      "text": "Hiba: átmeneti hiba.",
+      "translations": {
+        "de-DE": "Fehler: vorübergehender Fehler."
+      },
+      "faults": {
+        "mt": "transient_then_ok"
+      }
+    },
+    {
+      "id": "typed_fault_mt_unauthorized",
+      "locale": "hu-HU",
+      "text": "Hiba: hitelesítés.",
+      "translations": {
+        "de-DE": "Fehler: Authentifizierung."
+      },
+      "faults": {
+        "mt": "unauthorized"
+      }
+    }
+  ],
+  "ttsCases": [
+    {
+      "id": "tts_de_ok",
+      "locale": "de-DE",
+      "text": "Guten Tag, wie geht es Ihnen?",
+      "faults": {}
+    },
+    {
+      "id": "tts_hu_ok",
+      "locale": "hu-HU",
+      "text": "Jó reggelt, időpontra van szükségem.",
+      "faults": {}
+    },
+    {
+      "id": "tts_hu_fault_first_frame",
+      "locale": "hu-HU",
+      "text": "Fehler: erste Audiodaten zu spät.",
+      "faults": {
+        "tts": "first_frame_timeout"
+      }
+    },
+    {
+      "id": "tts_de_fault_unavailable",
+      "locale": "de-DE",
+      "text": "Fehler: Synthese nicht verfügbar.",
+      "faults": {
+        "tts": "unavailable"
+      }
+    }
+  ]
+}

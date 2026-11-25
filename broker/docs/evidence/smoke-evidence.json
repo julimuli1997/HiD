@@ -1,0 +1,412 @@
+{
+  "contract": "speech-v1",
+  "evidenceKind": "deterministic-fixture-run",
+  "generatedAt": "2026-11-24T19:40:55Z",
+  "durationMs": 5544,
+  "host": {
+    "platform": "Linux-7.0.0-34-generic-x86_64-with-glibc2.43",
+    "machine": "x86_64"
+  },
+  "versions": {
+    "python": "3.12.16",
+    "fastapi": "0.133.1",
+    "starlette": "1.10.0",
+    "pydantic": "2.14.1",
+    "httpx": "0.28.1",
+    "websockets": "15.0.1",
+    "uvicorn": "0.54.0",
+    "cryptography": "50.0.2",
+    "cbor2": "5.7.1",
+    "jsonschema": "4.26.0",
+    "PyYAML": "6.0.2",
+    "azure-cognitiveservices-speech": "not-installed (fixture mode does not need it)",
+    "azure-data-tables": "not-installed (fixture mode does not need it)",
+    "azure-identity": "not-installed (fixture mode does not need it)",
+    "azure-keyvault-secrets": "not-installed (fixture mode does not need it)"
+  },
+  "brokerMode": "fixture",
+  "region": "westeurope",
+  "fixtureDigest": {
+    "fixtures": 14,
+    "audioSha256": "726984117fd19115dba562fdcd616b00d4653afde64d17fc997839f669465a61",
+    "manifestSha256": "1030bd47dec2e0238ea13088dac11b88a48712f89f60e0e9a2b05ab7d6fd00ff"
+  },
+  "totals": {
+    "scenarios": 27,
+    "passed": 27,
+    "failed": 0,
+    "assertions": 87
+  },
+  "scenarios": [
+    {
+      "scenario": "hu_de_happy_path",
+      "title": "HU→DE: partials, one source final, one translation",
+      "result": "pass",
+      "assertions": 10,
+      "durationMs": 81,
+      "evidence": {
+        "direction": "hu-de",
+        "partials": 3,
+        "asrFinalCount": 1,
+        "mtFinalCount": 1,
+        "serverSeq": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "pcmBytes": 102400
+      }
+    },
+    {
+      "scenario": "de_hu_happy_path",
+      "title": "DE→HU: partials, one source final, one translation",
+      "result": "pass",
+      "assertions": 10,
+      "durationMs": 53,
+      "evidence": {
+        "direction": "de-hu",
+        "partials": 2,
+        "asrFinalCount": 1,
+        "mtFinalCount": 1,
+        "serverSeq": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "pcmBytes": 89600
+      }
+    },
+    {
+      "scenario": "typed_translate_hu_de",
+      "title": "Typed text, no audio: HU→DE",
+      "result": "pass",
+      "assertions": 4,
+      "durationMs": 7,
+      "evidence": {
+        "direction": "hu-de",
+        "chars": 40,
+        "latencyMs": 0
+      }
+    },
+    {
+      "scenario": "typed_translate_de_hu",
+      "title": "Typed text, no audio: DE→HU",
+      "result": "pass",
+      "assertions": 4,
+      "durationMs": 5,
+      "evidence": {
+        "direction": "de-hu",
+        "chars": 46,
+        "latencyMs": 0
+      }
+    },
+    {
+      "scenario": "synthesize_fallback_de",
+      "title": "Fallback synthesis returns 16 kHz mono PCM",
+      "result": "pass",
+      "assertions": 5,
+      "durationMs": 15,
+      "evidence": {
+        "bytes": 16000,
+        "voice": "de-DE-KatjaNeural",
+        "firstFrameMs": 9
+      }
+    },
+    {
+      "scenario": "asr_timeout_deadline",
+      "title": "ASR final deadline 1.5 s at End",
+      "result": "pass",
+      "assertions": 3,
+      "durationMs": 1548,
+      "evidence": {
+        "code": [
+          "asr.timeout"
+        ],
+        "deadlineMs": 1500,
+        "observedMs": 1504
+      }
+    },
+    {
+      "scenario": "asr_provider_unavailable",
+      "title": "ASR provider failure maps to a stable code",
+      "result": "pass",
+      "assertions": 1,
+      "durationMs": 75,
+      "evidence": {
+        "code": [
+          "asr.provider_unavailable"
+        ]
+      }
+    },
+    {
+      "scenario": "mt_timeout_keeps_source_final",
+      "title": "MT deadline 1 s keeps the source final",
+      "result": "pass",
+      "assertions": 3,
+      "durationMs": 1028,
+      "evidence": {
+        "code": [
+          "mt.timeout"
+        ],
+        "sourceFinalKept": true,
+        "deadlineMs": 1000
+      }
+    },
+    {
+      "scenario": "mt_transient_retry_once",
+      "title": "Transient MT failure retried once (200 ms backoff)",
+      "result": "pass",
+      "assertions": 2,
+      "durationMs": 271,
+      "evidence": {
+        "attempts": 2,
+        "text": "redacted"
+      }
+    },
+    {
+      "scenario": "mt_unauthorized_mapping",
+      "title": "Provider auth failure maps to mt.unauthorized",
+      "result": "pass",
+      "assertions": 2,
+      "durationMs": 13,
+      "evidence": {
+        "status": 502,
+        "code": "mt.unauthorized"
+      }
+    },
+    {
+      "scenario": "tts_first_frame_timeout",
+      "title": "TTS first-frame deadline 900 ms",
+      "result": "pass",
+      "assertions": 2,
+      "durationMs": 1915,
+      "evidence": {
+        "status": 504,
+        "deadlineMs": 900,
+        "observedMs": 1915
+      }
+    },
+    {
+      "scenario": "tts_provider_unavailable",
+      "title": "TTS provider failure maps to a stable code",
+      "result": "pass",
+      "assertions": 2,
+      "durationMs": 3,
+      "evidence": {
+        "status": 503,
+        "code": "tts.provider_unavailable"
+      }
+    },
+    {
+      "scenario": "silence_not_translated",
+      "title": "Silent turn yields asr.no_speech and no MT",
+      "result": "pass",
+      "assertions": 2,
+      "durationMs": 21,
+      "evidence": {
+        "code": [
+          "asr.no_speech"
+        ],
+        "mtFinalCount": 0
+      }
+    },
+    {
+      "scenario": "cancel_turn",
+      "title": "Explicit cancel produces no final",
+      "result": "pass",
+      "assertions": 2,
+      "durationMs": 11,
+      "evidence": {
+        "code": [
+          "turn.cancelled"
+        ]
+      }
+    },
+    {
+      "scenario": "stale_callback_fenced",
+      "title": "Late provider callback after cancel is dropped",
+      "result": "pass",
+      "assertions": 2,
+      "durationMs": 20,
+      "evidence": {
+        "staleEvents": 0,
+        "nextTurnCompleted": true
+      }
+    },
+    {
+      "scenario": "duplicate_end_refused",
+      "title": "Duplicate End is refused, no second final",
+      "result": "pass",
+      "assertions": 3,
+      "durationMs": 17,
+      "evidence": {
+        "code": "turn.already_finished",
+        "secondFinalCount": 0
+      }
+    },
+    {
+      "scenario": "duplicate_terminal_fenced",
+      "title": "Late duplicate terminal callback is dropped",
+      "result": "pass",
+      "assertions": 2,
+      "durationMs": 54,
+      "evidence": {
+        "duplicateFinalEvents": 0
+      }
+    },
+    {
+      "scenario": "pcm_overflow_cap",
+      "title": "640000 byte PCM cap enforced incl. pre-roll",
+      "result": "pass",
+      "assertions": 2,
+      "durationMs": 202,
+      "evidence": {
+        "code": [
+          "pcm.overflow"
+        ],
+        "capBytes": 640000,
+        "acceptedBytes": 640000
+      }
+    },
+    {
+      "scenario": "pcm_bad_frame",
+      "title": "Non-640-byte frame is refused",
+      "result": "pass",
+      "assertions": 1,
+      "durationMs": 3,
+      "evidence": {
+        "code": [
+          "pcm.bad_frame"
+        ],
+        "frameBytes": 640
+      }
+    },
+    {
+      "scenario": "pcm_empty_turn",
+      "title": "End without audio is refused, nothing uploaded",
+      "result": "pass",
+      "assertions": 1,
+      "durationMs": 3,
+      "evidence": {
+        "code": [
+          "pcm.empty"
+        ]
+      }
+    },
+    {
+      "scenario": "second_start_refused",
+      "title": "Only one active turn per connection",
+      "result": "pass",
+      "assertions": 2,
+      "durationMs": 19,
+      "evidence": {
+        "code": "turn.in_progress",
+        "activeTurns": 1
+      }
+    },
+    {
+      "scenario": "turn_id_reuse_refused",
+      "title": "turnId is never reused within a connection",
+      "result": "pass",
+      "assertions": 1,
+      "durationMs": 20,
+      "evidence": {
+        "code": "ws.protocol_violation"
+      }
+    },
+    {
+      "scenario": "ws_denied_without_token",
+      "title": "Unauthenticated handshake denied before upgrade",
+      "result": "pass",
+      "assertions": 2,
+      "durationMs": 1,
+      "evidence": {
+        "httpStatus": 401,
+        "code": "auth.unauthorized"
+      }
+    },
+    {
+      "scenario": "ws_denied_missing_scope",
+      "title": "Socket requires the conversation scope",
+      "result": "pass",
+      "assertions": 2,
+      "durationMs": 2,
+      "evidence": {
+        "httpStatus": 403,
+        "code": "auth.scope_denied"
+      }
+    },
+    {
+      "scenario": "rate_limit_translate",
+      "title": "Per-install rate limit with Retry-After",
+      "result": "pass",
+      "assertions": 3,
+      "durationMs": 38,
+      "evidence": {
+        "status": 429,
+        "code": "limit.rate"
+      }
+    },
+    {
+      "scenario": "no_payload_in_logs",
+      "title": "No transcript, token or PCM in any log record",
+      "result": "pass",
+      "assertions": 12,
+      "durationMs": 0,
+      "evidence": {
+        "records": 87,
+        "markersChecked": 9,
+        "maxLineLength": 220
+      }
+    },
+    {
+      "scenario": "wire_schema_conformance",
+      "title": "Every observed WSS event validates against the schema",
+      "result": "pass",
+      "assertions": 2,
+      "durationMs": 25,
+      "evidence": {
+        "eventsValidated": 51,
+        "distinctErrorCodes": 11,
+        "schemaVersion": "1.0.0"
+      }
+    }
+  ],
+  "cloud": {
+    "exercised": false,
+    "reason": "no Azure Speech/Translator resource, no App Attest provisioning and no Apple-signed attestation material in this environment",
+    "credentialsPresent": {
+      "AZURE_SPEECH_KEY": false,
+      "AZURE_TRANSLATOR_KEY": false,
+      "AZURE_KEY_VAULT_URI": false,
+      "APP_ATTEST_ROOT_CA": false,
+      "APP_ATTEST_TEAM_ID": false
+    },
+    "missingProvisioning": [
+      "Azure AI Speech resource in westeurope (standard realtime, no custom endpoint)",
+      "Azure AI Translator resource in westeurope + api-eur endpoint access",
+      "Azure Table Storage table (speechauth) in westeurope",
+      "Key Vault with azure-speech-key, azure-translator-key, speech-broker-token-key",
+      "Container App managed identity with Key Vault + Table Storage roles",
+      "Apple Developer team ID, App Attest entitlement, production Root CA bundle",
+      "a physical iPhone 13+ on iOS 17+ for client-side timing evidence"
+    ],
+    "note": "A green fixture run is contract evidence only. Never cite it as provider or device evidence."
+  },
+  "disclaimers": [
+    "All providers in this run are deterministic fixture simulators, not Azure.",
+    "Latency numbers are broker-side fixture timing only; iPhone/network budgets from ADR-001 are not measured here.",
+    "App Attest verification in fixture mode uses a documented fake verifier; production fails closed until Apple provisioning exists."
+  ],
+  "replay": {
+    "tests": "python3 -m pytest tests -q",
+    "smoke": "python3 services/speech-broker/scripts/smoke.py --fixtures tests/fixtures --out docs/evidence/smoke-evidence.json",
+    "fixtures": "python3 tests/fixtures/generate_audio.py --check",
+    "python": "3.12 (service targets 3.12.x; pinned in requirements*.txt)"
+  }
+}

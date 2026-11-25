@@ -1,0 +1,12 @@
+# Runtime requirements — broker service (Python 3.12).
+# Pinned exactly; no ranges. Resolved install recorded in ../../docs/evidence/versions.md
+fastapi==0.133.1
+uvicorn[standard]==0.54.0
+pydantic==2.14.1
+httpx==0.28.1
+websockets==15.0.1
+# App Attest verification (production) + CBOR parsing of the attestation object.
+# Kept in the base set so the assertion path is exercised by the local test suite
+# instead of being a lazy import nobody runs.
+cryptography==50.0.2
+cbor2==5.7.1

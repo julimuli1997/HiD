@@ -1,0 +1,180 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://speech-broker.internal/contracts/speech-v1.events.json",
+  "title": "speech-v1 conversation wire format (WSS /v1/conversation)",
+  "description": "Machine-readable schema for the speech-v1 WebSocket conversation: client control messages (text frames), client audio frames (binary, unframed PCM), and server events (text frames). Transport: one authenticated socket serves successive turns; one active turn at a time; server events carry a monotonically increasing per-connection seq starting at 1; every event carries the turnId it belongs to so the client can fence stale output. Additional properties are rejected so accidental drift fails contract tests.",
+  "version": "1.0.0",
+  "transport": {
+    "endpoint": "WSS /v1/conversation",
+    "auth": "Authorization: Bearer <scoped token from POST /v1/session>. Tokens are never accepted in the query string.",
+    "clientTextFrame": "UTF-8 JSON control message (this schema, $defs/start|end|cancel)",
+    "clientBinaryFrame": "Exactly 640 bytes = 20 ms of 16 kHz mono signed PCM16 little-endian, unframed, in recording order",
+    "serverFrame": "UTF-8 JSON event (this schema, top-level oneOf)",
+    "limits": {
+      "activeTurns": 1,
+      "frameBytes": 640,
+      "sampleRateHz": 16000,
+      "channels": 1,
+      "pcmCapBytes": 640000,
+      "pcmCapSeconds": 20,
+      "asrFinalDeadlineMs": 1500,
+      "startDeadlineMs": 2000,
+      "mtDeadlineMs": 1000,
+      "mtTransientRetryBackoffMs": 200,
+      "ttsFirstFrameDeadlineMs": 900,
+      "clientNoSpeechTimeoutMs": 5000,
+      "clientTransportQueueMs": 400
+    }
+  },
+  "$defs": {
+    "uuid": {"type": "string", "format": "uuid"},
+    "stage": {"type": "string", "enum": ["auth", "provider", "pcm", "protocol", "turn", "asr", "mt", "tts", "limit", "internal"]},
+    "direction": {"type": "string", "enum": ["hu-de", "de-hu"]},
+    "locale": {"type": "string", "enum": ["hu-HU", "de-DE"]},
+    "clientStart": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["v", "type", "turnId", "seq", "direction", "sampleRate", "format", "channels"],
+      "properties": {
+        "v": {"const": 1},
+        "type": {"const": "start"},
+        "turnId": {"$ref": "#/$defs/uuid"},
+        "seq": {"type": "integer", "minimum": 1},
+        "direction": {"$ref": "#/$defs/direction"},
+        "sampleRate": {"const": 16000},
+        "format": {"const": "pcm_s16le"},
+        "channels": {"const": 1}
+      }
+    },
+    "clientEnd": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["v", "type", "turnId", "seq", "reason"],
+      "properties": {
+        "v": {"const": 1},
+        "type": {"const": "end"},
+        "turnId": {"$ref": "#/$defs/uuid"},
+        "seq": {"type": "integer", "minimum": 2},
+        "reason": {"type": "string", "enum": ["stop", "vad"]}
+      }
+    },
+    "clientCancel": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["v", "type", "turnId", "seq", "reason"],
+      "properties": {
+        "v": {"const": 1},
+        "type": {"const": "cancel"},
+        "turnId": {"$ref": "#/$defs/uuid"},
+        "seq": {"type": "integer", "minimum": 2},
+        "reason": {"type": "string", "enum": ["user", "direction_change", "background", "route_change", "overflow"]}
+      }
+    },
+    "serverReady": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["v", "type", "turnId", "seq", "direction", "sourceLocale", "targetLocale", "frameBytes", "pcmCapBytes", "asrFinalDeadlineMs", "mtDeadlineMs"],
+      "properties": {
+        "v": {"const": 1},
+        "type": {"const": "ready"},
+        "turnId": {"$ref": "#/$defs/uuid"},
+        "seq": {"type": "integer", "minimum": 1},
+        "direction": {"$ref": "#/$defs/direction"},
+        "sourceLocale": {"$ref": "#/$defs/locale"},
+        "targetLocale": {"$ref": "#/$defs/locale"},
+        "frameBytes": {"const": 640},
+        "pcmCapBytes": {"const": 640000},
+        "asrFinalDeadlineMs": {"const": 1500},
+        "mtDeadlineMs": {"const": 1000},
+        "providerMode": {"type": "string", "enum": ["cloud", "fixture"]}
+      }
+    },
+    "serverAsrPartial": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["v", "type", "turnId", "seq", "text", "segmentIndex", "mutable"],
+      "properties": {
+        "v": {"const": 1},
+        "type": {"const": "asr.partial"},
+        "turnId": {"$ref": "#/$defs/uuid"},
+        "seq": {"type": "integer", "minimum": 2},
+        "text": {"type": "string", "minLength": 1, "maxLength": 4000},
+        "segmentIndex": {"type": "integer", "minimum": 0},
+        "mutable": {"const": true}
+      }
+    },
+    "serverAsrFinal": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["v", "type", "turnId", "seq", "text", "sourceLocale", "segmentCount"],
+      "properties": {
+        "v": {"const": 1},
+        "type": {"const": "asr.final"},
+        "turnId": {"$ref": "#/$defs/uuid"},
+        "seq": {"type": "integer", "minimum": 2},
+        "text": {"type": "string", "minLength": 1, "maxLength": 4000},
+        "sourceLocale": {"$ref": "#/$defs/locale"},
+        "segmentCount": {"type": "integer", "minimum": 1},
+        "asrLatencyMs": {"type": "integer", "minimum": 0}
+      }
+    },
+    "serverMtFinal": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["v", "type", "turnId", "seq", "text", "sourceLocale", "targetLocale", "engine"],
+      "properties": {
+        "v": {"const": 1},
+        "type": {"const": "mt.final"},
+        "turnId": {"$ref": "#/$defs/uuid"},
+        "seq": {"type": "integer", "minimum": 3},
+        "text": {"type": "string", "minLength": 1, "maxLength": 4000},
+        "sourceLocale": {"$ref": "#/$defs/locale"},
+        "targetLocale": {"$ref": "#/$defs/locale"},
+        "engine": {"type": "string", "enum": ["cloud", "fixture"]},
+        "mtLatencyMs": {"type": "integer", "minimum": 0},
+        "mtAttempts": {"type": "integer", "minimum": 1, "maximum": 2}
+      }
+    },
+    "serverError": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["v", "type", "seq", "code", "stage", "message", "retryable"],
+      "properties": {
+        "v": {"const": 1},
+        "type": {"const": "error"},
+        "turnId": {"oneOf": [{"$ref": "#/$defs/uuid"}, {"type": "null"}]},
+        "seq": {"type": "integer", "minimum": 1},
+        "code": {
+          "type": "string",
+          "enum": [
+            "auth.unauthorized", "auth.token_invalid", "auth.token_expired", "auth.scope_denied",
+            "auth.challenge_invalid", "auth.challenge_expired", "auth.attest_invalid",
+            "auth.attest_counter_replay", "auth.attest_unavailable", "auth.store_unavailable",
+            "cloud.disabled", "cloud.not_configured",
+            "pcm.bad_frame", "pcm.overflow", "pcm.empty",
+            "ws.bad_json", "ws.protocol_violation", "ws.bad_seq", "ws.turn_required",
+            "request.invalid",
+            "turn.in_progress", "turn.already_finished", "turn.not_found", "turn.cancelled",
+            "asr.timeout", "asr.no_speech", "asr.provider_unavailable", "asr.unauthorized",
+            "asr.quota_exceeded", "asr.bad_audio",
+            "mt.timeout", "mt.provider_unavailable", "mt.transient_retry_exhausted", "mt.unauthorized",
+            "mt.quota_exceeded", "mt.unsupported_pair", "mt.bad_request", "mt.empty_text", "mt.text_too_long",
+            "tts.provider_unavailable", "tts.first_frame_timeout", "tts.unauthorized",
+            "tts.voice_unavailable", "tts.empty_text", "tts.text_too_long",
+            "limit.rate", "limit.concurrency", "internal.error"
+          ]
+        },
+        "stage": {"$ref": "#/$defs/stage"},
+        "message": {"type": "string", "maxLength": 200},
+        "retryable": {"type": "boolean"}
+      }
+    }
+  },
+  "oneOf": [
+    {"$ref": "#/$defs/serverReady"},
+    {"$ref": "#/$defs/serverAsrPartial"},
+    {"$ref": "#/$defs/serverAsrFinal"},
+    {"$ref": "#/$defs/serverMtFinal"},
+    {"$ref": "#/$defs/serverError"}
+  ]
+}

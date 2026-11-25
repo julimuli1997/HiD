@@ -1,0 +1,27 @@
+[Unit]
+Description=Híd speech broker (personal mode, tailnet only)
+After=network-online.target tailscaled.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=%h/Documents/GitHub/HiD/broker/services/speech-broker
+EnvironmentFile=%h/.config/hid-broker/env
+Environment=PYTHONUNBUFFERED=1
+Environment=PYTHONDONTWRITEBYTECODE=1
+ExecStart=%h/Documents/GitHub/HiD/broker/.venv/bin/python -m uvicorn app.main:create_app --factory --host 127.0.0.1 --port 8090 --no-access-log
+Restart=on-failure
+RestartSec=3
+
+# The broker needs no privileges: no shell, no home write access, no shared /tmp.
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=read-only
+ProtectKernelTunables=yes
+ProtectControlGroups=yes
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+MemoryMax=512M
+
+[Install]
+WantedBy=default.target

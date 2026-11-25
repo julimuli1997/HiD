@@ -1,0 +1,5 @@
+# Test + smoke-harness requirements (deterministic, fixture mode).
+-r requirements.txt
+pytest==8.4.2
+jsonschema==4.26.0
+PyYAML==6.0.2

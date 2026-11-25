@@ -1,0 +1,9 @@
+# Keep build context small and free of local state.
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+venv/
+tests/
+../../docs/
+*.tar.gz

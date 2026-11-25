@@ -1,0 +1,8 @@
+# Cloud-provider extras (production mode only). Not needed for fixture mode.
+# Every module that imports these is behind a lazy import, so the fixture/deterministic
+# smoke path runs with requirements.txt alone.
+azure-cognitiveservices-speech==1.53.1
+azure-data-tables==12.7.0
+azure-identity==1.27.0
+azure-keyvault-secrets==4.12.0
+cryptography==50.0.2
