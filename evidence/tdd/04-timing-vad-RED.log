@@ -1,0 +1,99 @@
+[0/1] Planning build
+Building for debugging...
+[0/10] Write sources
+[1/10] Write swift-version-7C10AF524A680DA8.txt
+[3/13] Compiling HidCoreTests Harness.swift
+[4/14] Compiling HidCoreTests DirectionTests.swift
+[5/14] Emitting module HidCoreTests
+[6/14] Compiling HidCoreTests FencingAndPlaybackTests.swift
+[7/14] Compiling HidCoreTests TimingAndPermissionTests.swift
+[8/15] /home/user/.hermes/kanban/workspaces/t_cbc11d7d/hid-translator/.build/x86_64-unknown-linux-gnu/debug/HidCorePackageDiscoveredTests.derived/all-discovered-tests.swift
+[9/16] Write sources
+[10/16] Wrapping AST for HidCoreTests for debugging
+[12/19] Emitting module HidCorePackageDiscoveredTests
+[13/19] Compiling HidCorePackageDiscoveredTests all-discovered-tests.swift
+[14/19] Compiling HidCorePackageDiscoveredTests HidCoreTests.swift
+[15/20] /home/user/.hermes/kanban/workspaces/t_cbc11d7d/hid-translator/.build/x86_64-unknown-linux-gnu/debug/HidCorePackageTests.derived/runner.swift
+[16/21] Write sources
+[17/21] Wrapping AST for HidCorePackageDiscoveredTests for debugging
+[19/23] Compiling HidCorePackageTests runner.swift
+[20/23] Emitting module HidCorePackageTests
+[21/23] Write Objects.LinkFileList
+[22/23] Linking HidCorePackageTests.xctest
+Build complete! (3.10s)
+Test Suite 'Selected tests' started at 2026-11-24 20:50:21.191
+Test Suite 'TimingAndPermissionTests' started at 2026-11-24 20:50:21.192
+Test Case 'TimingAndPermissionTests.testDeniedPermissionNeverCapturesAndKeepsTheDockDisabled' started at 2026-11-24 20:50:21.192
+Test Case 'TimingAndPermissionTests.testDeniedPermissionNeverCapturesAndKeepsTheDockDisabled' passed (0.001 seconds)
+Test Case 'TimingAndPermissionTests.testDismissingTheRationaleStartsNothingAndAsksAgainNextTime' started at 2026-11-24 20:50:21.193
+Test Case 'TimingAndPermissionTests.testDismissingTheRationaleStartsNothingAndAsksAgainNextTime' passed (0.0 seconds)
+Test Case 'TimingAndPermissionTests.testDropSilentlyPolicyRemovesTheCardAndStillReportsTheGap' started at 2026-11-24 20:50:21.193
+Test Case 'TimingAndPermissionTests.testDropSilentlyPolicyRemovesTheCardAndStillReportsTheGap' passed (0.0 seconds)
+Test Case 'TimingAndPermissionTests.testFirstTapWithUndeterminedPermissionAsksForTheRationale' started at 2026-11-24 20:50:21.194
+Test Case 'TimingAndPermissionTests.testFirstTapWithUndeterminedPermissionAsksForTheRationale' passed (0.0 seconds)
+Test Case 'TimingAndPermissionTests.testGrantingPermissionStartsTheTurnTheUserAskedFor' started at 2026-11-24 20:50:21.194
+Test Case 'TimingAndPermissionTests.testGrantingPermissionStartsTheTurnTheUserAskedFor' passed (0.0 seconds)
+Test Case 'TimingAndPermissionTests.testOfflineWithPacksUpgradesTheBannerToTheTypedVariant' started at 2026-11-24 20:50:21.194
+Test Case 'TimingAndPermissionTests.testOfflineWithPacksUpgradesTheBannerToTheTypedVariant' passed (0.0 seconds)
+Test Case 'TimingAndPermissionTests.testOfflineWithoutPacksDisablesSpeechAndOffersNoTypedEntry' started at 2026-11-24 20:50:21.194
+Test Case 'TimingAndPermissionTests.testOfflineWithoutPacksDisablesSpeechAndOffersNoTypedEntry' passed (0.0 seconds)
+Test Case 'TimingAndPermissionTests.testPairUnavailableDisablesTheDockAndPreservesPriorTurns' started at 2026-11-24 20:50:21.194
+Test Case 'TimingAndPermissionTests.testPairUnavailableDisablesTheDockAndPreservesPriorTurns' passed (0.0 seconds)
+Test Case 'TimingAndPermissionTests.testRevokingTheMicrophoneMidTurnEndsItWithoutCrashing' started at 2026-11-24 20:50:21.195
+Test Case 'TimingAndPermissionTests.testRevokingTheMicrophoneMidTurnEndsItWithoutCrashing' passed (0.0 seconds)
+Test Case 'TimingAndPermissionTests.testShortTapWithNoWordsLeavesNoCard' started at 2026-11-24 20:50:21.195
+Test Case 'TimingAndPermissionTests.testShortTapWithNoWordsLeavesNoCard' passed (0.0 seconds)
+Test Case 'TimingAndPermissionTests.testSilenceHintAppearsAfterThreeSecondsWithoutWords' started at 2026-11-24 20:50:21.195
+Test Case 'TimingAndPermissionTests.testSilenceHintAppearsAfterThreeSecondsWithoutWords' passed (0.0 seconds)
+Test Case 'TimingAndPermissionTests.testSilenceHintNeverAppliesToATurnThatAlreadyHasText' started at 2026-11-24 20:50:21.195
+Test Case 'TimingAndPermissionTests.testSilenceHintNeverAppliesToATurnThatAlreadyHasText' passed (0.0 seconds)
+Test Case 'TimingAndPermissionTests.testSixtySecondsAutoStopsWithTheOneMinuteNote' started at 2026-11-24 20:50:21.195
+Test Case 'TimingAndPermissionTests.testSixtySecondsAutoStopsWithTheOneMinuteNote' passed (0.0 seconds)
+Test Case 'TimingAndPermissionTests.testSlowChipAtFourSecondsAndCancelAtTwelveSeconds' started at 2026-11-24 20:50:21.195
+/home/user/.hermes/kanban/workspaces/t_cbc11d7d/hid-translator/Tests/HidCoreTests/TimingAndPermissionTests.swift:44: error: TimingAndPermissionTests.testSlowChipAtFourSecondsAndCancelAtTwelveSeconds : XCTAssertEqual failed: ("translating") is not equal to ("slowTranslating") - 4 s switches to the no-ETA copy
+/home/user/.hermes/kanban/workspaces/t_cbc11d7d/hid-translator/Tests/HidCoreTests/TimingAndPermissionTests.swift:49: error: TimingAndPermissionTests.testSlowChipAtFourSecondsAndCancelAtTwelveSeconds : XCTAssertTrue failed - 12 s reveals Cancel
+Test Case 'TimingAndPermissionTests.testSlowChipAtFourSecondsAndCancelAtTwelveSeconds' failed (0.0 seconds)
+Test Case 'TimingAndPermissionTests.testStopAfterTheSilenceHintFollowsTheGapPolicy' started at 2026-11-24 20:50:21.196
+Test Case 'TimingAndPermissionTests.testStopAfterTheSilenceHintFollowsTheGapPolicy' passed (0.0 seconds)
+Test Case 'TimingAndPermissionTests.testTwoSimultaneousConditionsUseTheProvisionalOrderAndReportTheGap' started at 2026-11-24 20:50:21.196
+Test Case 'TimingAndPermissionTests.testTwoSimultaneousConditionsUseTheProvisionalOrderAndReportTheGap' passed (0.0 seconds)
+Test Suite 'TimingAndPermissionTests' failed at 2026-11-24 20:50:21.196
+	 Executed 16 tests, with 2 failures (0 unexpected) in 0.004 (0.004) seconds
+Test Suite 'VADGateTests' started at 2026-11-24 20:50:21.196
+Test Case 'VADGateTests.testFrameGeometry' started at 2026-11-24 20:50:21.196
+Test Case 'VADGateTests.testFrameGeometry' passed (0.0 seconds)
+Test Case 'VADGateTests.testGateReportsBytesForTheCap' started at 2026-11-24 20:50:21.196
+/home/user/.hermes/kanban/workspaces/t_cbc11d7d/hid-translator/Tests/HidCoreTests/VADGateTests.swift:107: error: VADGateTests.testGateReportsBytesForTheCap : XCTAssertEqual failed: ("0") is not equal to ("7040") - 
+Test Case 'VADGateTests.testGateReportsBytesForTheCap' failed (0.0 seconds)
+Test Case 'VADGateTests.testNoSpeechTimeoutDiscardsWithoutSending' started at 2026-11-24 20:50:21.197
+/home/user/.hermes/kanban/workspaces/t_cbc11d7d/hid-translator/Tests/HidCoreTests/VADGateTests.swift:85: error: VADGateTests.testNoSpeechTimeoutDiscardsWithoutSending : XCTAssertEqual failed: ("Optional(HidCore.GateDecision.ignoring)") is not equal to ("Optional(HidCore.GateDecision.discarded)") - 
+Test Case 'VADGateTests.testNoSpeechTimeoutDiscardsWithoutSending' failed (0.001 seconds)
+Test Case 'VADGateTests.testPCMCapStopsCaptureAtOneThousandFrames' started at 2026-11-24 20:50:21.197
+/home/user/.hermes/kanban/workspaces/t_cbc11d7d/hid-translator/Tests/HidCoreTests/VADGateTests.swift:98: error: VADGateTests.testPCMCapStopsCaptureAtOneThousandFrames : XCTAssertTrue failed - 
+/home/user/.hermes/kanban/workspaces/t_cbc11d7d/hid-translator/Tests/HidCoreTests/VADGateTests.swift:99: error: VADGateTests.testPCMCapStopsCaptureAtOneThousandFrames : XCTAssertEqual failed: ("0") is not equal to ("1000") - the client never uploads the 1001st frame
+Test Case 'VADGateTests.testPCMCapStopsCaptureAtOneThousandFrames' failed (0.001 seconds)
+Test Case 'VADGateTests.testPreRollNeverExceedsTwoHundredMilliseconds' started at 2026-11-24 20:50:21.198
+/home/user/.hermes/kanban/workspaces/t_cbc11d7d/hid-translator/Tests/HidCoreTests/VADGateTests.swift:55: error: VADGateTests.testPreRollNeverExceedsTwoHundredMilliseconds : XCTAssertEqual failed: ("0") is not equal to ("11") - the ring buffer is bounded at 200 ms
+Test Case 'VADGateTests.testPreRollNeverExceedsTwoHundredMilliseconds' failed (0.0 seconds)
+Test Case 'VADGateTests.testShortGapMidSentenceDoesNotEndTheTurn' started at 2026-11-24 20:50:21.198
+/home/user/.hermes/kanban/workspaces/t_cbc11d7d/hid-translator/Tests/HidCoreTests/VADGateTests.swift:77: error: VADGateTests.testShortGapMidSentenceDoesNotEndTheTurn : XCTAssertTrue failed - a 340 ms pause is a pause, not an endpoint
+Test Case 'VADGateTests.testShortGapMidSentenceDoesNotEndTheTurn' failed (0.0 seconds)
+Test Case 'VADGateTests.testThreeVoicedFramesOpenTheGateWithPreRoll' started at 2026-11-24 20:50:21.198
+/home/user/.hermes/kanban/workspaces/t_cbc11d7d/hid-translator/Tests/HidCoreTests/VADGateTests.swift:42: error: VADGateTests.testThreeVoicedFramesOpenTheGateWithPreRoll : XCTAssertEqual failed: ("false") is not equal to ("true") - 
+/home/user/.hermes/kanban/workspaces/t_cbc11d7d/hid-translator/Tests/HidCoreTests/VADGateTests.swift:44: error: VADGateTests.testThreeVoicedFramesOpenTheGateWithPreRoll : failed - third voiced frame must open the gate, got Optional(HidCore.GateDecision.ignoring)
+Test Case 'VADGateTests.testThreeVoicedFramesOpenTheGateWithPreRoll' failed (0.0 seconds)
+Test Case 'VADGateTests.testTrailingSilenceEndsTheTurn' started at 2026-11-24 20:50:21.198
+/home/user/.hermes/kanban/workspaces/t_cbc11d7d/hid-translator/Tests/HidCoreTests/VADGateTests.swift:63: error: VADGateTests.testTrailingSilenceEndsTheTurn : XCTAssertTrue failed - 
+/home/user/.hermes/kanban/workspaces/t_cbc11d7d/hid-translator/Tests/HidCoreTests/VADGateTests.swift:67: error: VADGateTests.testTrailingSilenceEndsTheTurn : XCTAssertEqual failed: ("Optional(HidCore.GateDecision.ignoring)") is not equal to ("Optional(HidCore.GateDecision.ended(HidCore.EndReason.vad))") - 
+/home/user/.hermes/kanban/workspaces/t_cbc11d7d/hid-translator/Tests/HidCoreTests/VADGateTests.swift:69: error: VADGateTests.testTrailingSilenceEndsTheTurn : XCTAssertTrue failed - 
+Test Case 'VADGateTests.testTrailingSilenceEndsTheTurn' failed (0.0 seconds)
+Test Case 'VADGateTests.testTwoVoicedFramesOfFiveKeepTheGateClosed' started at 2026-11-24 20:50:21.199
+Test Case 'VADGateTests.testTwoVoicedFramesOfFiveKeepTheGateClosed' passed (0.0 seconds)
+Test Suite 'VADGateTests' failed at 2026-11-24 20:50:21.199
+	 Executed 9 tests, with 11 failures (0 unexpected) in 0.003 (0.003) seconds
+Test Suite 'Selected tests' failed at 2026-11-24 20:50:21.199
+	 Executed 25 tests, with 13 failures (0 unexpected) in 0.007 (0.007) seconds
+◇ Test run started.
+↳ Testing Library Version: 6.2 (3fdabe5392108d8)
+↳ Target Platform: x86_64-unknown-linux-gnu
+✔ Test run with 0 tests in 0 suites passed after 0.001 seconds.

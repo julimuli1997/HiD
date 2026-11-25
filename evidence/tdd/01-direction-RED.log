@@ -1,0 +1,65 @@
+Building for debugging...
+[0/13] Write sources
+[2/13] Write swift-version-7C10AF524A680DA8.txt
+[4/15] Compiling HidCore Domain.swift
+[5/15] Emitting module HidCore
+[6/16] Wrapping AST for HidCore for debugging
+[8/18] Emitting module HidCoreTests
+[9/18] Compiling HidCoreTests DirectionTests.swift
+[10/19] /home/user/.hermes/kanban/workspaces/t_cbc11d7d/hid-translator/.build/x86_64-unknown-linux-gnu/debug/HidCorePackageDiscoveredTests.derived/all-discovered-tests.swift
+[11/19] Write sources
+[12/19] Wrapping AST for HidCoreTests for debugging
+[14/22] Compiling HidCorePackageDiscoveredTests HidCoreTests.swift
+[15/22] Emitting module HidCorePackageDiscoveredTests
+[16/22] Compiling HidCorePackageDiscoveredTests all-discovered-tests.swift
+[17/23] /home/user/.hermes/kanban/workspaces/t_cbc11d7d/hid-translator/.build/x86_64-unknown-linux-gnu/debug/HidCorePackageTests.derived/runner.swift
+[18/23] Write sources
+[19/23] Wrapping AST for HidCorePackageDiscoveredTests for debugging
+[21/25] Emitting module HidCorePackageTests
+[22/25] Compiling HidCorePackageTests runner.swift
+[23/26] Wrapping AST for HidCorePackageTests for debugging
+[24/26] Write Objects.LinkFileList
+[25/26] Linking HidCorePackageTests.xctest
+Build complete! (14.00s)
+Test Suite 'Selected tests' started at 2026-11-24 20:44:47.896
+Test Suite 'DirectionTests' started at 2026-11-24 20:44:47.898
+Test Case 'DirectionTests.testDirectionIsDerivedFromSpeakerOnly' started at 2026-11-24 20:44:47.898
+/home/user/.hermes/kanban/workspaces/t_cbc11d7d/hid-translator/Tests/HidCoreTests/DirectionTests.swift:24: error: DirectionTests.testDirectionIsDerivedFromSpeakerOnly : XCTAssertEqual failed: ("") is not equal to ("hu-HU") - 
+/home/user/.hermes/kanban/workspaces/t_cbc11d7d/hid-translator/Tests/HidCoreTests/DirectionTests.swift:25: error: DirectionTests.testDirectionIsDerivedFromSpeakerOnly : XCTAssertEqual failed: ("") is not equal to ("de-DE") - 
+/home/user/.hermes/kanban/workspaces/t_cbc11d7d/hid-translator/Tests/HidCoreTests/DirectionTests.swift:26: error: DirectionTests.testDirectionIsDerivedFromSpeakerOnly : XCTAssertEqual failed: ("") is not equal to ("de-DE") - 
+/home/user/.hermes/kanban/workspaces/t_cbc11d7d/hid-translator/Tests/HidCoreTests/DirectionTests.swift:27: error: DirectionTests.testDirectionIsDerivedFromSpeakerOnly : XCTAssertEqual failed: ("") is not equal to ("hu-HU") - 
+Test Case 'DirectionTests.testDirectionIsDerivedFromSpeakerOnly' failed (0.001 seconds)
+Test Case 'DirectionTests.testDirectionLineAndAccessibilitySentence' started at 2026-11-24 20:44:47.898
+/home/user/.hermes/kanban/workspaces/t_cbc11d7d/hid-translator/Tests/HidCoreTests/DirectionTests.swift:33: error: DirectionTests.testDirectionLineAndAccessibilitySentence : XCTAssertEqual failed: ("") is not equal to ("MAGYAR → DEUTSCH") - 
+/home/user/.hermes/kanban/workspaces/t_cbc11d7d/hid-translator/Tests/HidCoreTests/DirectionTests.swift:34: error: DirectionTests.testDirectionLineAndAccessibilitySentence : XCTAssertEqual failed: ("") is not equal to ("DEUTSCH → MAGYAR") - 
+/home/user/.hermes/kanban/workspaces/t_cbc11d7d/hid-translator/Tests/HidCoreTests/DirectionTests.swift:35: error: DirectionTests.testDirectionLineAndAccessibilitySentence : XCTAssertEqual failed: ("") is not equal to ("Speaker A, Hungarian, translated to German") - 
+/home/user/.hermes/kanban/workspaces/t_cbc11d7d/hid-translator/Tests/HidCoreTests/DirectionTests.swift:39: error: DirectionTests.testDirectionLineAndAccessibilitySentence : XCTAssertEqual failed: ("") is not equal to ("Speaker B, German, translated to Hungarian") - 
+Test Case 'DirectionTests.testDirectionLineAndAccessibilitySentence' failed (0.0 seconds)
+Test Case 'DirectionTests.testSpeakerAHoldsHungarianToGerman' started at 2026-11-24 20:44:47.899
+/home/user/.hermes/kanban/workspaces/t_cbc11d7d/hid-translator/Tests/HidCoreTests/DirectionTests.swift:10: error: DirectionTests.testSpeakerAHoldsHungarianToGerman : XCTAssertEqual failed: ("hungarian") is not equal to ("german") - 
+/home/user/.hermes/kanban/workspaces/t_cbc11d7d/hid-translator/Tests/HidCoreTests/DirectionTests.swift:11: error: DirectionTests.testSpeakerAHoldsHungarianToGerman : XCTAssertEqual failed: ("") is not equal to ("hu-de") - 
+Test Case 'DirectionTests.testSpeakerAHoldsHungarianToGerman' failed (0.0 seconds)
+Test Case 'DirectionTests.testSpeakerBHoldsGermanToHungarian' started at 2026-11-24 20:44:47.899
+/home/user/.hermes/kanban/workspaces/t_cbc11d7d/hid-translator/Tests/HidCoreTests/DirectionTests.swift:16: error: DirectionTests.testSpeakerBHoldsGermanToHungarian : XCTAssertEqual failed: ("hungarian") is not equal to ("german") - 
+/home/user/.hermes/kanban/workspaces/t_cbc11d7d/hid-translator/Tests/HidCoreTests/DirectionTests.swift:18: error: DirectionTests.testSpeakerBHoldsGermanToHungarian : XCTAssertEqual failed: ("") is not equal to ("de-hu") - 
+Test Case 'DirectionTests.testSpeakerBHoldsGermanToHungarian' failed (0.0 seconds)
+Test Case 'DirectionTests.testTargetLanguageStringsFollowTheTargetNotTheUI' started at 2026-11-24 20:44:47.899
+/home/user/.hermes/kanban/workspaces/t_cbc11d7d/hid-translator/Tests/HidCoreTests/DirectionTests.swift:48: error: DirectionTests.testTargetLanguageStringsFollowTheTargetNotTheUI : XCTAssertEqual failed: ("") is not equal to ("DEUTSCH") - 
+/home/user/.hermes/kanban/workspaces/t_cbc11d7d/hid-translator/Tests/HidCoreTests/DirectionTests.swift:49: error: DirectionTests.testTargetLanguageStringsFollowTheTargetNotTheUI : XCTAssertEqual failed: ("") is not equal to ("Play German translation") - 
+/home/user/.hermes/kanban/workspaces/t_cbc11d7d/hid-translator/Tests/HidCoreTests/DirectionTests.swift:50: error: DirectionTests.testTargetLanguageStringsFollowTheTargetNotTheUI : XCTAssertEqual failed: ("") is not equal to ("de") - 
+/home/user/.hermes/kanban/workspaces/t_cbc11d7d/hid-translator/Tests/HidCoreTests/DirectionTests.swift:53: error: DirectionTests.testTargetLanguageStringsFollowTheTargetNotTheUI : XCTAssertEqual failed: ("") is not equal to ("MAGYAR") - 
+/home/user/.hermes/kanban/workspaces/t_cbc11d7d/hid-translator/Tests/HidCoreTests/DirectionTests.swift:54: error: DirectionTests.testTargetLanguageStringsFollowTheTargetNotTheUI : XCTAssertEqual failed: ("") is not equal to ("Play Hungarian translation") - 
+/home/user/.hermes/kanban/workspaces/t_cbc11d7d/hid-translator/Tests/HidCoreTests/DirectionTests.swift:55: error: DirectionTests.testTargetLanguageStringsFollowTheTargetNotTheUI : XCTAssertEqual failed: ("") is not equal to ("hu") - 
+Test Case 'DirectionTests.testTargetLanguageStringsFollowTheTargetNotTheUI' failed (0.0 seconds)
+Test Case 'DirectionTests.testWireCodeRoundTrip' started at 2026-11-24 20:44:47.899
+/home/user/.hermes/kanban/workspaces/t_cbc11d7d/hid-translator/Tests/HidCoreTests/DirectionTests.swift:62: error: DirectionTests.testWireCodeRoundTrip : XCTAssertEqual failed: ("nil") is not equal to ("Optional(HidCore.Direction(speaker: HidCore.Speaker.a))") - 
+/home/user/.hermes/kanban/workspaces/t_cbc11d7d/hid-translator/Tests/HidCoreTests/DirectionTests.swift:62: error: DirectionTests.testWireCodeRoundTrip : XCTAssertEqual failed: ("nil") is not equal to ("Optional(HidCore.Direction(speaker: HidCore.Speaker.b))") - 
+Test Case 'DirectionTests.testWireCodeRoundTrip' failed (0.001 seconds)
+Test Suite 'DirectionTests' failed at 2026-11-24 20:44:47.900
+	 Executed 6 tests, with 20 failures (0 unexpected) in 0.003 (0.003) seconds
+Test Suite 'Selected tests' failed at 2026-11-24 20:44:47.900
+	 Executed 6 tests, with 20 failures (0 unexpected) in 0.003 (0.003) seconds
+◇ Test run started.
+↳ Testing Library Version: 6.2 (3fdabe5392108d8)
+↳ Target Platform: x86_64-unknown-linux-gnu
+✔ Test run with 0 tests in 0 suites passed after 0.001 seconds.

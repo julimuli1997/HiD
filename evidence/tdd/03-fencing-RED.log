@@ -1,0 +1,101 @@
+[0/1] Planning build
+Building for debugging...
+[0/10] Write sources
+[1/10] Write swift-version-7C10AF524A680DA8.txt
+[3/11] Emitting module HidCoreTests
+[4/11] Compiling HidCoreTests FencingAndPlaybackTests.swift
+[5/14] Compiling HidCoreTests Harness.swift
+[6/14] Compiling HidCoreTests TurnLifecycleTests.swift
+[7/14] Compiling HidCoreTests DirectionTests.swift
+[8/15] /home/user/.hermes/kanban/workspaces/t_cbc11d7d/hid-translator/.build/x86_64-unknown-linux-gnu/debug/HidCorePackageDiscoveredTests.derived/all-discovered-tests.swift
+[9/16] Write sources
+[10/16] Wrapping AST for HidCoreTests for debugging
+[12/19] Compiling HidCorePackageDiscoveredTests HidCoreTests.swift
+[13/19] Compiling HidCorePackageDiscoveredTests all-discovered-tests.swift
+[14/19] Emitting module HidCorePackageDiscoveredTests
+[15/20] /home/user/.hermes/kanban/workspaces/t_cbc11d7d/hid-translator/.build/x86_64-unknown-linux-gnu/debug/HidCorePackageTests.derived/runner.swift
+[16/21] Write sources
+[17/21] Wrapping AST for HidCorePackageDiscoveredTests for debugging
+[19/23] Compiling HidCorePackageTests runner.swift
+[20/23] Emitting module HidCorePackageTests
+[21/23] Write Objects.LinkFileList
+[22/23] Linking HidCorePackageTests.xctest
+Build complete! (2.94s)
+Test Suite 'Selected tests' started at 2026-11-24 20:48:23.152
+Test Suite 'FencingAndPlaybackTests' started at 2026-11-24 20:48:23.154
+Test Case 'FencingAndPlaybackTests.testBackgroundingEndsTheTurnAsIncompleteWithoutTranslating' started at 2026-11-24 20:48:23.154
+/home/user/.hermes/kanban/workspaces/t_cbc11d7d/hid-translator/Tests/HidCoreTests/FencingAndPlaybackTests.swift:203: error: FencingAndPlaybackTests.testBackgroundingEndsTheTurnAsIncompleteWithoutTranslating : XCTAssertEqual failed: ("listening") is not equal to ("incomplete") - 
+/home/user/.hermes/kanban/workspaces/t_cbc11d7d/hid-translator/Tests/HidCoreTests/FencingAndPlaybackTests.swift:204: error: FencingAndPlaybackTests.testBackgroundingEndsTheTurnAsIncompleteWithoutTranslating : XCTAssertEqual failed: ("nil") is not equal to ("Optional(HidCore.CopyKey.cardTurnEndedLeft)") - 
+/home/user/.hermes/kanban/workspaces/t_cbc11d7d/hid-translator/Tests/HidCoreTests/FencingAndPlaybackTests.swift:206: error: FencingAndPlaybackTests.testBackgroundingEndsTheTurnAsIncompleteWithoutTranslating : XCTAssertTrue failed - 
+/home/user/.hermes/kanban/workspaces/t_cbc11d7d/hid-translator/Tests/HidCoreTests/FencingAndPlaybackTests.swift:207: error: FencingAndPlaybackTests.testBackgroundingEndsTheTurnAsIncompleteWithoutTranslating : XCTAssertNil failed: "a36b5ed4-fc3e-4a80-87ec-7d14e1b89c15" - 
+Test Case 'FencingAndPlaybackTests.testBackgroundingEndsTheTurnAsIncompleteWithoutTranslating' failed (0.003 seconds)
+Test Case 'FencingAndPlaybackTests.testClearRemovesEveryTurnAndStopsPlayback' started at 2026-11-24 20:48:23.157
+/home/user/.hermes/kanban/workspaces/t_cbc11d7d/hid-translator/Tests/HidCoreTests/FencingAndPlaybackTests.swift:95: error: FencingAndPlaybackTests.testClearRemovesEveryTurnAndStopsPlayback : XCTAssertTrue failed - 
+/home/user/.hermes/kanban/workspaces/t_cbc11d7d/hid-translator/Tests/HidCoreTests/FencingAndPlaybackTests.swift:98: error: FencingAndPlaybackTests.testClearRemovesEveryTurnAndStopsPlayback : XCTAssertTrue failed - 
+/home/user/.hermes/kanban/workspaces/t_cbc11d7d/hid-translator/Tests/HidCoreTests/FencingAndPlaybackTests.swift:99: error: FencingAndPlaybackTests.testClearRemovesEveryTurnAndStopsPlayback : XCTAssertTrue failed - the id is retired so a late result stays silent
+Test Case 'FencingAndPlaybackTests.testClearRemovesEveryTurnAndStopsPlayback' failed (0.001 seconds)
+Test Case 'FencingAndPlaybackTests.testForegroundingNeverRestoresCaptureOrStartsATurn' started at 2026-11-24 20:48:23.157
+/home/user/.hermes/kanban/workspaces/t_cbc11d7d/hid-translator/Tests/HidCoreTests/FencingAndPlaybackTests.swift:229: error: FencingAndPlaybackTests.testForegroundingNeverRestoresCaptureOrStartsATurn : XCTAssertNil failed: "d6e04015-03aa-4945-b1cb-0c4d9f0ee582" - §9.3: the dock always comes back idle
+Test Case 'FencingAndPlaybackTests.testForegroundingNeverRestoresCaptureOrStartsATurn' failed (0.0 seconds)
+Test Case 'FencingAndPlaybackTests.testInterruptionCancelsTheTurn' started at 2026-11-24 20:48:23.157
+/home/user/.hermes/kanban/workspaces/t_cbc11d7d/hid-translator/Tests/HidCoreTests/FencingAndPlaybackTests.swift:217: error: FencingAndPlaybackTests.testInterruptionCancelsTheTurn : XCTAssertEqual failed: ("nil") is not equal to ("Optional(HidCore.CopyKey.cardTurnEndedInterruption)") - 
+/home/user/.hermes/kanban/workspaces/t_cbc11d7d/hid-translator/Tests/HidCoreTests/FencingAndPlaybackTests.swift:218: error: FencingAndPlaybackTests.testInterruptionCancelsTheTurn : XCTAssertEqual failed: ("listening") is not equal to ("incomplete") - 
+Test Case 'FencingAndPlaybackTests.testInterruptionCancelsTheTurn' failed (0.0 seconds)
+Test Case 'FencingAndPlaybackTests.testLateResultForACancelledTurnCannotChangeIt' started at 2026-11-24 20:48:23.158
+Test Case 'FencingAndPlaybackTests.testLateResultForACancelledTurnCannotChangeIt' passed (0.0 seconds)
+Test Case 'FencingAndPlaybackTests.testLateResultForAClearedConversationIsSilent' started at 2026-11-24 20:48:23.158
+/home/user/.hermes/kanban/workspaces/t_cbc11d7d/hid-translator/Tests/HidCoreTests/FencingAndPlaybackTests.swift:60: error: FencingAndPlaybackTests.testLateResultForAClearedConversationIsSilent : XCTAssertTrue failed - nothing may resurface after a destructive clear
+Test Case 'FencingAndPlaybackTests.testLateResultForAClearedConversationIsSilent' failed (0.0 seconds)
+Test Case 'FencingAndPlaybackTests.testLateResultForAnOlderTurnCannotTouchTheNewerTurn' started at 2026-11-24 20:48:23.158
+Test Case 'FencingAndPlaybackTests.testLateResultForAnOlderTurnCannotTouchTheNewerTurn' passed (0.0 seconds)
+Test Case 'FencingAndPlaybackTests.testMidTurnNetworkLossFailsImmediatelyWithNoConnection' started at 2026-11-24 20:48:23.159
+/home/user/.hermes/kanban/workspaces/t_cbc11d7d/hid-translator/Tests/HidCoreTests/FencingAndPlaybackTests.swift:247: error: FencingAndPlaybackTests.testMidTurnNetworkLossFailsImmediatelyWithNoConnection : XCTAssertEqual failed: ("translating") is not equal to ("failed") - 
+/home/user/.hermes/kanban/workspaces/t_cbc11d7d/hid-translator/Tests/HidCoreTests/FencingAndPlaybackTests.swift:248: error: FencingAndPlaybackTests.testMidTurnNetworkLossFailsImmediatelyWithNoConnection : XCTAssertEqual failed: ("nil") is not equal to ("Optional(HidCore.TranslationFailure.noConnection)") - 
+/home/user/.hermes/kanban/workspaces/t_cbc11d7d/hid-translator/Tests/HidCoreTests/FencingAndPlaybackTests.swift:249: error: FencingAndPlaybackTests.testMidTurnNetworkLossFailsImmediatelyWithNoConnection : XCTAssertEqual failed: ("nil") is not equal to ("Optional(HidCore.CopyKey.errorNoConnection)") - 
+Test Case 'FencingAndPlaybackTests.testMidTurnNetworkLossFailsImmediatelyWithNoConnection' failed (0.001 seconds)
+Test Case 'FencingAndPlaybackTests.testPauseReturnsToDoneAndKeepsTheTurnReplayable' started at 2026-11-24 20:48:23.159
+/home/user/.hermes/kanban/workspaces/t_cbc11d7d/hid-translator/Tests/HidCoreTests/FencingAndPlaybackTests.swift:190: error: FencingAndPlaybackTests.testPauseReturnsToDoneAndKeepsTheTurnReplayable : XCTAssertEqual failed: ("none") is not equal to ("ready") - 
+Test Case 'FencingAndPlaybackTests.testPauseReturnsToDoneAndKeepsTheTurnReplayable' failed (0.0 seconds)
+Test Case 'FencingAndPlaybackTests.testPlaybackDoesNotCreateATurnAndDisarmsTheMic' started at 2026-11-24 20:48:23.160
+/home/user/.hermes/kanban/workspaces/t_cbc11d7d/hid-translator/Tests/HidCoreTests/FencingAndPlaybackTests.swift:108: error: FencingAndPlaybackTests.testPlaybackDoesNotCreateATurnAndDisarmsTheMic : XCTAssertEqual failed: ("none") is not equal to ("ready") - 
+/home/user/.hermes/kanban/workspaces/t_cbc11d7d/hid-translator/Tests/HidCoreTests/FencingAndPlaybackTests.swift:114: error: FencingAndPlaybackTests.testPlaybackDoesNotCreateATurnAndDisarmsTheMic : XCTAssertEqual failed: ("idle") is not equal to ("playing(732df6af-844a-4f12-9a64-6b2b1d028bd8)") - 
+/home/user/.hermes/kanban/workspaces/t_cbc11d7d/hid-translator/Tests/HidCoreTests/FencingAndPlaybackTests.swift:115: error: FencingAndPlaybackTests.testPlaybackDoesNotCreateATurnAndDisarmsTheMic : XCTAssertFalse failed - D6: the talk buttons are absent during playback
+/home/user/.hermes/kanban/workspaces/t_cbc11d7d/hid-translator/Tests/HidCoreTests/FencingAndPlaybackTests.swift:116: error: FencingAndPlaybackTests.testPlaybackDoesNotCreateATurnAndDisarmsTheMic : XCTAssertEqual failed: ("idle") is not equal to ("playing(732df6af-844a-4f12-9a64-6b2b1d028bd8)") - 
+/home/user/.hermes/kanban/workspaces/t_cbc11d7d/hid-translator/Tests/HidCoreTests/FencingAndPlaybackTests.swift:117: error: FencingAndPlaybackTests.testPlaybackDoesNotCreateATurnAndDisarmsTheMic : XCTAssertTrue failed - 
+/home/user/.hermes/kanban/workspaces/t_cbc11d7d/hid-translator/Tests/HidCoreTests/FencingAndPlaybackTests.swift:118: error: FencingAndPlaybackTests.testPlaybackDoesNotCreateATurnAndDisarmsTheMic : XCTAssertEqual failed: ("none") is not equal to ("playing") - 
+Test Case 'FencingAndPlaybackTests.testPlaybackDoesNotCreateATurnAndDisarmsTheMic' failed (0.001 seconds)
+Test Case 'FencingAndPlaybackTests.testPlaybackFinishedReturnsTheDockToIdle' started at 2026-11-24 20:48:23.160
+/home/user/.hermes/kanban/workspaces/t_cbc11d7d/hid-translator/Tests/HidCoreTests/FencingAndPlaybackTests.swift:162: error: FencingAndPlaybackTests.testPlaybackFinishedReturnsTheDockToIdle : XCTAssertEqual failed: ("none") is not equal to ("ready") - the turn stays replayable
+/home/user/.hermes/kanban/workspaces/t_cbc11d7d/hid-translator/Tests/HidCoreTests/FencingAndPlaybackTests.swift:163: error: FencingAndPlaybackTests.testPlaybackFinishedReturnsTheDockToIdle : XCTAssertNotNil failed - 
+Test Case 'FencingAndPlaybackTests.testPlaybackFinishedReturnsTheDockToIdle' failed (0.0 seconds)
+Test Case 'FencingAndPlaybackTests.testRecoveryAfterNetworkReturnsAllowsTheNextTurn' started at 2026-11-24 20:48:23.161
+/home/user/.hermes/kanban/workspaces/t_cbc11d7d/hid-translator/Tests/HidCoreTests/FencingAndPlaybackTests.swift:259: error: FencingAndPlaybackTests.testRecoveryAfterNetworkReturnsAllowsTheNextTurn : XCTAssertEqual failed: ("idle") is not equal to ("disabled(HidCore.DockDisabledReason.offline)") - 
+/home/user/.hermes/kanban/workspaces/t_cbc11d7d/hid-translator/Tests/HidCoreTests/FencingAndPlaybackTests.swift:261: error: FencingAndPlaybackTests.testRecoveryAfterNetworkReturnsAllowsTheNextTurn : XCTAssertEqual failed: ("[HidCore.Effect.openCapture(turnID: 4015de0f-39dd-468a-8af2-0d94e4620851, direction: HidCore.Direction(speaker: HidCore.Speaker.b)), HidCore.Effect.sendStart(turnID: 4015de0f-39dd-468a-8af2-0d94e4620851, direction: HidCore.Direction(speaker: HidCore.Speaker.b)), HidCore.Effect.announce("Listening, German"), HidCore.Effect.diagnostic(HidCore.DiagnosticEvent(name: HidCore.DiagnosticEvent.Name.turnStart, turnID: Optional(4015de0f-39dd-468a-8af2-0d94e4620851), fields: ["direction": "de-hu", "phase": "listening"]))]") is not equal to ("[]") - offline without packs never captures
+/home/user/.hermes/kanban/workspaces/t_cbc11d7d/hid-translator/Tests/HidCoreTests/FencingAndPlaybackTests.swift:266: error: FencingAndPlaybackTests.testRecoveryAfterNetworkReturnsAllowsTheNextTurn : XCTAssertEqual failed: ("capturing(4015de0f-39dd-468a-8af2-0d94e4620851)") is not equal to ("idle") - 
+/home/user/.hermes/kanban/workspaces/t_cbc11d7d/hid-translator/Tests/HidCoreTests/FencingAndPlaybackTests.swift:267: error: FencingAndPlaybackTests.testRecoveryAfterNetworkReturnsAllowsTheNextTurn : XCTAssertEqual failed: ("2") is not equal to ("1") - prior turns survive the outage
+/home/user/.hermes/kanban/workspaces/t_cbc11d7d/hid-translator/Tests/HidCoreTests/FencingAndPlaybackTests.swift:268: error: FencingAndPlaybackTests.testRecoveryAfterNetworkReturnsAllowsTheNextTurn : XCTAssertTrue failed - 
+Test Case 'FencingAndPlaybackTests.testRecoveryAfterNetworkReturnsAllowsTheNextTurn' failed (0.003 seconds)
+Test Case 'FencingAndPlaybackTests.testStartingPlaybackStopsAnyOtherPlayback' started at 2026-11-24 20:48:23.163
+/home/user/.hermes/kanban/workspaces/t_cbc11d7d/hid-translator/Tests/HidCoreTests/FencingAndPlaybackTests.swift:176: error: FencingAndPlaybackTests.testStartingPlaybackStopsAnyOtherPlayback : XCTAssertEqual failed: ("idle") is not equal to ("playing(97660a2a-e632-4095-957d-e2d2a936b2b8)") - 
+/home/user/.hermes/kanban/workspaces/t_cbc11d7d/hid-translator/Tests/HidCoreTests/FencingAndPlaybackTests.swift:177: error: FencingAndPlaybackTests.testStartingPlaybackStopsAnyOtherPlayback : XCTAssertTrue failed - 
+/home/user/.hermes/kanban/workspaces/t_cbc11d7d/hid-translator/Tests/HidCoreTests/FencingAndPlaybackTests.swift:178: error: FencingAndPlaybackTests.testStartingPlaybackStopsAnyOtherPlayback : XCTAssertEqual failed: ("none") is not equal to ("ready") - the other turn returns to rest
+Test Case 'FencingAndPlaybackTests.testStartingPlaybackStopsAnyOtherPlayback' failed (0.001 seconds)
+Test Case 'FencingAndPlaybackTests.testTalkTapDuringPlaybackIsRejected' started at 2026-11-24 20:48:23.164
+/home/user/.hermes/kanban/workspaces/t_cbc11d7d/hid-translator/Tests/HidCoreTests/FencingAndPlaybackTests.swift:129: error: FencingAndPlaybackTests.testTalkTapDuringPlaybackIsRejected : XCTAssertEqual failed: ("[HidCore.Effect.openCapture(turnID: e9b99ac3-7a89-4fc6-b17e-3817434e6dcc, direction: HidCore.Direction(speaker: HidCore.Speaker.b)), HidCore.Effect.sendStart(turnID: e9b99ac3-7a89-4fc6-b17e-3817434e6dcc, direction: HidCore.Direction(speaker: HidCore.Speaker.b)), HidCore.Effect.announce("Listening, German"), HidCore.Effect.diagnostic(HidCore.DiagnosticEvent(name: HidCore.DiagnosticEvent.Name.turnStart, turnID: Optional(e9b99ac3-7a89-4fc6-b17e-3817434e6dcc), fields: ["direction": "de-hu", "phase": "listening"]))]") is not equal to ("[]") - capture can never start while audio plays
+/home/user/.hermes/kanban/workspaces/t_cbc11d7d/hid-translator/Tests/HidCoreTests/FencingAndPlaybackTests.swift:130: error: FencingAndPlaybackTests.testTalkTapDuringPlaybackIsRejected : XCTAssertNil failed: "e9b99ac3-7a89-4fc6-b17e-3817434e6dcc" - 
+/home/user/.hermes/kanban/workspaces/t_cbc11d7d/hid-translator/Tests/HidCoreTests/FencingAndPlaybackTests.swift:131: error: FencingAndPlaybackTests.testTalkTapDuringPlaybackIsRejected : XCTAssertEqual failed: ("idle") is not equal to ("playing(8b766710-b16c-4c59-be97-aa42fee88ffe)") - 
+Test Case 'FencingAndPlaybackTests.testTalkTapDuringPlaybackIsRejected' failed (0.001 seconds)
+Test Case 'FencingAndPlaybackTests.testTalkTapWithinThePlaybackGuardIsRejected' started at 2026-11-24 20:48:23.165
+/home/user/.hermes/kanban/workspaces/t_cbc11d7d/hid-translator/Tests/HidCoreTests/FencingAndPlaybackTests.swift:144: error: FencingAndPlaybackTests.testTalkTapWithinThePlaybackGuardIsRejected : XCTAssertEqual failed: ("[HidCore.Effect.openCapture(turnID: 97b55627-5d58-44f1-a9fc-8a5d7aee9dbd, direction: HidCore.Direction(speaker: HidCore.Speaker.a)), HidCore.Effect.sendStart(turnID: 97b55627-5d58-44f1-a9fc-8a5d7aee9dbd, direction: HidCore.Direction(speaker: HidCore.Speaker.a)), HidCore.Effect.announce("Listening, Hungarian"), HidCore.Effect.diagnostic(HidCore.DiagnosticEvent(name: HidCore.DiagnosticEvent.Name.turnStart, turnID: Optional(97b55627-5d58-44f1-a9fc-8a5d7aee9dbd), fields: ["direction": "hu-de", "phase": "listening"]))]") is not equal to ("[]") - TV-12: no capture within 250 ms of playback ending
+/home/user/.hermes/kanban/workspaces/t_cbc11d7d/hid-translator/Tests/HidCoreTests/FencingAndPlaybackTests.swift:145: error: FencingAndPlaybackTests.testTalkTapWithinThePlaybackGuardIsRejected : XCTAssertNil failed: "97b55627-5d58-44f1-a9fc-8a5d7aee9dbd" - 
+Test Case 'FencingAndPlaybackTests.testTalkTapWithinThePlaybackGuardIsRejected' failed (0.001 seconds)
+Test Case 'FencingAndPlaybackTests.testUserCancelEndsTheWaitWithoutBlamingTheService' started at 2026-11-24 20:48:23.166
+Test Case 'FencingAndPlaybackTests.testUserCancelEndsTheWaitWithoutBlamingTheService' passed (0.0 seconds)
+Test Suite 'FencingAndPlaybackTests' failed at 2026-11-24 20:48:23.166
+	 Executed 16 tests, with 36 failures (0 unexpected) in 0.012 (0.012) seconds
+Test Suite 'Selected tests' failed at 2026-11-24 20:48:23.166
+	 Executed 16 tests, with 36 failures (0 unexpected) in 0.012 (0.012) seconds
+◇ Test run started.
+↳ Testing Library Version: 6.2 (3fdabe5392108d8)
+↳ Target Platform: x86_64-unknown-linux-gnu
+✔ Test run with 0 tests in 0 suites passed after 0.001 seconds.

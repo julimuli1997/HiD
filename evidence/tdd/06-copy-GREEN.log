@@ -1,0 +1,222 @@
+[0/1] Planning build
+Building for debugging...
+[0/2] Write swift-version-7C10AF524A680DA8.txt
+Build complete! (0.20s)
+Test Suite 'All tests' started at 2026-11-24 20:53:35.634
+Test Suite 'debug.xctest' started at 2026-11-24 20:53:35.635
+Test Suite 'ContractConformanceTests' started at 2026-11-24 20:53:35.635
+Test Case 'ContractConformanceTests.testDirectionCoversEveryWireValue' started at 2026-11-24 20:53:35.635
+Test Case 'ContractConformanceTests.testDirectionCoversEveryWireValue' passed (0.001 seconds)
+Test Case 'ContractConformanceTests.testEveryCodeHasARecoveryAndNoneIsUndefined' started at 2026-11-24 20:53:35.636
+Test Case 'ContractConformanceTests.testEveryCodeHasARecoveryAndNoneIsUndefined' passed (0.0 seconds)
+Test Case 'ContractConformanceTests.testEveryRegistryAttributeMatches' started at 2026-11-24 20:53:35.636
+Test Case 'ContractConformanceTests.testEveryRegistryAttributeMatches' passed (0.001 seconds)
+Test Case 'ContractConformanceTests.testEveryRegistryCodeExistsInSwiftAndViceVersa' started at 2026-11-24 20:53:35.637
+Test Case 'ContractConformanceTests.testEveryRegistryCodeExistsInSwiftAndViceVersa' passed (0.0 seconds)
+Test Case 'ContractConformanceTests.testRateLimitDoesNotWaitForACloseFrame' started at 2026-11-24 20:53:35.638
+Test Case 'ContractConformanceTests.testRateLimitDoesNotWaitForACloseFrame' passed (0.0 seconds)
+Test Case 'ContractConformanceTests.testRecoveryAssignmentsFollowTheADRFailureTable' started at 2026-11-24 20:53:35.638
+Test Case 'ContractConformanceTests.testRecoveryAssignmentsFollowTheADRFailureTable' passed (0.0 seconds)
+Test Case 'ContractConformanceTests.testTransportLimitsMatchTheWireContract' started at 2026-11-24 20:53:35.638
+Test Case 'ContractConformanceTests.testTransportLimitsMatchTheWireContract' passed (0.001 seconds)
+Test Case 'ContractConformanceTests.testWireEnumsMatchTheSchema' started at 2026-11-24 20:53:35.639
+Test Case 'ContractConformanceTests.testWireEnumsMatchTheSchema' passed (0.001 seconds)
+Test Suite 'ContractConformanceTests' passed at 2026-11-24 20:53:35.640
+	 Executed 8 tests, with 0 failures (0 unexpected) in 0.005 (0.005) seconds
+Test Suite 'CopyDeckTests' started at 2026-11-24 20:53:35.640
+Test Case 'CopyDeckTests.testClearConfirmationBodyIsBilingual' started at 2026-11-24 20:53:35.640
+Test Case 'CopyDeckTests.testClearConfirmationBodyIsBilingual' passed (0.0 seconds)
+Test Case 'CopyDeckTests.testDiagnosticEventHasNoFreeFormContentField' started at 2026-11-24 20:53:35.640
+Test Case 'CopyDeckTests.testDiagnosticEventHasNoFreeFormContentField' passed (0.0 seconds)
+Test Case 'CopyDeckTests.testDiagnosticRenderingDropsUnsafeValues' started at 2026-11-24 20:53:35.640
+Test Case 'CopyDeckTests.testDiagnosticRenderingDropsUnsafeValues' passed (0.0 seconds)
+Test Case 'CopyDeckTests.testDiagnosticsNeverCarryContent' started at 2026-11-24 20:53:35.640
+Test Case 'CopyDeckTests.testDiagnosticsNeverCarryContent' passed (0.001 seconds)
+Test Case 'CopyDeckTests.testDockAndStatusStringsMatchTheSpec' started at 2026-11-24 20:53:35.641
+Test Case 'CopyDeckTests.testDockAndStatusStringsMatchTheSpec' passed (0.0 seconds)
+Test Case 'CopyDeckTests.testEndonymsNeverTranslate' started at 2026-11-24 20:53:35.641
+Test Case 'CopyDeckTests.testEndonymsNeverTranslate' passed (0.0 seconds)
+Test Case 'CopyDeckTests.testEveryGapIsDocumentedInSpecGapsMarkdown' started at 2026-11-24 20:53:35.641
+Test Case 'CopyDeckTests.testEveryGapIsDocumentedInSpecGapsMarkdown' passed (0.001 seconds)
+Test Case 'CopyDeckTests.testEverySpecDefinedKeyResolvesInAllThreeChromeLanguages' started at 2026-11-24 20:53:35.643
+Test Case 'CopyDeckTests.testEverySpecDefinedKeyResolvesInAllThreeChromeLanguages' passed (0.0 seconds)
+Test Case 'CopyDeckTests.testGapKeysAreMarkedProvisionalAndNeverClaimedAsSpecCopy' started at 2026-11-24 20:53:35.643
+Test Case 'CopyDeckTests.testGapKeysAreMarkedProvisionalAndNeverClaimedAsSpecCopy' passed (0.0 seconds)
+Test Case 'CopyDeckTests.testNoCopyImpliesDetectionOrAnEstimate' started at 2026-11-24 20:53:35.643
+Test Case 'CopyDeckTests.testNoCopyImpliesDetectionOrAnEstimate' passed (0.002 seconds)
+Test Case 'CopyDeckTests.testOfflineClaimsAreQualified' started at 2026-11-24 20:53:35.645
+Test Case 'CopyDeckTests.testOfflineClaimsAreQualified' passed (0.0 seconds)
+Test Case 'CopyDeckTests.testReasonStringsAreExactlyTheThreePlusOne' started at 2026-11-24 20:53:35.645
+Test Case 'CopyDeckTests.testReasonStringsAreExactlyTheThreePlusOne' passed (0.0 seconds)
+Test Suite 'CopyDeckTests' passed at 2026-11-24 20:53:35.645
+	 Executed 12 tests, with 0 failures (0 unexpected) in 0.005 (0.005) seconds
+Test Suite 'DirectionTests' started at 2026-11-24 20:53:35.645
+Test Case 'DirectionTests.testDirectionIsDerivedFromSpeakerOnly' started at 2026-11-24 20:53:35.645
+Test Case 'DirectionTests.testDirectionIsDerivedFromSpeakerOnly' passed (0.0 seconds)
+Test Case 'DirectionTests.testDirectionLineAndAccessibilitySentence' started at 2026-11-24 20:53:35.645
+Test Case 'DirectionTests.testDirectionLineAndAccessibilitySentence' passed (0.0 seconds)
+Test Case 'DirectionTests.testSpeakerAHoldsHungarianToGerman' started at 2026-11-24 20:53:35.645
+Test Case 'DirectionTests.testSpeakerAHoldsHungarianToGerman' passed (0.0 seconds)
+Test Case 'DirectionTests.testSpeakerBHoldsGermanToHungarian' started at 2026-11-24 20:53:35.646
+Test Case 'DirectionTests.testSpeakerBHoldsGermanToHungarian' passed (0.0 seconds)
+Test Case 'DirectionTests.testTargetLanguageStringsFollowTheTargetNotTheUI' started at 2026-11-24 20:53:35.646
+Test Case 'DirectionTests.testTargetLanguageStringsFollowTheTargetNotTheUI' passed (0.0 seconds)
+Test Case 'DirectionTests.testWireCodeRoundTrip' started at 2026-11-24 20:53:35.646
+Test Case 'DirectionTests.testWireCodeRoundTrip' passed (0.0 seconds)
+Test Suite 'DirectionTests' passed at 2026-11-24 20:53:35.646
+	 Executed 6 tests, with 0 failures (0 unexpected) in 0.001 (0.001) seconds
+Test Suite 'FencingAndPlaybackTests' started at 2026-11-24 20:53:35.646
+Test Case 'FencingAndPlaybackTests.testBackgroundingEndsTheTurnAsIncompleteWithoutTranslating' started at 2026-11-24 20:53:35.646
+Test Case 'FencingAndPlaybackTests.testBackgroundingEndsTheTurnAsIncompleteWithoutTranslating' passed (0.0 seconds)
+Test Case 'FencingAndPlaybackTests.testClearRemovesEveryTurnAndStopsPlayback' started at 2026-11-24 20:53:35.646
+Test Case 'FencingAndPlaybackTests.testClearRemovesEveryTurnAndStopsPlayback' passed (0.0 seconds)
+Test Case 'FencingAndPlaybackTests.testForegroundingNeverRestoresCaptureOrStartsATurn' started at 2026-11-24 20:53:35.647
+Test Case 'FencingAndPlaybackTests.testForegroundingNeverRestoresCaptureOrStartsATurn' passed (0.0 seconds)
+Test Case 'FencingAndPlaybackTests.testInterruptionCancelsTheTurn' started at 2026-11-24 20:53:35.647
+Test Case 'FencingAndPlaybackTests.testInterruptionCancelsTheTurn' passed (0.0 seconds)
+Test Case 'FencingAndPlaybackTests.testLateResultForACancelledTurnCannotChangeIt' started at 2026-11-24 20:53:35.647
+Test Case 'FencingAndPlaybackTests.testLateResultForACancelledTurnCannotChangeIt' passed (0.0 seconds)
+Test Case 'FencingAndPlaybackTests.testLateResultForAClearedConversationIsSilent' started at 2026-11-24 20:53:35.647
+Test Case 'FencingAndPlaybackTests.testLateResultForAClearedConversationIsSilent' passed (0.0 seconds)
+Test Case 'FencingAndPlaybackTests.testLateResultForAnOlderTurnCannotTouchTheNewerTurn' started at 2026-11-24 20:53:35.647
+Test Case 'FencingAndPlaybackTests.testLateResultForAnOlderTurnCannotTouchTheNewerTurn' passed (0.0 seconds)
+Test Case 'FencingAndPlaybackTests.testMidTurnNetworkLossFailsImmediatelyWithNoConnection' started at 2026-11-24 20:53:35.647
+Test Case 'FencingAndPlaybackTests.testMidTurnNetworkLossFailsImmediatelyWithNoConnection' passed (0.0 seconds)
+Test Case 'FencingAndPlaybackTests.testPauseReturnsToDoneAndKeepsTheTurnReplayable' started at 2026-11-24 20:53:35.648
+Test Case 'FencingAndPlaybackTests.testPauseReturnsToDoneAndKeepsTheTurnReplayable' passed (0.0 seconds)
+Test Case 'FencingAndPlaybackTests.testPlaybackDoesNotCreateATurnAndDisarmsTheMic' started at 2026-11-24 20:53:35.648
+Test Case 'FencingAndPlaybackTests.testPlaybackDoesNotCreateATurnAndDisarmsTheMic' passed (0.0 seconds)
+Test Case 'FencingAndPlaybackTests.testPlaybackFinishedReturnsTheDockToIdle' started at 2026-11-24 20:53:35.648
+Test Case 'FencingAndPlaybackTests.testPlaybackFinishedReturnsTheDockToIdle' passed (0.0 seconds)
+Test Case 'FencingAndPlaybackTests.testRecoveryAfterNetworkReturnsAllowsTheNextTurn' started at 2026-11-24 20:53:35.648
+Test Case 'FencingAndPlaybackTests.testRecoveryAfterNetworkReturnsAllowsTheNextTurn' passed (0.0 seconds)
+Test Case 'FencingAndPlaybackTests.testStartingPlaybackStopsAnyOtherPlayback' started at 2026-11-24 20:53:35.649
+Test Case 'FencingAndPlaybackTests.testStartingPlaybackStopsAnyOtherPlayback' passed (0.0 seconds)
+Test Case 'FencingAndPlaybackTests.testTalkTapDuringPlaybackIsRejected' started at 2026-11-24 20:53:35.649
+Test Case 'FencingAndPlaybackTests.testTalkTapDuringPlaybackIsRejected' passed (0.0 seconds)
+Test Case 'FencingAndPlaybackTests.testTalkTapWithinThePlaybackGuardIsRejected' started at 2026-11-24 20:53:35.649
+Test Case 'FencingAndPlaybackTests.testTalkTapWithinThePlaybackGuardIsRejected' passed (0.0 seconds)
+Test Case 'FencingAndPlaybackTests.testUserCancelEndsTheWaitWithoutBlamingTheService' started at 2026-11-24 20:53:35.649
+Test Case 'FencingAndPlaybackTests.testUserCancelEndsTheWaitWithoutBlamingTheService' passed (0.0 seconds)
+Test Suite 'FencingAndPlaybackTests' passed at 2026-11-24 20:53:35.650
+	 Executed 16 tests, with 0 failures (0 unexpected) in 0.004 (0.004) seconds
+Test Suite 'TimingAndPermissionTests' started at 2026-11-24 20:53:35.650
+Test Case 'TimingAndPermissionTests.testDeniedPermissionNeverCapturesAndKeepsTheDockDisabled' started at 2026-11-24 20:53:35.650
+Test Case 'TimingAndPermissionTests.testDeniedPermissionNeverCapturesAndKeepsTheDockDisabled' passed (0.0 seconds)
+Test Case 'TimingAndPermissionTests.testDismissingTheRationaleStartsNothingAndAsksAgainNextTime' started at 2026-11-24 20:53:35.650
+Test Case 'TimingAndPermissionTests.testDismissingTheRationaleStartsNothingAndAsksAgainNextTime' passed (0.0 seconds)
+Test Case 'TimingAndPermissionTests.testDropSilentlyPolicyRemovesTheCardAndStillReportsTheGap' started at 2026-11-24 20:53:35.650
+Test Case 'TimingAndPermissionTests.testDropSilentlyPolicyRemovesTheCardAndStillReportsTheGap' passed (0.0 seconds)
+Test Case 'TimingAndPermissionTests.testFirstTapWithUndeterminedPermissionAsksForTheRationale' started at 2026-11-24 20:53:35.650
+Test Case 'TimingAndPermissionTests.testFirstTapWithUndeterminedPermissionAsksForTheRationale' passed (0.0 seconds)
+Test Case 'TimingAndPermissionTests.testGrantingPermissionStartsTheTurnTheUserAskedFor' started at 2026-11-24 20:53:35.650
+Test Case 'TimingAndPermissionTests.testGrantingPermissionStartsTheTurnTheUserAskedFor' passed (0.0 seconds)
+Test Case 'TimingAndPermissionTests.testOfflineWithPacksUpgradesTheBannerToTheTypedVariant' started at 2026-11-24 20:53:35.650
+Test Case 'TimingAndPermissionTests.testOfflineWithPacksUpgradesTheBannerToTheTypedVariant' passed (0.0 seconds)
+Test Case 'TimingAndPermissionTests.testOfflineWithoutPacksDisablesSpeechAndOffersNoTypedEntry' started at 2026-11-24 20:53:35.650
+Test Case 'TimingAndPermissionTests.testOfflineWithoutPacksDisablesSpeechAndOffersNoTypedEntry' passed (0.0 seconds)
+Test Case 'TimingAndPermissionTests.testPairUnavailableDisablesTheDockAndPreservesPriorTurns' started at 2026-11-24 20:53:35.651
+Test Case 'TimingAndPermissionTests.testPairUnavailableDisablesTheDockAndPreservesPriorTurns' passed (0.0 seconds)
+Test Case 'TimingAndPermissionTests.testRevokingTheMicrophoneMidTurnEndsItWithoutCrashing' started at 2026-11-24 20:53:35.651
+Test Case 'TimingAndPermissionTests.testRevokingTheMicrophoneMidTurnEndsItWithoutCrashing' passed (0.0 seconds)
+Test Case 'TimingAndPermissionTests.testShortTapWithNoWordsLeavesNoCard' started at 2026-11-24 20:53:35.651
+Test Case 'TimingAndPermissionTests.testShortTapWithNoWordsLeavesNoCard' passed (0.0 seconds)
+Test Case 'TimingAndPermissionTests.testSilenceHintAppearsAfterThreeSecondsWithoutWords' started at 2026-11-24 20:53:35.651
+Test Case 'TimingAndPermissionTests.testSilenceHintAppearsAfterThreeSecondsWithoutWords' passed (0.0 seconds)
+Test Case 'TimingAndPermissionTests.testSilenceHintNeverAppliesToATurnThatAlreadyHasText' started at 2026-11-24 20:53:35.651
+Test Case 'TimingAndPermissionTests.testSilenceHintNeverAppliesToATurnThatAlreadyHasText' passed (0.0 seconds)
+Test Case 'TimingAndPermissionTests.testSixtySecondsAutoStopsWithTheOneMinuteNote' started at 2026-11-24 20:53:35.651
+Test Case 'TimingAndPermissionTests.testSixtySecondsAutoStopsWithTheOneMinuteNote' passed (0.0 seconds)
+Test Case 'TimingAndPermissionTests.testSlowChipAtFourSecondsAndCancelAtTwelveSeconds' started at 2026-11-24 20:53:35.652
+Test Case 'TimingAndPermissionTests.testSlowChipAtFourSecondsAndCancelAtTwelveSeconds' passed (0.0 seconds)
+Test Case 'TimingAndPermissionTests.testStopAfterTheSilenceHintFollowsTheGapPolicy' started at 2026-11-24 20:53:35.652
+Test Case 'TimingAndPermissionTests.testStopAfterTheSilenceHintFollowsTheGapPolicy' passed (0.0 seconds)
+Test Case 'TimingAndPermissionTests.testTwoSimultaneousConditionsUseTheProvisionalOrderAndReportTheGap' started at 2026-11-24 20:53:35.652
+Test Case 'TimingAndPermissionTests.testTwoSimultaneousConditionsUseTheProvisionalOrderAndReportTheGap' passed (0.0 seconds)
+Test Suite 'TimingAndPermissionTests' passed at 2026-11-24 20:53:35.652
+	 Executed 16 tests, with 0 failures (0 unexpected) in 0.002 (0.002) seconds
+Test Suite 'TurnLifecycleTests' started at 2026-11-24 20:53:35.652
+Test Case 'TurnLifecycleTests.testAutoplayEnabledPreparesSpeechForTheTargetLocale' started at 2026-11-24 20:53:35.652
+Test Case 'TurnLifecycleTests.testAutoplayEnabledPreparesSpeechForTheTargetLocale' passed (0.0 seconds)
+Test Case 'TurnLifecycleTests.testCommittedFinalIsTranslatedExactlyOnceOnTheClientRoute' started at 2026-11-24 20:53:35.653
+Test Case 'TurnLifecycleTests.testCommittedFinalIsTranslatedExactlyOnceOnTheClientRoute' passed (0.0 seconds)
+Test Case 'TurnLifecycleTests.testDuplicateTranslationResultIsDropped' started at 2026-11-24 20:53:35.653
+Test Case 'TurnLifecycleTests.testDuplicateTranslationResultIsDropped' passed (0.0 seconds)
+Test Case 'TurnLifecycleTests.testPartialIsIgnoredWhenNoTurnIsCapturing' started at 2026-11-24 20:53:35.653
+Test Case 'TurnLifecycleTests.testPartialIsIgnoredWhenNoTurnIsCapturing' passed (0.0 seconds)
+Test Case 'TurnLifecycleTests.testPartialIsProvisionalAndNeverRequestsTranslation' started at 2026-11-24 20:53:35.653
+Test Case 'TurnLifecycleTests.testPartialIsProvisionalAndNeverRequestsTranslation' passed (0.0 seconds)
+Test Case 'TurnLifecycleTests.testSecondTalkTapIsIgnoredWhileATurnIsRunning' started at 2026-11-24 20:53:35.653
+Test Case 'TurnLifecycleTests.testSecondTalkTapIsIgnoredWhileATurnIsRunning' passed (0.0 seconds)
+Test Case 'TurnLifecycleTests.testSpeakerBUsesGermanToHungarian' started at 2026-11-24 20:53:35.653
+Test Case 'TurnLifecycleTests.testSpeakerBUsesGermanToHungarian' passed (0.0 seconds)
+Test Case 'TurnLifecycleTests.testStopFreezesSourceAndSendsExactlyOneEnd' started at 2026-11-24 20:53:35.654
+Test Case 'TurnLifecycleTests.testStopFreezesSourceAndSendsExactlyOneEnd' passed (0.0 seconds)
+Test Case 'TurnLifecycleTests.testTalkTapWithPermissionStartsOneTurnInTheLockedDirection' started at 2026-11-24 20:53:35.654
+Test Case 'TurnLifecycleTests.testTalkTapWithPermissionStartsOneTurnInTheLockedDirection' passed (0.0 seconds)
+Test Case 'TurnLifecycleTests.testTranslationSuccessRendersTargetAndDoesNotAutoplay' started at 2026-11-24 20:53:35.654
+Test Case 'TurnLifecycleTests.testTranslationSuccessRendersTargetAndDoesNotAutoplay' passed (0.0 seconds)
+Test Case 'TurnLifecycleTests.testTurnsAreOrderedByCaptureStartNotByCompletion' started at 2026-11-24 20:53:35.654
+Test Case 'TurnLifecycleTests.testTurnsAreOrderedByCaptureStartNotByCompletion' passed (0.0 seconds)
+Test Suite 'TurnLifecycleTests' passed at 2026-11-24 20:53:35.654
+	 Executed 11 tests, with 0 failures (0 unexpected) in 0.002 (0.002) seconds
+Test Suite 'VADGateTests' started at 2026-11-24 20:53:35.654
+Test Case 'VADGateTests.testFrameGeometry' started at 2026-11-24 20:53:35.654
+Test Case 'VADGateTests.testFrameGeometry' passed (0.0 seconds)
+Test Case 'VADGateTests.testGateReportsBytesForTheCap' started at 2026-11-24 20:53:35.655
+Test Case 'VADGateTests.testGateReportsBytesForTheCap' passed (0.0 seconds)
+Test Case 'VADGateTests.testNoSpeechTimeoutDiscardsWithoutSending' started at 2026-11-24 20:53:35.655
+Test Case 'VADGateTests.testNoSpeechTimeoutDiscardsWithoutSending' passed (0.001 seconds)
+Test Case 'VADGateTests.testPCMCapStopsCaptureAtOneThousandFrames' started at 2026-11-24 20:53:35.656
+Test Case 'VADGateTests.testPCMCapStopsCaptureAtOneThousandFrames' passed (0.002 seconds)
+Test Case 'VADGateTests.testPreRollNeverExceedsTwoHundredMilliseconds' started at 2026-11-24 20:53:35.658
+Test Case 'VADGateTests.testPreRollNeverExceedsTwoHundredMilliseconds' passed (0.0 seconds)
+Test Case 'VADGateTests.testShortGapMidSentenceDoesNotEndTheTurn' started at 2026-11-24 20:53:35.658
+Test Case 'VADGateTests.testShortGapMidSentenceDoesNotEndTheTurn' passed (0.0 seconds)
+Test Case 'VADGateTests.testThreeVoicedFramesOpenTheGateWithPreRoll' started at 2026-11-24 20:53:35.659
+Test Case 'VADGateTests.testThreeVoicedFramesOpenTheGateWithPreRoll' passed (0.0 seconds)
+Test Case 'VADGateTests.testTrailingSilenceEndsTheTurn' started at 2026-11-24 20:53:35.659
+Test Case 'VADGateTests.testTrailingSilenceEndsTheTurn' passed (0.0 seconds)
+Test Case 'VADGateTests.testTwoVoicedFramesOfFiveKeepTheGateClosed' started at 2026-11-24 20:53:35.659
+Test Case 'VADGateTests.testTwoVoicedFramesOfFiveKeepTheGateClosed' passed (0.0 seconds)
+Test Suite 'VADGateTests' passed at 2026-11-24 20:53:35.659
+	 Executed 9 tests, with 0 failures (0 unexpected) in 0.005 (0.005) seconds
+Test Suite 'WireCodecTests' started at 2026-11-24 20:53:35.659
+Test Case 'WireCodecTests.testClientSequenceIsStrictlyIncreasingPerConnection' started at 2026-11-24 20:53:35.659
+Test Case 'WireCodecTests.testClientSequenceIsStrictlyIncreasingPerConnection' passed (0.0 seconds)
+Test Case 'WireCodecTests.testDecodesErrorWithAndWithoutTurnID' started at 2026-11-24 20:53:35.659
+Test Case 'WireCodecTests.testDecodesErrorWithAndWithoutTurnID' passed (0.0 seconds)
+Test Case 'WireCodecTests.testDecodesPartialFinalAndMtFinal' started at 2026-11-24 20:53:35.660
+Test Case 'WireCodecTests.testDecodesPartialFinalAndMtFinal' passed (0.0 seconds)
+Test Case 'WireCodecTests.testDecodesReady' started at 2026-11-24 20:53:35.660
+Test Case 'WireCodecTests.testDecodesReady' passed (0.0 seconds)
+Test Case 'WireCodecTests.testEncodedDataIsValidJSON' started at 2026-11-24 20:53:35.660
+Test Case 'WireCodecTests.testEncodedDataIsValidJSON' passed (0.001 seconds)
+Test Case 'WireCodecTests.testEndAndCancelFramesMatchTheSchema' started at 2026-11-24 20:53:35.661
+Test Case 'WireCodecTests.testEndAndCancelFramesMatchTheSchema' passed (0.0 seconds)
+Test Case 'WireCodecTests.testFenceAcceptsAnErrorWithoutATurnID' started at 2026-11-24 20:53:35.661
+Test Case 'WireCodecTests.testFenceAcceptsAnErrorWithoutATurnID' passed (0.0 seconds)
+Test Case 'WireCodecTests.testFenceDeliversIncreasingSeq' started at 2026-11-24 20:53:35.661
+Test Case 'WireCodecTests.testFenceDeliversIncreasingSeq' passed (0.0 seconds)
+Test Case 'WireCodecTests.testFenceDropsDuplicateAndOutOfOrderSeq' started at 2026-11-24 20:53:35.662
+Test Case 'WireCodecTests.testFenceDropsDuplicateAndOutOfOrderSeq' passed (0.0 seconds)
+Test Case 'WireCodecTests.testFenceDropsEventsForADeadTurn' started at 2026-11-24 20:53:35.662
+Test Case 'WireCodecTests.testFenceDropsEventsForADeadTurn' passed (0.0 seconds)
+Test Case 'WireCodecTests.testRejectsUnknownErrorCode' started at 2026-11-24 20:53:35.662
+Test Case 'WireCodecTests.testRejectsUnknownErrorCode' passed (0.0 seconds)
+Test Case 'WireCodecTests.testRejectsUnknownType' started at 2026-11-24 20:53:35.662
+Test Case 'WireCodecTests.testRejectsUnknownType' passed (0.0 seconds)
+Test Case 'WireCodecTests.testRejectsWrongVersionAndMissingFields' started at 2026-11-24 20:53:35.662
+Test Case 'WireCodecTests.testRejectsWrongVersionAndMissingFields' passed (0.0 seconds)
+Test Case 'WireCodecTests.testStartFrameHasExactlyTheSchemaFields' started at 2026-11-24 20:53:35.662
+Test Case 'WireCodecTests.testStartFrameHasExactlyTheSchemaFields' passed (0.0 seconds)
+Test Suite 'WireCodecTests' passed at 2026-11-24 20:53:35.662
+	 Executed 14 tests, with 0 failures (0 unexpected) in 0.003 (0.003) seconds
+Test Suite 'debug.xctest' passed at 2026-11-24 20:53:35.662
+	 Executed 92 tests, with 0 failures (0 unexpected) in 0.026 (0.026) seconds
+Test Suite 'All tests' passed at 2026-11-24 20:53:35.663
+	 Executed 92 tests, with 0 failures (0 unexpected) in 0.026 (0.026) seconds
+◇ Test run started.
+↳ Testing Library Version: 6.2 (3fdabe5392108d8)
+↳ Target Platform: x86_64-unknown-linux-gnu
+✔ Test run with 0 tests in 0 suites passed after 0.001 seconds.

@@ -1,0 +1,426 @@
+openapi: 3.1.0
+info:
+  title: speech-v1 broker (Hungarian ↔ German speech pipeline)
+  version: 1.0.0
+  description: |
+    Stateless broker for a single native iPhone conversation app. It accepts
+    16 kHz mono PCM16 LE turn audio over `WSS /v1/conversation`, transcribes with
+    Azure Speech realtime (`westeurope`), translates the single committed source
+    final with Azure Translator Text v3 (Europe endpoint, explicit `hu`/`de`), and
+    offers fallback synthesis with Azure realtime voices (`hu-HU-NoemiNeural`,
+    `de-DE-KatjaNeural`). Local TTS on the device and Local mode without egress
+    are client responsibilities and are specified in `speech-v1.client-adapter.md`.
+
+    Auth: `POST /v1/session/challenge` issues a single-use 5 minute challenge;
+    `POST /v1/session` verifies an Apple App Attest **attestation** (once per
+    install) or a fresh **assertion** (every session) and mints a 10 minute
+    scoped token. Tokens are sent as `Authorization: Bearer …` — never in a query
+    string. Conversation content is never stored or logged; Azure Table Storage
+    West Europe holds only App Attest key material, counters and challenge rows.
+
+    Provider endpoints and voices are fixed: Azure Speech realtime in `westeurope`,
+    Azure Translator Text v3 via
+    `https://api-eur.cognitive.microsofttranslator.com/translate?api-version=3.0`
+    (West Europe resource, explicit `hu`/`de`), and fallback synthesis with
+    `hu-HU-NoemiNeural` / `de-DE-KatjaNeural`.
+
+    Errors are a closed, stable set: see `contracts/speech-v1.errors.json`.
+servers:
+  - url: https://speech-broker.example.internal
+    description: Container Apps ingress (TLS 1.2+); one warm replica per ADR-001
+security:
+  - bearerAuth: []
+tags:
+  - name: auth
+  - name: conversation
+  - name: translate
+  - name: synthesize
+  - name: ops
+paths:
+  /v1/healthz:
+    get:
+      tags: [ops]
+      summary: Liveness and capability report (no secrets, no content)
+      security: []
+      responses:
+        "200":
+          description: Broker capabilities, caps and provisioning gates
+          content:
+            application/json:
+              schema: {$ref: "#/components/schemas/Health"}
+  /v1/session/challenge:
+    post:
+      tags: [auth]
+      summary: Issue a single-use 5 minute App Attest challenge
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: "#/components/schemas/ChallengeRequest"}
+      responses:
+        "200":
+          description: Challenge issued (single use, 300 s validity)
+          content:
+            application/json:
+              schema: {$ref: "#/components/schemas/ChallengeResponse"}
+        "429": {$ref: "#/components/responses/RateLimited"}
+  /v1/session:
+    post:
+      tags: [auth]
+      summary: Exchange an App Attest attestation/assertion for a 10 minute scoped token
+      security: []
+      description: |
+        `proof.kind=attest` registers the key once per install (counter 0);
+        `proof.kind=assertion` is required for every later session and must carry
+        a counter strictly greater than the stored one (ETag conditional write).
+        The client private key never leaves the Secure Enclave / App Attest.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: "#/components/schemas/SessionRequest"}
+      responses:
+        "200":
+          description: Scoped bearer token
+          content:
+            application/json:
+              schema: {$ref: "#/components/schemas/SessionResponse"}
+        "401":
+          description: Attestation/assertion rejected (`auth.attest_invalid`, `auth.attest_counter_replay`)
+          content:
+            application/json:
+              schema: {$ref: "#/components/schemas/Error"}
+        "409":
+          description: Challenge already consumed or unknown (`auth.challenge_invalid`)
+          content:
+            application/json:
+              schema: {$ref: "#/components/schemas/Error"}
+        "410":
+          description: Challenge expired (`auth.challenge_expired`)
+          content:
+            application/json:
+              schema: {$ref: "#/components/schemas/Error"}
+        "503":
+          description: App Attest not provisioned (`auth.attest_unavailable`) — gate, never a bypass
+          content:
+            application/json:
+              schema: {$ref: "#/components/schemas/Error"}
+        "429": {$ref: "#/components/responses/RateLimited"}
+  /v1/translate:
+    post:
+      tags: [translate]
+      summary: Translate typed or committed source text (no audio)
+      description: |
+        Only `hu-HU → de-DE` and `de-DE → hu-HU`. Text is the *committed* source
+        text (typed input, or the single `asr.final`), never a partial. One retry
+        is permitted for a transient connection failure, 200 ms backoff, inside
+        the 1 s deadline.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: "#/components/schemas/TranslateRequest"}
+      responses:
+        "200":
+          description: Translation
+          content:
+            application/json:
+              schema: {$ref: "#/components/schemas/TranslateResponse"}
+        "400":
+          description: Unsupported pair (`mt.unsupported_pair`) or malformed request (`mt.bad_request`)
+          content:
+            application/json:
+              schema: {$ref: "#/components/schemas/Error"}
+        "401": {$ref: "#/components/responses/Unauthorized"}
+        "403":
+          description: Token lacks the `translate` scope (`auth.scope_denied`)
+          content:
+            application/json:
+              schema: {$ref: "#/components/schemas/Error"}
+        "413":
+          description: Text over 2000 characters (`mt.text_too_long`)
+          content:
+            application/json:
+              schema: {$ref: "#/components/schemas/Error"}
+        "422":
+          description: Empty text (`mt.empty_text`) or body that does not match the schema (`request.invalid`)
+          content:
+            application/json:
+              schema: {$ref: "#/components/schemas/Error"}
+        "429": {$ref: "#/components/responses/RateLimited"}
+        "503":
+          description: Translator unreachable or not configured (`mt.provider_unavailable`, `mt.transient_retry_exhausted`, `cloud.not_configured`)
+          content:
+            application/json:
+              schema: {$ref: "#/components/schemas/Error"}
+        "504":
+          description: Translation deadline exceeded (`mt.timeout`)
+          content:
+            application/json:
+              schema: {$ref: "#/components/schemas/Error"}
+  /v1/synthesize:
+    post:
+      tags: [synthesize]
+      summary: Fallback synthesis of final translated text as 16 kHz mono PCM
+      description: |
+        Fallback only: the client prefers an installed Apple voice matching the
+        target locale exactly. The 900 ms budget applies to the first audio frame;
+        audio that misses it is discarded (fail closed) instead of being delivered
+        late.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: "#/components/schemas/SynthesizeRequest"}
+      responses:
+        "200":
+          description: Raw PCM16 LE, 16 kHz, mono (no container)
+          headers:
+            X-Speech-Locale: {schema: {type: string}, description: "`hu-HU` or `de-DE`"}
+            X-Speech-Voice: {schema: {type: string}, description: "`hu-HU-NoemiNeural` or `de-DE-KatjaNeural`"}
+            X-Speech-Engine: {schema: {type: string, enum: [cloud, fixture]}}
+            X-Speech-Sample-Rate: {schema: {type: string, enum: ["16000"]}}
+            X-Speech-Channels: {schema: {type: string, enum: ["1"]}}
+            X-Speech-First-Frame-Ms: {schema: {type: integer, minimum: 0}}
+            Cache-Control: {schema: {type: string, enum: ["no-store"]}}
+          content:
+            audio/L16:
+              schema: {type: string, format: binary}
+        "401": {$ref: "#/components/responses/Unauthorized"}
+        "403":
+          description: Token lacks the `synthesize` scope (`auth.scope_denied`)
+          content:
+            application/json:
+              schema: {$ref: "#/components/schemas/Error"}
+        "413":
+          description: Text over 1000 characters (`tts.text_too_long`)
+          content:
+            application/json:
+              schema: {$ref: "#/components/schemas/Error"}
+        "422":
+          description: "`tts.empty_text`, `tts.voice_unavailable` or schema mismatch (`request.invalid`)"
+          content:
+            application/json:
+              schema: {$ref: "#/components/schemas/Error"}
+        "429": {$ref: "#/components/responses/RateLimited"}
+        "502":
+          description: Provider credentials rejected (`tts.unauthorized`)
+          content:
+            application/json:
+              schema: {$ref: "#/components/schemas/Error"}
+        "503":
+          description: Provider unreachable or not configured (`tts.provider_unavailable`, `cloud.not_configured`)
+          content:
+            application/json:
+              schema: {$ref: "#/components/schemas/Error"}
+        "504":
+          description: First-frame deadline missed (`tts.first_frame_timeout`)
+          content:
+            application/json:
+              schema: {$ref: "#/components/schemas/Error"}
+  /v1/conversation:
+    get:
+      tags: [conversation]
+      summary: Upgrade to the speech-v1 WebSocket conversation
+      description: |
+        `Authorization: Bearer <scoped token with the conversation scope>` is
+        required in the handshake; tokens are never accepted in the query string.
+        An unauthenticated handshake is denied with HTTP 401/403 and a JSON error
+        body before the socket is accepted. See `x-websocket` for the frame
+        protocol and `contracts/speech-v1.events.json` for the machine-readable
+        schema.
+      responses:
+        "101": {description: Switching protocols (WebSocket)}
+        "401": {$ref: "#/components/responses/Unauthorized"}
+        "403":
+          description: Missing scope (`auth.scope_denied`)
+          content:
+            application/json:
+              schema: {$ref: "#/components/schemas/Error"}
+        "429":
+          description: Connection ceiling for this install (`limit.concurrency`)
+          content:
+            application/json:
+              schema: {$ref: "#/components/schemas/Error"}
+      x-websocket:
+        subprotocol: speech-v1
+        clientTextFrames:
+          - '{"v":1,"type":"start","turnId":"<uuid>","seq":1,"direction":"hu-de","sampleRate":16000,"format":"pcm_s16le","channels":1}'
+          - '{"v":1,"type":"end","turnId":"<uuid>","seq":2,"reason":"stop"}'
+          - '{"v":1,"type":"cancel","turnId":"<uuid>","seq":2,"reason":"direction_change"}'
+        clientBinaryFrames:
+          encoding: pcm_s16le
+          sampleRateHz: 16000
+          channels: 1
+          frameBytes: 640
+          frameMs: 20
+          maxBytesPerTurn: 640000
+          ordering: ascending audio order, only while a turn is open
+        serverEvents: [ready, asr.partial, asr.final, mt.final, error]
+        invariants:
+          - Exactly one asr.final and at most one mt.final per turn.
+          - asr.partial is mutable and never reaches translation or synthesis.
+          - Server seq is monotonic per connection starting at 1; every event carries its turnId.
+          - Client seq is strictly increasing per connection.
+          - turnId is never reused within a connection.
+          - Provider callbacks that arrive after cancel/end are dropped (fenced), never emitted.
+          - Deadlines - start ≤2000 ms, ASR final at end ≤1500 ms, MT ≤1000 ms (one 200 ms transient retry inside it).
+        closeCodes:
+          4400: Protocol violation
+          4401: Unauthenticated
+          4402: Service unavailable or provisioning gate
+          4403: Scope denied
+          4429: Rate/concurrency limit
+          1011: Internal error
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      description: Scoped token from `POST /v1/session` (10 minute TTL)
+  responses:
+    Unauthorized:
+      description: Missing, malformed or expired token (`auth.unauthorized`, `auth.token_invalid`, `auth.token_expired`)
+      content:
+        application/json:
+          schema: {$ref: "#/components/schemas/Error"}
+    RateLimited:
+      description: Rate limit (`limit.rate`) or concurrency ceiling (`limit.concurrency`)
+      headers:
+        Retry-After: {schema: {type: integer, minimum: 1}, description: Seconds to wait}
+      content:
+        application/json:
+          schema: {$ref: "#/components/schemas/Error"}
+  schemas:
+    Error:
+      type: object
+      additionalProperties: false
+      required: [type, code, stage, message, retryable]
+      properties:
+        type: {const: error}
+        code:
+          type: string
+          description: Stable code from `contracts/speech-v1.errors.json`
+          examples: ["mt.timeout"]
+        stage:
+          type: string
+          enum: [auth, provider, pcm, protocol, turn, asr, mt, tts, limit, internal]
+        message: {type: string, maxLength: 200, description: Static text; never contains payload}
+        retryable: {type: boolean}
+        fields:
+          type: array
+          description: Field names only, for `request.invalid`
+          items: {type: string}
+    Health:
+      type: object
+      required: [status, mode, region, auth, providers, deadlinesMs, caps]
+      properties:
+        status: {type: string, enum: [ok]}
+        mode: {type: string, enum: [fixture, cloud]}
+        region: {type: string, const: westeurope}
+        build: {type: string}
+        auth:
+          type: object
+          properties:
+            store: {type: string, enum: [memory, table]}
+            attest: {type: string, enum: [provisioned, gate]}
+        providers:
+          type: object
+          properties:
+            asr: {type: string}
+            mt: {type: string}
+            tts: {type: string}
+        deadlinesMs:
+          type: object
+          properties:
+            asrFinal: {type: integer, const: 1500}
+            mt: {type: integer, const: 1000}
+            ttsFirstFrame: {type: integer, const: 900}
+            start: {type: integer, const: 2000}
+        caps:
+          type: object
+          properties:
+            pcmBytes: {type: integer, const: 640000}
+            frameBytes: {type: integer, const: 640}
+            textChars: {type: integer}
+            ttsChars: {type: integer}
+    ChallengeRequest:
+      type: object
+      additionalProperties: false
+      required: [installId, appVersion, bundleId]
+      properties:
+        installId: {type: string, minLength: 8, maxLength: 128}
+        appVersion: {type: string, minLength: 1, maxLength: 32}
+        bundleId: {type: string, minLength: 3, maxLength: 128}
+        platform: {type: string, enum: [ios], default: ios}
+    ChallengeResponse:
+      type: object
+      required: [challenge, expiresAt, ttlSeconds]
+      properties:
+        challenge: {type: string, description: 32 random bytes, base64url, single use}
+        expiresAt: {type: string, format: date-time}
+        ttlSeconds: {type: integer, const: 300}
+    Proof:
+      type: object
+      additionalProperties: false
+      required: [kind, keyId, payloadB64]
+      properties:
+        kind: {type: string, enum: [attest, assertion]}
+        keyId: {type: string, description: "SHA-256 of the App Attest public key (hex)"}
+        payloadB64: {type: string, description: "base64url of the attestation object or assertion CBOR"}
+        publicKeyB64: {type: [string, "null"], description: "Required for kind=attest (SPKI DER)"}
+    SessionRequest:
+      type: object
+      additionalProperties: false
+      required: [installId, challenge, proof]
+      properties:
+        installId: {type: string, minLength: 8, maxLength: 128}
+        challenge: {type: string}
+        proof: {$ref: "#/components/schemas/Proof"}
+    SessionResponse:
+      type: object
+      required: [token, tokenType, expiresAt, ttlSeconds, scopes]
+      properties:
+        token: {type: string, description: "sv1.<payload>.<mac>; opaque to the client"}
+        tokenType: {type: string, const: Bearer}
+        expiresAt: {type: string, format: date-time}
+        ttlSeconds: {type: integer, const: 600}
+        scopes:
+          type: array
+          items: {type: string, enum: [conversation, translate, synthesize]}
+        limits:
+          type: object
+          properties:
+            turnStartsPerMinute: {type: integer}
+            translatePerMinute: {type: integer}
+            synthesizePerMinute: {type: integer}
+            maxConcurrentTurns: {type: integer}
+    TranslateRequest:
+      type: object
+      additionalProperties: false
+      required: [sourceLocale, targetLocale, text]
+      properties:
+        sourceLocale: {type: string, enum: [hu-HU, de-DE]}
+        targetLocale: {type: string, enum: [hu-HU, de-DE]}
+        text: {type: string, minLength: 1, maxLength: 4000}
+        requestId: {type: string, maxLength: 64}
+    TranslateResponse:
+      type: object
+      required: [requestId, sourceLocale, targetLocale, text, engine, latencyMs]
+      properties:
+        requestId: {type: string}
+        sourceLocale: {type: string, enum: [hu-HU, de-DE]}
+        targetLocale: {type: string, enum: [hu-HU, de-DE]}
+        text: {type: string}
+        engine: {type: string, enum: [cloud, fixture]}
+        latencyMs: {type: integer, minimum: 0}
+        attempts: {type: integer, minimum: 1, maximum: 2}
+    SynthesizeRequest:
+      type: object
+      additionalProperties: false
+      required: [locale, text]
+      properties:
+        locale: {type: string, enum: [hu-HU, de-DE]}
+        text: {type: string, minLength: 1, maxLength: 4000}
+        requestId: {type: string, maxLength: 64}

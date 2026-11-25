@@ -1,0 +1,126 @@
+[0/1] Planning build
+Building for debugging...
+[0/10] Write sources
+[1/10] Write swift-version-7C10AF524A680DA8.txt
+[3/12] Emitting module HidCoreTests
+[4/12] Compiling HidCoreTests WireCodecTests.swift
+[5/12] Compiling HidCoreTests VADGateTests.swift
+[6/13] /home/user/.hermes/kanban/workspaces/t_cbc11d7d/hid-translator/.build/x86_64-unknown-linux-gnu/debug/HidCorePackageDiscoveredTests.derived/all-discovered-tests.swift
+[7/14] Write sources
+[8/14] Wrapping AST for HidCoreTests for debugging
+[10/17] Emitting module HidCorePackageDiscoveredTests
+[11/17] Compiling HidCorePackageDiscoveredTests all-discovered-tests.swift
+[12/17] Compiling HidCorePackageDiscoveredTests HidCoreTests.swift
+[13/18] /home/user/.hermes/kanban/workspaces/t_cbc11d7d/hid-translator/.build/x86_64-unknown-linux-gnu/debug/HidCorePackageTests.derived/runner.swift
+[14/19] Write sources
+[15/19] Wrapping AST for HidCorePackageDiscoveredTests for debugging
+[17/21] Emitting module HidCorePackageTests
+[18/21] Compiling HidCorePackageTests runner.swift
+[19/21] Write Objects.LinkFileList
+[20/21] Linking HidCorePackageTests.xctest
+Build complete! (2.83s)
+Test Suite 'Selected tests' started at 2026-11-24 20:52:02.364
+Test Suite 'ContractConformanceTests' started at 2026-11-24 20:52:02.366
+Test Case 'ContractConformanceTests.testDirectionCoversEveryWireValue' started at 2026-11-24 20:52:02.366
+Test Case 'ContractConformanceTests.testDirectionCoversEveryWireValue' passed (0.002 seconds)
+Test Case 'ContractConformanceTests.testEveryCodeHasARecoveryAndNoneIsUndefined' started at 2026-11-24 20:52:02.368
+Test Case 'ContractConformanceTests.testEveryCodeHasARecoveryAndNoneIsUndefined' passed (0.0 seconds)
+Test Case 'ContractConformanceTests.testEveryRegistryAttributeMatches' started at 2026-11-24 20:52:02.369
+Test Case 'ContractConformanceTests.testEveryRegistryAttributeMatches' passed (0.003 seconds)
+Test Case 'ContractConformanceTests.testEveryRegistryCodeExistsInSwiftAndViceVersa' started at 2026-11-24 20:52:02.372
+Test Case 'ContractConformanceTests.testEveryRegistryCodeExistsInSwiftAndViceVersa' passed (0.001 seconds)
+Test Case 'ContractConformanceTests.testRateLimitDoesNotWaitForACloseFrame' started at 2026-11-24 20:52:02.373
+/home/user/.hermes/kanban/workspaces/t_cbc11d7d/hid-translator/Tests/HidCoreTests/ContractConformanceTests.swift:152: error: ContractConformanceTests.testRateLimitDoesNotWaitForACloseFrame : failed - limit.rate must back off, not wait for a 4429 close
+Test Case 'ContractConformanceTests.testRateLimitDoesNotWaitForACloseFrame' failed (0.0 seconds)
+Test Case 'ContractConformanceTests.testRecoveryAssignmentsFollowTheADRFailureTable' started at 2026-11-24 20:52:02.373
+/home/user/.hermes/kanban/workspaces/t_cbc11d7d/hid-translator/Tests/HidCoreTests/ContractConformanceTests.swift:128: error: ContractConformanceTests.testRecoveryAssignmentsFollowTheADRFailureTable : XCTAssertEqual failed: ("clientBug") is not equal to ("noSpeech") - 
+/home/user/.hermes/kanban/workspaces/t_cbc11d7d/hid-translator/Tests/HidCoreTests/ContractConformanceTests.swift:129: error: ContractConformanceTests.testRecoveryAssignmentsFollowTheADRFailureTable : XCTAssertEqual failed: ("clientBug") is not equal to ("localDecode") - 
+/home/user/.hermes/kanban/workspaces/t_cbc11d7d/hid-translator/Tests/HidCoreTests/ContractConformanceTests.swift:130: error: ContractConformanceTests.testRecoveryAssignmentsFollowTheADRFailureTable : XCTAssertEqual failed: ("clientBug") is not equal to ("localDecode") - 
+/home/user/.hermes/kanban/workspaces/t_cbc11d7d/hid-translator/Tests/HidCoreTests/ContractConformanceTests.swift:131: error: ContractConformanceTests.testRecoveryAssignmentsFollowTheADRFailureTable : XCTAssertEqual failed: ("clientBug") is not equal to ("rejectUtterance") - 
+/home/user/.hermes/kanban/workspaces/t_cbc11d7d/hid-translator/Tests/HidCoreTests/ContractConformanceTests.swift:132: error: ContractConformanceTests.testRecoveryAssignmentsFollowTheADRFailureTable : XCTAssertEqual failed: ("clientBug") is not equal to ("failTurn(HidCore.TranslationFailure.timeout)") - 
+/home/user/.hermes/kanban/workspaces/t_cbc11d7d/hid-translator/Tests/HidCoreTests/ContractConformanceTests.swift:133: error: ContractConformanceTests.testRecoveryAssignmentsFollowTheADRFailureTable : XCTAssertEqual failed: ("clientBug") is not equal to ("failTurn(HidCore.TranslationFailure.serviceUnavailable)") - 
+/home/user/.hermes/kanban/workspaces/t_cbc11d7d/hid-translator/Tests/HidCoreTests/ContractConformanceTests.swift:134: error: ContractConformanceTests.testRecoveryAssignmentsFollowTheADRFailureTable : XCTAssertEqual failed: ("clientBug") is not equal to ("failTurn(HidCore.TranslationFailure.serviceUnavailable)") - 
+/home/user/.hermes/kanban/workspaces/t_cbc11d7d/hid-translator/Tests/HidCoreTests/ContractConformanceTests.swift:135: error: ContractConformanceTests.testRecoveryAssignmentsFollowTheADRFailureTable : XCTAssertEqual failed: ("clientBug") is not equal to ("localModeForSession") - 
+/home/user/.hermes/kanban/workspaces/t_cbc11d7d/hid-translator/Tests/HidCoreTests/ContractConformanceTests.swift:136: error: ContractConformanceTests.testRecoveryAssignmentsFollowTheADRFailureTable : XCTAssertEqual failed: ("clientBug") is not equal to ("pairUnavailable") - 
+/home/user/.hermes/kanban/workspaces/t_cbc11d7d/hid-translator/Tests/HidCoreTests/ContractConformanceTests.swift:137: error: ContractConformanceTests.testRecoveryAssignmentsFollowTheADRFailureTable : XCTAssertEqual failed: ("clientBug") is not equal to ("audioUnavailable") - 
+/home/user/.hermes/kanban/workspaces/t_cbc11d7d/hid-translator/Tests/HidCoreTests/ContractConformanceTests.swift:138: error: ContractConformanceTests.testRecoveryAssignmentsFollowTheADRFailureTable : XCTAssertEqual failed: ("clientBug") is not equal to ("audioUnavailable") - 
+/home/user/.hermes/kanban/workspaces/t_cbc11d7d/hid-translator/Tests/HidCoreTests/ContractConformanceTests.swift:139: error: ContractConformanceTests.testRecoveryAssignmentsFollowTheADRFailureTable : XCTAssertEqual failed: ("clientBug") is not equal to ("backoff(retryAfterSeconds: nil)") - 
+/home/user/.hermes/kanban/workspaces/t_cbc11d7d/hid-translator/Tests/HidCoreTests/ContractConformanceTests.swift:140: error: ContractConformanceTests.testRecoveryAssignmentsFollowTheADRFailureTable : XCTAssertEqual failed: ("clientBug") is not equal to ("reattestOnce") - 
+/home/user/.hermes/kanban/workspaces/t_cbc11d7d/hid-translator/Tests/HidCoreTests/ContractConformanceTests.swift:141: error: ContractConformanceTests.testRecoveryAssignmentsFollowTheADRFailureTable : XCTAssertEqual failed: ("clientBug") is not equal to ("localModeForSession") - 
+/home/user/.hermes/kanban/workspaces/t_cbc11d7d/hid-translator/Tests/HidCoreTests/ContractConformanceTests.swift:142: error: ContractConformanceTests.testRecoveryAssignmentsFollowTheADRFailureTable : XCTAssertEqual failed: ("clientBug") is not equal to ("localModeForSession") - 
+/home/user/.hermes/kanban/workspaces/t_cbc11d7d/hid-translator/Tests/HidCoreTests/ContractConformanceTests.swift:145: error: ContractConformanceTests.testRecoveryAssignmentsFollowTheADRFailureTable : XCTAssertEqual failed: ("clientBug") is not equal to ("internalFallback") - 
+Test Case 'ContractConformanceTests.testRecoveryAssignmentsFollowTheADRFailureTable' failed (0.002 seconds)
+Test Case 'ContractConformanceTests.testTransportLimitsMatchTheWireContract' started at 2026-11-24 20:52:02.375
+Test Case 'ContractConformanceTests.testTransportLimitsMatchTheWireContract' passed (0.001 seconds)
+Test Case 'ContractConformanceTests.testWireEnumsMatchTheSchema' started at 2026-11-24 20:52:02.376
+/home/user/.hermes/kanban/workspaces/t_cbc11d7d/hid-translator/Tests/HidCoreTests/ContractConformanceTests.swift:104: error: ContractConformanceTests.testWireEnumsMatchTheSchema : XCTAssertEqual failed: ("["asr.final", "asr.partial", "error", "mt.final", "ready"]") is not equal to ("["asr.final", "asr.partial", "cancel", "end", "error", "mt.final", "ready", "start"]") - 
+Test Case 'ContractConformanceTests.testWireEnumsMatchTheSchema' failed (0.002 seconds)
+Test Suite 'ContractConformanceTests' failed at 2026-11-24 20:52:02.378
+	 Executed 8 tests, with 18 failures (0 unexpected) in 0.012 (0.012) seconds
+Test Suite 'WireCodecTests' started at 2026-11-24 20:52:02.378
+Test Case 'WireCodecTests.testClientSequenceIsStrictlyIncreasingPerConnection' started at 2026-11-24 20:52:02.378
+/home/user/.hermes/kanban/workspaces/t_cbc11d7d/hid-translator/Tests/HidCoreTests/WireCodecTests.swift:43: error: WireCodecTests.testClientSequenceIsStrictlyIncreasingPerConnection : XCTAssertEqual failed: ("0") is not equal to ("1") - 
+/home/user/.hermes/kanban/workspaces/t_cbc11d7d/hid-translator/Tests/HidCoreTests/WireCodecTests.swift:44: error: WireCodecTests.testClientSequenceIsStrictlyIncreasingPerConnection : XCTAssertEqual failed: ("0") is not equal to ("2") - 
+/home/user/.hermes/kanban/workspaces/t_cbc11d7d/hid-translator/Tests/HidCoreTests/WireCodecTests.swift:45: error: WireCodecTests.testClientSequenceIsStrictlyIncreasingPerConnection : XCTAssertEqual failed: ("0") is not equal to ("3") - 
+Test Case 'WireCodecTests.testClientSequenceIsStrictlyIncreasingPerConnection' failed (0.0 seconds)
+Test Case 'WireCodecTests.testDecodesErrorWithAndWithoutTurnID' started at 2026-11-24 20:52:02.378
+<EXPR>:0: error: WireCodecTests.testDecodesErrorWithAndWithoutTurnID : threw error "malformed("not implemented")"
+Test Case 'WireCodecTests.testDecodesErrorWithAndWithoutTurnID' failed (0.002 seconds)
+Test Case 'WireCodecTests.testDecodesPartialFinalAndMtFinal' started at 2026-11-24 20:52:02.380
+<EXPR>:0: error: WireCodecTests.testDecodesPartialFinalAndMtFinal : threw error "malformed("not implemented")"
+Test Case 'WireCodecTests.testDecodesPartialFinalAndMtFinal' failed (0.0 seconds)
+Test Case 'WireCodecTests.testDecodesReady' started at 2026-11-24 20:52:02.381
+<EXPR>:0: error: WireCodecTests.testDecodesReady : threw error "malformed("not implemented")"
+Test Case 'WireCodecTests.testDecodesReady' failed (0.0 seconds)
+Test Case 'WireCodecTests.testEncodedDataIsValidJSON' started at 2026-11-24 20:52:02.381
+/home/user/.hermes/kanban/workspaces/t_cbc11d7d/hid-translator/Tests/HidCoreTests/WireCodecTests.swift:50: error: WireCodecTests.testEncodedDataIsValidJSON : XCTUnwrap threw error "Error Domain=NSCocoaErrorDomain Code=3840 "The data is not in the correct format."UserInfo={NSDebugDescription=Unexpected end of file during JSON parse.}" - 
+<EXPR>:0: error: WireCodecTests.testEncodedDataIsValidJSON : threw error "Error Domain=NSCocoaErrorDomain Code=3840 "The data is not in the correct format."UserInfo={NSDebugDescription=Unexpected end of file during JSON parse.}"
+Test Case 'WireCodecTests.testEncodedDataIsValidJSON' failed (0.001 seconds)
+Test Case 'WireCodecTests.testEndAndCancelFramesMatchTheSchema' started at 2026-11-24 20:52:02.382
+/home/user/.hermes/kanban/workspaces/t_cbc11d7d/hid-translator/Tests/HidCoreTests/WireCodecTests.swift:30: error: WireCodecTests.testEndAndCancelFramesMatchTheSchema : XCTAssertEqual failed: ("[]") is not equal to ("["turnId", "type", "v", "seq", "reason"]") - 
+/home/user/.hermes/kanban/workspaces/t_cbc11d7d/hid-translator/Tests/HidCoreTests/WireCodecTests.swift:31: error: WireCodecTests.testEndAndCancelFramesMatchTheSchema : XCTAssertEqual failed: ("nil") is not equal to ("Optional("end")") - 
+/home/user/.hermes/kanban/workspaces/t_cbc11d7d/hid-translator/Tests/HidCoreTests/WireCodecTests.swift:32: error: WireCodecTests.testEndAndCancelFramesMatchTheSchema : XCTAssertEqual failed: ("nil") is not equal to ("Optional("vad")") - 
+/home/user/.hermes/kanban/workspaces/t_cbc11d7d/hid-translator/Tests/HidCoreTests/WireCodecTests.swift:33: error: WireCodecTests.testEndAndCancelFramesMatchTheSchema : XCTAssertEqual failed: ("nil") is not equal to ("Optional(2)") - 
+/home/user/.hermes/kanban/workspaces/t_cbc11d7d/hid-translator/Tests/HidCoreTests/WireCodecTests.swift:36: error: WireCodecTests.testEndAndCancelFramesMatchTheSchema : XCTAssertEqual failed: ("[]") is not equal to ("["turnId", "type", "v", "seq", "reason"]") - 
+/home/user/.hermes/kanban/workspaces/t_cbc11d7d/hid-translator/Tests/HidCoreTests/WireCodecTests.swift:37: error: WireCodecTests.testEndAndCancelFramesMatchTheSchema : XCTAssertEqual failed: ("nil") is not equal to ("Optional("cancel")") - 
+/home/user/.hermes/kanban/workspaces/t_cbc11d7d/hid-translator/Tests/HidCoreTests/WireCodecTests.swift:38: error: WireCodecTests.testEndAndCancelFramesMatchTheSchema : XCTAssertEqual failed: ("nil") is not equal to ("Optional("background")") - 
+Test Case 'WireCodecTests.testEndAndCancelFramesMatchTheSchema' failed (0.001 seconds)
+Test Case 'WireCodecTests.testFenceAcceptsAnErrorWithoutATurnID' started at 2026-11-24 20:52:02.383
+Test Case 'WireCodecTests.testFenceAcceptsAnErrorWithoutATurnID' passed (0.0 seconds)
+Test Case 'WireCodecTests.testFenceDeliversIncreasingSeq' started at 2026-11-24 20:52:02.383
+/home/user/.hermes/kanban/workspaces/t_cbc11d7d/hid-translator/Tests/HidCoreTests/WireCodecTests.swift:170: error: WireCodecTests.testFenceDeliversIncreasingSeq : XCTAssertEqual failed: ("0") is not equal to ("3") - 
+Test Case 'WireCodecTests.testFenceDeliversIncreasingSeq' failed (0.0 seconds)
+Test Case 'WireCodecTests.testFenceDropsDuplicateAndOutOfOrderSeq' started at 2026-11-24 20:52:02.383
+/home/user/.hermes/kanban/workspaces/t_cbc11d7d/hid-translator/Tests/HidCoreTests/WireCodecTests.swift:176: error: WireCodecTests.testFenceDropsDuplicateAndOutOfOrderSeq : XCTAssertEqual failed: ("deliver") is not equal to ("duplicateOrOutOfOrder(lastSeq: 5)") - 
+/home/user/.hermes/kanban/workspaces/t_cbc11d7d/hid-translator/Tests/HidCoreTests/WireCodecTests.swift:181: error: WireCodecTests.testFenceDropsDuplicateAndOutOfOrderSeq : XCTAssertEqual failed: ("deliver") is not equal to ("duplicateOrOutOfOrder(lastSeq: 5)") - 
+Test Case 'WireCodecTests.testFenceDropsDuplicateAndOutOfOrderSeq' failed (0.001 seconds)
+Test Case 'WireCodecTests.testFenceDropsEventsForADeadTurn' started at 2026-11-24 20:52:02.384
+/home/user/.hermes/kanban/workspaces/t_cbc11d7d/hid-translator/Tests/HidCoreTests/WireCodecTests.swift:190: error: WireCodecTests.testFenceDropsEventsForADeadTurn : XCTAssertEqual failed: ("deliver") is not equal to ("staleTurn") - 
+Test Case 'WireCodecTests.testFenceDropsEventsForADeadTurn' failed (0.0 seconds)
+Test Case 'WireCodecTests.testRejectsUnknownErrorCode' started at 2026-11-24 20:52:02.385
+/home/user/.hermes/kanban/workspaces/t_cbc11d7d/hid-translator/Tests/HidCoreTests/WireCodecTests.swift:149: error: WireCodecTests.testRejectsUnknownErrorCode : failed - malformed("not implemented")
+Test Case 'WireCodecTests.testRejectsUnknownErrorCode' failed (0.0 seconds)
+Test Case 'WireCodecTests.testRejectsUnknownType' started at 2026-11-24 20:52:02.385
+/home/user/.hermes/kanban/workspaces/t_cbc11d7d/hid-translator/Tests/HidCoreTests/WireCodecTests.swift:140: error: WireCodecTests.testRejectsUnknownType : failed - malformed("not implemented")
+Test Case 'WireCodecTests.testRejectsUnknownType' failed (0.0 seconds)
+Test Case 'WireCodecTests.testRejectsWrongVersionAndMissingFields' started at 2026-11-24 20:52:02.385
+Test Case 'WireCodecTests.testRejectsWrongVersionAndMissingFields' passed (0.0 seconds)
+Test Case 'WireCodecTests.testStartFrameHasExactlyTheSchemaFields' started at 2026-11-24 20:52:02.385
+/home/user/.hermes/kanban/workspaces/t_cbc11d7d/hid-translator/Tests/HidCoreTests/WireCodecTests.swift:17: error: WireCodecTests.testStartFrameHasExactlyTheSchemaFields : XCTAssertEqual failed: ("[]") is not equal to ("["sampleRate", "v", "direction", "turnId", "channels", "type", "format", "seq"]") - 
+/home/user/.hermes/kanban/workspaces/t_cbc11d7d/hid-translator/Tests/HidCoreTests/WireCodecTests.swift:18: error: WireCodecTests.testStartFrameHasExactlyTheSchemaFields : XCTAssertEqual failed: ("nil") is not equal to ("Optional(1)") - 
+/home/user/.hermes/kanban/workspaces/t_cbc11d7d/hid-translator/Tests/HidCoreTests/WireCodecTests.swift:19: error: WireCodecTests.testStartFrameHasExactlyTheSchemaFields : XCTAssertEqual failed: ("nil") is not equal to ("Optional("start")") - 
+/home/user/.hermes/kanban/workspaces/t_cbc11d7d/hid-translator/Tests/HidCoreTests/WireCodecTests.swift:20: error: WireCodecTests.testStartFrameHasExactlyTheSchemaFields : XCTAssertEqual failed: ("nil") is not equal to ("Optional("5c3f4b7e-1d2a-4f8b-9c11-2b3d4e5f6a70")") - 
+/home/user/.hermes/kanban/workspaces/t_cbc11d7d/hid-translator/Tests/HidCoreTests/WireCodecTests.swift:21: error: WireCodecTests.testStartFrameHasExactlyTheSchemaFields : XCTAssertEqual failed: ("nil") is not equal to ("Optional(1)") - 
+/home/user/.hermes/kanban/workspaces/t_cbc11d7d/hid-translator/Tests/HidCoreTests/WireCodecTests.swift:22: error: WireCodecTests.testStartFrameHasExactlyTheSchemaFields : XCTAssertEqual failed: ("nil") is not equal to ("Optional("hu-de")") - 
+/home/user/.hermes/kanban/workspaces/t_cbc11d7d/hid-translator/Tests/HidCoreTests/WireCodecTests.swift:23: error: WireCodecTests.testStartFrameHasExactlyTheSchemaFields : XCTAssertEqual failed: ("nil") is not equal to ("Optional(16000)") - 
+/home/user/.hermes/kanban/workspaces/t_cbc11d7d/hid-translator/Tests/HidCoreTests/WireCodecTests.swift:24: error: WireCodecTests.testStartFrameHasExactlyTheSchemaFields : XCTAssertEqual failed: ("nil") is not equal to ("Optional("pcm_s16le")") - 
+/home/user/.hermes/kanban/workspaces/t_cbc11d7d/hid-translator/Tests/HidCoreTests/WireCodecTests.swift:25: error: WireCodecTests.testStartFrameHasExactlyTheSchemaFields : XCTAssertEqual failed: ("nil") is not equal to ("Optional(1)") - 
+Test Case 'WireCodecTests.testStartFrameHasExactlyTheSchemaFields' failed (0.001 seconds)
+Test Suite 'WireCodecTests' failed at 2026-11-24 20:52:02.386
+	 Executed 14 tests, with 30 failures (5 unexpected) in 0.007 (0.007) seconds
+Test Suite 'Selected tests' failed at 2026-11-24 20:52:02.386
+	 Executed 22 tests, with 48 failures (5 unexpected) in 0.019 (0.019) seconds
+◇ Test run started.
+↳ Testing Library Version: 6.2 (3fdabe5392108d8)
+↳ Target Platform: x86_64-unknown-linux-gnu
+✔ Test run with 0 tests in 0 suites passed after 0.001 seconds.

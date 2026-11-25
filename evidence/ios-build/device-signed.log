@@ -1,0 +1,128 @@
+Command line invocation:
+    /Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild -project Hid.xcodeproj -scheme Hid -destination id=00000000-0000000000000000 DEVELOPMENT_TEAM=MGUHXFAC67 CODE_SIGN_STYLE=Automatic -allowProvisioningUpdates build
+
+Build settings from command line:
+    CODE_SIGN_STYLE = Automatic
+    DEVELOPMENT_TEAM = MGUHXFAC67
+
+Resolve Package Graph
+
+
+Resolved source packages:
+  HidCore: /tmp/hidq-5711d156/hid-translator
+
+ComputePackagePrebuildTargetDependencyGraph
+
+Prepare packages
+
+CreateBuildRequest
+
+SendProjectDescription
+
+CreateBuildOperation
+
+ComputeTargetDependencyGraph
+note: Building targets in dependency order
+note: Target dependency graph (3 targets)
+    Target 'Hid' in project 'Hid'
+        ➜ Explicit dependency on target 'HidCore-product' in project 'HidCore'
+    Target 'HidCore-product' in project 'HidCore'
+        ➜ Explicit dependency on target 'HidCore' in project 'HidCore'
+    Target 'HidCore' in project 'HidCore' (no dependencies)
+
+GatherProvisioningInputs
+
+CreateBuildDescription
+
+ExecuteExternalTool /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc --version
+
+ExecuteExternalTool /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -v -E -dM -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.2.sdk -x c -c /dev/null
+
+ExecuteExternalTool /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/ld -version_details
+
+Build description signature: 3ad4fb597b813883677dd7a305c34cf2
+Build description path: /Users/user/Library/Developer/Xcode/DerivedData/Hid-fymmdvrsoeqrcbfzqaniuqmjfzrq/Build/Intermediates.noindex/XCBuildData/3ad4fb597b813883677dd7a305c34cf2.xcbuilddata
+ClangStatCache /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.2.sdk /Users/user/Library/Developer/Xcode/DerivedData/SDKStatCaches.noindex/iphoneos27.2-24B8118-6890c9e4970e00494a266ff652f095d9.sdkstatcache
+    cd /tmp/hidq-5711d156/hid-translator/Hid.xcodeproj
+    /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.2.sdk -o /Users/user/Library/Developer/Xcode/DerivedData/SDKStatCaches.noindex/iphoneos27.2-24B8118-6890c9e4970e00494a266ff652f095d9.sdkstatcache
+
+WriteAuxiliaryFile /Users/user/Library/Developer/Xcode/DerivedData/Hid-fymmdvrsoeqrcbfzqaniuqmjfzrq/Build/Intermediates.noindex/Hid.build/Debug-iphoneos/Hid.build/DerivedSources/Entitlements.plist (in target 'Hid' from project 'Hid')
+    cd /tmp/hidq-5711d156/hid-translator
+    write-file /Users/user/Library/Developer/Xcode/DerivedData/Hid-fymmdvrsoeqrcbfzqaniuqmjfzrq/Build/Intermediates.noindex/Hid.build/Debug-iphoneos/Hid.build/DerivedSources/Entitlements.plist
+
+ProcessProductPackaging /Users/user/Library/Developer/Xcode/UserData/Provisioning\ Profiles/c305777e-aa17-4c01-9323-11d7606e3240.mobileprovision /Users/user/Library/Developer/Xcode/DerivedData/Hid-fymmdvrsoeqrcbfzqaniuqmjfzrq/Build/Products/Debug-iphoneos/Hid.app/embedded.mobileprovision (in target 'Hid' from project 'Hid')
+    cd /tmp/hidq-5711d156/hid-translator
+    builtin-productPackagingUtility /Users/user/Library/Developer/Xcode/UserData/Provisioning\ Profiles/c305777e-aa17-4c01-9323-11d7606e3240.mobileprovision -o /Users/user/Library/Developer/Xcode/DerivedData/Hid-fymmdvrsoeqrcbfzqaniuqmjfzrq/Build/Products/Debug-iphoneos/Hid.app/embedded.mobileprovision
+
+ProcessProductPackaging /tmp/hidq-5711d156/hid-translator/Sources/HidApp/Hid.entitlements /Users/user/Library/Developer/Xcode/DerivedData/Hid-fymmdvrsoeqrcbfzqaniuqmjfzrq/Build/Intermediates.noindex/Hid.build/Debug-iphoneos/Hid.build/Hid.app.xcent (in target 'Hid' from project 'Hid')
+    cd /tmp/hidq-5711d156/hid-translator
+    
+    Entitlements:
+    
+    {
+    "application-identifier" = "MGUHXFAC67.com.hid.translator.Hid";
+    "com.apple.developer.team-identifier" = MGUHXFAC67;
+    "get-task-allow" = 1;
+}
+    
+    builtin-productPackagingUtility /tmp/hidq-5711d156/hid-translator/Sources/HidApp/Hid.entitlements -entitlements -format xml -o /Users/user/Library/Developer/Xcode/DerivedData/Hid-fymmdvrsoeqrcbfzqaniuqmjfzrq/Build/Intermediates.noindex/Hid.build/Debug-iphoneos/Hid.build/Hid.app.xcent
+
+ProcessProductPackagingDER /Users/user/Library/Developer/Xcode/DerivedData/Hid-fymmdvrsoeqrcbfzqaniuqmjfzrq/Build/Intermediates.noindex/Hid.build/Debug-iphoneos/Hid.build/Hid.app.xcent /Users/user/Library/Developer/Xcode/DerivedData/Hid-fymmdvrsoeqrcbfzqaniuqmjfzrq/Build/Intermediates.noindex/Hid.build/Debug-iphoneos/Hid.build/Hid.app.xcent.der (in target 'Hid' from project 'Hid')
+    cd /tmp/hidq-5711d156/hid-translator
+    /usr/bin/derq query -f xml -i /Users/user/Library/Developer/Xcode/DerivedData/Hid-fymmdvrsoeqrcbfzqaniuqmjfzrq/Build/Intermediates.noindex/Hid.build/Debug-iphoneos/Hid.build/Hid.app.xcent -o /Users/user/Library/Developer/Xcode/DerivedData/Hid-fymmdvrsoeqrcbfzqaniuqmjfzrq/Build/Intermediates.noindex/Hid.build/Debug-iphoneos/Hid.build/Hid.app.xcent.der --raw
+
+Ld /Users/user/Library/Developer/Xcode/DerivedData/Hid-fymmdvrsoeqrcbfzqaniuqmjfzrq/Build/Products/Debug-iphoneos/Hid.app/__preview.dylib normal (in target 'Hid' from project 'Hid')
+    cd /tmp/hidq-5711d156/hid-translator
+    /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-ios17.0 -dynamiclib -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.2.sdk -O0 -Xlinker -no_warn_duplicate_libraries -L/Users/user/Library/Developer/Xcode/DerivedData/Hid-fymmdvrsoeqrcbfzqaniuqmjfzrq/Build/Products/Debug-iphoneos -F/Users/user/Library/Developer/Xcode/DerivedData/Hid-fymmdvrsoeqrcbfzqaniuqmjfzrq/Build/Products/Debug-iphoneos/PackageFrameworks -F/Users/user/Library/Developer/Xcode/DerivedData/Hid-fymmdvrsoeqrcbfzqaniuqmjfzrq/Build/Products/Debug-iphoneos -install_name @rpath/Hid.debug.dylib -Xlinker -dead_strip -rdynamic -Xlinker -no_deduplicate -Xlinker -dependency_info -Xlinker /Users/user/Library/Developer/Xcode/DerivedData/Hid-fymmdvrsoeqrcbfzqaniuqmjfzrq/Build/Intermediates.noindex/Hid.build/Debug-iphoneos/Hid.build/Objects-normal/arm64/Hid_dependency_info.dat -Xlinker -no_adhoc_codesign -o /Users/user/Library/Developer/Xcode/DerivedData/Hid-fymmdvrsoeqrcbfzqaniuqmjfzrq/Build/Products/Debug-iphoneos/Hid.app/__preview.dylib
+
+Ld /Users/user/Library/Developer/Xcode/DerivedData/Hid-fymmdvrsoeqrcbfzqaniuqmjfzrq/Build/Products/Debug-iphoneos/Hid.app/Hid.debug.dylib normal (in target 'Hid' from project 'Hid')
+    cd /tmp/hidq-5711d156/hid-translator
+    /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-ios17.0 -dynamiclib -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.2.sdk -O0 -Xlinker -no_warn_duplicate_libraries -L/Users/user/Library/Developer/Xcode/DerivedData/Hid-fymmdvrsoeqrcbfzqaniuqmjfzrq/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphoneos -L/Users/user/Library/Developer/Xcode/DerivedData/Hid-fymmdvrsoeqrcbfzqaniuqmjfzrq/Build/Products/Debug-iphoneos -F/Users/user/Library/Developer/Xcode/DerivedData/Hid-fymmdvrsoeqrcbfzqaniuqmjfzrq/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphoneos -F/Users/user/Library/Developer/Xcode/DerivedData/Hid-fymmdvrsoeqrcbfzqaniuqmjfzrq/Build/Products/Debug-iphoneos/PackageFrameworks -F/Users/user/Library/Developer/Xcode/DerivedData/Hid-fymmdvrsoeqrcbfzqaniuqmjfzrq/Build/Products/Debug-iphoneos -filelist /Users/user/Library/Developer/Xcode/DerivedData/Hid-fymmdvrsoeqrcbfzqaniuqmjfzrq/Build/Intermediates.noindex/Hid.build/Debug-iphoneos/Hid.build/Objects-normal/arm64/Hid.LinkFileList -install_name @rpath/Hid.debug.dylib -Xlinker -rpath -Xlinker /usr/lib/swift -Xlinker -rpath -Xlinker @loader_path -Xlinker -rpath -Xlinker /Users/user/Library/Developer/Xcode/DerivedData/Hid-fymmdvrsoeqrcbfzqaniuqmjfzrq/Build/Products/Debug-iphoneos/PackageFrameworks -Xlinker -rpath -Xlinker @executable_path/Frameworks -Xlinker -dead_strip -Xlinker -object_path_lto -Xlinker /Users/user/Library/Developer/Xcode/DerivedData/Hid-fymmdvrsoeqrcbfzqaniuqmjfzrq/Build/Intermediates.noindex/Hid.build/Debug-iphoneos/Hid.build/Objects-normal/arm64/Hid_lto.o -rdynamic -Xlinker -no_deduplicate -Xlinker -dependency_info -Xlinker /Users/user/Library/Developer/Xcode/DerivedData/Hid-fymmdvrsoeqrcbfzqaniuqmjfzrq/Build/Intermediates.noindex/Hid.build/Debug-iphoneos/Hid.build/Objects-normal/arm64/Hid_dependency_info.dat -fobjc-link-runtime -L/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos -L/usr/lib/swift -Xlinker -add_ast_path -Xlinker /Users/user/Library/Developer/Xcode/DerivedData/Hid-fymmdvrsoeqrcbfzqaniuqmjfzrq/Build/Intermediates.noindex/Hid.build/Debug-iphoneos/Hid.build/Objects-normal/arm64/Hid.swiftmodule -Xlinker -alias -Xlinker _main -Xlinker ___debug_main_executable_dylib_entry_point -Xlinker -no_adhoc_codesign -o /Users/user/Library/Developer/Xcode/DerivedData/Hid-fymmdvrsoeqrcbfzqaniuqmjfzrq/Build/Products/Debug-iphoneos/Hid.app/Hid.debug.dylib
+
+ProcessInfoPlistFile /Users/user/Library/Developer/Xcode/DerivedData/Hid-fymmdvrsoeqrcbfzqaniuqmjfzrq/Build/Products/Debug-iphoneos/Hid.app/Info.plist /tmp/hidq-5711d156/hid-translator/Sources/HidApp/Info.plist (in target 'Hid' from project 'Hid')
+    cd /tmp/hidq-5711d156/hid-translator
+    builtin-infoPlistUtility /tmp/hidq-5711d156/hid-translator/Sources/HidApp/Info.plist -producttype com.apple.product-type.application -genpkginfo /Users/user/Library/Developer/Xcode/DerivedData/Hid-fymmdvrsoeqrcbfzqaniuqmjfzrq/Build/Products/Debug-iphoneos/Hid.app/PkgInfo -expandbuildsettings -format binary -platform iphoneos -requiredArchitecture arm64 -o /Users/user/Library/Developer/Xcode/DerivedData/Hid-fymmdvrsoeqrcbfzqaniuqmjfzrq/Build/Products/Debug-iphoneos/Hid.app/Info.plist
+
+ConstructStubExecutorLinkFileList /Users/user/Library/Developer/Xcode/DerivedData/Hid-fymmdvrsoeqrcbfzqaniuqmjfzrq/Build/Intermediates.noindex/Hid.build/Debug-iphoneos/Hid.build/Hid-ExecutorLinkFileList-normal-arm64.txt (in target 'Hid' from project 'Hid')
+    cd /tmp/hidq-5711d156/hid-translator
+    construct-stub-executor-link-file-list /Users/user/Library/Developer/Xcode/DerivedData/Hid-fymmdvrsoeqrcbfzqaniuqmjfzrq/Build/Products/Debug-iphoneos/Hid.app/Hid.debug.dylib /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/usr/lib/libPreviewsJITStubExecutor_no_swift_entry_point.a /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/usr/lib/libPreviewsJITStubExecutor.a --output /Users/user/Library/Developer/Xcode/DerivedData/Hid-fymmdvrsoeqrcbfzqaniuqmjfzrq/Build/Intermediates.noindex/Hid.build/Debug-iphoneos/Hid.build/Hid-ExecutorLinkFileList-normal-arm64.txt
+note: Using stub executor library with Swift entry point. (in target 'Hid' from project 'Hid')
+
+Ld /Users/user/Library/Developer/Xcode/DerivedData/Hid-fymmdvrsoeqrcbfzqaniuqmjfzrq/Build/Products/Debug-iphoneos/Hid.app/Hid normal (in target 'Hid' from project 'Hid')
+    cd /tmp/hidq-5711d156/hid-translator
+    /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-ios17.0 -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.2.sdk -O0 -Xlinker -no_warn_duplicate_libraries -L/Users/user/Library/Developer/Xcode/DerivedData/Hid-fymmdvrsoeqrcbfzqaniuqmjfzrq/Build/Products/Debug-iphoneos -F/Users/user/Library/Developer/Xcode/DerivedData/Hid-fymmdvrsoeqrcbfzqaniuqmjfzrq/Build/Products/Debug-iphoneos/PackageFrameworks -F/Users/user/Library/Developer/Xcode/DerivedData/Hid-fymmdvrsoeqrcbfzqaniuqmjfzrq/Build/Products/Debug-iphoneos -Xlinker -rpath -Xlinker @executable_path -Xlinker -rpath -Xlinker @loader_path -Xlinker -rpath -Xlinker /Users/user/Library/Developer/Xcode/DerivedData/Hid-fymmdvrsoeqrcbfzqaniuqmjfzrq/Build/Products/Debug-iphoneos/PackageFrameworks -Xlinker -rpath -Xlinker @executable_path/Frameworks -rdynamic -Xlinker -no_deduplicate -e ___debug_blank_executor_main -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __debug_dylib -Xlinker /Users/user/Library/Developer/Xcode/DerivedData/Hid-fymmdvrsoeqrcbfzqaniuqmjfzrq/Build/Intermediates.noindex/Hid.build/Debug-iphoneos/Hid.build/Hid-DebugDylibPath-normal-arm64.txt -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __debug_instlnm -Xlinker /Users/user/Library/Developer/Xcode/DerivedData/Hid-fymmdvrsoeqrcbfzqaniuqmjfzrq/Build/Intermediates.noindex/Hid.build/Debug-iphoneos/Hid.build/Hid-DebugDylibInstallName-normal-arm64.txt -Xlinker -filelist -Xlinker /Users/user/Library/Developer/Xcode/DerivedData/Hid-fymmdvrsoeqrcbfzqaniuqmjfzrq/Build/Intermediates.noindex/Hid.build/Debug-iphoneos/Hid.build/Hid-ExecutorLinkFileList-normal-arm64.txt /Users/user/Library/Developer/Xcode/DerivedData/Hid-fymmdvrsoeqrcbfzqaniuqmjfzrq/Build/Products/Debug-iphoneos/Hid.app/Hid.debug.dylib -Xlinker -no_adhoc_codesign -o /Users/user/Library/Developer/Xcode/DerivedData/Hid-fymmdvrsoeqrcbfzqaniuqmjfzrq/Build/Products/Debug-iphoneos/Hid.app/Hid
+
+CopySwiftLibs /Users/user/Library/Developer/Xcode/DerivedData/Hid-fymmdvrsoeqrcbfzqaniuqmjfzrq/Build/Products/Debug-iphoneos/Hid.app (in target 'Hid' from project 'Hid')
+    cd /tmp/hidq-5711d156/hid-translator
+    builtin-swiftStdLibTool --copy --verbose --sign 1E5D5C04289E5C0859E2F6D310C14118A2A1E06A --scan-executable /Users/user/Library/Developer/Xcode/DerivedData/Hid-fymmdvrsoeqrcbfzqaniuqmjfzrq/Build/Products/Debug-iphoneos/Hid.app/Hid.debug.dylib --scan-folder /Users/user/Library/Developer/Xcode/DerivedData/Hid-fymmdvrsoeqrcbfzqaniuqmjfzrq/Build/Products/Debug-iphoneos/Hid.app/Frameworks --scan-folder /Users/user/Library/Developer/Xcode/DerivedData/Hid-fymmdvrsoeqrcbfzqaniuqmjfzrq/Build/Products/Debug-iphoneos/Hid.app/PlugIns --scan-folder /Users/user/Library/Developer/Xcode/DerivedData/Hid-fymmdvrsoeqrcbfzqaniuqmjfzrq/Build/Products/Debug-iphoneos/Hid.app/SystemExtensions --scan-folder /Users/user/Library/Developer/Xcode/DerivedData/Hid-fymmdvrsoeqrcbfzqaniuqmjfzrq/Build/Products/Debug-iphoneos/Hid.app/Extensions --platform iphoneos --toolchain /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --destination /Users/user/Library/Developer/Xcode/DerivedData/Hid-fymmdvrsoeqrcbfzqaniuqmjfzrq/Build/Products/Debug-iphoneos/Hid.app/Frameworks --strip-bitcode --strip-bitcode-tool /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/bitcode_strip --emit-dependency-info /Users/user/Library/Developer/Xcode/DerivedData/Hid-fymmdvrsoeqrcbfzqaniuqmjfzrq/Build/Intermediates.noindex/Hid.build/Debug-iphoneos/Hid.build/SwiftStdLibToolInputDependencies.dep --filter-for-swift-os
+
+ExtractAppIntentsMetadata (in target 'Hid' from project 'Hid')
+    cd /tmp/hidq-5711d156/hid-translator
+    /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsmetadataprocessor --toolchain-dir /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --module-name Hid --sdk-root /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.2.sdk --xcode-version 27B52 --platform-family iOS --deployment-target 17.0 --bundle-identifier com.hid.translator.Hid --output /Users/user/Library/Developer/Xcode/DerivedData/Hid-fymmdvrsoeqrcbfzqaniuqmjfzrq/Build/Products/Debug-iphoneos/Hid.app --target-triple arm64-apple-ios17.0 --binary-file /Users/user/Library/Developer/Xcode/DerivedData/Hid-fymmdvrsoeqrcbfzqaniuqmjfzrq/Build/Products/Debug-iphoneos/Hid.app/Hid --dependency-file /Users/user/Library/Developer/Xcode/DerivedData/Hid-fymmdvrsoeqrcbfzqaniuqmjfzrq/Build/Intermediates.noindex/Hid.build/Debug-iphoneos/Hid.build/Objects-normal/arm64/Hid_dependency_info.dat --stringsdata-file /Users/user/Library/Developer/Xcode/DerivedData/Hid-fymmdvrsoeqrcbfzqaniuqmjfzrq/Build/Intermediates.noindex/Hid.build/Debug-iphoneos/Hid.build/Objects-normal/arm64/ExtractedAppShortcutsMetadata.stringsdata --source-file-list /Users/user/Library/Developer/Xcode/DerivedData/Hid-fymmdvrsoeqrcbfzqaniuqmjfzrq/Build/Intermediates.noindex/Hid.build/Debug-iphoneos/Hid.build/Objects-normal/arm64/Hid.SwiftFileList --metadata-file-list /Users/user/Library/Developer/Xcode/DerivedData/Hid-fymmdvrsoeqrcbfzqaniuqmjfzrq/Build/Intermediates.noindex/Hid.build/Debug-iphoneos/Hid.build/Hid.DependencyMetadataFileList --static-metadata-file-list /Users/user/Library/Developer/Xcode/DerivedData/Hid-fymmdvrsoeqrcbfzqaniuqmjfzrq/Build/Intermediates.noindex/Hid.build/Debug-iphoneos/Hid.build/Hid.DependencyStaticMetadataFileList --swift-const-vals-list /Users/user/Library/Developer/Xcode/DerivedData/Hid-fymmdvrsoeqrcbfzqaniuqmjfzrq/Build/Intermediates.noindex/Hid.build/Debug-iphoneos/Hid.build/Objects-normal/arm64/Hid.SwiftConstValuesFileList --compile-time-extraction --deployment-aware-processing --no-app-shortcuts-localization
+2026-11-24 23:00:57.828 appintentsmetadataprocessor[43613:1124438] Starting App Intents metadata extraction
+2026-11-24 23:00:57.829 appintentsmetadataprocessor[43613:1124438] warning: Metadata extraction skipped, no AppIntents.framework dependency found
+
+CodeSign /Users/user/Library/Developer/Xcode/DerivedData/Hid-fymmdvrsoeqrcbfzqaniuqmjfzrq/Build/Products/Debug-iphoneos/Hid.app/Hid.debug.dylib (in target 'Hid' from project 'Hid')
+    cd /tmp/hidq-5711d156/hid-translator
+    
+    Signing Identity:     "Apple Development: you@example.com (68C23VJ72V)"
+    Provisioning Profile: "iOS Team Provisioning Profile: com.hid.translator.Hid"
+                          (c305777e-aa17-4c01-9323-11d7606e3240)
+    
+    /usr/bin/codesign --force --sign 1E5D5C04289E5C0859E2F6D310C14118A2A1E06A --timestamp\=none --generate-entitlement-der --strip-disallowed-xattrs /Users/user/Library/Developer/Xcode/DerivedData/Hid-fymmdvrsoeqrcbfzqaniuqmjfzrq/Build/Products/Debug-iphoneos/Hid.app/Hid.debug.dylib
+/Users/user/Library/Developer/Xcode/DerivedData/Hid-fymmdvrsoeqrcbfzqaniuqmjfzrq/Build/Products/Debug-iphoneos/Hid.app/Hid.debug.dylib: errSecInternalComponent
+Command CodeSign failed with a nonzero exit code
+
+PruneExplicitPrecompiledModules /Users/user/Library/Developer/Xcode/DerivedData/SDKExplicitPrecompiledModules
+
+PruneExplicitPrecompiledModules /Users/user/Library/Developer/Xcode/DerivedData/Hid-fymmdvrsoeqrcbfzqaniuqmjfzrq/Build/Intermediates.noindex/ExplicitPrecompiledModules
+
+PruneExplicitPrecompiledModules /Users/user/Library/Developer/Xcode/DerivedData/Hid-fymmdvrsoeqrcbfzqaniuqmjfzrq/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules
+
+** BUILD FAILED **
+
+
+The following build commands failed:
+	CodeSign /Users/user/Library/Developer/Xcode/DerivedData/Hid-fymmdvrsoeqrcbfzqaniuqmjfzrq/Build/Products/Debug-iphoneos/Hid.app/Hid.debug.dylib (in target 'Hid' from project 'Hid')
+	Building project Hid with scheme Hid
+(2 failures)

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<!-- Intentionally empty (owner override, 2026-11-24; ADR §11).
+	     This personal-sideload candidate carries NO Apple capability:
+	       * the DeviceCheck App Attest entitlement was removed together with the App
+	         Attest auth flow — the client authenticates with a static bearer token the
+	         owner provisions into the device-only Keychain, which needs no capability;
+	       * signing uses the free Personal Team, which cannot provision capabilities.
+	     The file and the CODE_SIGN_ENTITLEMENTS setting are kept so the project shape is
+	     stable and a future entitlement has an obvious home. -->
+	<dict/>
+</dict>
+</plist>

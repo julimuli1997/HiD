@@ -1,0 +1,47 @@
+Building for debugging...
+[Computing dependencies]
+[Pre-planning 1 / 124]
+[Planning deferred tasks]
+[26 / 50] HidCore
+[33 / 56] HidCore
+[34 / 56] HidCore
+[39 / 57]
+[43 / 62] HidCoreTests-product
+error: SwiftCompile normal x86_64 failed with a nonzero exit code. Command line:     cd /home/user/.hermes/kanban/workspaces/t_5711d156
+    
+[44 / 63] HidCoreTests-product
+/home/user/.hermes/kanban/workspaces/t_5711d156/redtree/Tests/HidCoreTests/BrokerAuthTests.swift:197:41: [1;31merror: [1;39mcannot find type 'BrokerTokenStore' in scope[0;0m
+[0;36m195 |[0;0m // MARK: - doubles
+[0;36m196 |[0;0m 
+[0;36m197 |[0;0m private final class InMemoryTokenStore: [4;39mBrokerTokenStore[0;0m, @unchecked Sendable {
+    [0;36m|[0;0m                                         `- [1;31merror: [1;39mcannot find type 'BrokerTokenStore' in scope[0;0m
+[0;36m198 |[0;0m 
+[0;36m199 |[0;0m     private let failure: BrokerTokenError?
+
+/home/user/.hermes/kanban/workspaces/t_5711d156/redtree/Tests/HidCoreTests/BrokerAuthTests.swift:199:26: [1;31merror: [1;39mcannot find type 'BrokerTokenError' in scope[0;0m
+[0;36m197 |[0;0m private final class InMemoryTokenStore: BrokerTokenStore, @unchecked Sendable {
+[0;36m198 |[0;0m 
+[0;36m199 |[0;0m     private let failure: [4;39mBrokerTokenError[0;0m?
+    [0;36m|[0;0m                          `- [1;31merror: [1;39mcannot find type 'BrokerTokenError' in scope[0;0m
+[0;36m200 |[0;0m     private var stored: BrokerToken?
+[0;36m201 |[0;0m 
+
+/home/user/.hermes/kanban/workspaces/t_5711d156/redtree/Tests/HidCoreTests/BrokerAuthTests.swift:202:19: [1;31merror: [1;39mcannot find type 'BrokerTokenError' in scope[0;0m
+[0;36m200 |[0;0m     private var stored: BrokerToken?
+[0;36m201 |[0;0m 
+[0;36m202 |[0;0m     init(failure: [4;39mBrokerTokenError[0;0m? = nil) {
+    [0;36m|[0;0m                   `- [1;31merror: [1;39mcannot find type 'BrokerTokenError' in scope[0;0m
+[0;36m203 |[0;0m         self.failure = failure
+[0;36m204 |[0;0m     }
+
+/home/user/.hermes/kanban/workspaces/t_5711d156/redtree/Tests/HidCoreTests/BrokerAuthTests.swift:222:42: [1;31merror: [1;39mcannot find type 'BrokerOriginStore' in scope[0;0m
+[0;36m220 |[0;0m }
+[0;36m221 |[0;0m 
+[0;36m222 |[0;0m private final class InMemoryOriginStore: [4;39mBrokerOriginStore[0;0m, @unchecked Sendable {
+    [0;36m|[0;0m                                          `- [1;31merror: [1;39mcannot find type 'BrokerOriginStore' in scope[0;0m
+[0;36m223 |[0;0m 
+[0;36m224 |[0;0m     private var stored: URL?
+Failed frontend command:
+/home/user/.local/swift/usr/bin/swift-frontend -frontend -emit-module -experimental-skip-non-inlinable-function-bodies-without-types /home/user/.hermes/kanban/workspaces/t_5711d156/redtree/.build/out/Intermediates.noindex/HidCore.build/Debug-linux-x86_64/HidCoreTests-p.build/DerivedSources/test_anchor.swift /home/user/.hermes/kanban/workspaces/t_5711d156/redtree/Tests/HidCoreTests/AppAttestContractTests.swift /home/user/.hermes/kanban/workspaces/t_5711d156/redtree/Tests/HidCoreTests/BrokerAuthTests.swift /home/user/.hermes/kanban/workspaces/t_5711d156/redtree/Tests/HidCoreTests/ContractConformanceTests.swift /home/user/.hermes/kanban/workspaces/t_5711d156/redtree/Tests/HidCoreTests/CopyDeckTests.swift /home/user/.hermes/kanban/workspaces/t_5711d156/redtree/Tests/HidCoreTests/DirectionTests.swift /home/user/.hermes/kanban/workspaces/t_5711d156/redtree/Tests/HidCoreTests/FencingAndPlaybackTests.swift /home/user/.hermes/kanban/workspaces/t_5711d156/redtree/Tests/HidCoreTests/Harness.swift /home/user/.hermes/kanban/workspaces/t_5711d156/redtree/Tests/HidCoreTests/TimingAndPermissionTests.swift /home/user/.hermes/kanban/workspaces/t_5711d156/redtree/Tests/HidCoreTests/TurnLifecycleTests.swift /home/user/.hermes/kanban/workspaces/t_5711d156/redtree/Tests/HidCoreTests/VADGateTests.swift /home/user/.hermes/kanban/workspaces/t_5711d156/redtree/Tests/HidCoreTests/WireCodecTests.swift -target x86_64-unknown-linux-gnu -disable-objc-interop -I /home/user/.hermes/kanban/workspaces/t_5711d156/redtree/.build/out/Products/Debug-linux-x86_64 -module-cache-path /home/user/.hermes/kanban/workspaces/t_5711d156/redtree/.build/out/ModuleCache.noindex -color-diagnostics -Xcc -fcolor-diagnostics -enable-testing -g -debug-info-format\=dwarf -dwarf-version\=4 -swift-version 6 -Onone -D SWIFT_PACKAGE -D DEBUG -D Xcode -serialize-debugging-options -enable-experimental-feature DebugDescriptionMacro -empty-abi-descriptor -external-plugin-path /home/user/.local/swift/usr/lib/swift/host/plugins/testing\#/home/user/.local/swift/usr/bin/swift-plugin-server -validate-clang-modules-once -clang-build-session-file /home/user/.hermes/kanban/workspaces/t_5711d156/redtree/.build/out/ModuleCache.noindex/Session.modulevalidation -Xcc -working-directory -Xcc /home/user/.hermes/kanban/workspaces/t_5711d156 -enable-anonymous-context-mangled-names -file-compilation-dir /home/user/.hermes/kanban/workspaces/t_5711d156 -Xcc -fno-omit-frame-pointer -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -Xcc -fmodules-prune-interval\=86400 -Xcc -fmodules-prune-after\=345600 -Xcc -I/home/user/.hermes/kanban/workspaces/t_5711d156/redtree/.build/out/Products/Debug-linux-x86_64/include -Xcc -I/home/user/.hermes/kanban/workspaces/t_5711d156/redtree/.build/out/Intermediates.noindex/HidCore.build/Debug-linux-x86_64/HidCoreTests-p.build/DerivedSources-normal/x86_64 -Xcc -I/home/user/.hermes/kanban/workspaces/t_5711d156/redtree/.build/out/Intermediates.noindex/HidCore.build/Debug-linux-x86_64/HidCoreTests-p.build/DerivedSources/x86_64 -Xcc -I/home/user/.hermes/kanban/workspaces/t_5711d156/redtree/.build/out/Intermediates.noindex/HidCore.build/Debug-linux-x86_64/HidCoreTests-p.build/DerivedSources -Xcc -DSWIFT_PACKAGE -Xcc -DDEBUG\=1 -no-auto-bridging-header-chaining -module-name HidCoreTests -package-name redtree -const-gather-protocols-file /home/user/.hermes/kanban/workspaces/t_5711d156/redtree/.build/out/Intermediates.noindex/HidCore.build/Debug-linux-x86_64/HidCoreTests-p.build/Objects-normal/x86_64/HidCoreTests_const_extract_protocols.json -in-process-plugin-server-path /home/user/.local/swift/usr/lib/swift/host/libSwiftInProcPluginServer.so -plugin-path /home/user/.local/swift/usr/lib/swift/host/plugins -plugin-path /home/user/.local/swift/usr/local/lib/swift/host/plugins -emit-module-doc-path /home/user/.hermes/kanban/workspaces/t_5711d156/redtree/.build/out/Intermediates.noindex/HidCore.build/Debug-linux-x86_64/HidCoreTests-p.build/Objects-normal/x86_64/Modules/HidCoreTests.swiftdoc -emit-module-source-info-path /home/user/.hermes/kanban/workspaces/t_5711d156/redtree/.build/out/Intermediates.noindex/HidCore.build/Debug-linux-x86_64/HidCoreTests-p.build/Objects-normal/x86_64/Modules/HidCoreTests.swiftsourceinfo -serialize-diagnostics-path /home/user/.hermes/kanban/workspaces/t_5711d156/redtree/.build/out/Intermediates.noindex/HidCore.build/Debug-linux-x86_64/HidCoreTests-p.build/Objects-normal/x86_64/HidCoreTests-primary-emit-module.dia -emit-dependencies-path /home/user/.hermes/kanban/workspaces/t_5711d156/redtree/.build/out/Intermediates.noindex/HidCore.build/Debug-linux-x86_64/HidCoreTests-p.build/Objects-normal/x86_64/HidCoreTests-primary-emit-module.d -parse-as-library -o /home/user/.hermes/kanban/workspaces/t_5711d156/redtree/.build/out/Intermediates.noindex/HidCore.build/Debug-linux-x86_64/HidCoreTests-p.build/Objects-normal/x86_64/Modules/HidCoreTests.swiftmodule
+error: Build failed
+error: fatalError

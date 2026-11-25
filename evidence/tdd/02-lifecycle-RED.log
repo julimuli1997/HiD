@@ -1,0 +1,65 @@
+[0/1] Planning build
+Building for debugging...
+[0/3] Write sources
+[1/3] Write swift-version-7C10AF524A680DA8.txt
+[3/6] Emitting module HidCoreTests
+[4/6] Compiling HidCoreTests TurnLifecycleTests.swift
+[5/6] Compiling HidCoreTests Harness.swift
+[6/13] /home/user/.hermes/kanban/workspaces/t_cbc11d7d/hid-translator/.build/x86_64-unknown-linux-gnu/debug/HidCorePackageDiscoveredTests.derived/all-discovered-tests.swift
+[7/14] Write sources
+[8/14] Wrapping AST for HidCoreTests for debugging
+[10/17] Emitting module HidCorePackageDiscoveredTests
+[11/17] Compiling HidCorePackageDiscoveredTests HidCoreTests.swift
+[12/17] Compiling HidCorePackageDiscoveredTests all-discovered-tests.swift
+[13/18] /home/user/.hermes/kanban/workspaces/t_cbc11d7d/hid-translator/.build/x86_64-unknown-linux-gnu/debug/HidCorePackageTests.derived/runner.swift
+[14/19] Write sources
+[15/19] Wrapping AST for HidCorePackageDiscoveredTests for debugging
+[17/21] Emitting module HidCorePackageTests
+[18/21] Compiling HidCorePackageTests runner.swift
+[19/21] Write Objects.LinkFileList
+[20/21] Linking HidCorePackageTests.xctest
+Build complete! (2.48s)
+Test Suite 'Selected tests' started at 2026-11-24 20:46:37.242
+Test Suite 'TurnLifecycleTests' started at 2026-11-24 20:46:37.243
+Test Case 'TurnLifecycleTests.testAutoplayEnabledPreparesSpeechForTheTargetLocale' started at 2026-11-24 20:46:37.243
+/home/user/.hermes/kanban/workspaces/t_cbc11d7d/hid-translator/Tests/HidCoreTests/Harness.swift:40: error: TurnLifecycleTests.testAutoplayEnabledPreparesSpeechForTheTargetLocale : XCTUnwrap failed: expected non-nil value of type "TurnID" - talk tap did not open a turn
+Test Case 'TurnLifecycleTests.testAutoplayEnabledPreparesSpeechForTheTargetLocale' failed (0.001 seconds)
+Test Case 'TurnLifecycleTests.testDuplicateAsrFinalDoesNotRequestASecondTranslation' started at 2026-11-24 20:46:37.244
+/home/user/.hermes/kanban/workspaces/t_cbc11d7d/hid-translator/Tests/HidCoreTests/Harness.swift:40: error: TurnLifecycleTests.testDuplicateAsrFinalDoesNotRequestASecondTranslation : XCTUnwrap failed: expected non-nil value of type "TurnID" - talk tap did not open a turn
+Test Case 'TurnLifecycleTests.testDuplicateAsrFinalDoesNotRequestASecondTranslation' failed (0.0 seconds)
+Test Case 'TurnLifecycleTests.testDuplicateTranslationResultIsDropped' started at 2026-11-24 20:46:37.244
+/home/user/.hermes/kanban/workspaces/t_cbc11d7d/hid-translator/Tests/HidCoreTests/Harness.swift:40: error: TurnLifecycleTests.testDuplicateTranslationResultIsDropped : XCTUnwrap failed: expected non-nil value of type "TurnID" - talk tap did not open a turn
+Test Case 'TurnLifecycleTests.testDuplicateTranslationResultIsDropped' failed (0.0 seconds)
+Test Case 'TurnLifecycleTests.testPartialIsIgnoredWhenNoTurnIsCapturing' started at 2026-11-24 20:46:37.244
+/home/user/.hermes/kanban/workspaces/t_cbc11d7d/hid-translator/Tests/HidCoreTests/Harness.swift:40: error: TurnLifecycleTests.testPartialIsIgnoredWhenNoTurnIsCapturing : XCTUnwrap failed: expected non-nil value of type "TurnID" - talk tap did not open a turn
+Test Case 'TurnLifecycleTests.testPartialIsIgnoredWhenNoTurnIsCapturing' failed (0.0 seconds)
+Test Case 'TurnLifecycleTests.testPartialIsProvisionalAndNeverRequestsTranslation' started at 2026-11-24 20:46:37.244
+/home/user/.hermes/kanban/workspaces/t_cbc11d7d/hid-translator/Tests/HidCoreTests/Harness.swift:40: error: TurnLifecycleTests.testPartialIsProvisionalAndNeverRequestsTranslation : XCTUnwrap failed: expected non-nil value of type "TurnID" - talk tap did not open a turn
+Test Case 'TurnLifecycleTests.testPartialIsProvisionalAndNeverRequestsTranslation' failed (0.0 seconds)
+Test Case 'TurnLifecycleTests.testSecondTalkTapIsIgnoredWhileATurnIsRunning' started at 2026-11-24 20:46:37.244
+/home/user/.hermes/kanban/workspaces/t_cbc11d7d/hid-translator/Tests/HidCoreTests/Harness.swift:40: error: TurnLifecycleTests.testSecondTalkTapIsIgnoredWhileATurnIsRunning : XCTUnwrap failed: expected non-nil value of type "TurnID" - talk tap did not open a turn
+Test Case 'TurnLifecycleTests.testSecondTalkTapIsIgnoredWhileATurnIsRunning' failed (0.0 seconds)
+Test Case 'TurnLifecycleTests.testSpeakerBUsesGermanToHungarian' started at 2026-11-24 20:46:37.245
+/home/user/.hermes/kanban/workspaces/t_cbc11d7d/hid-translator/Tests/HidCoreTests/Harness.swift:40: error: TurnLifecycleTests.testSpeakerBUsesGermanToHungarian : XCTUnwrap failed: expected non-nil value of type "TurnID" - talk tap did not open a turn
+Test Case 'TurnLifecycleTests.testSpeakerBUsesGermanToHungarian' failed (0.0 seconds)
+Test Case 'TurnLifecycleTests.testStopFreezesSourceAndRequestsExactlyOneTranslation' started at 2026-11-24 20:46:37.245
+/home/user/.hermes/kanban/workspaces/t_cbc11d7d/hid-translator/Tests/HidCoreTests/Harness.swift:40: error: TurnLifecycleTests.testStopFreezesSourceAndRequestsExactlyOneTranslation : XCTUnwrap failed: expected non-nil value of type "TurnID" - talk tap did not open a turn
+Test Case 'TurnLifecycleTests.testStopFreezesSourceAndRequestsExactlyOneTranslation' failed (0.0 seconds)
+Test Case 'TurnLifecycleTests.testTalkTapWithPermissionStartsOneTurnInTheLockedDirection' started at 2026-11-24 20:46:37.245
+/home/user/.hermes/kanban/workspaces/t_cbc11d7d/hid-translator/Tests/HidCoreTests/TurnLifecycleTests.swift:15: error: TurnLifecycleTests.testTalkTapWithPermissionStartsOneTurnInTheLockedDirection : XCTAssertEqual failed: ("0") is not equal to ("1") - one tap creates one card
+/home/user/.hermes/kanban/workspaces/t_cbc11d7d/hid-translator/Tests/HidCoreTests/TurnLifecycleTests.swift:16: error: TurnLifecycleTests.testTalkTapWithPermissionStartsOneTurnInTheLockedDirection : XCTUnwrap failed: expected non-nil value of type "Turn" - 
+Test Case 'TurnLifecycleTests.testTalkTapWithPermissionStartsOneTurnInTheLockedDirection' failed (0.0 seconds)
+Test Case 'TurnLifecycleTests.testTranslationSuccessRendersTargetAndDoesNotAutoplay' started at 2026-11-24 20:46:37.245
+/home/user/.hermes/kanban/workspaces/t_cbc11d7d/hid-translator/Tests/HidCoreTests/Harness.swift:40: error: TurnLifecycleTests.testTranslationSuccessRendersTargetAndDoesNotAutoplay : XCTUnwrap failed: expected non-nil value of type "TurnID" - talk tap did not open a turn
+Test Case 'TurnLifecycleTests.testTranslationSuccessRendersTargetAndDoesNotAutoplay' failed (0.0 seconds)
+Test Case 'TurnLifecycleTests.testTurnsAreOrderedByCaptureStartNotByCompletion' started at 2026-11-24 20:46:37.245
+/home/user/.hermes/kanban/workspaces/t_cbc11d7d/hid-translator/Tests/HidCoreTests/Harness.swift:40: error: TurnLifecycleTests.testTurnsAreOrderedByCaptureStartNotByCompletion : XCTUnwrap failed: expected non-nil value of type "TurnID" - talk tap did not open a turn
+Test Case 'TurnLifecycleTests.testTurnsAreOrderedByCaptureStartNotByCompletion' failed (0.0 seconds)
+Test Suite 'TurnLifecycleTests' failed at 2026-11-24 20:46:37.245
+	 Executed 11 tests, with 12 failures (0 unexpected) in 0.002 (0.002) seconds
+Test Suite 'Selected tests' failed at 2026-11-24 20:46:37.245
+	 Executed 11 tests, with 12 failures (0 unexpected) in 0.002 (0.002) seconds
+◇ Test run started.
+↳ Testing Library Version: 6.2 (3fdabe5392108d8)
+↳ Target Platform: x86_64-unknown-linux-gnu
+✔ Test run with 0 tests in 0 suites passed after 0.001 seconds.

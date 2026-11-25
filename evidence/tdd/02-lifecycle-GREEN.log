@@ -1,0 +1,52 @@
+[0/1] Planning build
+Building for debugging...
+[0/3] Write sources
+[1/3] Write swift-version-7C10AF524A680DA8.txt
+[3/5] Compiling HidCoreTests TurnLifecycleTests.swift
+[4/5] Emitting module HidCoreTests
+[5/12] /home/user/.hermes/kanban/workspaces/t_cbc11d7d/hid-translator/.build/x86_64-unknown-linux-gnu/debug/HidCorePackageDiscoveredTests.derived/all-discovered-tests.swift
+[6/13] Write sources
+[7/13] Wrapping AST for HidCoreTests for debugging
+[9/16] Compiling HidCorePackageDiscoveredTests all-discovered-tests.swift
+[10/16] Emitting module HidCorePackageDiscoveredTests
+[11/16] Compiling HidCorePackageDiscoveredTests HidCoreTests.swift
+[12/17] /home/user/.hermes/kanban/workspaces/t_cbc11d7d/hid-translator/.build/x86_64-unknown-linux-gnu/debug/HidCorePackageTests.derived/runner.swift
+[13/18] Write sources
+[14/18] Wrapping AST for HidCorePackageDiscoveredTests for debugging
+[16/20] Compiling HidCorePackageTests runner.swift
+[17/20] Emitting module HidCorePackageTests
+[18/20] Write Objects.LinkFileList
+[19/20] Linking HidCorePackageTests.xctest
+Build complete! (2.37s)
+Test Suite 'Selected tests' started at 2026-11-24 20:48:00.249
+Test Suite 'TurnLifecycleTests' started at 2026-11-24 20:48:00.251
+Test Case 'TurnLifecycleTests.testAutoplayEnabledPreparesSpeechForTheTargetLocale' started at 2026-11-24 20:48:00.251
+Test Case 'TurnLifecycleTests.testAutoplayEnabledPreparesSpeechForTheTargetLocale' passed (0.001 seconds)
+Test Case 'TurnLifecycleTests.testCommittedFinalIsTranslatedExactlyOnceOnTheClientRoute' started at 2026-11-24 20:48:00.252
+Test Case 'TurnLifecycleTests.testCommittedFinalIsTranslatedExactlyOnceOnTheClientRoute' passed (0.0 seconds)
+Test Case 'TurnLifecycleTests.testDuplicateTranslationResultIsDropped' started at 2026-11-24 20:48:00.253
+Test Case 'TurnLifecycleTests.testDuplicateTranslationResultIsDropped' passed (0.0 seconds)
+Test Case 'TurnLifecycleTests.testPartialIsIgnoredWhenNoTurnIsCapturing' started at 2026-11-24 20:48:00.253
+Test Case 'TurnLifecycleTests.testPartialIsIgnoredWhenNoTurnIsCapturing' passed (0.0 seconds)
+Test Case 'TurnLifecycleTests.testPartialIsProvisionalAndNeverRequestsTranslation' started at 2026-11-24 20:48:00.253
+Test Case 'TurnLifecycleTests.testPartialIsProvisionalAndNeverRequestsTranslation' passed (0.0 seconds)
+Test Case 'TurnLifecycleTests.testSecondTalkTapIsIgnoredWhileATurnIsRunning' started at 2026-11-24 20:48:00.253
+Test Case 'TurnLifecycleTests.testSecondTalkTapIsIgnoredWhileATurnIsRunning' passed (0.0 seconds)
+Test Case 'TurnLifecycleTests.testSpeakerBUsesGermanToHungarian' started at 2026-11-24 20:48:00.253
+Test Case 'TurnLifecycleTests.testSpeakerBUsesGermanToHungarian' passed (0.0 seconds)
+Test Case 'TurnLifecycleTests.testStopFreezesSourceAndSendsExactlyOneEnd' started at 2026-11-24 20:48:00.253
+Test Case 'TurnLifecycleTests.testStopFreezesSourceAndSendsExactlyOneEnd' passed (0.0 seconds)
+Test Case 'TurnLifecycleTests.testTalkTapWithPermissionStartsOneTurnInTheLockedDirection' started at 2026-11-24 20:48:00.254
+Test Case 'TurnLifecycleTests.testTalkTapWithPermissionStartsOneTurnInTheLockedDirection' passed (0.0 seconds)
+Test Case 'TurnLifecycleTests.testTranslationSuccessRendersTargetAndDoesNotAutoplay' started at 2026-11-24 20:48:00.254
+Test Case 'TurnLifecycleTests.testTranslationSuccessRendersTargetAndDoesNotAutoplay' passed (0.0 seconds)
+Test Case 'TurnLifecycleTests.testTurnsAreOrderedByCaptureStartNotByCompletion' started at 2026-11-24 20:48:00.254
+Test Case 'TurnLifecycleTests.testTurnsAreOrderedByCaptureStartNotByCompletion' passed (0.0 seconds)
+Test Suite 'TurnLifecycleTests' passed at 2026-11-24 20:48:00.254
+	 Executed 11 tests, with 0 failures (0 unexpected) in 0.004 (0.004) seconds
+Test Suite 'Selected tests' passed at 2026-11-24 20:48:00.254
+	 Executed 11 tests, with 0 failures (0 unexpected) in 0.004 (0.004) seconds
+◇ Test run started.
+↳ Testing Library Version: 6.2 (3fdabe5392108d8)
+↳ Target Platform: x86_64-unknown-linux-gnu
+✔ Test run with 0 tests in 0 suites passed after 0.001 seconds.

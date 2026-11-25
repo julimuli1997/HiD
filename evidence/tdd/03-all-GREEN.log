@@ -1,0 +1,99 @@
+[0/1] Planning build
+Building for debugging...
+[0/3] Write sources
+[1/3] Write swift-version-7C10AF524A680DA8.txt
+[3/5] Compiling HidCoreTests FencingAndPlaybackTests.swift
+[4/5] Emitting module HidCoreTests
+[5/11] /home/user/.hermes/kanban/workspaces/t_cbc11d7d/hid-translator/.build/x86_64-unknown-linux-gnu/debug/HidCorePackageDiscoveredTests.derived/all-discovered-tests.swift
+[6/12] Write sources
+[8/15] Compiling HidCorePackageDiscoveredTests HidCoreTests.swift
+[9/15] Emitting module HidCorePackageDiscoveredTests
+[10/15] Compiling HidCorePackageDiscoveredTests all-discovered-tests.swift
+[11/13] Write Objects.LinkFileList
+[12/13] Linking HidCorePackageTests.xctest
+Build complete! (1.99s)
+Test Suite 'All tests' started at 2026-11-24 20:49:46.106
+Test Suite 'debug.xctest' started at 2026-11-24 20:49:46.108
+Test Suite 'DirectionTests' started at 2026-11-24 20:49:46.108
+Test Case 'DirectionTests.testDirectionIsDerivedFromSpeakerOnly' started at 2026-11-24 20:49:46.108
+Test Case 'DirectionTests.testDirectionIsDerivedFromSpeakerOnly' passed (0.001 seconds)
+Test Case 'DirectionTests.testDirectionLineAndAccessibilitySentence' started at 2026-11-24 20:49:46.110
+Test Case 'DirectionTests.testDirectionLineAndAccessibilitySentence' passed (0.001 seconds)
+Test Case 'DirectionTests.testSpeakerAHoldsHungarianToGerman' started at 2026-11-24 20:49:46.110
+Test Case 'DirectionTests.testSpeakerAHoldsHungarianToGerman' passed (0.0 seconds)
+Test Case 'DirectionTests.testSpeakerBHoldsGermanToHungarian' started at 2026-11-24 20:49:46.111
+Test Case 'DirectionTests.testSpeakerBHoldsGermanToHungarian' passed (0.0 seconds)
+Test Case 'DirectionTests.testTargetLanguageStringsFollowTheTargetNotTheUI' started at 2026-11-24 20:49:46.111
+Test Case 'DirectionTests.testTargetLanguageStringsFollowTheTargetNotTheUI' passed (0.001 seconds)
+Test Case 'DirectionTests.testWireCodeRoundTrip' started at 2026-11-24 20:49:46.112
+Test Case 'DirectionTests.testWireCodeRoundTrip' passed (0.001 seconds)
+Test Suite 'DirectionTests' passed at 2026-11-24 20:49:46.113
+	 Executed 6 tests, with 0 failures (0 unexpected) in 0.004 (0.004) seconds
+Test Suite 'FencingAndPlaybackTests' started at 2026-11-24 20:49:46.113
+Test Case 'FencingAndPlaybackTests.testBackgroundingEndsTheTurnAsIncompleteWithoutTranslating' started at 2026-11-24 20:49:46.113
+Test Case 'FencingAndPlaybackTests.testBackgroundingEndsTheTurnAsIncompleteWithoutTranslating' passed (0.001 seconds)
+Test Case 'FencingAndPlaybackTests.testClearRemovesEveryTurnAndStopsPlayback' started at 2026-11-24 20:49:46.114
+Test Case 'FencingAndPlaybackTests.testClearRemovesEveryTurnAndStopsPlayback' passed (0.001 seconds)
+Test Case 'FencingAndPlaybackTests.testForegroundingNeverRestoresCaptureOrStartsATurn' started at 2026-11-24 20:49:46.115
+Test Case 'FencingAndPlaybackTests.testForegroundingNeverRestoresCaptureOrStartsATurn' passed (0.0 seconds)
+Test Case 'FencingAndPlaybackTests.testInterruptionCancelsTheTurn' started at 2026-11-24 20:49:46.115
+Test Case 'FencingAndPlaybackTests.testInterruptionCancelsTheTurn' passed (0.0 seconds)
+Test Case 'FencingAndPlaybackTests.testLateResultForACancelledTurnCannotChangeIt' started at 2026-11-24 20:49:46.115
+Test Case 'FencingAndPlaybackTests.testLateResultForACancelledTurnCannotChangeIt' passed (0.005 seconds)
+Test Case 'FencingAndPlaybackTests.testLateResultForAClearedConversationIsSilent' started at 2026-11-24 20:49:46.120
+Test Case 'FencingAndPlaybackTests.testLateResultForAClearedConversationIsSilent' passed (0.0 seconds)
+Test Case 'FencingAndPlaybackTests.testLateResultForAnOlderTurnCannotTouchTheNewerTurn' started at 2026-11-24 20:49:46.121
+Test Case 'FencingAndPlaybackTests.testLateResultForAnOlderTurnCannotTouchTheNewerTurn' passed (0.0 seconds)
+Test Case 'FencingAndPlaybackTests.testMidTurnNetworkLossFailsImmediatelyWithNoConnection' started at 2026-11-24 20:49:46.121
+Test Case 'FencingAndPlaybackTests.testMidTurnNetworkLossFailsImmediatelyWithNoConnection' passed (0.0 seconds)
+Test Case 'FencingAndPlaybackTests.testPauseReturnsToDoneAndKeepsTheTurnReplayable' started at 2026-11-24 20:49:46.122
+Test Case 'FencingAndPlaybackTests.testPauseReturnsToDoneAndKeepsTheTurnReplayable' passed (0.0 seconds)
+Test Case 'FencingAndPlaybackTests.testPlaybackDoesNotCreateATurnAndDisarmsTheMic' started at 2026-11-24 20:49:46.122
+Test Case 'FencingAndPlaybackTests.testPlaybackDoesNotCreateATurnAndDisarmsTheMic' passed (0.0 seconds)
+Test Case 'FencingAndPlaybackTests.testPlaybackFinishedReturnsTheDockToIdle' started at 2026-11-24 20:49:46.122
+Test Case 'FencingAndPlaybackTests.testPlaybackFinishedReturnsTheDockToIdle' passed (0.0 seconds)
+Test Case 'FencingAndPlaybackTests.testRecoveryAfterNetworkReturnsAllowsTheNextTurn' started at 2026-11-24 20:49:46.123
+Test Case 'FencingAndPlaybackTests.testRecoveryAfterNetworkReturnsAllowsTheNextTurn' passed (0.0 seconds)
+Test Case 'FencingAndPlaybackTests.testStartingPlaybackStopsAnyOtherPlayback' started at 2026-11-24 20:49:46.123
+Test Case 'FencingAndPlaybackTests.testStartingPlaybackStopsAnyOtherPlayback' passed (0.001 seconds)
+Test Case 'FencingAndPlaybackTests.testTalkTapDuringPlaybackIsRejected' started at 2026-11-24 20:49:46.124
+Test Case 'FencingAndPlaybackTests.testTalkTapDuringPlaybackIsRejected' passed (0.0 seconds)
+Test Case 'FencingAndPlaybackTests.testTalkTapWithinThePlaybackGuardIsRejected' started at 2026-11-24 20:49:46.124
+Test Case 'FencingAndPlaybackTests.testTalkTapWithinThePlaybackGuardIsRejected' passed (0.0 seconds)
+Test Case 'FencingAndPlaybackTests.testUserCancelEndsTheWaitWithoutBlamingTheService' started at 2026-11-24 20:49:46.124
+Test Case 'FencingAndPlaybackTests.testUserCancelEndsTheWaitWithoutBlamingTheService' passed (0.0 seconds)
+Test Suite 'FencingAndPlaybackTests' passed at 2026-11-24 20:49:46.125
+	 Executed 16 tests, with 0 failures (0 unexpected) in 0.011 (0.011) seconds
+Test Suite 'TurnLifecycleTests' started at 2026-11-24 20:49:46.125
+Test Case 'TurnLifecycleTests.testAutoplayEnabledPreparesSpeechForTheTargetLocale' started at 2026-11-24 20:49:46.125
+Test Case 'TurnLifecycleTests.testAutoplayEnabledPreparesSpeechForTheTargetLocale' passed (0.0 seconds)
+Test Case 'TurnLifecycleTests.testCommittedFinalIsTranslatedExactlyOnceOnTheClientRoute' started at 2026-11-24 20:49:46.125
+Test Case 'TurnLifecycleTests.testCommittedFinalIsTranslatedExactlyOnceOnTheClientRoute' passed (0.0 seconds)
+Test Case 'TurnLifecycleTests.testDuplicateTranslationResultIsDropped' started at 2026-11-24 20:49:46.126
+Test Case 'TurnLifecycleTests.testDuplicateTranslationResultIsDropped' passed (0.0 seconds)
+Test Case 'TurnLifecycleTests.testPartialIsIgnoredWhenNoTurnIsCapturing' started at 2026-11-24 20:49:46.126
+Test Case 'TurnLifecycleTests.testPartialIsIgnoredWhenNoTurnIsCapturing' passed (0.0 seconds)
+Test Case 'TurnLifecycleTests.testPartialIsProvisionalAndNeverRequestsTranslation' started at 2026-11-24 20:49:46.126
+Test Case 'TurnLifecycleTests.testPartialIsProvisionalAndNeverRequestsTranslation' passed (0.0 seconds)
+Test Case 'TurnLifecycleTests.testSecondTalkTapIsIgnoredWhileATurnIsRunning' started at 2026-11-24 20:49:46.127
+Test Case 'TurnLifecycleTests.testSecondTalkTapIsIgnoredWhileATurnIsRunning' passed (0.0 seconds)
+Test Case 'TurnLifecycleTests.testSpeakerBUsesGermanToHungarian' started at 2026-11-24 20:49:46.127
+Test Case 'TurnLifecycleTests.testSpeakerBUsesGermanToHungarian' passed (0.0 seconds)
+Test Case 'TurnLifecycleTests.testStopFreezesSourceAndSendsExactlyOneEnd' started at 2026-11-24 20:49:46.127
+Test Case 'TurnLifecycleTests.testStopFreezesSourceAndSendsExactlyOneEnd' passed (0.0 seconds)
+Test Case 'TurnLifecycleTests.testTalkTapWithPermissionStartsOneTurnInTheLockedDirection' started at 2026-11-24 20:49:46.127
+Test Case 'TurnLifecycleTests.testTalkTapWithPermissionStartsOneTurnInTheLockedDirection' passed (0.0 seconds)
+Test Case 'TurnLifecycleTests.testTranslationSuccessRendersTargetAndDoesNotAutoplay' started at 2026-11-24 20:49:46.128
+Test Case 'TurnLifecycleTests.testTranslationSuccessRendersTargetAndDoesNotAutoplay' passed (0.0 seconds)
+Test Case 'TurnLifecycleTests.testTurnsAreOrderedByCaptureStartNotByCompletion' started at 2026-11-24 20:49:46.128
+Test Case 'TurnLifecycleTests.testTurnsAreOrderedByCaptureStartNotByCompletion' passed (0.0 seconds)
+Test Suite 'TurnLifecycleTests' passed at 2026-11-24 20:49:46.129
+	 Executed 11 tests, with 0 failures (0 unexpected) in 0.003 (0.003) seconds
+Test Suite 'debug.xctest' passed at 2026-11-24 20:49:46.129
+	 Executed 33 tests, with 0 failures (0 unexpected) in 0.019 (0.019) seconds
+Test Suite 'All tests' passed at 2026-11-24 20:49:46.129
+	 Executed 33 tests, with 0 failures (0 unexpected) in 0.019 (0.019) seconds
+◇ Test run started.
+↳ Testing Library Version: 6.2 (3fdabe5392108d8)
+↳ Target Platform: x86_64-unknown-linux-gnu
+✔ Test run with 0 tests in 0 suites passed after 0.001 seconds.

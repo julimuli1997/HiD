@@ -1,0 +1,43 @@
+Building for debugging...
+[Computing dependencies]
+Build complete! (1.38 secs)
+Test Suite 'Selected tests' started at 2026-11-24 21:52:25.782
+Test Suite 'BrokerAuthTests' started at 2026-11-24 21:52:25.787
+Test Case 'BrokerAuthTests.testARefusedCredentialStopsTheSessionInsteadOfRetrying' started at 2026-11-24 21:52:25.787
+Test Case 'BrokerAuthTests.testARefusedCredentialStopsTheSessionInsteadOfRetrying' passed (0.001 seconds)
+Test Case 'BrokerAuthTests.testAbsentTokenFailsClosed' started at 2026-11-24 21:52:25.788
+Test Case 'BrokerAuthTests.testAbsentTokenFailsClosed' passed (0.0 seconds)
+Test Case 'BrokerAuthTests.testAcceptsAHttpsOrigin' started at 2026-11-24 21:52:25.788
+Test Case 'BrokerAuthTests.testAcceptsAHttpsOrigin' passed (0.001 seconds)
+Test Case 'BrokerAuthTests.testAcceptsOpaqueTokenShapes' started at 2026-11-24 21:52:25.789
+Test Case 'BrokerAuthTests.testAcceptsOpaqueTokenShapes' passed (0.001 seconds)
+Test Case 'BrokerAuthTests.testAuthorizationValueUsesTheBearerSchemeAndTheRawValue' started at 2026-11-24 21:52:25.790
+Test Case 'BrokerAuthTests.testAuthorizationValueUsesTheBearerSchemeAndTheRawValue' passed (0.0 seconds)
+Test Case 'BrokerAuthTests.testClearingTheStoreRemovesTheCredential' started at 2026-11-24 21:52:25.790
+Test Case 'BrokerAuthTests.testClearingTheStoreRemovesTheCredential' passed (0.0 seconds)
+Test Case 'BrokerAuthTests.testDescriptionAndDebugDescriptionAreRedacted' started at 2026-11-24 21:52:25.791
+Test Case 'BrokerAuthTests.testDescriptionAndDebugDescriptionAreRedacted' passed (0.0 seconds)
+Test Case 'BrokerAuthTests.testNoDiagnosticsFieldCanCarryACredential' started at 2026-11-24 21:52:25.791
+Test Case 'BrokerAuthTests.testNoDiagnosticsFieldCanCarryACredential' passed (0.001 seconds)
+Test Case 'BrokerAuthTests.testOriginStoreRoundTripAndClear' started at 2026-11-24 21:52:25.792
+Test Case 'BrokerAuthTests.testOriginStoreRoundTripAndClear' passed (0.0 seconds)
+Test Case 'BrokerAuthTests.testProvisionedTokenIsReturnedUnchanged' started at 2026-11-24 21:52:25.792
+Test Case 'BrokerAuthTests.testProvisionedTokenIsReturnedUnchanged' passed (0.0 seconds)
+Test Case 'BrokerAuthTests.testRejectsEmptyAndWhitespaceOnlyTokens' started at 2026-11-24 21:52:25.792
+Test Case 'BrokerAuthTests.testRejectsEmptyAndWhitespaceOnlyTokens' passed (0.0 seconds)
+Test Case 'BrokerAuthTests.testRejectsEverythingThatIsNotABareHttpsOrigin' started at 2026-11-24 21:52:25.793
+Test Case 'BrokerAuthTests.testRejectsEverythingThatIsNotABareHttpsOrigin' passed (0.0 seconds)
+Test Case 'BrokerAuthTests.testRejectsInteriorWhitespaceAndABearerPrefix' started at 2026-11-24 21:52:25.793
+Test Case 'BrokerAuthTests.testRejectsInteriorWhitespaceAndABearerPrefix' passed (0.0 seconds)
+Test Case 'BrokerAuthTests.testRejectsNonASCIIAndControlCharacters' started at 2026-11-24 21:52:25.793
+Test Case 'BrokerAuthTests.testRejectsNonASCIIAndControlCharacters' passed (0.0 seconds)
+Test Case 'BrokerAuthTests.testRejectsToShortAndTooLongTokens' started at 2026-11-24 21:52:25.793
+Test Case 'BrokerAuthTests.testRejectsToShortAndTooLongTokens' passed (0.001 seconds)
+Test Case 'BrokerAuthTests.testStoreFailureIsReportedNotSwallowed' started at 2026-11-24 21:52:25.794
+Test Case 'BrokerAuthTests.testStoreFailureIsReportedNotSwallowed' passed (0.0 seconds)
+Test Case 'BrokerAuthTests.testTrimsSurroundingWhitespaceOnly' started at 2026-11-24 21:52:25.794
+Test Case 'BrokerAuthTests.testTrimsSurroundingWhitespaceOnly' passed (0.0 seconds)
+Test Suite 'BrokerAuthTests' passed at 2026-11-24 21:52:25.794
+	 Executed 17 tests, with 0 failures (0 unexpected) in 0.007 (0.007) seconds
+Test Suite 'Selected tests' passed at 2026-11-24 21:52:25.794
+	 Executed 17 tests, with 0 failures (0 unexpected) in 0.007 (0.007) seconds

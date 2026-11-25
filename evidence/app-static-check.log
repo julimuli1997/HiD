@@ -1,0 +1,2 @@
+AppModel members: 52 · Theme members: 35 · CopyKey cases: 29
+no dangling member names and no App Attest contract regression found (static grep, not a compiler)

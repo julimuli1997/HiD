@@ -1,0 +1,23 @@
+# Swift Package Manager
+.build/
+.swiftpm/
+Package.resolved
+
+# Xcode / XcodeGen
+# Hid.xcodeproj is generated from project.yml — regenerate with `xcodegen generate`
+*.xcodeproj/
+DerivedData/
+xcuserdata/
+*.xcuserstate
+*.xcscmblueprint
+
+# Python tooling (contracts/app checks)
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+
+# OS / editor
+.DS_Store
+.idea/
+*.swp

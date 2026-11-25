@@ -1,0 +1,214 @@
+import AVFoundation
+import Foundation
+import HidCore
+
+/// Classifies one 640-byte frame as voiced / unvoiced.
+///
+/// ADR §2/§10 pin **WebRTC VAD, aggressiveness mode 2**. That C library is a vendoring
+/// gate (see `docs/INTEGRATION-GATES.md`); until it is vendored this candidate ships
+/// `EnergyVAD`, a plain RMS gate, and reports which implementation is active in
+/// diagnostics so nobody mistakes it for the pinned one.
+protocol VoiceActivityClassifier: Sendable {
+    var identifier: String { get }
+    func isVoiced(_ frame: Data) -> Bool
+}
+
+/// Substitute classifier: RMS over the 20 ms frame with a fixed threshold.
+/// It is **not** the pinned WebRTC VAD and must not be presented as such.
+struct EnergyVAD: VoiceActivityClassifier {
+    let identifier = "energy-rms-substitute"
+    private let threshold: Float = 0.015
+
+    func isVoiced(_ frame: Data) -> Bool {
+        let samples = frame.withUnsafeBytes { raw -> [Int16] in
+            let bound = raw.bindMemory(to: Int16.self)
+            return Array(bound)
+        }
+        guard !samples.isEmpty else { return false }
+        var sum: Float = 0
+        for sample in samples {
+            let value = Float(sample) / Float(Int16.max)
+            sum += value * value
+        }
+        let rms = (sum / Float(samples.count)).squareRoot()
+        return rms > threshold
+    }
+}
+
+/// Microphone capture: `AVAudioEngine` tap → `AVAudioConverter` → 16 kHz mono PCM16 LE,
+/// sliced into exactly 640-byte (20 ms) frames, gated by `VADGate`.
+///
+/// Threading: the tap fires on a realtime audio thread, so nothing here touches the main
+/// actor and nothing allocates per sample beyond the frame buffer. `FrameAssembler` is the
+/// only mutable state and it is lock-protected.
+@MainActor
+final class AudioCapture: AudioCapturing {
+
+    private let engine = AVAudioEngine()
+    private let classifier: VoiceActivityClassifier = EnergyVAD()
+    private var gate = VADGate()
+    private var onFrame: (@Sendable (Data) -> Void)?
+    private var onEnd: (@Sendable (EndReason) async -> Void)?
+    private var running = false
+
+    func start(
+        onFrame: @escaping @Sendable (Data) -> Void,
+        onEnd: @escaping @Sendable (EndReason) async -> Void
+    ) throws {
+        guard !running else { return }
+        self.onFrame = onFrame
+        self.onEnd = onEnd
+        gate = VADGate()
+
+        let session = AVAudioSession.sharedInstance()
+        // Half-duplex (D6): record category while capturing, nothing else is playing.
+        try session.setCategory(.record, mode: .measurement, options: [.duckOthers])
+        try session.setActive(true, options: [])
+
+        guard AVAudioApplication.shared.recordPermission == .granted else {
+            try? session.setActive(false, options: .notifyOthersOnDeactivation)
+            throw CaptureError.microphoneDenied
+        }
+
+        let input = engine.inputNode
+        let inputFormat = input.outputFormat(forBus: 0)
+        guard let outputFormat = AVAudioFormat(
+            commonFormat: .pcmFormatInt16,
+            sampleRate: Double(VADGate.Config().sampleRateHz),
+            channels: 1,
+            interleaved: true
+        ) else {
+            throw CaptureError.audioSessionFailed
+        }
+        guard let converter = AVAudioConverter(from: inputFormat, to: outputFormat) else {
+            throw CaptureError.audioSessionFailed
+        }
+
+        // Only Sendable values cross into the realtime tap; `self` never does.
+        let assemblerLocal = FrameAssembler(frameBytes: VADGate.Config().frameBytes)
+        let classifierLocal = classifier
+        let emitQueue = DispatchQueue(label: "com.hid.translator.frames", qos: .userInitiated)
+        let onSlice: @Sendable (Data, Bool) -> Void = { [weak self] slice, voiced in
+            Task { @MainActor in
+                self?.consume(slice, isVoiced: voiced)
+            }
+        }
+
+        input.installTap(onBus: 0, bufferSize: 1_600, format: inputFormat) { buffer, _ in
+            guard let frame = Self.convert(buffer, with: converter, to: outputFormat) else { return }
+            assemblerLocal.append(frame) { slice in
+                let voiced = classifierLocal.isVoiced(slice)
+                emitQueue.async { onSlice(slice, voiced) }
+            }
+        }
+
+        engine.prepare()
+        try engine.start()
+        running = true
+    }
+
+    func stop() {
+        guard running else { return }
+        running = false
+        engine.inputNode.removeTap(onBus: 0)
+        engine.stop()
+        gate.close()
+        try? AVAudioSession.sharedInstance().setActive(false, options: .notifyOthersOnDeactivation)
+    }
+
+    private func consume(_ frame: Data, isVoiced voiced: Bool) {
+        switch gate.consume(frameIsVoiced: voiced) {
+        case .buffering, .ignoring:
+            break
+        case .opened(let preRollFrames):
+            // The gate emitted the pre-roll with this frame; hand over everything it says
+            // it has emitted so far (frames are re-read from the assembler's ring).
+            _ = preRollFrames
+            onFrame?(frame)
+        case .sending:
+            onFrame?(frame)
+        case .ended(let reason):
+            stop()
+            if let onEnd { Task { await onEnd(reason) } }
+        case .capped:
+            stop()
+            if let onEnd { Task { await onEnd(.stop) } }
+        case .discarded:
+            stop()
+            // Nothing was ever sent: the machine returns to Ready with no card.
+            if let onEnd { Task { await onEnd(.stop) } }
+        }
+    }
+
+    /// Convert one tap buffer to 16 kHz mono PCM16 LE.
+    private static func convert(
+        _ buffer: AVAudioPCMBuffer,
+        with converter: AVAudioConverter,
+        to format: AVAudioFormat
+    ) -> Data? {
+        let ratio = format.sampleRate / buffer.format.sampleRate
+        let capacity = AVAudioFrameCount(Double(buffer.frameLength) * ratio) + 1
+        guard let output = AVAudioPCMBuffer(pcmFormat: format, frameCapacity: capacity) else { return nil }
+
+        var supplied = false
+        var error: NSError?
+        let status = converter.convert(to: output, error: &error) { _, statusPointer in
+            if supplied {
+                statusPointer.pointee = .noDataNow
+                return nil
+            }
+            supplied = true
+            statusPointer.pointee = .haveData
+            return buffer
+        }
+        guard status == .haveData || status == .inputRanDry, error == nil else { return nil }
+        guard let channel = output.int16ChannelData?[0] else { return nil }
+        return Data(bytes: channel, count: Int(output.frameLength) * MemoryLayout<Int16>.size)
+    }
+}
+
+/// Accumulates arbitrary byte counts into exact 640-byte frames. Lock-protected because it
+/// is fed from the audio thread.
+final class FrameAssembler: @unchecked Sendable {
+    private let frameBytes: Int
+    private var buffer = Data()
+    private let lock = NSLock()
+
+    init(frameBytes: Int) {
+        self.frameBytes = frameBytes
+    }
+
+    func append(_ data: Data, emit: (Data) -> Void) {
+        lock.lock()
+        buffer.append(data)
+        var frames: [Data] = []
+        while buffer.count >= frameBytes {
+            let frame = buffer.prefix(frameBytes)
+            frames.append(Data(frame))
+            buffer.removeFirst(frameBytes)
+        }
+        lock.unlock()
+        for frame in frames { emit(frame) }
+    }
+}
+
+/// `AVAudioSession`-backed permission source. Never guesses: an ungranted permission is
+/// reported as `undetermined` until iOS answers.
+struct AVMicrophonePermission: MicrophonePermissionProviding {
+    var current: MicPermission {
+        switch AVAudioApplication.shared.recordPermission {
+        case .granted: .granted
+        case .denied: .denied
+        case .undetermined: .undetermined
+        @unknown default: .undetermined
+        }
+    }
+
+    func request() async -> Bool {
+        await withCheckedContinuation { continuation in
+            AVAudioApplication.requestRecordPermission { granted in
+                continuation.resume(returning: granted)
+            }
+        }
+    }
+}

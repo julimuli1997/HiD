@@ -1,0 +1,34 @@
+[0/1] Planning build
+Building for debugging...
+[0/3] Write sources
+[1/3] Write swift-version-7C10AF524A680DA8.txt
+[3/5] Compiling HidCore Domain.swift
+[4/5] Emitting module HidCore
+[5/13] Wrapping AST for HidCore for debugging
+[7/15] Compiling HidCoreTests DirectionTests.swift
+[8/15] Emitting module HidCoreTests
+[9/11] Write Objects.LinkFileList
+[10/11] Linking HidCorePackageTests.xctest
+Build complete! (1.07s)
+Test Suite 'Selected tests' started at 2026-11-24 20:44:57.923
+Test Suite 'DirectionTests' started at 2026-11-24 20:44:57.924
+Test Case 'DirectionTests.testDirectionIsDerivedFromSpeakerOnly' started at 2026-11-24 20:44:57.924
+Test Case 'DirectionTests.testDirectionIsDerivedFromSpeakerOnly' passed (0.001 seconds)
+Test Case 'DirectionTests.testDirectionLineAndAccessibilitySentence' started at 2026-11-24 20:44:57.925
+Test Case 'DirectionTests.testDirectionLineAndAccessibilitySentence' passed (0.0 seconds)
+Test Case 'DirectionTests.testSpeakerAHoldsHungarianToGerman' started at 2026-11-24 20:44:57.925
+Test Case 'DirectionTests.testSpeakerAHoldsHungarianToGerman' passed (0.0 seconds)
+Test Case 'DirectionTests.testSpeakerBHoldsGermanToHungarian' started at 2026-11-24 20:44:57.925
+Test Case 'DirectionTests.testSpeakerBHoldsGermanToHungarian' passed (0.0 seconds)
+Test Case 'DirectionTests.testTargetLanguageStringsFollowTheTargetNotTheUI' started at 2026-11-24 20:44:57.925
+Test Case 'DirectionTests.testTargetLanguageStringsFollowTheTargetNotTheUI' passed (0.0 seconds)
+Test Case 'DirectionTests.testWireCodeRoundTrip' started at 2026-11-24 20:44:57.925
+Test Case 'DirectionTests.testWireCodeRoundTrip' passed (0.0 seconds)
+Test Suite 'DirectionTests' passed at 2026-11-24 20:44:57.926
+	 Executed 6 tests, with 0 failures (0 unexpected) in 0.001 (0.001) seconds
+Test Suite 'Selected tests' passed at 2026-11-24 20:44:57.926
+	 Executed 6 tests, with 0 failures (0 unexpected) in 0.001 (0.001) seconds
+◇ Test run started.
+↳ Testing Library Version: 6.2 (3fdabe5392108d8)
+↳ Target Platform: x86_64-unknown-linux-gnu
+✔ Test run with 0 tests in 0 suites passed after 0.001 seconds.

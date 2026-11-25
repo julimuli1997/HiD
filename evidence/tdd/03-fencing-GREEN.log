@@ -1,0 +1,61 @@
+[0/1] Planning build
+Building for debugging...
+[0/2] Write swift-version-7C10AF524A680DA8.txt
+[2/6] Emitting module HidCoreTests
+[3/6] Compiling HidCoreTests FencingAndPlaybackTests.swift
+[4/6] Compiling HidCoreTests Harness.swift
+[5/6] Compiling HidCoreTests TurnLifecycleTests.swift
+[6/13] /home/user/.hermes/kanban/workspaces/t_cbc11d7d/hid-translator/.build/x86_64-unknown-linux-gnu/debug/HidCorePackageDiscoveredTests.derived/all-discovered-tests.swift
+[7/14] Write sources
+[8/14] Wrapping AST for HidCore for debugging
+[10/17] Emitting module HidCorePackageDiscoveredTests
+[11/17] Compiling HidCorePackageDiscoveredTests all-discovered-tests.swift
+[12/17] Compiling HidCorePackageDiscoveredTests HidCoreTests.swift
+[13/15] Write Objects.LinkFileList
+[14/15] Linking HidCorePackageTests.xctest
+Build complete! (1.91s)
+Test Suite 'Selected tests' started at 2026-11-24 20:49:37.485
+Test Suite 'FencingAndPlaybackTests' started at 2026-11-24 20:49:37.487
+Test Case 'FencingAndPlaybackTests.testBackgroundingEndsTheTurnAsIncompleteWithoutTranslating' started at 2026-11-24 20:49:37.487
+Test Case 'FencingAndPlaybackTests.testBackgroundingEndsTheTurnAsIncompleteWithoutTranslating' passed (0.001 seconds)
+Test Case 'FencingAndPlaybackTests.testClearRemovesEveryTurnAndStopsPlayback' started at 2026-11-24 20:49:37.488
+Test Case 'FencingAndPlaybackTests.testClearRemovesEveryTurnAndStopsPlayback' passed (0.0 seconds)
+Test Case 'FencingAndPlaybackTests.testForegroundingNeverRestoresCaptureOrStartsATurn' started at 2026-11-24 20:49:37.488
+Test Case 'FencingAndPlaybackTests.testForegroundingNeverRestoresCaptureOrStartsATurn' passed (0.0 seconds)
+Test Case 'FencingAndPlaybackTests.testInterruptionCancelsTheTurn' started at 2026-11-24 20:49:37.489
+Test Case 'FencingAndPlaybackTests.testInterruptionCancelsTheTurn' passed (0.0 seconds)
+Test Case 'FencingAndPlaybackTests.testLateResultForACancelledTurnCannotChangeIt' started at 2026-11-24 20:49:37.489
+Test Case 'FencingAndPlaybackTests.testLateResultForACancelledTurnCannotChangeIt' passed (0.0 seconds)
+Test Case 'FencingAndPlaybackTests.testLateResultForAClearedConversationIsSilent' started at 2026-11-24 20:49:37.489
+Test Case 'FencingAndPlaybackTests.testLateResultForAClearedConversationIsSilent' passed (0.0 seconds)
+Test Case 'FencingAndPlaybackTests.testLateResultForAnOlderTurnCannotTouchTheNewerTurn' started at 2026-11-24 20:49:37.489
+Test Case 'FencingAndPlaybackTests.testLateResultForAnOlderTurnCannotTouchTheNewerTurn' passed (0.0 seconds)
+Test Case 'FencingAndPlaybackTests.testMidTurnNetworkLossFailsImmediatelyWithNoConnection' started at 2026-11-24 20:49:37.489
+Test Case 'FencingAndPlaybackTests.testMidTurnNetworkLossFailsImmediatelyWithNoConnection' passed (0.0 seconds)
+Test Case 'FencingAndPlaybackTests.testPauseReturnsToDoneAndKeepsTheTurnReplayable' started at 2026-11-24 20:49:37.489
+Test Case 'FencingAndPlaybackTests.testPauseReturnsToDoneAndKeepsTheTurnReplayable' passed (0.0 seconds)
+Test Case 'FencingAndPlaybackTests.testPlaybackDoesNotCreateATurnAndDisarmsTheMic' started at 2026-11-24 20:49:37.490
+Test Case 'FencingAndPlaybackTests.testPlaybackDoesNotCreateATurnAndDisarmsTheMic' passed (0.0 seconds)
+Test Case 'FencingAndPlaybackTests.testPlaybackFinishedReturnsTheDockToIdle' started at 2026-11-24 20:49:37.490
+Test Case 'FencingAndPlaybackTests.testPlaybackFinishedReturnsTheDockToIdle' passed (0.0 seconds)
+Test Case 'FencingAndPlaybackTests.testRecoveryAfterNetworkReturnsAllowsTheNextTurn' started at 2026-11-24 20:49:37.490
+Test Case 'FencingAndPlaybackTests.testRecoveryAfterNetworkReturnsAllowsTheNextTurn' passed (0.0 seconds)
+Test Case 'FencingAndPlaybackTests.testStartingPlaybackStopsAnyOtherPlayback' started at 2026-11-24 20:49:37.490
+/home/user/.hermes/kanban/workspaces/t_cbc11d7d/hid-translator/Tests/HidCoreTests/FencingAndPlaybackTests.swift:176: error: FencingAndPlaybackTests.testStartingPlaybackStopsAnyOtherPlayback : XCTAssertEqual failed: ("playing(4366b7a0-ad3f-4557-9ba9-f33d3f7baaf1)") is not equal to ("playing(8342654c-cd2d-4df3-ac84-4c2306727e2e)") - 
+/home/user/.hermes/kanban/workspaces/t_cbc11d7d/hid-translator/Tests/HidCoreTests/FencingAndPlaybackTests.swift:177: error: FencingAndPlaybackTests.testStartingPlaybackStopsAnyOtherPlayback : XCTAssertTrue failed - 
+/home/user/.hermes/kanban/workspaces/t_cbc11d7d/hid-translator/Tests/HidCoreTests/FencingAndPlaybackTests.swift:178: error: FencingAndPlaybackTests.testStartingPlaybackStopsAnyOtherPlayback : XCTAssertEqual failed: ("playing") is not equal to ("ready") - the other turn returns to rest
+Test Case 'FencingAndPlaybackTests.testStartingPlaybackStopsAnyOtherPlayback' failed (0.001 seconds)
+Test Case 'FencingAndPlaybackTests.testTalkTapDuringPlaybackIsRejected' started at 2026-11-24 20:49:37.491
+Test Case 'FencingAndPlaybackTests.testTalkTapDuringPlaybackIsRejected' passed (0.0 seconds)
+Test Case 'FencingAndPlaybackTests.testTalkTapWithinThePlaybackGuardIsRejected' started at 2026-11-24 20:49:37.491
+Test Case 'FencingAndPlaybackTests.testTalkTapWithinThePlaybackGuardIsRejected' passed (0.0 seconds)
+Test Case 'FencingAndPlaybackTests.testUserCancelEndsTheWaitWithoutBlamingTheService' started at 2026-11-24 20:49:37.492
+Test Case 'FencingAndPlaybackTests.testUserCancelEndsTheWaitWithoutBlamingTheService' passed (0.0 seconds)
+Test Suite 'FencingAndPlaybackTests' failed at 2026-11-24 20:49:37.492
+	 Executed 16 tests, with 3 failures (0 unexpected) in 0.005 (0.005) seconds
+Test Suite 'Selected tests' failed at 2026-11-24 20:49:37.492
+	 Executed 16 tests, with 3 failures (0 unexpected) in 0.005 (0.005) seconds
+◇ Test run started.
+↳ Testing Library Version: 6.2 (3fdabe5392108d8)
+↳ Target Platform: x86_64-unknown-linux-gnu
+✔ Test run with 0 tests in 0 suites passed after 0.001 seconds.
