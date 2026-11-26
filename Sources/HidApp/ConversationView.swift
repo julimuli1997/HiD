@@ -406,6 +406,8 @@ struct TurnCardView: View {
                 language: turn.direction.sourceLocale,
                 fontSize: original ? (typeSize.isAccessibilitySize ? 17 : 14) : 17,
                 weight: .regular,
+                // The design pins the original line at 14 / 400 / −0.1 tracking.
+                tracking: original ? -0.1 : 0,
                 color: original ? Theme.bubbleOriginalInk(role, scheme) : Theme.bubbleInk(role, scheme)
             )
             .fixedSize(horizontal: false, vertical: true)
