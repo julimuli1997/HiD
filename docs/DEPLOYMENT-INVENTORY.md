@@ -22,7 +22,8 @@ named in §1.
 | HEAD at the discovery audit | `28bc68f97e0e7e367196b19305d01b125b24543f` — *"deploy: park the home deployment with an exact resume sheet"* |
 | Docs pin from that audit | `9918505d708becab61a7f25dec6380b6078b72c2` — *"docs: ADR-002 home hosting, deployment runbook and pinned inventory"* |
 | **Deployed revision now** | **`e278667eb937955bd488b47a55650f26427a88ec`** — *"broker: personal mode reads provider keys from the environment"* |
-| Working tree | **clean** (`git status --porcelain` → 0 entries) at 11:18 UTC; local `HEAD` == `origin/main` (read back with `git ls-remote`) |
+| HEAD after this update | `35c2cd39aa7a9121e14d92b662f5669c62234dfe` — *"docs: record the deployed e278667 broker, tailnet origin and key fix"*; docs only, parent is the deployed code commit. Both pushed and read back from `origin/main` |
+| Working tree | **clean** before and after each commit in this update (`git status --porcelain` → 0 entries); after each push, `git ls-remote origin refs/heads/main` equalled local `HEAD` |
 | History pin relevant to hosting | `d71ef0f` personal mode · `7d48bf8` `enable-tailnet.sh` · `28bc68f` parked with `PAUSED.md` · `e278667` provider-key fix |
 
 **Deployed revision = repository revision.** The unit's `WorkingDirectory` is
