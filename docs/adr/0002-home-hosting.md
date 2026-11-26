@@ -122,7 +122,7 @@ Commands and outputs are reproduced in `docs/DEPLOYMENT-INVENTORY.md` §5.
 | Tailnet exposure | `tailscale serve status` → `https://your-host.tailnet.ts.net (tailnet only)` → proxy `http://127.0.0.1:8090`; `curl https://…/v1/healthz` → `200`; `funnel status` shows the same line, marked tailnet-only. **Published, tailnet-only, not public.** |
 | Operator grant | `tailscale debug prefs` → `"OperatorUser": "user"` — the one-time `sudo tailscale set --operator` prerequisite **is already satisfied** |
 | Provider keys | `AZURE_SPEECH_KEY` and `AZURE_TRANSLATOR_KEY` present but **empty** → providers `unconfigured` |
-| Provider-key wiring | **Fixed in `e278667` and proven live with dummy keys:** the resolver now defaults to the process environment, so keys in the env file reach the providers (`providers=azure/azure/azure`), and empty keys leave all three `unconfigured`. Still behind `BROKER_ALLOW_ENV_SECRETS=1`; never a fixture fallback. See [`RUNBOOK-DEPLOYMENT.md`](../RUNBOOK-DEPLOYMENT.md) §6.1 |
+| Provider-key wiring | **Fixed in `e278667` and proven live with dummy keys:** the resolver now defaults to the process environment, so keys in the env file reach the providers (`providers=azure/azure/azure`), and empty keys leave all three `unconfigured`. Still behind `BROKER_ALLOW_ENV_SECRETS=1`; never a fixture fallback. See [`../archive/2026-11-26-doc-cap/docs/RUNBOOK-DEPLOYMENT.md`](../archive/2026-11-26-doc-cap/docs/RUNBOOK-DEPLOYMENT.md) §6.1 |
 
 **Host readiness ≠ provider readiness.** The host, service, credential, transport and turn
 machine are verified. Translation is not: with no provider keys the first turn fails at
@@ -147,7 +147,7 @@ machine are verified. Translation is not: with no provider keys the first turn f
   Accepted: one owner, one phone, and the app's failure card is honest about it.
 - **The owner is the operator.** systemd restarts a crashed process, but kernel updates, venv
   repairs and certificate renewal are manual. The runbook in
-  [`RUNBOOK-DEPLOYMENT.md`](../RUNBOOK-DEPLOYMENT.md) exists to make that cheap.
+  [`../archive/2026-11-26-doc-cap/docs/RUNBOOK-DEPLOYMENT.md`](../archive/2026-11-26-doc-cap/docs/RUNBOOK-DEPLOYMENT.md) exists to make that cheap.
 - **The tailnet is now a dependency.** The iPhone must be in the same tailnet; if the peer is
   offline or on a network that drops tailnet ingress, the app cannot reach the broker.
 - **Secrets are protected by file mode, not by an HSM.** `~/.config/hid-broker/env` is 0600 and
@@ -178,7 +178,7 @@ machine are verified. Translation is not: with no provider keys the first turn f
    credential: the owner decision removes Azure Speech and Azure Translator entirely, and the local
    engines need no key. `AZURE_SPEECH_KEY` / `AZURE_TRANSLATOR_KEY` stay empty; **do not create
    resources and do not add keys.** What replaces this item is a *model* prerequisite, not a
-   credential one: install the pinned local weights per [`../RUNBOOK-LOCAL-STACK.md`](../RUNBOOK-LOCAL-STACK.md)
+   credential one: install the pinned local weights per [`../archive/2026-11-26-doc-cap/docs/RUNBOOK-LOCAL-STACK.md`](../archive/2026-11-26-doc-cap/docs/RUNBOOK-LOCAL-STACK.md)
    and wire them behind the existing provider seams. The historical text is kept below for the audit
    trail only.
    <details><summary>withdrawn text</summary>
@@ -204,8 +204,8 @@ machine are verified. Translation is not: with no provider keys the first turn f
 ## 7. References
 
 - ADR-001 — [`0001-speech-translation.md`](0001-speech-translation.md)
-- Deployment runbook — [`../RUNBOOK-DEPLOYMENT.md`](../RUNBOOK-DEPLOYMENT.md)
-- Pinned audit record — [`../DEPLOYMENT-INVENTORY.md`](../DEPLOYMENT-INVENTORY.md)
+- Deployment runbook — [`../archive/2026-11-26-doc-cap/docs/RUNBOOK-DEPLOYMENT.md`](../archive/2026-11-26-doc-cap/docs/RUNBOOK-DEPLOYMENT.md)
+- Pinned audit record — [`../archive/2026-11-26-doc-cap/docs/DEPLOYMENT-INVENTORY.md`](../archive/2026-11-26-doc-cap/docs/DEPLOYMENT-INVENTORY.md)
 - Host-side docs — [`../../broker/deploy/README.md`](../../broker/deploy/README.md),
   [`../../broker/deploy/PAUSED.md`](../../broker/deploy/PAUSED.md)
 - Implementation — `broker/services/speech-broker/app/{config,auth,api,ws,main}.py`;

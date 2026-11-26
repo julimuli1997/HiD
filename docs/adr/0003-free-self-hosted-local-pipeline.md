@@ -1,11 +1,14 @@
 # ADR-003 — Free self-hosted local pipeline: CPU Whisper + local HU↔DE MT, no cloud provider
 
 - **Status:** **Accepted and implemented** — the stack runs on `your-host` (provider mode
-  `personal`, engines in-process); see [`../LOCAL-STACK-EVIDENCE.md`](../LOCAL-STACK-EVIDENCE.md).
-  **One owner decision remains open** (§10, the hu→de tradeoff). Measured, not assumed — every
-  number below comes from a run on `your-host` on 2026-11-26 and is reproducible from
-  [`../BENCHMARK-LOCAL-STACK.md`](../BENCHMARK-LOCAL-STACK.md) and
-  [`../evidence/local-benchmark.json`](../evidence/local-benchmark.json).
+  `personal`, engines in-process); see
+  [`../archive/2026-11-26-doc-cap/docs/LOCAL-STACK-EVIDENCE.md`](../archive/2026-11-26-doc-cap/docs/LOCAL-STACK-EVIDENCE.md).
+  **The §10 owner decision is settled: option B accepted (2026-11-26)** — German→Hungarian
+  ships as good, Hungarian→German ships *visibly imperfect and stated per direction*.
+  Measured, not assumed — every number below comes from a run on `your-host` on 2026-11-26 and is
+  reproducible from
+  [`../archive/2026-11-26-doc-cap/docs/BENCHMARK-LOCAL-STACK.md`](../archive/2026-11-26-doc-cap/docs/BENCHMARK-LOCAL-STACK.md)
+  and [`../evidence/local-benchmark.json`](../evidence/local-benchmark.json).
 - **Date:** 2026-11-26
 - **Evidence commit:** `7145f962a3fdfefa974ebe533054fc3d1856e370` — the commit that introduced this
   ADR together with `BENCHMARK-LOCAL-STACK.md`, `SPEECH-V1-LOCAL-DELTA.md`,
@@ -96,7 +99,7 @@ sets cost far more: Whisper `small` alone is 461 MiB, and the Argos pivot set is
 
 Ten authorised synthetic utterances (2–4 s, five per language, including numbers, a proper name and
 a negation) generated with Piper 1.8.0. Full table, transcripts and scoring:
-[`../BENCHMARK-LOCAL-STACK.md`](../BENCHMARK-LOCAL-STACK.md) §3. WER is computed after
+[`../archive/2026-11-26-doc-cap/docs/BENCHMARK-LOCAL-STACK.md`](../archive/2026-11-26-doc-cap/docs/BENCHMARK-LOCAL-STACK.md) §3. WER is computed after
 lower-casing and punctuation stripping, **diacritics preserved**; digits vs spelled-out numbers
 count as a substitution (see the accuracy caveats in §9).
 
@@ -233,7 +236,7 @@ input yields a bounded, non-repeating output.
 Truncated digests above are the 16-hex prefix of the full value in
 `docs/evidence/local-benchmark.json` → `artefacts`. The CT2 conversion command, the tokenisation
 requirement and the verification procedure are in
-[`../RUNBOOK-LOCAL-STACK.md`](../RUNBOOK-LOCAL-STACK.md) §3.
+[`../archive/2026-11-26-doc-cap/docs/RUNBOOK-LOCAL-STACK.md`](../archive/2026-11-26-doc-cap/docs/RUNBOOK-LOCAL-STACK.md) §3.
 
 ## 7. Combined service cost (the feasibility number)
 
@@ -259,7 +262,7 @@ was always transient (first translations), not steady-state.
 
 The contract was derived from the client (`Sources/HidCore`, `Sources/HidApp`) and then compared
 against what local engines can actually produce. Full delta with test vectors:
-[`../SPEECH-V1-LOCAL-DELTA.md`](../SPEECH-V1-LOCAL-DELTA.md).
+[`../archive/2026-11-26-doc-cap/docs/SPEECH-V1-LOCAL-DELTA.md`](../archive/2026-11-26-doc-cap/docs/SPEECH-V1-LOCAL-DELTA.md).
 
 ### 8.1 Partials disappear — honestly, not silently
 
@@ -349,40 +352,177 @@ starts without it (ADR-001 §8, unchanged).
 7. **No real-time claim is supported.** p50 ~1.0 s (tiny) / ~1.6 s (base) *after the speaker stops*,
    plus playback. "Sub-second while speaking" is exactly what the local stack cannot do.
 
-## 10. The feasibility finding, and the one decision this ADR cannot take for the owner
+## 10. Owner decision — **option B accepted**: the per-direction quality stance
 
-**The stack is feasible; the product requirement it must serve is not fully met in both directions.**
+**Decided 2026-11-26 by the owner** (rescue card `t_565c8f82`, owner directive; recorded here as
+this ADR's decision, not as a new measurement). The option table in §10.1 is kept as the record of
+what was weighed, so the choice can be re-read instead of re-argued.
 
-Verified working, end to end, on this host:
+### 10.1 The finding the decision rests on
 
-- German → Hungarian is usable at **~1.0 s (tiny)** / **~1.6 s (base)** per turn, and all five
-  fixtures translate correctly with the direct pair, including 4 500 and the proper name.
-- Hungarian → German is **not usable at interactive latency**: every model that fits the latency
-  budget mangles Hungarian badly enough that the translation is wrong or meaningless
+**The stack is feasible; the product requirement it must serve is not met equally in both
+directions.** Verified end to end on this host — the numbers are in §4, §5 and §9 and are not
+restated here as new claims:
+
+- **German → Hungarian** at ~1.0 s (tiny) / ~1.6 s (base) per turn, and all five `de→hu` fixtures
+  translate correctly with the direct pair, including 4 500 and the proper name.
+- **Hungarian → German** is not usable at that latency with any model that fits: every model that
+  fits the budget mangles Hungarian badly enough that the translation is wrong or meaningless
   (numbers, names, negation). The model that does get Hungarian right (`small`) needs
-  **5.2–13.5 s per turn and ~1 GiB**.
-- Typed text (no ASR) is unaffected and excellent in both directions at **~100 ms** — the typed path
-  works today.
+  **5.2–13.5 s per turn and ~1 GiB** (§4) — dictation, not conversation.
+- **Typed text** (no ASR) is unaffected and excellent in both directions at **~100 ms**.
 
-The tradeoff, with no recommendation hidden behind it:
+|| Option | Turn latency | HU→DE quality | Memory | Verdict |
+|---|---|---|---|---|---|
+|| A. `tiny` + direct MT | ~1.0 s | poor (68.8 % WER) | 469 MiB | rejected — buys ~0.6 s and makes the weak direction unusable rather than imperfect |
+|| **B. `base` + direct MT + prompt** | **~1.6–2.2 s** | **weak (50 % WER)** | **533 MiB** | **ACCEPTED — this ADR** |
+|| C. `small` + direct MT | 5.2–13.5 s | fair (34.4 % WER) | >1 GiB | rejected — outside conversational latency and this host's memory |
+|| D. Typed text only | ~0.1 s | n/a (no ASR) | 300 MiB | not adopted as v1 — typing stays available as the always-working path |
 
-| Option | Turn latency | HU→DE quality | Memory | Verdict |
-|---|---|---|---|---|
-| A. `tiny` + direct MT | ~1.0 s | poor (68.8 % WER) | 469 MiB | fast, honest, one direction |
-| B. `base` + direct MT + prompt | ~1.6–2.2 s | weak (50 % WER) | 533 MiB | **recommended default** |
-| C. `small` + direct MT | 5.2–13.5 s | fair (34.4 % WER) | >1 GiB | unusable as conversation |
-| D. Typed text only | ~0.1 s | n/a (no ASR) | 300 MiB | works today, no mic |
+### 10.2 The stance, per direction
 
-**Owner decision required (one question, three answers):**
+The decision is not "the translation is good". It is a **per-direction** claim, and the product must
+speak in the same granularity.
 
-1. Accept **option B** as the shipped default: face-to-face works, German→Hungarian is good,
-   Hungarian→German is visibly imperfect and the app says so per direction. *Recommended.*
-2. Ship **option A** for speed and accept worse Hungarian.
-3. Keep the microphone path **typed-only** (option D) until better Hungarian ASR is affordable, and
-   ship the translation product that already works.
+|| Direction (microphone) | Measured basis | Product stance |
+|---|---|---|---|
+|| **German → Hungarian** | `de` WER 25.7 % (base+prompt) / 28.6 % (base); 5/5 fixtures correct; live 1.35–1.36 s (§11.1) | **Good.** Ships as the working direction, with **no quality caveat in the UI**. A caveat here would make the HU→DE caveat meaningless. |
+|| **Hungarian → German** | `hu` WER 50.0 % (base+prompt), 59.4 % (base), 68.8 % (tiny); the failure classes in §10.3 | **Visibly imperfect — shipped and disclosed for this direction only**, before and during use (§10.4). |
+|| **Typed, both directions** | ~100 ms, correct in both directions | **Unaffected** by this decision. |
 
-Nothing here is a release verdict, and nothing here claims the owner's iPhone has ever reached this
-stack (it has not — `your-phone` was offline).
+"Visibly imperfect" is a *product* term, defined in §10.3. It is not a claim that HU→DE is "a little
+less polished": the owner accepted the **disclosure**, not the defect.
+
+### 10.3 What "visibly imperfect" means concretely for Hungarian → German
+
+It means: **a Hungarian speaker's turn can produce a German sentence that reads fluently and is
+factually wrong, and the German-speaking listener cannot tell from the German alone.** Concretely,
+these are the four measured failure classes:
+
+1. **Numbers are lost or re-valued.** `négyezer-ötszáz` → *"4000 bis 500"* (§9, item 5). Hungarian
+   number words (*tizenöt*, *harminckor*) are where ASR breaks first (§9, item 2), and at a **50 %
+   word error rate** half of the recognised words differ from what was said, on average.
+2. **Currency is substituted.** *forint* → *"Euro"* / *"dollár"* when the source is degraded
+   (§9, item 5). A price becomes a different price.
+3. **Proper names degrade or are translated.** *"Kovács úr"* → *"der Schmied"* when the case marking
+   is dropped (§9, item 5). Names survive in `de→hu`, and usually in the clean `hu→de` path.
+4. **Negation can invert the meaning.** *"Nem kérek"* → *"Nem kira"* → *"Ich danke Ihnen nicht für
+   Kira"* (§9, item 6). Negation survives every `de→hu` fixture and the clean `hu→de` path; it is
+   lost exactly when ASR mangles the verb — which the listener cannot see.
+
+Two properties make the disclosure mandatory rather than polite:
+
+- **It is unpredictable per turn.** The same speaker saying the same thing gets a good and a bad
+  German on different turns. There is no user-side rule ("speak slower") that removes it.
+- **Errors are amplified, not smoothed.** The decoder translates a garbled source *confidently*
+  (§9, item 4). The output carries no tell: no hesitation, no odd grammar marker, no placeholder.
+
+Working definition, used by this ADR and by the UI obligation in §10.4: a HU→DE turn is **visibly
+imperfect** when it produces a fluent German sentence in which a number, a currency, a proper name or
+a negation is wrong. **Any one of the four is enough.** Corroborating (not primary) evidence: release
+audit `t_73f156fd` reports **HU→DE 2/15** acceptable on its 30-case corpus; that corpus is not in
+this tree, so it is cited as corroboration — the basis of this section is §4, §5 and §9.
+
+### 10.4 How the UI states it — the obligation this decision creates
+
+Behaviour is decided here; the words belong to the copy deck.
+
+1. **Per direction, never global.** The statement appears only when the **source is Hungarian and the
+   target is German**. `de→hu` carries no quality caveat, and there is **no** global "translations
+   may be inaccurate" disclaimer: a shared disclaimer would erase the single distinction this
+   decision rests on.
+2. **At the point of the direction choice, before the first turn.** Visible on the conversation
+   surface's direction control and on the HU→DE card's header, readable **before** the user starts
+   speaking — not only after a bad result. No one-time modal, no onboarding page, no settings-only
+   note.
+3. **Persistent for the whole HU→DE session**, gone again after switching back to `de→hu`. A
+   dismissal must not survive the session: a permanent dismissal recreates the silent defect this
+   decision exists to prevent.
+4. **It names what to distrust and what to do**, in three parts: this direction is approximate;
+   numbers, names and negations can come out wrong; check what matters with the other person, or
+   type it.
+5. **In the user's UI language** (EN / HU / DE, §17 deck) and at the accessibility floor of the
+   surface it sits on: reachable by VoiceOver as part of the direction control's label/value, and
+   announced when the direction changes — never icon-only or colour-only (spec §2.2 / D2).
+6. **No unprovable numbers.** The statement may not name a provider, an accuracy percentage, a WER
+   figure or "mostly correct": none of those is measured for human speech (§9, item 1), and each
+   would be a new false claim in the product.
+7. **Not provisional.** The disclosure ships as approved copy, or the direction does not ship with a
+   microphone. It is part of the v1 acceptance, not a nice-to-have.
+
+Proposed wording — **not approved copy**, listed so the copy deck has a concrete starting point and
+so the acceptance is testable:
+
+|| Language | Proposed string |
+|---|---|---|
+|| EN | Hungarian → German is approximate. Numbers, names and negations can come out wrong — check anything important with the other person, or type it instead. |
+|| DE | Ungarisch → Deutsch ist angenähert. Zahlen, Namen und Verneinungen können falsch ankommen — Wichtiges mit dem Gegenüber prüfen oder tippen. |
+|| HU | A magyar → német irány hozzávetőleges. A számok, nevek és tagadások hibásan jöhetnek át — a fontosat ellenőrizze a beszélgetőtárssal, vagy írja be. |
+
+**State in the tree, measured 2026-11-26:** the disclosure is **not implemented** in 1.1 (13).
+`Sources/HidCore/Copy.swift` contains no direction- or quality-related key and no surface renders a
+direction caveat. The requirement is therefore an **open v1 item** in
+[`../../STATUS.md`](../../STATUS.md), and no HU→DE speech claim may be called "v1" before it lands.
+
+### 10.5 What option B does not license
+
+- Not a claim that HU→DE "works": it ships with a stated defect. No release note may call the pair
+  balanced, symmetric or equally usable.
+- Not a claim of on-device processing: the engines run on the owner's host (ADR-002; §2), and the
+  app's copy must keep saying so (§8.5).
+- Not a claim of parity with a hosted MT service, and not a promise that a later candidate fixes the
+  quality: only a better Hungarian ASR or a larger MT model changes §4/§5, and neither is in the v1
+  budget.
+- Not a licence to switch direction automatically: no auto-detect, no "best effort" path that
+  silently turns a `de→hu` turn into `hu→de`.
+
+### 10.6 Measured device turns (1.1 (9) `3476fd1`, 2026-11-26 21:15–21:21Z)
+
+The substitute energy VAD decided these turns, not WebRTC VAD. The floor is 0.004 RMS
+(≈ −48 dBFS); the 0.015 RMS level only registered speech at the mouth.
+
+**DE→HU**
+
+| Turn | Duration / frames | asr_ms | mt_ms | Result | Note |
+|---|---|---|---|---|---|
+| `e02f594c` | 2.300 s / 115 | 1512 | 134 | `finished` | conversational distance |
+| `5b64cf4f` | 2.900 s / 145 | 1311 | 159 | `finished` | conversational distance |
+| `e1b38eb4` | 4.780 s / 239 | 1623 | 191 | `finished` | conversational distance |
+| `21f8aad2-294d-4b8c-8a95-150bb12f9497` | total 4195 ms | 1401 stop→ASR | 90 ASR→MT | `finished` | detailed staging; broker asr_ms 1362 / mt_ms 76 on 0.980 s / 49 frames; transcript "Wie geht es dir heute?" → "Hogy vagy ma?" (22/13 bytes byte-exact) |
+
+**HU→DE**
+
+| Turn | Frames | asr_ms | mt_ms | Segments | Result |
+|---|---|---|---|---|---|
+| `1267cc56` | 94 | 1722 | 131 | 1 | `ok` (21:21:17Z) |
+
+**Session census** (21:15:08–21:19:22Z): 10 turns, 7 finished, 2× `asr.timeout`, 1× `pcm.empty`.
+Broker RTT and first-token latency are structurally unobservable from the client log and are
+documented as such, not fabricated.
+
+The `asr.timeout` reproducibility is recorded as an open reliability item: the local 3000 ms
+deadline on a 2-thread CPU faster-whisper/base-int8 can fire under load. The client label bug that
+made these timeouts read as route-change cancellations was fixed by `t_2dc0e160`.
+
+### 10.7 Gate #7 stays `UNSCORED` — and this is the named reason
+
+Option B settles *what quality is acceptable*; it does not score the device. ADR-001 §6 requires
+**≥30 usable turns per direction, on the exact device and digest**, before any timing or accuracy cell
+is scored. The fixed reference sentence "Guten Morgen. Ich möchte bitte einen Kaffee ohne Zucker."
+was **not spoken by the owner** on `your-phone`, so gate #7 keeps the state `UNSCORED` with that
+named reason — not `PASS`, not `SCORED`, and not "failed" either. The host-side numbers in §4/§5
+and in
+[`../archive/2026-11-26-doc-cap/docs/LOCAL-STACK-EVIDENCE.md`](../archive/2026-11-26-doc-cap/docs/LOCAL-STACK-EVIDENCE.md)
+are not device numbers and never score the gate.
+
+### 10.8 What follows from this decision
+
+|| Follow-up | Owner | Why it follows |
+|---|---|---|---|
+|| HU→DE per-direction disclosure in the copy deck and the surfaces (§10.4) | design/copy lane, then app lane | the decision is only honest if the app states it |
+|| Speak the fixed reference sentence on `your-phone` so gate #7 can be scored | owner | the only thing that can move gate #7 (§10.7) |
+|| Keep `base` + prompt as the shipped default; no silent "upgrade" to `small` without re-deriving the deadline (§8.2) | broker/dev lane | option B's latency is what the contract deadline is built on |
+|| Re-measure before re-quoting: the numbers are this host's (§11) | QC | any ASR model or host change invalidates §4/§5 |
 
 ## 11. What this ADR does not claim
 
@@ -395,7 +535,7 @@ stack (it has not — `your-phone` was offline).
 ### 11.1 Implementation outcome (successor card `t_8e2144ac`)
 
 The engines are wired and deployed. The implementation confirmed the measurement and changed three
-operational details, all recorded in [`../LOCAL-STACK-EVIDENCE.md`](../LOCAL-STACK-EVIDENCE.md):
+operational details, all recorded in [`../archive/2026-11-26-doc-cap/docs/LOCAL-STACK-EVIDENCE.md`](../archive/2026-11-26-doc-cap/docs/LOCAL-STACK-EVIDENCE.md):
 
 1. **`CPUQuota=200%`, not the draft 150 %** — at 150 % a p95 decode (2.25 s) stretched to ≈3.0 s,
    i.e. onto the end-of-turn deadline. 200 % of a 4-vCPU host keeps the measured latency.
@@ -415,9 +555,9 @@ partial-free recogniser is still invisible to the shipped app.
 
 ## 12. References
 
-- Benchmark (human-readable, with transcripts): [`../BENCHMARK-LOCAL-STACK.md`](../BENCHMARK-LOCAL-STACK.md)
+- Benchmark (human-readable, with transcripts): [`../archive/2026-11-26-doc-cap/docs/BENCHMARK-LOCAL-STACK.md`](../archive/2026-11-26-doc-cap/docs/BENCHMARK-LOCAL-STACK.md)
 - Benchmark (machine-readable): [`../evidence/local-benchmark.json`](../evidence/local-benchmark.json)
-- Contract delta: [`../SPEECH-V1-LOCAL-DELTA.md`](../SPEECH-V1-LOCAL-DELTA.md)
-- Local-stack runbook: [`../RUNBOOK-LOCAL-STACK.md`](../RUNBOOK-LOCAL-STACK.md)
+- Contract delta: [`../archive/2026-11-26-doc-cap/docs/SPEECH-V1-LOCAL-DELTA.md`](../archive/2026-11-26-doc-cap/docs/SPEECH-V1-LOCAL-DELTA.md)
+- Local-stack runbook: [`../archive/2026-11-26-doc-cap/docs/RUNBOOK-LOCAL-STACK.md`](../archive/2026-11-26-doc-cap/docs/RUNBOOK-LOCAL-STACK.md)
 - Hosting (unchanged): [`0002-home-hosting.md`](0002-home-hosting.md)
 - Pipeline/protocol (unchanged parts): [`0001-speech-translation.md`](0001-speech-translation.md)

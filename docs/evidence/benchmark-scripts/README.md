@@ -1,7 +1,7 @@
 # Benchmark scripts (verbatim)
 
 Copied unmodified from the throwaway benchmark directory so the numbers in
-[`../../BENCHMARK-LOCAL-STACK.md`](../../BENCHMARK-LOCAL-STACK.md) can be re-derived.
+[`../../archive/2026-11-26-doc-cap/docs/BENCHMARK-LOCAL-STACK.md`](../../archive/2026-11-26-doc-cap/docs/BENCHMARK-LOCAL-STACK.md) can be re-derived.
 They are **not** part of the broker and are not imported by it.
 
 Run order and prerequisites are in §8 of the benchmark document. The scripts import

@@ -7,17 +7,17 @@
 # comments and are ignored by sha256sum, so they cannot fail the check above.
 #
 # --- A. live digests (this tree, candidate 1.1 (6)) ------------------------------
-fa6049ce7e17e449052b6277b0741061fc9c44beb04ba19fda28f915c476cf9a  contracts/speech-v1.client-adapter.md
+2f69a3fb8ce6aad5c407a39c016eff9113c836b166ff5fe15947d2964843421d  contracts/speech-v1.client-adapter.md
 4d54028a9082e9b39d76a8859bcfe7e4ab751195e9088c84124c9fa618f184d3  contracts/speech-v1.errors.json
 2283a46080fe6958ccff7be05f8bcb8d71d7dbfb6a65fd413f38ef80c5dda8e1  contracts/speech-v1.events.json
 c3bacd94f818a284a9b44235fa730cda2c72261aea720542eaf4def247a0b593  contracts/speech-v1.openapi.yaml
 e18ba6584f9a64c12e09da99cea7292ad5373cd2c9cd18d151c1a53d7b5e6e4b  docs/adr/0001-speech-translation.md
-5791b2dfd0ef9f35963ff9cb32ddec6eb43954892e2346d8336d1c4ab1552db4  docs/adr/0002-home-hosting.md
-c237ae5838c737a05d3a7aad44346a0d68cec7e7a2fd2be52c4836befc57cc18  docs/adr/0003-free-self-hosted-local-pipeline.md
+72aed0e0b6112540daf3e12c54df9f2f28a11d2d3445a49622ee9e2b55b33dcf  docs/adr/0002-home-hosting.md
+b3361a87b6918ef35e9f36360491e308d4103bb050a16e6ba4c5a93012e969e7  docs/adr/0003-free-self-hosted-local-pipeline.md
 aaaafd37b2ae642e28c6719c6fdc0e13461cbb183503aecd78907c851857bb37  docs/translation-ux-spec.md
 7c5c602d8d6cf6593d7f72ca55cdc19762068d1356ed3758bdd4f35f7cbc54dc  docs/specs/HID-UX-BROKER-CONSENT-DELTA-v1.2.md
 2b4340b176baba3c50f149c6d5a2342c2d36faa3e7fe5c0032dbd9b33194b274  docs/specs/HID-UX-LOCAL-PROVIDER-DELTA-v1.3.md
-4dcee457015646fa63ec40f765d1b75629501095ba0febdb23bd66f391710414  docs/upstream/translation-ux-qc.md
+4dcee457015646fa63ec40f765d1b75629501095ba0febdb23bd66f391710414  docs/archive/2026-11-26-doc-cap/docs/upstream/translation-ux-qc.md
 #
 # --- B. import-time record and intentional divergence ---------------------------
 #
@@ -144,4 +144,34 @@ aaaafd37b2ae642e28c6719c6fdc0e13461cbb183503aecd78907c851857bb37  docs/translati
 #     contracts/speech-v1.openapi.yaml
 #       candidate 1.1 (6)  c50d84dc46c2967aa4f17daa3f183e83ca71d5951dd199fe0e74d40d7056ecd8
 #       as delivered       c3bacd94f818a284a9b44235fa730cda2c72261aea720542eaf4def247a0b593
+#
+# B.7 Documentation cap, task t_5ae83890 — option B accepted and device numbers appended:
+#
+#     docs/adr/0002-home-hosting.md
+#       previous          5791b2dfd0ef9f35963ff9cb32ddec6eb43954892e2346d8336d1c4ab1552db4
+#       as delivered      72aed0e0b6112540daf3e12c54df9f2f28a11d2d3445a49622ee9e2b55b33dcf
+#       reason     links retargeted to the 2026-11-26 doc-cap archive; prose unchanged.
+#
+#     docs/adr/0003-free-self-hosted-local-pipeline.md
+#       previous          c237ae5838c737a05d3a7aad44346a0d68cec7e7a2fd2be52c4836befc57cc18
+#       as delivered      b3361a87b6918ef35e9f36360491e308d4103bb050a16e6ba4c5a93012e969e7
+#       reason     ADR-003 §10: option B accepted (2026-11-26), measured device turns in both
+#                  directions (1.1 (9) `3476fd1`) appended, gate #7 explicitly `UNSCORED` with
+#                  the named reason; links retargeted to the doc-cap archive.
+#
+#     docs/archive/2026-11-26-doc-cap/docs/upstream/translation-ux-qc.md
+#       digest     4dcee457015646fa63ec40f765d1b75629501095ba0febdb23bd66f391710414
+#       reason     byte-identical to the previous `docs/upstream/translation-ux-qc.md`; moved
+#                  into the doc-cap archive as part of the cap.
+#
+# B.8 Contract-authority digest correction, task t_5ae83890:
+#
+#     contracts/speech-v1.client-adapter.md
+#       previous (B.6)   fa6049ce7e17e449052b6277b0741061fc9c44beb04ba19fda28f915c476cf9a
+#       as delivered     2f69a3fb8ce6aad5c407a39c016eff9113c836b166ff5fe15947d2964843421d
+#       reason     the B.6 block recorded the intended post-re-vendor digest, but the file in
+#                  this tree already carried the corrected local-provider contract (the 3000 ms
+#                  local deadline and `providerMode` "local"). The mismatch was found when
+#                  `sha256sum -c docs/upstream/SHA256SUMS.txt` failed during this doc-cap apply;
+#                  the live digest is now pinned.
 
