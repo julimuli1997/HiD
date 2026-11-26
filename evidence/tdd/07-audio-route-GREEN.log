@@ -1,0 +1,31 @@
+Building for debugging...
+[Computing dependencies]
+[1 / 8] HidCore
+[2 / 9] HidCore
+[7 / 12] HidCoreTests-product
+[12 / 17] HidCoreTests-product
+[17 / 23] HidCore
+[18 / 24] HidCore
+[21 / 25] HidCore
+[22 / 25] HidCoreTests-product
+[29 / 31] HidCoreTests-test-runner
+[32 / 32] HidCoreTests-test-runner
+Build complete! (7.80 secs)
+Test Suite 'Selected tests' started at 2026-11-26 20:57:49.581
+Test Suite 'AudioRouteTests' started at 2026-11-26 20:57:49.583
+Test Case 'AudioRouteTests.testALostInputRouteEndsTheTurnWithRouteChange' started at 2026-11-26 20:57:49.583
+Test Case 'AudioRouteTests.testALostInputRouteEndsTheTurnWithRouteChange' passed (0.002 seconds)
+Test Case 'AudioRouteTests.testARouteReconfigurationDoesNotEndTheTurn' started at 2026-11-26 20:57:49.585
+Test Case 'AudioRouteTests.testARouteReconfigurationDoesNotEndTheTurn' passed (0.0 seconds)
+Test Case 'AudioRouteTests.testNewDeviceAvailableDoesNotEndTheTurn' started at 2026-11-26 20:57:49.585
+Test Case 'AudioRouteTests.testNewDeviceAvailableDoesNotEndTheTurn' passed (0.0 seconds)
+Test Case 'AudioRouteTests.testNoSuitableRouteEndsTheTurn' started at 2026-11-26 20:57:49.585
+Test Case 'AudioRouteTests.testNoSuitableRouteEndsTheTurn' passed (0.0 seconds)
+Test Case 'AudioRouteTests.testPolicyTable' started at 2026-11-26 20:57:49.585
+Test Case 'AudioRouteTests.testPolicyTable' passed (0.0 seconds)
+Test Case 'AudioRouteTests.testTheAppsOwnSessionConfigurationDoesNotEndTheTurn' started at 2026-11-26 20:57:49.586
+Test Case 'AudioRouteTests.testTheAppsOwnSessionConfigurationDoesNotEndTheTurn' passed (0.0 seconds)
+Test Suite 'AudioRouteTests' passed at 2026-11-26 20:57:49.586
+	 Executed 6 tests, with 0 failures (0 unexpected) in 0.003 (0.003) seconds
+Test Suite 'Selected tests' passed at 2026-11-26 20:57:49.586
+	 Executed 6 tests, with 0 failures (0 unexpected) in 0.003 (0.003) seconds

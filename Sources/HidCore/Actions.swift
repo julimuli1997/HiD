@@ -49,6 +49,10 @@ public enum Action: Sendable, Equatable {
     // scene lifecycle
     case backgrounded
     case interrupted(TurnIncompleteReason)
+    /// `AVAudioSession` reported a route change. The machine decides from `AudioRoutePolicy`
+    /// whether it ends the capturing turn; the app's own session setup posts one of these on
+    /// every turn start and it must be inert.
+    case audioRouteChanged(AudioRouteReason)
     case foregrounded
 
     // capture

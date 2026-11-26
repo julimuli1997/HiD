@@ -1,0 +1,93 @@
+Building for debugging...
+[Provisioning 1 / 5]
+[Pre-planning 1 / 124]
+[Planning deferred tasks]
+[28 / 51] HidCore
+[33 / 56] HidCore
+[39 / 57]
+[44 / 63] HidCoreTests-product
+error: SwiftCompile normal x86_64 /home/user/.hermes/cache/scratch/hid-fix/Tests/HidCoreTests/AudioRouteTests.swift failed with a nonzero exit code. Command line:     cd /home/user/.hermes/cache/scratch
+    builtin-SwiftPerFileCompile AudioRouteTests.swift
+/home/user/.hermes/cache/scratch/hid-fix/Tests/HidCoreTests/AudioRouteTests.swift:29:31: [1;31merror: [1;39mtype 'Action' has no member 'audioRouteChanged'[0;0m
+ [0;36m27 |[0;0m         h.send(.partial("Jó napot"))
+ [0;36m28 |[0;0m 
+ [0;36m29 |[0;0m         let effects = h.send([4;39m.audioRouteChanged[0;0m(.categoryChange))
+    [0;36m|[0;0m                               `- [1;31merror: [1;39mtype 'Action' has no member 'audioRouteChanged'[0;0m
+ [0;36m30 |[0;0m 
+ [0;36m31 |[0;0m         XCTAssertEqual(h.state.activeTurnID, id, "the app's own setCategory must not end its turn")
+
+/home/user/.hermes/cache/scratch/hid-fix/Tests/HidCoreTests/AudioRouteTests.swift:40:31: [1;31merror: [1;39mtype 'Action' has no member 'audioRouteChanged'[0;0m
+ [0;36m38 |[0;0m         let id = try h.startTurn(.b)
+ [0;36m39 |[0;0m 
+ [0;36m40 |[0;0m         let effects = h.send([4;39m.audioRouteChanged[0;0m(.routeConfigurationChange))
+    [0;36m|[0;0m                               `- [1;31merror: [1;39mtype 'Action' has no member 'audioRouteChanged'[0;0m
+ [0;36m41 |[0;0m 
+ [0;36m42 |[0;0m         XCTAssertEqual(h.state.activeTurnID, id)
+
+/home/user/.hermes/cache/scratch/hid-fix/Tests/HidCoreTests/AudioRouteTests.swift:50:31: [1;31merror: [1;39mtype 'Action' has no member 'audioRouteChanged'[0;0m
+ [0;36m48 |[0;0m         let id = try h.startTurn(.a)
+ [0;36m49 |[0;0m 
+ [0;36m50 |[0;0m         let effects = h.send([4;39m.audioRouteChanged[0;0m(.newDeviceAvailable))
+    [0;36m|[0;0m                               `- [1;31merror: [1;39mtype 'Action' has no member 'audioRouteChanged'[0;0m
+ [0;36m51 |[0;0m 
+ [0;36m52 |[0;0m         XCTAssertEqual(h.state.activeTurnID, id, "plugging in headphones must not kill the turn")
+
+/home/user/.hermes/cache/scratch/hid-fix/Tests/HidCoreTests/AudioRouteTests.swift:63:31: [1;31merror: [1;39mtype 'Action' has no member 'audioRouteChanged'[0;0m
+ [0;36m61 |[0;0m         h.send(.partial("Guten Tag"))
+ [0;36m62 |[0;0m 
+ [0;36m63 |[0;0m         let effects = h.send([4;39m.audioRouteChanged[0;0m(.oldDeviceUnavailable))
+    [0;36m|[0;0m                               `- [1;31merror: [1;39mtype 'Action' has no member 'audioRouteChanged'[0;0m
+ [0;36m64 |[0;0m 
+ [0;36m65 |[0;0m         let turn = try XCTUnwrap(h.state.turn(id))
+
+/home/user/.hermes/cache/scratch/hid-fix/Tests/HidCoreTests/AudioRouteTests.swift:76:31: [1;31merror: [1;39mtype 'Action' has no member 'audioRouteChanged'[0;0m
+ [0;36m74 |[0;0m         let id = try h.startTurn(.b)
+ [0;36m75 |[0;0m 
+ [0;36m76 |[0;0m         let effects = h.send([4;39m.audioRouteChanged[0;0m(.noSuitableRouteForCategory))
+    [0;36m|[0;0m                               `- [1;31merror: [1;39mtype 'Action' has no member 'audioRouteChanged'[0;0m
+ [0;36m77 |[0;0m 
+ [0;36m78 |[0;0m         XCTAssertEqual(try XCTUnwrap(h.state.turn(id)).phase, .incomplete)
+
+/home/user/.hermes/cache/scratch/hid-fix/Tests/HidCoreTests/AudioRouteTests.swift:85:26: [1;31merror: [1;39mcannot find type 'AudioRouteReason' in scope[0;0m
+ [0;36m83 |[0;0m 
+ [0;36m84 |[0;0m     func testPolicyTable() {
+ [0;36m85 |[0;0m         let interrupts: [[4;39mAudioRouteReason[0;0m] = [.oldDeviceUnavailable, .noSuitableRouteForCategory]
+    [0;36m|[0;0m                          `- [1;31merror: [1;39mcannot find type 'AudioRouteReason' in scope[0;0m
+ [0;36m86 |[0;0m         let inert: [AudioRouteReason] = [
+ [0;36m87 |[0;0m             .unknown, .newDeviceAvailable, .categoryChange, .override, .wakeFromSleep,
+
+/home/user/.hermes/cache/scratch/hid-fix/Tests/HidCoreTests/AudioRouteTests.swift:86:21: [1;31merror: [1;39mcannot find type 'AudioRouteReason' in scope[0;0m
+ [0;36m84 |[0;0m     func testPolicyTable() {
+ [0;36m85 |[0;0m         let interrupts: [AudioRouteReason] = [.oldDeviceUnavailable, .noSuitableRouteForCategory]
+ [0;36m86 |[0;0m         let inert: [[4;39mAudioRouteReason[0;0m] = [
+    [0;36m|[0;0m                     `- [1;31merror: [1;39mcannot find type 'AudioRouteReason' in scope[0;0m
+ [0;36m87 |[0;0m             .unknown, .newDeviceAvailable, .categoryChange, .override, .wakeFromSleep,
+ [0;36m88 |[0;0m             .routeConfigurationChange
+
+/home/user/.hermes/cache/scratch/hid-fix/Tests/HidCoreTests/AudioRouteTests.swift:91:23: [1;31merror: [1;39mcannot find 'AudioRouteReason' in scope[0;0m
+ [0;36m89 |[0;0m         ]
+ [0;36m90 |[0;0m 
+ [0;36m91 |[0;0m         for reason in [4;39mAudioRouteReason[0;0m.allCases {
+    [0;36m|[0;0m                       `- [1;31merror: [1;39mcannot find 'AudioRouteReason' in scope[0;0m
+ [0;36m92 |[0;0m             XCTAssertEqual(
+ [0;36m93 |[0;0m                 AudioRoutePolicy.interruptsTurn(reason),
+
+/home/user/.hermes/cache/scratch/hid-fix/Tests/HidCoreTests/AudioRouteTests.swift:93:17: [1;31merror: [1;39mcannot find 'AudioRoutePolicy' in scope[0;0m
+ [0;36m91 |[0;0m         for reason in AudioRouteReason.allCases {
+ [0;36m92 |[0;0m             XCTAssertEqual(
+ [0;36m93 |[0;0m                 [4;39mAudioRoutePolicy[0;0m.interruptsTurn(reason),
+    [0;36m|[0;0m                 `- [1;31merror: [1;39mcannot find 'AudioRoutePolicy' in scope[0;0m
+ [0;36m94 |[0;0m                 interrupts.contains(reason),
+ [0;36m95 |[0;0m                 "\(reason) has no entry in the policy table"
+
+/home/user/.hermes/cache/scratch/hid-fix/Tests/HidCoreTests/AudioRouteTests.swift:98:56: [1;31merror: [1;39mcannot find 'AudioRouteReason' in scope[0;0m
+ [0;36m96 |[0;0m             )
+ [0;36m97 |[0;0m         }
+ [0;36m98 |[0;0m         XCTAssertEqual(interrupts.count + inert.count, [4;39mAudioRouteReason[0;0m.allCases.count)
+    [0;36m|[0;0m                                                        `- [1;31merror: [1;39mcannot find 'AudioRouteReason' in scope[0;0m
+ [0;36m99 |[0;0m     }
+[0;36m100 |[0;0m }
+Failed frontend command:
+/home/user/.local/swift/usr/bin/swift-frontend -frontend -c -primary-file /home/user/.hermes/cache/scratch/hid-fix/.build/out/Intermediates.noindex/HidCore.build/Debug-linux-x86_64/HidCoreTests-p.build/DerivedSources/test_anchor.swift -primary-file /home/user/.hermes/cache/scratch/hid-fix/Tests/HidCoreTests/AudioRouteTests.swift -primary-file /home/user/.hermes/cache/scratch/hid-fix/Tests/HidCoreTests/BannerDispatchTests.swift -primary-file /home/user/.hermes/cache/scratch/hid-fix/Tests/HidCoreTests/BrokerAuthTests.swift -primary-file /home/user/.hermes/cache/scratch/hid-fix/Tests/HidCoreTests/BrokerCredentialItemTests.swift -primary-file /home/user/.hermes/cache/scratch/hid-fix/Tests/HidCoreTests/BrokerRestartTests.swift /home/user/.hermes/cache/scratch/hid-fix/Tests/HidCoreTests/CaptionBudgetTests.swift /home/user/.hermes/cache/scratch/hid-fix/Tests/HidCoreTests/ContractConformanceTests.swift /home/user/.hermes/cache/scratch/hid-fix/Tests/HidCoreTests/CopyDeckTests.swift /home/user/.hermes/cache/scratch/hid-fix/Tests/HidCoreTests/DirectionTests.swift /home/user/.hermes/cache/scratch/hid-fix/Tests/HidCoreTests/FencingAndPlaybackTests.swift /home/user/.hermes/cache/scratch/hid-fix/Tests/HidCoreTests/Harness.swift /home/user/.hermes/cache/scratch/hid-fix/Tests/HidCoreTests/LocalProviderCopyTests.swift /home/user/.hermes/cache/scratch/hid-fix/Tests/HidCoreTests/LocalVoiceFallbackTests.swift /home/user/.hermes/cache/scratch/hid-fix/Tests/HidCoreTests/MicrophoneFirstRunTests.swift /home/user/.hermes/cache/scratch/hid-fix/Tests/HidCoreTests/PartialFreeCaptureTests.swift /home/user/.hermes/cache/scratch/hid-fix/Tests/HidCoreTests/SettingsPersistenceTests.swift /home/user/.hermes/cache/scratch/hid-fix/Tests/HidCoreTests/TimingAndPermissionTests.swift /home/user/.hermes/cache/scratch/hid-fix/Tests/HidCoreTests/TurnLifecycleTests.swift /home/user/.hermes/cache/scratch/hid-fix/Tests/HidCoreTests/V1_2SurfaceTests.swift /home/user/.hermes/cache/scratch/hid-fix/Tests/HidCoreTests/VADGateTests.swift /home/user/.hermes/cache/scratch/hid-fix/Tests/HidCoreTests/WireCodecTests.swift -supplementary-output-file-map /home/user/.hermes/cache/scratch/hid-fix/.build/out/Intermediates.noindex/HidCore.build/Debug-linux-x86_64/HidCoreTests-p.build/Objects-normal/x86_64/supplementaryOutputs-5 -target x86_64-unknown-linux-gnu -disable-objc-interop -I /home/user/.hermes/cache/scratch/hid-fix/.build/out/Products/Debug-linux-x86_64 -module-cache-path /home/user/.hermes/cache/scratch/hid-fix/.build/out/ModuleCache.noindex -color-diagnostics -Xcc -fcolor-diagnostics -enable-testing -g -debug-info-format\=dwarf -dwarf-version\=4 -swift-version 6 -Onone -D SWIFT_PACKAGE -D DEBUG -D Xcode -serialize-debugging-options -enable-experimental-feature DebugDescriptionMacro -empty-abi-descriptor -external-plugin-path /home/user/.local/swift/usr/lib/swift/host/plugins/testing\#/home/user/.local/swift/usr/bin/swift-plugin-server -validate-clang-modules-once -clang-build-session-file /home/user/.hermes/cache/scratch/hid-fix/.build/out/ModuleCache.noindex/Session.modulevalidation -Xcc -working-directory -Xcc /home/user/.hermes/cache/scratch -enable-anonymous-context-mangled-names -file-compilation-dir /home/user/.hermes/cache/scratch -Xcc -fno-omit-frame-pointer -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -Xcc -fmodules-prune-interval\=86400 -Xcc -fmodules-prune-after\=345600 -Xcc -I/home/user/.hermes/cache/scratch/hid-fix/.build/out/Products/Debug-linux-x86_64/include -Xcc -I/home/user/.hermes/cache/scratch/hid-fix/.build/out/Intermediates.noindex/HidCore.build/Debug-linux-x86_64/HidCoreTests-p.build/DerivedSources-normal/x86_64 -Xcc -I/home/user/.hermes/cache/scratch/hid-fix/.build/out/Intermediates.noindex/HidCore.build/Debug-linux-x86_64/HidCoreTests-p.build/DerivedSources/x86_64 -Xcc -I/home/user/.hermes/cache/scratch/hid-fix/.build/out/Intermediates.noindex/HidCore.build/Debug-linux-x86_64/HidCoreTests-p.build/DerivedSources -Xcc -DSWIFT_PACKAGE -Xcc -DDEBUG\=1 -no-auto-bridging-header-chaining -module-name HidCoreTests -package-name hid_fix -const-gather-protocols-file /home/user/.hermes/cache/scratch/hid-fix/.build/out/Intermediates.noindex/HidCore.build/Debug-linux-x86_64/HidCoreTests-p.build/Objects-normal/x86_64/HidCoreTests_const_extract_protocols.json -in-process-plugin-server-path /home/user/.local/swift/usr/lib/swift/host/libSwiftInProcPluginServer.so -plugin-path /home/user/.local/swift/usr/lib/swift/host/plugins -plugin-path /home/user/.local/swift/usr/local/lib/swift/host/plugins -parse-as-library -o /home/user/.hermes/cache/scratch/hid-fix/.build/out/Intermediates.noindex/HidCore.build/Debug-linux-x86_64/HidCoreTests-p.build/Objects-normal/x86_64/test_anchor.o -o /home/user/.hermes/cache/scratch/hid-fix/.build/out/Intermediates.noindex/HidCore.build/Debug-linux-x86_64/HidCoreTests-p.build/Objects-normal/x86_64/AudioRouteTests.o -o /home/user/.hermes/cache/scratch/hid-fix/.build/out/Intermediates.noindex/HidCore.build/Debug-linux-x86_64/HidCoreTests-p.build/Objects-normal/x86_64/BannerDispatchTests.o -o /home/user/.hermes/cache/scratch/hid-fix/.build/out/Intermediates.noindex/HidCore.build/Debug-linux-x86_64/HidCoreTests-p.build/Objects-normal/x86_64/BrokerAuthTests.o -o /home/user/.hermes/cache/scratch/hid-fix/.build/out/Intermediates.noindex/HidCore.build/Debug-linux-x86_64/HidCoreTests-p.build/Objects-normal/x86_64/BrokerCredentialItemTests.o -o /home/user/.hermes/cache/scratch/hid-fix/.build/out/Intermediates.noindex/HidCore.build/Debug-linux-x86_64/HidCoreTests-p.build/Objects-normal/x86_64/BrokerRestartTests.o -index-unit-output-path /HidCore.build/Debug-linux-x86_64/HidCoreTests-p.build/Objects-normal/x86_64/test_anchor.o -index-unit-output-path /HidCore.build/Debug-linux-x86_64/HidCoreTests-p.build/Objects-normal/x86_64/AudioRouteTests.o -index-unit-output-path /HidCore.build/Debug-linux-x86_64/HidCoreTests-p.build/Objects-normal/x86_64/BannerDispatchTests.o -index-unit-output-path /HidCore.build/Debug-linux-x86_64/HidCoreTests-p.build/Objects-normal/x86_64/BrokerAuthTests.o -index-unit-output-path /HidCore.build/Debug-linux-x86_64/HidCoreTests-p.build/Objects-normal/x86_64/BrokerCredentialItemTests.o -index-unit-output-path /HidCore.build/Debug-linux-x86_64/HidCoreTests-p.build/Objects-normal/x86_64/BrokerRestartTests.o -index-store-path /home/user/.hermes/cache/scratch/hid-fix/.build/out -index-system-modules
+error: Build failed
+error: fatalError

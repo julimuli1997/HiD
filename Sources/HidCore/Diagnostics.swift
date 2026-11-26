@@ -34,6 +34,9 @@ public struct DiagnosticEvent: Sendable, Equatable, Codable {
         case packsChange = "packs.change"
         case sceneBackground = "scene.background"
         case sceneInterrupt = "scene.interrupt"
+        /// A route change that the policy deliberately did **not** treat as an interruption
+        /// (the app's own `setCategory`/`setActive`, an extra input, …). Carries the reason.
+        case audioRouteIgnored = "audio.route_ignored"
         case clearConfirmed = "conversation.clear"
         case specGap = "spec.gap"
     }

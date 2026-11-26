@@ -71,6 +71,18 @@ public struct ConversationMachine: Sendable {
             return sceneLeft(&state, reason: .background)
         case .interrupted(let reason):
             return sceneLeft(&state, reason: reason)
+        case .audioRouteChanged(let reason):
+            // Only a route change that takes the input away may end a capture. The app's own
+            // `setCategory`/`setActive` posts `.categoryChange`/`.routeConfigurationChange` on
+            // every turn start — treating those as interruptions cancelled every turn before its
+            // first frame (measured on the device, 2026-11-26). The ignored ones are logged so
+            // the behaviour is visible in the field instead of being silent.
+            guard AudioRoutePolicy.interruptsTurn(reason) else {
+                return [.diagnostic(DiagnosticEvent(
+                    name: .audioRouteIgnored, [.reason: reason.rawValue]
+                ))]
+            }
+            return sceneLeft(&state, reason: .interruption)
         case .foregrounded:
             // base §9.3 + delta §8.2 `T69`: the dock comes back idle, the app layer re-reads the
             // axes, and **no** capture, sheet or probe starts here.

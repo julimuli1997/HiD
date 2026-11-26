@@ -377,6 +377,14 @@ final class AppModel {
         send(.interrupted(reason))
     }
 
+    /// A route change from `AVAudioSession`. This layer only maps; the **policy** decides whether
+    /// the turn ends (`AudioRoutePolicy`). The app's own `setCategory`/`setActive` posts
+    /// `.categoryChange`/`.routeConfigurationChange` on every turn start, and mapping those to an
+    /// interruption cancelled every turn before its first frame (measured on `your-phone`).
+    func handleAudioRouteChange(rawReason: UInt?) {
+        send(.audioRouteChanged(AudioRouteReason(rawReason)))
+    }
+
     func handleReachability(_ online: Bool) {
         send(.reachabilityChanged(online ? .online : .offline))
     }
@@ -695,5 +703,29 @@ final class ReachabilityMonitor: @unchecked Sendable {
 
     deinit {
         monitor.cancel()
+    }
+}
+
+/// Maps the `AVFoundation` reason onto the core type. `HidCore` cannot import AVFoundation, and
+/// the decision that matters (`AudioRoutePolicy`) lives there and is unit-tested on Linux.
+/// An unrecognised raw value becomes `.unknown`, which the policy treats as inert: a route change
+/// the OS invents later must never kill a turn that is capturing correctly.
+private extension AudioRouteReason {
+    init(_ raw: UInt?) {
+        guard let raw, let reason = AVAudioSession.RouteChangeReason(rawValue: raw) else {
+            self = .unknown
+            return
+        }
+        switch reason {
+        case .newDeviceAvailable: self = .newDeviceAvailable
+        case .oldDeviceUnavailable: self = .oldDeviceUnavailable
+        case .categoryChange: self = .categoryChange
+        case .override: self = .override
+        case .wakeFromSleep: self = .wakeFromSleep
+        case .noSuitableRouteForCategory: self = .noSuitableRouteForCategory
+        case .routeConfigurationChange: self = .routeConfigurationChange
+        case .unknown: self = .unknown
+        @unknown default: self = .unknown
+        }
     }
 }

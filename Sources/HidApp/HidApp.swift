@@ -30,11 +30,15 @@ struct HidApp: App {
                     else { return }
                     model.handleInterruption(.interruption)
                 }
-                // Route change while capturing is an interruption too (ADR cancel reason).
+                // Route change: only a route that takes the input away ends the turn. The app's
+                // own session setup posts one of these on every turn start, so a blind mapping to
+                // `.interruption` cancelled every turn (measured on `your-phone`, 2026-11-26).
                 .onReceive(NotificationCenter.default.publisher(
                     for: AVAudioSession.routeChangeNotification
-                )) { _ in
-                    model.handleInterruption(.interruption)
+                )) { notification in
+                    model.handleAudioRouteChange(
+                        rawReason: notification.userInfo?[AVAudioSessionRouteChangeReasonKey] as? UInt
+                    )
                 }
         }
     }
