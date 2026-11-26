@@ -1,0 +1,41 @@
+Building for debugging...
+[Provisioning 1 / 5]
+[Planning 13 / 124]
+[Planning deferred tasks]
+[4 / 21] HidCore
+[6 / 23] HidCore
+[6 / 24] HidCore
+[14 / 24] HidCore
+[19 / 29] HidCoreTests-product
+[23 / 29] HidCoreTests-product
+[26 / 30] HidCoreTests-product
+[27 / 30] HidCoreTests-product
+[31 / 33] HidCoreTests-test-runner
+[35 / 35] HidCoreTests-test-runner
+Build complete! (6.32 secs)
+Test Suite 'Selected tests' started at 2026-11-26 21:17:14.342
+Test Suite 'EnergyVoiceDetectorTests' started at 2026-11-26 21:17:14.344
+Test Case 'EnergyVoiceDetectorTests.testDecodesLittleEndianSamples' started at 2026-11-26 21:17:14.344
+Test Case 'EnergyVoiceDetectorTests.testDecodesLittleEndianSamples' passed (0.001 seconds)
+Test Case 'EnergyVoiceDetectorTests.testEmptyFrameIsNotVoiced' started at 2026-11-26 21:17:14.345
+Test Case 'EnergyVoiceDetectorTests.testEmptyFrameIsNotVoiced' passed (0.0 seconds)
+Test Case 'EnergyVoiceDetectorTests.testLoudSpeechIsVoiced' started at 2026-11-26 21:17:14.345
+Test Case 'EnergyVoiceDetectorTests.testLoudSpeechIsVoiced' passed (0.0 seconds)
+Test Case 'EnergyVoiceDetectorTests.testNegativeSamplesUseTheFullScale' started at 2026-11-26 21:17:14.345
+Test Case 'EnergyVoiceDetectorTests.testNegativeSamplesUseTheFullScale' passed (0.0 seconds)
+Test Case 'EnergyVoiceDetectorTests.testOddByteCountDoesNotCrashAndIgnoresTheTrailingByte' started at 2026-11-26 21:17:14.346
+Test Case 'EnergyVoiceDetectorTests.testOddByteCountDoesNotCrashAndIgnoresTheTrailingByte' passed (0.0 seconds)
+Test Case 'EnergyVoiceDetectorTests.testQuietConversationalSpeechIsVoiced' started at 2026-11-26 21:17:14.346
+Test Case 'EnergyVoiceDetectorTests.testQuietConversationalSpeechIsVoiced' passed (0.0 seconds)
+Test Case 'EnergyVoiceDetectorTests.testRoomNoiseIsNotVoiced' started at 2026-11-26 21:17:14.346
+Test Case 'EnergyVoiceDetectorTests.testRoomNoiseIsNotVoiced' passed (0.0 seconds)
+Test Case 'EnergyVoiceDetectorTests.testSilenceIsNotVoiced' started at 2026-11-26 21:17:14.346
+Test Case 'EnergyVoiceDetectorTests.testSilenceIsNotVoiced' passed (0.0 seconds)
+Test Case 'EnergyVoiceDetectorTests.testTheFloorSitsBetweenRoomNoiseAndConversationalSpeech' started at 2026-11-26 21:17:14.346
+Test Case 'EnergyVoiceDetectorTests.testTheFloorSitsBetweenRoomNoiseAndConversationalSpeech' passed (0.0 seconds)
+Test Case 'EnergyVoiceDetectorTests.testTheIdentifierStillSaysItIsASubstitute' started at 2026-11-26 21:17:14.347
+Test Case 'EnergyVoiceDetectorTests.testTheIdentifierStillSaysItIsASubstitute' passed (0.0 seconds)
+Test Suite 'EnergyVoiceDetectorTests' passed at 2026-11-26 21:17:14.347
+	 Executed 10 tests, with 0 failures (0 unexpected) in 0.003 (0.003) seconds
+Test Suite 'Selected tests' passed at 2026-11-26 21:17:14.347
+	 Executed 10 tests, with 0 failures (0 unexpected) in 0.003 (0.003) seconds

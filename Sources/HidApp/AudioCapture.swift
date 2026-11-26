@@ -13,25 +13,16 @@ protocol VoiceActivityClassifier: Sendable {
     func isVoiced(_ frame: Data) -> Bool
 }
 
-/// Substitute classifier: RMS over the 20 ms frame with a fixed threshold.
+/// Substitute classifier: the policy lives in `HidCore.EnergyVoiceDetector` so its floor is a
+/// tested product number rather than a constant buried in the AVFoundation layer.
 /// It is **not** the pinned WebRTC VAD and must not be presented as such.
 struct EnergyVAD: VoiceActivityClassifier {
-    let identifier = "energy-rms-substitute"
-    private let threshold: Float = 0.015
+    private let detector = EnergyVoiceDetector()
+
+    var identifier: String { detector.identifier }
 
     func isVoiced(_ frame: Data) -> Bool {
-        let samples = frame.withUnsafeBytes { raw -> [Int16] in
-            let bound = raw.bindMemory(to: Int16.self)
-            return Array(bound)
-        }
-        guard !samples.isEmpty else { return false }
-        var sum: Float = 0
-        for sample in samples {
-            let value = Float(sample) / Float(Int16.max)
-            sum += value * value
-        }
-        let rms = (sum / Float(samples.count)).squareRoot()
-        return rms > threshold
+        detector.isVoiced(frame)
     }
 }
 

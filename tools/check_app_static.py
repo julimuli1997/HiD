@@ -527,6 +527,32 @@ def audio_tap_checks(app: pathlib.Path | None = None) -> list[str]:
     return problems
 
 
+def voice_detector_checks(app: pathlib.Path | None = None) -> list[str]:
+    """The voiced/unvoiced floor must live in HidCore, where it is tested (1.1 (9)).
+
+    A hard-coded threshold inside the AVFoundation layer is how the 0.015 floor survived review
+    while making every turn at conversational distance report "nothing heard".
+    """
+    path = (app or APP) / "AudioCapture.swift"
+    if not path.exists():
+        return [f"{path.name}: missing"]
+    text = path.read_text()
+    problems: list[str] = []
+    if "EnergyVoiceDetector" not in text:
+        problems.append("AudioCapture.swift: the classifier does not delegate to HidCore.EnergyVoiceDetector")
+    if re.search(r"threshold\s*(?::\s*Float)?\s*=\s*0?\.\d+", text):
+        problems.append(
+            "AudioCapture.swift: a hard-coded RMS threshold is back in the app layer — the floor "
+            "belongs to EnergyVoiceDetector.Config and its tests"
+        )
+    if "bindMemory(to: Int16.self)" in text:
+        problems.append(
+            "AudioCapture.swift: bindMemory(to: Int16.self) assumes alignment Data does not "
+            "guarantee — decode little-endian byte by byte"
+        )
+    return problems
+
+
 def _scratch_trees() -> tuple[pathlib.Path, pathlib.Path]:
     """A throwaway (app, core) pair holding the real files, for negative controls."""
     root = pathlib.Path(tempfile.mkdtemp(prefix="hid-rules-"))
@@ -757,6 +783,7 @@ def main() -> int:
     problems.extend(settings_persistence_checks())
     problems.extend(local_provider_checks())
     problems.extend(audio_tap_checks())
+    problems.extend(voice_detector_checks())
 
     print(f"AppModel members: {len(app_model)} · Theme members: {len(theme)} · CopyKey cases: {len(copy_keys)}")
     if problems:

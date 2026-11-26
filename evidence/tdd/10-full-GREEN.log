@@ -1,0 +1,538 @@
+Building for debugging...
+[Provisioning 1 / 5]
+Build complete! (0.68 secs)
+Test Suite 'All tests' started at 2026-11-26 21:17:33.579
+Test Suite 'Debug-linux-x86_64.xctest' started at 2026-11-26 21:17:33.580
+Test Suite 'AudioRouteTests' started at 2026-11-26 21:17:33.580
+Test Case 'AudioRouteTests.testALostInputRouteEndsTheTurnWithRouteChange' started at 2026-11-26 21:17:33.580
+Test Case 'AudioRouteTests.testALostInputRouteEndsTheTurnWithRouteChange' passed (0.001 seconds)
+Test Case 'AudioRouteTests.testARouteReconfigurationDoesNotEndTheTurn' started at 2026-11-26 21:17:33.582
+Test Case 'AudioRouteTests.testARouteReconfigurationDoesNotEndTheTurn' passed (0.0 seconds)
+Test Case 'AudioRouteTests.testNewDeviceAvailableDoesNotEndTheTurn' started at 2026-11-26 21:17:33.582
+Test Case 'AudioRouteTests.testNewDeviceAvailableDoesNotEndTheTurn' passed (0.0 seconds)
+Test Case 'AudioRouteTests.testNoSuitableRouteEndsTheTurn' started at 2026-11-26 21:17:33.582
+Test Case 'AudioRouteTests.testNoSuitableRouteEndsTheTurn' passed (0.0 seconds)
+Test Case 'AudioRouteTests.testPolicyTable' started at 2026-11-26 21:17:33.582
+Test Case 'AudioRouteTests.testPolicyTable' passed (0.0 seconds)
+Test Case 'AudioRouteTests.testTheAppsOwnSessionConfigurationDoesNotEndTheTurn' started at 2026-11-26 21:17:33.582
+Test Case 'AudioRouteTests.testTheAppsOwnSessionConfigurationDoesNotEndTheTurn' passed (0.0 seconds)
+Test Suite 'AudioRouteTests' passed at 2026-11-26 21:17:33.582
+	 Executed 6 tests, with 0 failures (0 unexpected) in 0.002 (0.002) seconds
+Test Suite 'BannerDispatchTests' started at 2026-11-26 21:17:33.582
+Test Case 'BannerDispatchTests.testEveryActionAnyBannerCanShowHasAnIntent' started at 2026-11-26 21:17:33.582
+Test Case 'BannerDispatchTests.testEveryActionAnyBannerCanShowHasAnIntent' passed (0.0 seconds)
+Test Case 'BannerDispatchTests.testEveryDeckActionKeyThatIsNotASheetButtonIsRouted' started at 2026-11-26 21:17:33.582
+Test Case 'BannerDispatchTests.testEveryDeckActionKeyThatIsNotASheetButtonIsRouted' passed (0.0 seconds)
+Test Case 'BannerDispatchTests.testOpenIOSSettingsOpensIOSSettingsAndOpenSettingsOpensTheApp' started at 2026-11-26 21:17:33.583
+Test Case 'BannerDispatchTests.testOpenIOSSettingsOpensIOSSettingsAndOpenSettingsOpensTheApp' passed (0.0 seconds)
+Test Case 'BannerDispatchTests.testTheBannerActionVocabularyIsClosed' started at 2026-11-26 21:17:33.583
+Test Case 'BannerDispatchTests.testTheBannerActionVocabularyIsClosed' passed (0.0 seconds)
+Test Case 'BannerDispatchTests.testTheBannersThatRenderNoActionRouteNowhere' started at 2026-11-26 21:17:33.583
+Test Case 'BannerDispatchTests.testTheBannersThatRenderNoActionRouteNowhere' passed (0.0 seconds)
+Test Case 'BannerDispatchTests.testTheFrontPageOpenSettingsButtonHasADestination' started at 2026-11-26 21:17:33.583
+Test Case 'BannerDispatchTests.testTheFrontPageOpenSettingsButtonHasADestination' passed (0.0 seconds)
+Test Case 'BannerDispatchTests.testTheIntentVocabularyIsClosed' started at 2026-11-26 21:17:33.583
+Test Case 'BannerDispatchTests.testTheIntentVocabularyIsClosed' passed (0.0 seconds)
+Test Case 'BannerDispatchTests.testTheOtherBannerActionsKeepTheirMeaning' started at 2026-11-26 21:17:33.583
+Test Case 'BannerDispatchTests.testTheOtherBannerActionsKeepTheirMeaning' passed (0.0 seconds)
+Test Suite 'BannerDispatchTests' passed at 2026-11-26 21:17:33.583
+	 Executed 8 tests, with 0 failures (0 unexpected) in 0.001 (0.001) seconds
+Test Suite 'BrokerAuthTests' started at 2026-11-26 21:17:33.583
+Test Case 'BrokerAuthTests.testARefusedCredentialStopsTheSessionInsteadOfRetrying' started at 2026-11-26 21:17:33.583
+Test Case 'BrokerAuthTests.testARefusedCredentialStopsTheSessionInsteadOfRetrying' passed (0.0 seconds)
+Test Case 'BrokerAuthTests.testAbsentTokenFailsClosed' started at 2026-11-26 21:17:33.584
+Test Case 'BrokerAuthTests.testAbsentTokenFailsClosed' passed (0.0 seconds)
+Test Case 'BrokerAuthTests.testAcceptsAHttpsOrigin' started at 2026-11-26 21:17:33.584
+Test Case 'BrokerAuthTests.testAcceptsAHttpsOrigin' passed (0.0 seconds)
+Test Case 'BrokerAuthTests.testAcceptsOpaqueTokenShapes' started at 2026-11-26 21:17:33.584
+Test Case 'BrokerAuthTests.testAcceptsOpaqueTokenShapes' passed (0.001 seconds)
+Test Case 'BrokerAuthTests.testAuthorizationValueUsesTheBearerSchemeAndTheRawValue' started at 2026-11-26 21:17:33.585
+Test Case 'BrokerAuthTests.testAuthorizationValueUsesTheBearerSchemeAndTheRawValue' passed (0.0 seconds)
+Test Case 'BrokerAuthTests.testClearingTheStoreRemovesTheCredential' started at 2026-11-26 21:17:33.585
+Test Case 'BrokerAuthTests.testClearingTheStoreRemovesTheCredential' passed (0.0 seconds)
+Test Case 'BrokerAuthTests.testDescriptionAndDebugDescriptionAreRedacted' started at 2026-11-26 21:17:33.585
+Test Case 'BrokerAuthTests.testDescriptionAndDebugDescriptionAreRedacted' passed (0.0 seconds)
+Test Case 'BrokerAuthTests.testNoDiagnosticsFieldCanCarryACredential' started at 2026-11-26 21:17:33.585
+Test Case 'BrokerAuthTests.testNoDiagnosticsFieldCanCarryACredential' passed (0.0 seconds)
+Test Case 'BrokerAuthTests.testOriginStoreRoundTripAndClear' started at 2026-11-26 21:17:33.586
+Test Case 'BrokerAuthTests.testOriginStoreRoundTripAndClear' passed (0.0 seconds)
+Test Case 'BrokerAuthTests.testProvisionedTokenIsReturnedUnchanged' started at 2026-11-26 21:17:33.586
+Test Case 'BrokerAuthTests.testProvisionedTokenIsReturnedUnchanged' passed (0.0 seconds)
+Test Case 'BrokerAuthTests.testRejectsEmptyAndWhitespaceOnlyTokens' started at 2026-11-26 21:17:33.586
+Test Case 'BrokerAuthTests.testRejectsEmptyAndWhitespaceOnlyTokens' passed (0.0 seconds)
+Test Case 'BrokerAuthTests.testRejectsEverythingThatIsNotABareHttpsOrigin' started at 2026-11-26 21:17:33.586
+Test Case 'BrokerAuthTests.testRejectsEverythingThatIsNotABareHttpsOrigin' passed (0.0 seconds)
+Test Case 'BrokerAuthTests.testRejectsInteriorWhitespaceAndABearerPrefix' started at 2026-11-26 21:17:33.586
+Test Case 'BrokerAuthTests.testRejectsInteriorWhitespaceAndABearerPrefix' passed (0.0 seconds)
+Test Case 'BrokerAuthTests.testRejectsNonASCIIAndControlCharacters' started at 2026-11-26 21:17:33.586
+Test Case 'BrokerAuthTests.testRejectsNonASCIIAndControlCharacters' passed (0.0 seconds)
+Test Case 'BrokerAuthTests.testRejectsToShortAndTooLongTokens' started at 2026-11-26 21:17:33.586
+Test Case 'BrokerAuthTests.testRejectsToShortAndTooLongTokens' passed (0.0 seconds)
+Test Case 'BrokerAuthTests.testStoreFailureIsReportedNotSwallowed' started at 2026-11-26 21:17:33.587
+Test Case 'BrokerAuthTests.testStoreFailureIsReportedNotSwallowed' passed (0.0 seconds)
+Test Case 'BrokerAuthTests.testTrimsSurroundingWhitespaceOnly' started at 2026-11-26 21:17:33.587
+Test Case 'BrokerAuthTests.testTrimsSurroundingWhitespaceOnly' passed (0.0 seconds)
+Test Suite 'BrokerAuthTests' passed at 2026-11-26 21:17:33.587
+	 Executed 17 tests, with 0 failures (0 unexpected) in 0.004 (0.004) seconds
+Test Suite 'BrokerCredentialItemTests' started at 2026-11-26 21:17:33.587
+Test Case 'BrokerCredentialItemTests.testADuplicateAddCannotDestroyTheStoredCredential' started at 2026-11-26 21:17:33.587
+Test Case 'BrokerCredentialItemTests.testADuplicateAddCannotDestroyTheStoredCredential' passed (0.0 seconds)
+Test Case 'BrokerCredentialItemTests.testAFailedAddLeavesTheStoredCredentialByteIdentical' started at 2026-11-26 21:17:33.587
+Test Case 'BrokerCredentialItemTests.testAFailedAddLeavesTheStoredCredentialByteIdentical' passed (0.0 seconds)
+Test Case 'BrokerCredentialItemTests.testAFailedSaveReportsStorageFailureAndKeepsTheStoredCredential' started at 2026-11-26 21:17:33.588
+Test Case 'BrokerCredentialItemTests.testAFailedSaveReportsStorageFailureAndKeepsTheStoredCredential' passed (0.0 seconds)
+Test Case 'BrokerCredentialItemTests.testAFailedUpdateLeavesTheStoredCredentialByteIdentical' started at 2026-11-26 21:17:33.588
+Test Case 'BrokerCredentialItemTests.testAFailedUpdateLeavesTheStoredCredentialByteIdentical' passed (0.0 seconds)
+Test Case 'BrokerCredentialItemTests.testASaveIsOneMutatingOperationAndNeverDeletes' started at 2026-11-26 21:17:33.588
+Test Case 'BrokerCredentialItemTests.testASaveIsOneMutatingOperationAndNeverDeletes' passed (0.0 seconds)
+Test Case 'BrokerCredentialItemTests.testAnAbsentItemIsNilAndClearingTwiceIsNotAFault' started at 2026-11-26 21:17:33.588
+Test Case 'BrokerCredentialItemTests.testAnAbsentItemIsNilAndClearingTwiceIsNotAFault' passed (0.0 seconds)
+Test Case 'BrokerCredentialItemTests.testAnUnreadableStoreSurfacesAsAnUnavailableStatus' started at 2026-11-26 21:17:33.588
+Test Case 'BrokerCredentialItemTests.testAnUnreadableStoreSurfacesAsAnUnavailableStatus' passed (0.0 seconds)
+Test Case 'BrokerCredentialItemTests.testThePayloadIsTheVersionedOriginAndToken' started at 2026-11-26 21:17:33.588
+Test Case 'BrokerCredentialItemTests.testThePayloadIsTheVersionedOriginAndToken' passed (0.0 seconds)
+Test Suite 'BrokerCredentialItemTests' passed at 2026-11-26 21:17:33.588
+	 Executed 8 tests, with 0 failures (0 unexpected) in 0.001 (0.001) seconds
+Test Suite 'BrokerRestartTests' started at 2026-11-26 21:17:33.588
+Test Case 'BrokerRestartTests.testAFailedReplacementLeavesThePreviousItemAfterARestart' started at 2026-11-26 21:17:33.588
+Test Case 'BrokerRestartTests.testAFailedReplacementLeavesThePreviousItemAfterARestart' passed (0.0 seconds)
+Test Case 'BrokerRestartTests.testASavedItemIsFoundByAFreshServiceInstance' started at 2026-11-26 21:17:33.589
+Test Case 'BrokerRestartTests.testASavedItemIsFoundByAFreshServiceInstance' passed (0.0 seconds)
+Test Case 'BrokerRestartTests.testAnEmptyTokenFieldReplacesOnlyTheAddressAndKeepsTheStoredToken' started at 2026-11-26 21:17:33.589
+Test Case 'BrokerRestartTests.testAnEmptyTokenFieldReplacesOnlyTheAddressAndKeepsTheStoredToken' passed (0.0 seconds)
+Test Case 'BrokerRestartTests.testTheReadStateDistinguishesAbsentFromPresentFromUnreadable' started at 2026-11-26 21:17:33.589
+Test Case 'BrokerRestartTests.testTheReadStateDistinguishesAbsentFromPresentFromUnreadable' passed (0.0 seconds)
+Test Case 'BrokerRestartTests.testTheStoredTokenIsNeverPrintable' started at 2026-11-26 21:17:33.589
+Test Case 'BrokerRestartTests.testTheStoredTokenIsNeverPrintable' passed (0.0 seconds)
+Test Suite 'BrokerRestartTests' passed at 2026-11-26 21:17:33.589
+	 Executed 5 tests, with 0 failures (0 unexpected) in 0.001 (0.001) seconds
+Test Suite 'CaptionBudgetTests' started at 2026-11-26 21:17:33.589
+Test Case 'CaptionBudgetTests.testFiveFragmentsFitEverySizeClassBudget' started at 2026-11-26 21:17:33.589
+Test Case 'CaptionBudgetTests.testFiveFragmentsFitEverySizeClassBudget' passed (0.001 seconds)
+Test Case 'CaptionBudgetTests.testTheCountedFormAppearsWhenTheMeasuredTextExceedsTheBudget' started at 2026-11-26 21:17:33.590
+Test Case 'CaptionBudgetTests.testTheCountedFormAppearsWhenTheMeasuredTextExceedsTheBudget' passed (0.0 seconds)
+Test Case 'CaptionBudgetTests.testTheFourFragmentExampleFromTheDeltaRendersJoined' started at 2026-11-26 21:17:33.590
+Test Case 'CaptionBudgetTests.testTheFourFragmentExampleFromTheDeltaRendersJoined' passed (0.0 seconds)
+Test Case 'CaptionBudgetTests.testTheLongestClosedVocabularyFitsEveryBudget' started at 2026-11-26 21:17:33.591
+Test Case 'CaptionBudgetTests.testTheLongestClosedVocabularyFitsEveryBudget' passed (0.001 seconds)
+Test Case 'CaptionBudgetTests.testTheMetricModelReproducesTheCoreTextMeasurements' started at 2026-11-26 21:17:33.591
+Test Case 'CaptionBudgetTests.testTheMetricModelReproducesTheCoreTextMeasurements' passed (0.0 seconds)
+Test Case 'CaptionBudgetTests.testTheSizeClassTableNeverShrinksTheType' started at 2026-11-26 21:17:33.592
+Test Case 'CaptionBudgetTests.testTheSizeClassTableNeverShrinksTheType' passed (0.0 seconds)
+Test Case 'CaptionBudgetTests.testThreeShortFragmentsAtBaseRenderAllThree' started at 2026-11-26 21:17:33.592
+Test Case 'CaptionBudgetTests.testThreeShortFragmentsAtBaseRenderAllThree' passed (0.0 seconds)
+Test Suite 'CaptionBudgetTests' passed at 2026-11-26 21:17:33.592
+	 Executed 7 tests, with 0 failures (0 unexpected) in 0.002 (0.002) seconds
+Test Suite 'ContractConformanceTests' started at 2026-11-26 21:17:33.592
+Test Case 'ContractConformanceTests.testDirectionCoversEveryWireValue' started at 2026-11-26 21:17:33.592
+Test Case 'ContractConformanceTests.testDirectionCoversEveryWireValue' passed (0.0 seconds)
+Test Case 'ContractConformanceTests.testEveryCodeHasARecoveryAndNoneIsUndefined' started at 2026-11-26 21:17:33.592
+Test Case 'ContractConformanceTests.testEveryCodeHasARecoveryAndNoneIsUndefined' passed (0.0 seconds)
+Test Case 'ContractConformanceTests.testEveryRegistryAttributeMatches' started at 2026-11-26 21:17:33.592
+Test Case 'ContractConformanceTests.testEveryRegistryAttributeMatches' passed (0.002 seconds)
+Test Case 'ContractConformanceTests.testEveryRegistryCodeExistsInSwiftAndViceVersa' started at 2026-11-26 21:17:33.594
+Test Case 'ContractConformanceTests.testEveryRegistryCodeExistsInSwiftAndViceVersa' passed (0.001 seconds)
+Test Case 'ContractConformanceTests.testLocalProviderDeploymentIsTheContractAuthority' started at 2026-11-26 21:17:33.594
+Test Case 'ContractConformanceTests.testLocalProviderDeploymentIsTheContractAuthority' passed (0.001 seconds)
+Test Case 'ContractConformanceTests.testRateLimitDoesNotWaitForACloseFrame' started at 2026-11-26 21:17:33.595
+Test Case 'ContractConformanceTests.testRateLimitDoesNotWaitForACloseFrame' passed (0.0 seconds)
+Test Case 'ContractConformanceTests.testRecoveryAssignmentsFollowTheADRFailureTable' started at 2026-11-26 21:17:33.595
+Test Case 'ContractConformanceTests.testRecoveryAssignmentsFollowTheADRFailureTable' passed (0.0 seconds)
+Test Case 'ContractConformanceTests.testTransportLimitsMatchTheWireContract' started at 2026-11-26 21:17:33.595
+Test Case 'ContractConformanceTests.testTransportLimitsMatchTheWireContract' passed (0.0 seconds)
+Test Case 'ContractConformanceTests.testWireEnumsMatchTheSchema' started at 2026-11-26 21:17:33.595
+Test Case 'ContractConformanceTests.testWireEnumsMatchTheSchema' passed (0.0 seconds)
+Test Suite 'ContractConformanceTests' passed at 2026-11-26 21:17:33.596
+	 Executed 9 tests, with 0 failures (0 unexpected) in 0.004 (0.004) seconds
+Test Suite 'CopyDeckTests' started at 2026-11-26 21:17:33.596
+Test Case 'CopyDeckTests.testBilingualSurfacesAreTwoElementsNotOneString' started at 2026-11-26 21:17:33.596
+Test Case 'CopyDeckTests.testBilingualSurfacesAreTwoElementsNotOneString' passed (0.0 seconds)
+Test Case 'CopyDeckTests.testDiagnosticEventHasNoFreeFormContentField' started at 2026-11-26 21:17:33.596
+Test Case 'CopyDeckTests.testDiagnosticEventHasNoFreeFormContentField' passed (0.0 seconds)
+Test Case 'CopyDeckTests.testDiagnosticRenderingDropsUnsafeValues' started at 2026-11-26 21:17:33.596
+Test Case 'CopyDeckTests.testDiagnosticRenderingDropsUnsafeValues' passed (0.0 seconds)
+Test Case 'CopyDeckTests.testDiagnosticsNeverCarryContent' started at 2026-11-26 21:17:33.596
+Test Case 'CopyDeckTests.testDiagnosticsNeverCarryContent' passed (0.0 seconds)
+Test Case 'CopyDeckTests.testEndonymsNeverTranslate' started at 2026-11-26 21:17:33.597
+Test Case 'CopyDeckTests.testEndonymsNeverTranslate' passed (0.0 seconds)
+Test Case 'CopyDeckTests.testEveryGapIsDocumentedInSpecGapsMarkdown' started at 2026-11-26 21:17:33.597
+Test Case 'CopyDeckTests.testEveryGapIsDocumentedInSpecGapsMarkdown' passed (0.001 seconds)
+Test Case 'CopyDeckTests.testEveryKeyResolvesAndNoneFallsBackToItsOwnName' started at 2026-11-26 21:17:33.598
+Test Case 'CopyDeckTests.testEveryKeyResolvesAndNoneFallsBackToItsOwnName' passed (0.0 seconds)
+Test Case 'CopyDeckTests.testEveryPairedSetResolvesInHungarianThenGerman' started at 2026-11-26 21:17:33.598
+Test Case 'CopyDeckTests.testEveryPairedSetResolvesInHungarianThenGerman' passed (0.0 seconds)
+Test Case 'CopyDeckTests.testNoConsentOrEngineVocabularyShips' started at 2026-11-26 21:17:33.599
+Test Case 'CopyDeckTests.testNoConsentOrEngineVocabularyShips' passed (0.005 seconds)
+Test Case 'CopyDeckTests.testNoStringMakesADetectionOrEstimateClaim' started at 2026-11-26 21:17:33.604
+Test Case 'CopyDeckTests.testNoStringMakesADetectionOrEstimateClaim' passed (0.004 seconds)
+Test Case 'CopyDeckTests.testOnlyTheBackgroundRetentionGapIsStillOpen' started at 2026-11-26 21:17:33.608
+Test Case 'CopyDeckTests.testOnlyTheBackgroundRetentionGapIsStillOpen' passed (0.0 seconds)
+Test Case 'CopyDeckTests.testPercentSignsExistOnlyInTheDocumentedTemplates' started at 2026-11-26 21:17:33.608
+Test Case 'CopyDeckTests.testPercentSignsExistOnlyInTheDocumentedTemplates' passed (0.0 seconds)
+Test Case 'CopyDeckTests.testSupersededBaseRowsAreGoneAndTheThreeApostropheEditsLanded' started at 2026-11-26 21:17:33.609
+Test Case 'CopyDeckTests.testSupersededBaseRowsAreGoneAndTheThreeApostropheEditsLanded' passed (0.0 seconds)
+Test Case 'CopyDeckTests.testTheDeltaStringsThatCarryPolicyAreByteExact' started at 2026-11-26 21:17:33.609
+Test Case 'CopyDeckTests.testTheDeltaStringsThatCarryPolicyAreByteExact' passed (0.0 seconds)
+Test Case 'CopyDeckTests.testTranslationFailedIsOnlyAFailureTitle' started at 2026-11-26 21:17:33.609
+Test Case 'CopyDeckTests.testTranslationFailedIsOnlyAFailureTitle' passed (0.001 seconds)
+Test Case 'CopyDeckTests.testVerifiedAndErrorAppearOnlyWhereTheDeckSanctionsThem' started at 2026-11-26 21:17:33.610
+Test Case 'CopyDeckTests.testVerifiedAndErrorAppearOnlyWhereTheDeckSanctionsThem' passed (0.001 seconds)
+Test Suite 'CopyDeckTests' passed at 2026-11-26 21:17:33.610
+	 Executed 16 tests, with 0 failures (0 unexpected) in 0.014 (0.014) seconds
+Test Suite 'DirectionTests' started at 2026-11-26 21:17:33.610
+Test Case 'DirectionTests.testDirectionIsDerivedFromSpeakerOnly' started at 2026-11-26 21:17:33.610
+Test Case 'DirectionTests.testDirectionIsDerivedFromSpeakerOnly' passed (0.0 seconds)
+Test Case 'DirectionTests.testDirectionLineAndAccessibilitySentence' started at 2026-11-26 21:17:33.611
+Test Case 'DirectionTests.testDirectionLineAndAccessibilitySentence' passed (0.0 seconds)
+Test Case 'DirectionTests.testSpeakerAHoldsHungarianToGerman' started at 2026-11-26 21:17:33.611
+Test Case 'DirectionTests.testSpeakerAHoldsHungarianToGerman' passed (0.0 seconds)
+Test Case 'DirectionTests.testSpeakerBHoldsGermanToHungarian' started at 2026-11-26 21:17:33.611
+Test Case 'DirectionTests.testSpeakerBHoldsGermanToHungarian' passed (0.0 seconds)
+Test Case 'DirectionTests.testTargetLanguageStringsFollowTheTargetNotTheUI' started at 2026-11-26 21:17:33.611
+Test Case 'DirectionTests.testTargetLanguageStringsFollowTheTargetNotTheUI' passed (0.0 seconds)
+Test Case 'DirectionTests.testWireCodeRoundTrip' started at 2026-11-26 21:17:33.611
+Test Case 'DirectionTests.testWireCodeRoundTrip' passed (0.0 seconds)
+Test Suite 'DirectionTests' passed at 2026-11-26 21:17:33.611
+	 Executed 6 tests, with 0 failures (0 unexpected) in 0.001 (0.001) seconds
+Test Suite 'EnergyVoiceDetectorTests' started at 2026-11-26 21:17:33.611
+Test Case 'EnergyVoiceDetectorTests.testDecodesLittleEndianSamples' started at 2026-11-26 21:17:33.611
+Test Case 'EnergyVoiceDetectorTests.testDecodesLittleEndianSamples' passed (0.0 seconds)
+Test Case 'EnergyVoiceDetectorTests.testEmptyFrameIsNotVoiced' started at 2026-11-26 21:17:33.611
+Test Case 'EnergyVoiceDetectorTests.testEmptyFrameIsNotVoiced' passed (0.0 seconds)
+Test Case 'EnergyVoiceDetectorTests.testLoudSpeechIsVoiced' started at 2026-11-26 21:17:33.611
+Test Case 'EnergyVoiceDetectorTests.testLoudSpeechIsVoiced' passed (0.0 seconds)
+Test Case 'EnergyVoiceDetectorTests.testNegativeSamplesUseTheFullScale' started at 2026-11-26 21:17:33.611
+Test Case 'EnergyVoiceDetectorTests.testNegativeSamplesUseTheFullScale' passed (0.0 seconds)
+Test Case 'EnergyVoiceDetectorTests.testOddByteCountDoesNotCrashAndIgnoresTheTrailingByte' started at 2026-11-26 21:17:33.612
+Test Case 'EnergyVoiceDetectorTests.testOddByteCountDoesNotCrashAndIgnoresTheTrailingByte' passed (0.0 seconds)
+Test Case 'EnergyVoiceDetectorTests.testQuietConversationalSpeechIsVoiced' started at 2026-11-26 21:17:33.612
+Test Case 'EnergyVoiceDetectorTests.testQuietConversationalSpeechIsVoiced' passed (0.0 seconds)
+Test Case 'EnergyVoiceDetectorTests.testRoomNoiseIsNotVoiced' started at 2026-11-26 21:17:33.612
+Test Case 'EnergyVoiceDetectorTests.testRoomNoiseIsNotVoiced' passed (0.0 seconds)
+Test Case 'EnergyVoiceDetectorTests.testSilenceIsNotVoiced' started at 2026-11-26 21:17:33.612
+Test Case 'EnergyVoiceDetectorTests.testSilenceIsNotVoiced' passed (0.0 seconds)
+Test Case 'EnergyVoiceDetectorTests.testTheFloorSitsBetweenRoomNoiseAndConversationalSpeech' started at 2026-11-26 21:17:33.612
+Test Case 'EnergyVoiceDetectorTests.testTheFloorSitsBetweenRoomNoiseAndConversationalSpeech' passed (0.0 seconds)
+Test Case 'EnergyVoiceDetectorTests.testTheIdentifierStillSaysItIsASubstitute' started at 2026-11-26 21:17:33.612
+Test Case 'EnergyVoiceDetectorTests.testTheIdentifierStillSaysItIsASubstitute' passed (0.0 seconds)
+Test Suite 'EnergyVoiceDetectorTests' passed at 2026-11-26 21:17:33.613
+	 Executed 10 tests, with 0 failures (0 unexpected) in 0.001 (0.001) seconds
+Test Suite 'FencingAndPlaybackTests' started at 2026-11-26 21:17:33.613
+Test Case 'FencingAndPlaybackTests.testBackgroundingEndsTheTurnAsIncompleteWithoutTranslating' started at 2026-11-26 21:17:33.613
+Test Case 'FencingAndPlaybackTests.testBackgroundingEndsTheTurnAsIncompleteWithoutTranslating' passed (0.0 seconds)
+Test Case 'FencingAndPlaybackTests.testClearRemovesEveryTurnAndStopsPlayback' started at 2026-11-26 21:17:33.613
+Test Case 'FencingAndPlaybackTests.testClearRemovesEveryTurnAndStopsPlayback' passed (0.0 seconds)
+Test Case 'FencingAndPlaybackTests.testForegroundingNeverRestoresCaptureOrStartsATurn' started at 2026-11-26 21:17:33.613
+Test Case 'FencingAndPlaybackTests.testForegroundingNeverRestoresCaptureOrStartsATurn' passed (0.0 seconds)
+Test Case 'FencingAndPlaybackTests.testInterruptionCancelsTheTurn' started at 2026-11-26 21:17:33.613
+Test Case 'FencingAndPlaybackTests.testInterruptionCancelsTheTurn' passed (0.0 seconds)
+Test Case 'FencingAndPlaybackTests.testLateResultForACancelledTurnCannotChangeIt' started at 2026-11-26 21:17:33.613
+Test Case 'FencingAndPlaybackTests.testLateResultForACancelledTurnCannotChangeIt' passed (0.0 seconds)
+Test Case 'FencingAndPlaybackTests.testLateResultForAClearedConversationIsSilent' started at 2026-11-26 21:17:33.613
+Test Case 'FencingAndPlaybackTests.testLateResultForAClearedConversationIsSilent' passed (0.0 seconds)
+Test Case 'FencingAndPlaybackTests.testLateResultForAnOlderTurnCannotTouchTheNewerTurn' started at 2026-11-26 21:17:33.614
+Test Case 'FencingAndPlaybackTests.testLateResultForAnOlderTurnCannotTouchTheNewerTurn' passed (0.0 seconds)
+Test Case 'FencingAndPlaybackTests.testMidTurnNetworkLossFailsImmediatelyWithNoConnection' started at 2026-11-26 21:17:33.614
+Test Case 'FencingAndPlaybackTests.testMidTurnNetworkLossFailsImmediatelyWithNoConnection' passed (0.0 seconds)
+Test Case 'FencingAndPlaybackTests.testPauseReturnsToDoneAndKeepsTheTurnReplayable' started at 2026-11-26 21:17:33.614
+Test Case 'FencingAndPlaybackTests.testPauseReturnsToDoneAndKeepsTheTurnReplayable' passed (0.0 seconds)
+Test Case 'FencingAndPlaybackTests.testPlaybackDoesNotCreateATurnAndDisarmsTheMic' started at 2026-11-26 21:17:33.614
+Test Case 'FencingAndPlaybackTests.testPlaybackDoesNotCreateATurnAndDisarmsTheMic' passed (0.0 seconds)
+Test Case 'FencingAndPlaybackTests.testPlaybackFinishedReturnsTheDockToIdle' started at 2026-11-26 21:17:33.614
+Test Case 'FencingAndPlaybackTests.testPlaybackFinishedReturnsTheDockToIdle' passed (0.0 seconds)
+Test Case 'FencingAndPlaybackTests.testRecoveryAfterNetworkReturnsAllowsTheNextTurn' started at 2026-11-26 21:17:33.615
+Test Case 'FencingAndPlaybackTests.testRecoveryAfterNetworkReturnsAllowsTheNextTurn' passed (0.0 seconds)
+Test Case 'FencingAndPlaybackTests.testStartingPlaybackStopsAnyOtherPlayback' started at 2026-11-26 21:17:33.615
+Test Case 'FencingAndPlaybackTests.testStartingPlaybackStopsAnyOtherPlayback' passed (0.0 seconds)
+Test Case 'FencingAndPlaybackTests.testTalkTapDuringPlaybackIsRejected' started at 2026-11-26 21:17:33.615
+Test Case 'FencingAndPlaybackTests.testTalkTapDuringPlaybackIsRejected' passed (0.0 seconds)
+Test Case 'FencingAndPlaybackTests.testTalkTapWithinThePlaybackGuardIsRejected' started at 2026-11-26 21:17:33.615
+Test Case 'FencingAndPlaybackTests.testTalkTapWithinThePlaybackGuardIsRejected' passed (0.0 seconds)
+Test Case 'FencingAndPlaybackTests.testUserCancelEndsTheWaitWithoutBlamingTheService' started at 2026-11-26 21:17:33.616
+Test Case 'FencingAndPlaybackTests.testUserCancelEndsTheWaitWithoutBlamingTheService' passed (0.0 seconds)
+Test Suite 'FencingAndPlaybackTests' passed at 2026-11-26 21:17:33.616
+	 Executed 16 tests, with 0 failures (0 unexpected) in 0.003 (0.003) seconds
+Test Suite 'LocalProviderCopyTests' started at 2026-11-26 21:17:33.616
+Test Case 'LocalProviderCopyTests.testNoShippingStringNamesAThirdPartyProcessor' started at 2026-11-26 21:17:33.616
+Test Case 'LocalProviderCopyTests.testNoShippingStringNamesAThirdPartyProcessor' passed (0.002 seconds)
+Test Case 'LocalProviderCopyTests.testTheConsentFlowStillGatesTheFirstByte' started at 2026-11-26 21:17:33.618
+Test Case 'LocalProviderCopyTests.testTheConsentFlowStillGatesTheFirstByte' passed (0.002 seconds)
+Test Case 'LocalProviderCopyTests.testTheConsentSheetNamesTheOwnerServerAndTheLocalVoiceInstruction' started at 2026-11-26 21:17:33.620
+Test Case 'LocalProviderCopyTests.testTheConsentSheetNamesTheOwnerServerAndTheLocalVoiceInstruction' passed (0.0 seconds)
+Test Case 'LocalProviderCopyTests.testTheFirstUseRationaleMakesNoProcessingClaim' started at 2026-11-26 21:17:33.620
+Test Case 'LocalProviderCopyTests.testTheFirstUseRationaleMakesNoProcessingClaim' passed (0.0 seconds)
+Test Suite 'LocalProviderCopyTests' passed at 2026-11-26 21:17:33.620
+	 Executed 4 tests, with 0 failures (0 unexpected) in 0.004 (0.004) seconds
+Test Suite 'LocalVoiceFallbackTests' started at 2026-11-26 21:17:33.620
+Test Case 'LocalVoiceFallbackTests.testMissingVoiceIsIgnoredForATurnThatHasNotFinished' started at 2026-11-26 21:17:33.620
+Test Case 'LocalVoiceFallbackTests.testMissingVoiceIsIgnoredForATurnThatHasNotFinished' passed (0.0 seconds)
+Test Case 'LocalVoiceFallbackTests.testMissingVoiceKeepsTheTranslationAndIsNotAFailedTurn' started at 2026-11-26 21:17:33.620
+Test Case 'LocalVoiceFallbackTests.testMissingVoiceKeepsTheTranslationAndIsNotAFailedTurn' passed (0.0 seconds)
+Test Case 'LocalVoiceFallbackTests.testTheCaptureLayerReportsOnlyFramesTheGateReleased' started at 2026-11-26 21:17:33.620
+Test Case 'LocalVoiceFallbackTests.testTheCaptureLayerReportsOnlyFramesTheGateReleased' passed (0.002 seconds)
+Test Case 'LocalVoiceFallbackTests.testTheCardShowsListeningStateAndTheLocalVoiceInstructions' started at 2026-11-26 21:17:33.622
+Test Case 'LocalVoiceFallbackTests.testTheCardShowsListeningStateAndTheLocalVoiceInstructions' passed (0.004 seconds)
+Test Case 'LocalVoiceFallbackTests.testTheCoreHasNoCloudPlayPath' started at 2026-11-26 21:17:33.626
+Test Case 'LocalVoiceFallbackTests.testTheCoreHasNoCloudPlayPath' passed (0.014 seconds)
+Test Case 'LocalVoiceFallbackTests.testTheInstructionNamesSettingsAndTheTargetLanguageInEveryChrome' started at 2026-11-26 21:17:33.640
+Test Case 'LocalVoiceFallbackTests.testTheInstructionNamesSettingsAndTheTargetLanguageInEveryChrome' passed (0.0 seconds)
+Test Case 'LocalVoiceFallbackTests.testTheInstructionNeverPointsAtAServerOrACloudVoice' started at 2026-11-26 21:17:33.641
+Test Case 'LocalVoiceFallbackTests.testTheInstructionNeverPointsAtAServerOrACloudVoice' passed (0.0 seconds)
+Test Case 'LocalVoiceFallbackTests.testTheListeningLineSaysTheTranscriptArrivesWhenYouStop' started at 2026-11-26 21:17:33.641
+Test Case 'LocalVoiceFallbackTests.testTheListeningLineSaysTheTranscriptArrivesWhenYouStop' passed (0.0 seconds)
+Test Case 'LocalVoiceFallbackTests.testThePlaybackPathHasNoBrokerSynthesisFallback' started at 2026-11-26 21:17:33.641
+Test Case 'LocalVoiceFallbackTests.testThePlaybackPathHasNoBrokerSynthesisFallback' passed (0.009 seconds)
+Test Case 'LocalVoiceFallbackTests.testTheUnavailableTurnIsNotReplayableAnyMore' started at 2026-11-26 21:17:33.650
+Test Case 'LocalVoiceFallbackTests.testTheUnavailableTurnIsNotReplayableAnyMore' passed (0.0 seconds)
+Test Suite 'LocalVoiceFallbackTests' passed at 2026-11-26 21:17:33.650
+	 Executed 10 tests, with 0 failures (0 unexpected) in 0.03 (0.03) seconds
+Test Suite 'MicrophoneFirstRunTests' started at 2026-11-26 21:17:33.650
+Test Case 'MicrophoneFirstRunTests.testAGrantFromTheSettingsRowStartsNothingAtAll' started at 2026-11-26 21:17:33.650
+Test Case 'MicrophoneFirstRunTests.testAGrantFromTheSettingsRowStartsNothingAtAll' passed (0.0 seconds)
+Test Case 'MicrophoneFirstRunTests.testAllowingAfterTheRationaleWithNoConfigCapturesNothingAndIsNotConsent' started at 2026-11-26 21:17:33.650
+Test Case 'MicrophoneFirstRunTests.testAllowingAfterTheRationaleWithNoConfigCapturesNothingAndIsNotConsent' passed (0.0 seconds)
+Test Case 'MicrophoneFirstRunTests.testDeniedPermissionRoutesToIOSSettings' started at 2026-11-26 21:17:33.650
+Test Case 'MicrophoneFirstRunTests.testDeniedPermissionRoutesToIOSSettings' passed (0.0 seconds)
+Test Case 'MicrophoneFirstRunTests.testEveryPermissionStateHasExactlyOneRowAction' started at 2026-11-26 21:17:33.650
+Test Case 'MicrophoneFirstRunTests.testEveryPermissionStateHasExactlyOneRowAction' passed (0.0 seconds)
+Test Case 'MicrophoneFirstRunTests.testFirstRunTapPresentsTheRationaleBeforeTheConfigGate' started at 2026-11-26 21:17:33.650
+Test Case 'MicrophoneFirstRunTests.testFirstRunTapPresentsTheRationaleBeforeTheConfigGate' passed (0.0 seconds)
+Test Case 'MicrophoneFirstRunTests.testGrantedPermissionIsAStatusRowAndNeverRePrompts' started at 2026-11-26 21:17:33.650
+Test Case 'MicrophoneFirstRunTests.testGrantedPermissionIsAStatusRowAndNeverRePrompts' passed (0.0 seconds)
+Test Case 'MicrophoneFirstRunTests.testRationaleDismissedFromTheRowChangesNothingButAnnouncesOnce' started at 2026-11-26 21:17:33.651
+Test Case 'MicrophoneFirstRunTests.testRationaleDismissedFromTheRowChangesNothingButAnnouncesOnce' passed (0.0 seconds)
+Test Case 'MicrophoneFirstRunTests.testRestrictedExplanationUsesOnlyApprovedDeckRows' started at 2026-11-26 21:17:33.651
+Test Case 'MicrophoneFirstRunTests.testRestrictedExplanationUsesOnlyApprovedDeckRows' passed (0.0 seconds)
+Test Case 'MicrophoneFirstRunTests.testRestrictedPermissionIsExplainedWithoutSettingsOrPrompt' started at 2026-11-26 21:17:33.651
+Test Case 'MicrophoneFirstRunTests.testRestrictedPermissionIsExplainedWithoutSettingsOrPrompt' passed (0.0 seconds)
+Test Case 'MicrophoneFirstRunTests.testTheConfigBannerDisablesTheDockSoTheSettingsRowIsTheFirstRunRoute' started at 2026-11-26 21:17:33.651
+Test Case 'MicrophoneFirstRunTests.testTheConfigBannerDisablesTheDockSoTheSettingsRowIsTheFirstRunRoute' passed (0.0 seconds)
+Test Case 'MicrophoneFirstRunTests.testUnrequestedPermissionRoutesToTheRationaleNotToIOSSettings' started at 2026-11-26 21:17:33.651
+Test Case 'MicrophoneFirstRunTests.testUnrequestedPermissionRoutesToTheRationaleNotToIOSSettings' passed (0.0 seconds)
+Test Suite 'MicrophoneFirstRunTests' passed at 2026-11-26 21:17:33.651
+	 Executed 11 tests, with 0 failures (0 unexpected) in 0.001 (0.001) seconds
+Test Suite 'PartialFreeCaptureTests' started at 2026-11-26 21:17:33.651
+Test Case 'PartialFreeCaptureTests.testAReleasedFrameClearsAnAlreadyVisibleSilenceHint' started at 2026-11-26 21:17:33.651
+Test Case 'PartialFreeCaptureTests.testAReleasedFrameClearsAnAlreadyVisibleSilenceHint' passed (0.0 seconds)
+Test Case 'PartialFreeCaptureTests.testAShortTurnWithoutPartialsOrFramesIsStillFinalized' started at 2026-11-26 21:17:33.651
+Test Case 'PartialFreeCaptureTests.testAShortTurnWithoutPartialsOrFramesIsStillFinalized' passed (0.0 seconds)
+Test Case 'PartialFreeCaptureTests.testASilentTurnIsNothingHeardAndNotAProtocolError' started at 2026-11-26 21:17:33.651
+Test Case 'PartialFreeCaptureTests.testASilentTurnIsNothingHeardAndNotAProtocolError' passed (0.0 seconds)
+Test Case 'PartialFreeCaptureTests.testASubThresholdTapStillDiscardsTheTurn' started at 2026-11-26 21:17:33.652
+Test Case 'PartialFreeCaptureTests.testASubThresholdTapStillDiscardsTheTurn' passed (0.0 seconds)
+Test Case 'PartialFreeCaptureTests.testTheCeilingAutoStopsAVoicedTurnWithEndNotCancel' started at 2026-11-26 21:17:33.652
+Test Case 'PartialFreeCaptureTests.testTheCeilingAutoStopsAVoicedTurnWithEndNotCancel' passed (0.0 seconds)
+Test Case 'PartialFreeCaptureTests.testTheServerSaysNothingHeardAfterAPartialFreeStop' started at 2026-11-26 21:17:33.652
+Test Case 'PartialFreeCaptureTests.testTheServerSaysNothingHeardAfterAPartialFreeStop' passed (0.0 seconds)
+Test Case 'PartialFreeCaptureTests.testTheSilenceHintStillArrivesAfterThreeSecondsOfTrueSilence' started at 2026-11-26 21:17:33.652
+Test Case 'PartialFreeCaptureTests.testTheSilenceHintStillArrivesAfterThreeSecondsOfTrueSilence' passed (0.0 seconds)
+Test Case 'PartialFreeCaptureTests.testTheSixtyMillisecondOpenRuleLivesInTheGate' started at 2026-11-26 21:17:33.652
+Test Case 'PartialFreeCaptureTests.testTheSixtyMillisecondOpenRuleLivesInTheGate' passed (0.0 seconds)
+Test Case 'PartialFreeCaptureTests.testTheVoicedCounterBelongsToItsOwnTurn' started at 2026-11-26 21:17:33.653
+Test Case 'PartialFreeCaptureTests.testTheVoicedCounterBelongsToItsOwnTurn' passed (0.0 seconds)
+Test Case 'PartialFreeCaptureTests.testVoicedFramesWithoutPartialsKeepTheTurnAndAcceptTheFinal' started at 2026-11-26 21:17:33.653
+Test Case 'PartialFreeCaptureTests.testVoicedFramesWithoutPartialsKeepTheTurnAndAcceptTheFinal' passed (0.001 seconds)
+Test Suite 'PartialFreeCaptureTests' passed at 2026-11-26 21:17:33.654
+	 Executed 10 tests, with 0 failures (0 unexpected) in 0.003 (0.003) seconds
+Test Suite 'SettingsPersistenceTests' started at 2026-11-26 21:17:33.654
+Test Case 'SettingsPersistenceTests.testAFailedWriteKeepsThePreviousPreference' started at 2026-11-26 21:17:33.654
+Test Case 'SettingsPersistenceTests.testAFailedWriteKeepsThePreviousPreference' passed (0.001 seconds)
+Test Case 'SettingsPersistenceTests.testATamperedOrForeignPayloadCannotRestoreConsentOrContent' started at 2026-11-26 21:17:33.655
+Test Case 'SettingsPersistenceTests.testATamperedOrForeignPayloadCannotRestoreConsentOrContent' passed (0.0 seconds)
+Test Case 'SettingsPersistenceTests.testAnEmptyStoreIsReportedAsAbsentAndLeavesTheDefaults' started at 2026-11-26 21:17:33.655
+Test Case 'SettingsPersistenceTests.testAnEmptyStoreIsReportedAsAbsentAndLeavesTheDefaults' passed (0.0 seconds)
+Test Case 'SettingsPersistenceTests.testOnlyThePersistedPreferenceIsRestoredAndTheRestOfTheStateIsAFreshDefault' started at 2026-11-26 21:17:33.655
+Test Case 'SettingsPersistenceTests.testOnlyThePersistedPreferenceIsRestoredAndTheRestOfTheStateIsAFreshDefault' passed (0.0 seconds)
+Test Case 'SettingsPersistenceTests.testRestoredAutoplayStartsNothingAtLaunch' started at 2026-11-26 21:17:33.655
+Test Case 'SettingsPersistenceTests.testRestoredAutoplayStartsNothingAtLaunch' passed (0.0 seconds)
+Test Case 'SettingsPersistenceTests.testTheAutoplayPreferenceSurvivesProcessDeath' started at 2026-11-26 21:17:33.655
+Test Case 'SettingsPersistenceTests.testTheAutoplayPreferenceSurvivesProcessDeath' passed (0.0 seconds)
+Test Case 'SettingsPersistenceTests.testThePersistedPayloadCarriesNoConversationContentAndNoConsent' started at 2026-11-26 21:17:33.655
+Test Case 'SettingsPersistenceTests.testThePersistedPayloadCarriesNoConversationContentAndNoConsent' passed (0.0 seconds)
+Test Case 'SettingsPersistenceTests.testTheReducerAsksForThePreferenceToBeMadeDurable' started at 2026-11-26 21:17:33.656
+Test Case 'SettingsPersistenceTests.testTheReducerAsksForThePreferenceToBeMadeDurable' passed (0.0 seconds)
+Test Case 'SettingsPersistenceTests.testUnreadableBytesChangeNothing' started at 2026-11-26 21:17:33.656
+Test Case 'SettingsPersistenceTests.testUnreadableBytesChangeNothing' passed (0.0 seconds)
+Test Suite 'SettingsPersistenceTests' passed at 2026-11-26 21:17:33.656
+	 Executed 9 tests, with 0 failures (0 unexpected) in 0.002 (0.002) seconds
+Test Suite 'TimingAndPermissionTests' started at 2026-11-26 21:17:33.656
+Test Case 'TimingAndPermissionTests.testDeniedPermissionNeverCapturesAndKeepsTheDockDisabled' started at 2026-11-26 21:17:33.656
+Test Case 'TimingAndPermissionTests.testDeniedPermissionNeverCapturesAndKeepsTheDockDisabled' passed (0.0 seconds)
+Test Case 'TimingAndPermissionTests.testDismissingTheRationaleStartsNothingAndAsksAgainNextTime' started at 2026-11-26 21:17:33.656
+Test Case 'TimingAndPermissionTests.testDismissingTheRationaleStartsNothingAndAsksAgainNextTime' passed (0.0 seconds)
+Test Case 'TimingAndPermissionTests.testDropSilentlyPolicyRemovesTheCardOnTheServerVerdict' started at 2026-11-26 21:17:33.656
+Test Case 'TimingAndPermissionTests.testDropSilentlyPolicyRemovesTheCardOnTheServerVerdict' passed (0.0 seconds)
+Test Case 'TimingAndPermissionTests.testFirstTapWithUndeterminedPermissionAsksForTheRationale' started at 2026-11-26 21:17:33.656
+Test Case 'TimingAndPermissionTests.testFirstTapWithUndeterminedPermissionAsksForTheRationale' passed (0.0 seconds)
+Test Case 'TimingAndPermissionTests.testGrantingPermissionStartsTheTurnTheUserAskedFor' started at 2026-11-26 21:17:33.657
+Test Case 'TimingAndPermissionTests.testGrantingPermissionStartsTheTurnTheUserAskedFor' passed (0.0 seconds)
+Test Case 'TimingAndPermissionTests.testNothingHeardKeepsTheCardByDefault' started at 2026-11-26 21:17:33.657
+Test Case 'TimingAndPermissionTests.testNothingHeardKeepsTheCardByDefault' passed (0.0 seconds)
+Test Case 'TimingAndPermissionTests.testOfflineWithPacksIsStillJustOfflineBecauseLocalMTIsUnbuilt' started at 2026-11-26 21:17:33.657
+Test Case 'TimingAndPermissionTests.testOfflineWithPacksIsStillJustOfflineBecauseLocalMTIsUnbuilt' passed (0.0 seconds)
+Test Case 'TimingAndPermissionTests.testOfflineWithoutPacksDisablesSpeechAndOffersNoTypedEntry' started at 2026-11-26 21:17:33.657
+Test Case 'TimingAndPermissionTests.testOfflineWithoutPacksDisablesSpeechAndOffersNoTypedEntry' passed (0.0 seconds)
+Test Case 'TimingAndPermissionTests.testPairUnavailableDisablesTheDockAndPreservesPriorTurns' started at 2026-11-26 21:17:33.657
+Test Case 'TimingAndPermissionTests.testPairUnavailableDisablesTheDockAndPreservesPriorTurns' passed (0.0 seconds)
+Test Case 'TimingAndPermissionTests.testRevokingTheMicrophoneMidTurnEndsItWithoutCrashing' started at 2026-11-26 21:17:33.657
+Test Case 'TimingAndPermissionTests.testRevokingTheMicrophoneMidTurnEndsItWithoutCrashing' passed (0.0 seconds)
+Test Case 'TimingAndPermissionTests.testShortTapWithNoWordsLeavesNoCard' started at 2026-11-26 21:17:33.657
+Test Case 'TimingAndPermissionTests.testShortTapWithNoWordsLeavesNoCard' passed (0.0 seconds)
+Test Case 'TimingAndPermissionTests.testSilenceHintAppearsAfterThreeSecondsWithoutWords' started at 2026-11-26 21:17:33.657
+Test Case 'TimingAndPermissionTests.testSilenceHintAppearsAfterThreeSecondsWithoutWords' passed (0.0 seconds)
+Test Case 'TimingAndPermissionTests.testSilenceHintNeverAppliesToATurnThatAlreadyHasText' started at 2026-11-26 21:17:33.658
+Test Case 'TimingAndPermissionTests.testSilenceHintNeverAppliesToATurnThatAlreadyHasText' passed (0.0 seconds)
+Test Case 'TimingAndPermissionTests.testSixtySecondsAutoStopsWithTheOneMinuteNote' started at 2026-11-26 21:17:33.658
+Test Case 'TimingAndPermissionTests.testSixtySecondsAutoStopsWithTheOneMinuteNote' passed (0.0 seconds)
+Test Case 'TimingAndPermissionTests.testSlowChipAtFourSecondsAndCancelAtTwelveSeconds' started at 2026-11-26 21:17:33.658
+Test Case 'TimingAndPermissionTests.testSlowChipAtFourSecondsAndCancelAtTwelveSeconds' passed (0.0 seconds)
+Test Case 'TimingAndPermissionTests.testStopAtOrAboveTheMinimumTurnLengthIsFinalizedNotDiscarded' started at 2026-11-26 21:17:33.658
+Test Case 'TimingAndPermissionTests.testStopAtOrAboveTheMinimumTurnLengthIsFinalizedNotDiscarded' passed (0.0 seconds)
+Test Case 'TimingAndPermissionTests.testTwoSimultaneousConditionsRenderTheHighestRankAndSayWhyInTheCaption' started at 2026-11-26 21:17:33.658
+Test Case 'TimingAndPermissionTests.testTwoSimultaneousConditionsRenderTheHighestRankAndSayWhyInTheCaption' passed (0.0 seconds)
+Test Suite 'TimingAndPermissionTests' passed at 2026-11-26 21:17:33.658
+	 Executed 17 tests, with 0 failures (0 unexpected) in 0.002 (0.002) seconds
+Test Suite 'TurnLifecycleTests' started at 2026-11-26 21:17:33.658
+Test Case 'TurnLifecycleTests.testAutoplayEnabledPreparesSpeechForTheTargetLocale' started at 2026-11-26 21:17:33.658
+Test Case 'TurnLifecycleTests.testAutoplayEnabledPreparesSpeechForTheTargetLocale' passed (0.0 seconds)
+Test Case 'TurnLifecycleTests.testCommittedFinalIsTranslatedExactlyOnceOnTheClientRoute' started at 2026-11-26 21:17:33.658
+Test Case 'TurnLifecycleTests.testCommittedFinalIsTranslatedExactlyOnceOnTheClientRoute' passed (0.0 seconds)
+Test Case 'TurnLifecycleTests.testDuplicateTranslationResultIsDropped' started at 2026-11-26 21:17:33.659
+Test Case 'TurnLifecycleTests.testDuplicateTranslationResultIsDropped' passed (0.0 seconds)
+Test Case 'TurnLifecycleTests.testPartialIsIgnoredWhenNoTurnIsCapturing' started at 2026-11-26 21:17:33.659
+Test Case 'TurnLifecycleTests.testPartialIsIgnoredWhenNoTurnIsCapturing' passed (0.0 seconds)
+Test Case 'TurnLifecycleTests.testPartialIsProvisionalAndNeverRequestsTranslation' started at 2026-11-26 21:17:33.659
+Test Case 'TurnLifecycleTests.testPartialIsProvisionalAndNeverRequestsTranslation' passed (0.0 seconds)
+Test Case 'TurnLifecycleTests.testSecondTalkTapIsIgnoredWhileATurnIsRunning' started at 2026-11-26 21:17:33.659
+Test Case 'TurnLifecycleTests.testSecondTalkTapIsIgnoredWhileATurnIsRunning' passed (0.0 seconds)
+Test Case 'TurnLifecycleTests.testSpeakerBUsesGermanToHungarian' started at 2026-11-26 21:17:33.659
+Test Case 'TurnLifecycleTests.testSpeakerBUsesGermanToHungarian' passed (0.0 seconds)
+Test Case 'TurnLifecycleTests.testStopFreezesSourceAndSendsExactlyOneEnd' started at 2026-11-26 21:17:33.659
+Test Case 'TurnLifecycleTests.testStopFreezesSourceAndSendsExactlyOneEnd' passed (0.0 seconds)
+Test Case 'TurnLifecycleTests.testTalkTapWithPermissionStartsOneTurnInTheLockedDirection' started at 2026-11-26 21:17:33.660
+Test Case 'TurnLifecycleTests.testTalkTapWithPermissionStartsOneTurnInTheLockedDirection' passed (0.0 seconds)
+Test Case 'TurnLifecycleTests.testTranslationSuccessRendersTargetAndDoesNotAutoplay' started at 2026-11-26 21:17:33.660
+Test Case 'TurnLifecycleTests.testTranslationSuccessRendersTargetAndDoesNotAutoplay' passed (0.0 seconds)
+Test Case 'TurnLifecycleTests.testTurnsAreOrderedByCaptureStartNotByCompletion' started at 2026-11-26 21:17:33.660
+Test Case 'TurnLifecycleTests.testTurnsAreOrderedByCaptureStartNotByCompletion' passed (0.0 seconds)
+Test Suite 'TurnLifecycleTests' passed at 2026-11-26 21:17:33.660
+	 Executed 11 tests, with 0 failures (0 unexpected) in 0.002 (0.002) seconds
+Test Suite 'V1_2SurfaceTests' started at 2026-11-26 21:17:33.660
+Test Case 'V1_2SurfaceTests.testAddressRules' started at 2026-11-26 21:17:33.660
+Test Case 'V1_2SurfaceTests.testAddressRules' passed (0.101 seconds)
+Test Case 'V1_2SurfaceTests.testBrokerFragmentNeverRendersWhileOffline' started at 2026-11-26 21:17:33.761
+Test Case 'V1_2SurfaceTests.testBrokerFragmentNeverRendersWhileOffline' passed (0.0 seconds)
+Test Case 'V1_2SurfaceTests.testC0BlocksAtStepFourWithNoCaptureAndNoSocket' started at 2026-11-26 21:17:33.762
+Test Case 'V1_2SurfaceTests.testC0BlocksAtStepFourWithNoCaptureAndNoSocket' passed (0.0 seconds)
+Test Case 'V1_2SurfaceTests.testC3BlocksAndKeepsTheToken' started at 2026-11-26 21:17:33.762
+Test Case 'V1_2SurfaceTests.testC3BlocksAndKeepsTheToken' passed (0.0 seconds)
+Test Case 'V1_2SurfaceTests.testCaptionBudgetIsALineBudgetAndTheTypeNeverShrinks' started at 2026-11-26 21:17:33.763
+Test Case 'V1_2SurfaceTests.testCaptionBudgetIsALineBudgetAndTheTypeNeverShrinks' passed (0.101 seconds)
+Test Case 'V1_2SurfaceTests.testCaptionOverflowCountsOnlyWhatIsHiddenNeverTheTotal' started at 2026-11-26 21:17:33.863
+Test Case 'V1_2SurfaceTests.testCaptionOverflowCountsOnlyWhatIsHiddenNeverTheTotal' passed (0.0 seconds)
+Test Case 'V1_2SurfaceTests.testClearDropsConsentButLeavesTheCredentialAlone' started at 2026-11-26 21:17:33.864
+Test Case 'V1_2SurfaceTests.testClearDropsConsentButLeavesTheCredentialAlone' passed (0.0 seconds)
+Test Case 'V1_2SurfaceTests.testConsentNotAskedPresentsTheSheetAndStartsNothing' started at 2026-11-26 21:17:33.864
+Test Case 'V1_2SurfaceTests.testConsentNotAskedPresentsTheSheetAndStartsNothing' passed (0.0 seconds)
+Test Case 'V1_2SurfaceTests.testCredentialCodeMapsThroughTheBrokerOutcomeTable' started at 2026-11-26 21:17:33.864
+Test Case 'V1_2SurfaceTests.testCredentialCodeMapsThroughTheBrokerOutcomeTable' passed (0.0 seconds)
+Test Case 'V1_2SurfaceTests.testDeclinedAndRevokedBothBlockAndShowDifferentBanners' started at 2026-11-26 21:17:33.864
+Test Case 'V1_2SurfaceTests.testDeclinedAndRevokedBothBlockAndShowDifferentBanners' passed (0.0 seconds)
+Test Case 'V1_2SurfaceTests.testEmptyTokenWithNothingStoredIsAnError' started at 2026-11-26 21:17:33.864
+Test Case 'V1_2SurfaceTests.testEmptyTokenWithNothingStoredIsAnError' passed (0.0 seconds)
+Test Case 'V1_2SurfaceTests.testFiveBlockersProduceFiveFragmentsInRankOrder' started at 2026-11-26 21:17:33.865
+Test Case 'V1_2SurfaceTests.testFiveBlockersProduceFiveFragmentsInRankOrder' passed (0.0 seconds)
+Test Case 'V1_2SurfaceTests.testGrantingConsentStartsNothing' started at 2026-11-26 21:17:33.865
+Test Case 'V1_2SurfaceTests.testGrantingConsentStartsNothing' passed (0.0 seconds)
+Test Case 'V1_2SurfaceTests.testLossWhileListeningFreezesTheWordsAndOffersANewTurn' started at 2026-11-26 21:17:33.865
+Test Case 'V1_2SurfaceTests.testLossWhileListeningFreezesTheWordsAndOffersANewTurn' passed (0.0 seconds)
+Test Case 'V1_2SurfaceTests.testLossWhileTranslatingKeepsTheSentStateByStage' started at 2026-11-26 21:17:33.865
+Test Case 'V1_2SurfaceTests.testLossWhileTranslatingKeepsTheSentStateByStage' passed (0.0 seconds)
+Test Case 'V1_2SurfaceTests.testMissingVoiceIsTextOnlyWithLocalInstructionsAndNoCloudEgress' started at 2026-11-26 21:17:33.866
+Test Case 'V1_2SurfaceTests.testMissingVoiceIsTextOnlyWithLocalInstructionsAndNoCloudEgress' passed (0.0 seconds)
+Test Case 'V1_2SurfaceTests.testNothingHeardIsTheServerVerdictAndKeepsTheCard' started at 2026-11-26 21:17:33.866
+Test Case 'V1_2SurfaceTests.testNothingHeardIsTheServerVerdictAndKeepsTheCard' passed (0.0 seconds)
+Test Case 'V1_2SurfaceTests.testOfflineBlocksButServiceNotEnabledDoesNot' started at 2026-11-26 21:17:33.866
+Test Case 'V1_2SurfaceTests.testOfflineBlocksButServiceNotEnabledDoesNot' passed (0.0 seconds)
+Test Case 'V1_2SurfaceTests.testOneAtomicSaveReplaceAndClear' started at 2026-11-26 21:17:33.866
+Test Case 'V1_2SurfaceTests.testOneAtomicSaveReplaceAndClear' passed (0.0 seconds)
+Test Case 'V1_2SurfaceTests.testOnlyACredentialCodeProducesRejectionAndOnlyAnExchangeProducesVerification' started at 2026-11-26 21:17:33.866
+Test Case 'V1_2SurfaceTests.testOnlyACredentialCodeProducesRejectionAndOnlyAnExchangeProducesVerification' passed (0.0 seconds)
+Test Case 'V1_2SurfaceTests.testReconnectAnnouncesOnceAndResendsNothing' started at 2026-11-26 21:17:33.867
+Test Case 'V1_2SurfaceTests.testReconnectAnnouncesOnceAndResendsNothing' passed (0.0 seconds)
+Test Case 'V1_2SurfaceTests.testRetryIsEnabledOnlyWhileEveryGateIsOpen' started at 2026-11-26 21:17:33.867
+Test Case 'V1_2SurfaceTests.testRetryIsEnabledOnlyWhileEveryGateIsOpen' passed (0.0 seconds)
+Test Case 'V1_2SurfaceTests.testRetryWhileBlockedSendsNothing' started at 2026-11-26 21:17:33.867
+Test Case 'V1_2SurfaceTests.testRetryWhileBlockedSendsNothing' passed (0.0 seconds)
+Test Case 'V1_2SurfaceTests.testRevocationMidTurnTurnsTheCardNeutralAndAnnouncesOnce' started at 2026-11-26 21:17:33.867
+Test Case 'V1_2SurfaceTests.testRevocationMidTurnTurnsTheCardNeutralAndAnnouncesOnce' passed (0.0 seconds)
+Test Case 'V1_2SurfaceTests.testRevocationWhileIdleUsesTheShortAnnouncement' started at 2026-11-26 21:17:33.867
+Test Case 'V1_2SurfaceTests.testRevocationWhileIdleUsesTheShortAnnouncement' passed (0.0 seconds)
+Test Case 'V1_2SurfaceTests.testTheSecondRevocationKeyIsNeverRendered' started at 2026-11-26 21:17:33.867
+Test Case 'V1_2SurfaceTests.testTheSecondRevocationKeyIsNeverRendered' passed (0.0 seconds)
+Test Case 'V1_2SurfaceTests.testTheStoreExposesNoReadbackPathForTheSecret' started at 2026-11-26 21:17:33.868
+Test Case 'V1_2SurfaceTests.testTheStoreExposesNoReadbackPathForTheSecret' passed (0.0 seconds)
+Test Case 'V1_2SurfaceTests.testUnreachableBrokerBlocksWithATransportBanner' started at 2026-11-26 21:17:33.868
+Test Case 'V1_2SurfaceTests.testUnreachableBrokerBlocksWithATransportBanner' passed (0.0 seconds)
+Test Suite 'V1_2SurfaceTests' passed at 2026-11-26 21:17:33.868
+	 Executed 28 tests, with 0 failures (0 unexpected) in 0.208 (0.208) seconds
+Test Suite 'VADGateTests' started at 2026-11-26 21:17:33.868
+Test Case 'VADGateTests.testFrameGeometry' started at 2026-11-26 21:17:33.868
+Test Case 'VADGateTests.testFrameGeometry' passed (0.0 seconds)
+Test Case 'VADGateTests.testGateReportsBytesForTheCap' started at 2026-11-26 21:17:33.868
+Test Case 'VADGateTests.testGateReportsBytesForTheCap' passed (0.0 seconds)
+Test Case 'VADGateTests.testNoSpeechTimeoutDiscardsWithoutSending' started at 2026-11-26 21:17:33.868
+Test Case 'VADGateTests.testNoSpeechTimeoutDiscardsWithoutSending' passed (0.002 seconds)
+Test Case 'VADGateTests.testPCMCapStopsCaptureAtOneThousandFrames' started at 2026-11-26 21:17:33.870
+Test Case 'VADGateTests.testPCMCapStopsCaptureAtOneThousandFrames' passed (0.001 seconds)
+Test Case 'VADGateTests.testPreRollNeverExceedsTwoHundredMilliseconds' started at 2026-11-26 21:17:33.872
+Test Case 'VADGateTests.testPreRollNeverExceedsTwoHundredMilliseconds' passed (0.0 seconds)
+Test Case 'VADGateTests.testShortGapMidSentenceDoesNotEndTheTurn' started at 2026-11-26 21:17:33.872
+Test Case 'VADGateTests.testShortGapMidSentenceDoesNotEndTheTurn' passed (0.0 seconds)
+Test Case 'VADGateTests.testThreeVoicedFramesOpenTheGateWithPreRoll' started at 2026-11-26 21:17:33.872
+Test Case 'VADGateTests.testThreeVoicedFramesOpenTheGateWithPreRoll' passed (0.0 seconds)
+Test Case 'VADGateTests.testTrailingSilenceEndsTheTurn' started at 2026-11-26 21:17:33.872
+Test Case 'VADGateTests.testTrailingSilenceEndsTheTurn' passed (0.0 seconds)
+Test Case 'VADGateTests.testTwoVoicedFramesOfFiveKeepTheGateClosed' started at 2026-11-26 21:17:33.872
+Test Case 'VADGateTests.testTwoVoicedFramesOfFiveKeepTheGateClosed' passed (0.0 seconds)
+Test Suite 'VADGateTests' passed at 2026-11-26 21:17:33.872
+	 Executed 9 tests, with 0 failures (0 unexpected) in 0.004 (0.004) seconds
+Test Suite 'WireCodecTests' started at 2026-11-26 21:17:33.872
+Test Case 'WireCodecTests.testClientSequenceIsStrictlyIncreasingPerConnection' started at 2026-11-26 21:17:33.872
+Test Case 'WireCodecTests.testClientSequenceIsStrictlyIncreasingPerConnection' passed (0.0 seconds)
+Test Case 'WireCodecTests.testDecodesErrorWithAndWithoutTurnID' started at 2026-11-26 21:17:33.872
+Test Case 'WireCodecTests.testDecodesErrorWithAndWithoutTurnID' passed (0.0 seconds)
+Test Case 'WireCodecTests.testDecodesPartialFinalAndMtFinal' started at 2026-11-26 21:17:33.873
+Test Case 'WireCodecTests.testDecodesPartialFinalAndMtFinal' passed (0.0 seconds)
+Test Case 'WireCodecTests.testDecodesReady' started at 2026-11-26 21:17:33.873
+Test Case 'WireCodecTests.testDecodesReady' passed (0.0 seconds)
+Test Case 'WireCodecTests.testEncodedDataIsValidJSON' started at 2026-11-26 21:17:33.873
+Test Case 'WireCodecTests.testEncodedDataIsValidJSON' passed (0.001 seconds)
+Test Case 'WireCodecTests.testEndAndCancelFramesMatchTheSchema' started at 2026-11-26 21:17:33.874
+Test Case 'WireCodecTests.testEndAndCancelFramesMatchTheSchema' passed (0.0 seconds)
+Test Case 'WireCodecTests.testFenceAcceptsAnErrorWithoutATurnID' started at 2026-11-26 21:17:33.874
+Test Case 'WireCodecTests.testFenceAcceptsAnErrorWithoutATurnID' passed (0.0 seconds)
+Test Case 'WireCodecTests.testFenceDeliversIncreasingSeq' started at 2026-11-26 21:17:33.874
+Test Case 'WireCodecTests.testFenceDeliversIncreasingSeq' passed (0.0 seconds)
+Test Case 'WireCodecTests.testFenceDropsDuplicateAndOutOfOrderSeq' started at 2026-11-26 21:17:33.874
+Test Case 'WireCodecTests.testFenceDropsDuplicateAndOutOfOrderSeq' passed (0.0 seconds)
+Test Case 'WireCodecTests.testFenceDropsEventsForADeadTurn' started at 2026-11-26 21:17:33.874
+Test Case 'WireCodecTests.testFenceDropsEventsForADeadTurn' passed (0.0 seconds)
+Test Case 'WireCodecTests.testRejectsUnknownErrorCode' started at 2026-11-26 21:17:33.874
+Test Case 'WireCodecTests.testRejectsUnknownErrorCode' passed (0.0 seconds)
+Test Case 'WireCodecTests.testRejectsUnknownType' started at 2026-11-26 21:17:33.875
+Test Case 'WireCodecTests.testRejectsUnknownType' passed (0.0 seconds)
+Test Case 'WireCodecTests.testRejectsWrongVersionAndMissingFields' started at 2026-11-26 21:17:33.875
+Test Case 'WireCodecTests.testRejectsWrongVersionAndMissingFields' passed (0.0 seconds)
+Test Case 'WireCodecTests.testStartFrameHasExactlyTheSchemaFields' started at 2026-11-26 21:17:33.875
+Test Case 'WireCodecTests.testStartFrameHasExactlyTheSchemaFields' passed (0.0 seconds)
+Test Suite 'WireCodecTests' passed at 2026-11-26 21:17:33.875
+	 Executed 14 tests, with 0 failures (0 unexpected) in 0.002 (0.002) seconds
+Test Suite 'Debug-linux-x86_64.xctest' passed at 2026-11-26 21:17:33.875
+	 Executed 231 tests, with 0 failures (0 unexpected) in 0.292 (0.292) seconds
+Test Suite 'All tests' passed at 2026-11-26 21:17:33.875
+	 Executed 231 tests, with 0 failures (0 unexpected) in 0.292 (0.292) seconds
+◇ Test run started.
+↳ Testing Library Version: 6.4.3 (ba0861fb203553c)
+↳ Target Platform: x86_64-unknown-linux-gnu
+✔ Test run with 0 tests in 0 suites passed after 0.001 seconds.

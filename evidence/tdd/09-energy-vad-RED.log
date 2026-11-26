@@ -1,0 +1,90 @@
+Building for debugging...
+[Computing dependencies]
+[Pre-planning 1 / 124]
+[Planning deferred tasks]
+[4 / 14] HidCoreTests-product
+error: SwiftCompile normal x86_64 /home/user/Documents/GitHub/HiD/Tests/HidCoreTests/EnergyVoiceDetectorTests.swift failed with a nonzero exit code. Command line:     cd /home/user/Documents/GitHub
+    builtin-SwiftPerFileCompile EnergyVoiceDetectorTests.swift
+/home/user/Documents/GitHub/HiD/Tests/HidCoreTests/EnergyVoiceDetectorTests.swift:28:24: [1;31merror: [1;39mcannot find 'EnergyVoiceDetector' in scope[0;0m
+[0;36m26 |[0;0m 
+[0;36m27 |[0;0m     func testSilenceIsNotVoiced() {
+[0;36m28 |[0;0m         let detector = [4;39mEnergyVoiceDetector[0;0m()
+   [0;36m|[0;0m                        `- [1;31merror: [1;39mcannot find 'EnergyVoiceDetector' in scope[0;0m
+[0;36m29 |[0;0m         let silence = frame(amplitude: 0)
+[0;36m30 |[0;0m         XCTAssertEqual(detector.rms(of: silence), 0, accuracy: 0.0001)
+
+/home/user/Documents/GitHub/HiD/Tests/HidCoreTests/EnergyVoiceDetectorTests.swift:36:24: [1;31merror: [1;39mcannot find 'EnergyVoiceDetector' in scope[0;0m
+[0;36m34 |[0;0m     /// Speech at arm's length lands around −40 dBFS ≈ 0.01 RMS. This is the case that broke.
+[0;36m35 |[0;0m     func testQuietConversationalSpeechIsVoiced() {
+[0;36m36 |[0;0m         let detector = [4;39mEnergyVoiceDetector[0;0m()
+   [0;36m|[0;0m                        `- [1;31merror: [1;39mcannot find 'EnergyVoiceDetector' in scope[0;0m
+[0;36m37 |[0;0m         let quiet = frame(amplitude: 0.01)
+[0;36m38 |[0;0m         XCTAssertTrue(detector.isVoiced(quiet), "0.01 RMS (≈ −40 dBFS) must register as speech")
+
+/home/user/Documents/GitHub/HiD/Tests/HidCoreTests/EnergyVoiceDetectorTests.swift:42:24: [1;31merror: [1;39mcannot find 'EnergyVoiceDetector' in scope[0;0m
+[0;36m40 |[0;0m 
+[0;36m41 |[0;0m     func testLoudSpeechIsVoiced() {
+[0;36m42 |[0;0m         let detector = [4;39mEnergyVoiceDetector[0;0m()
+   [0;36m|[0;0m                        `- [1;31merror: [1;39mcannot find 'EnergyVoiceDetector' in scope[0;0m
+[0;36m43 |[0;0m         XCTAssertTrue(detector.isVoiced(frame(amplitude: 0.3)))
+[0;36m44 |[0;0m     }
+
+/home/user/Documents/GitHub/HiD/Tests/HidCoreTests/EnergyVoiceDetectorTests.swift:49:24: [1;31merror: [1;39mcannot find 'EnergyVoiceDetector' in scope[0;0m
+[0;36m47 |[0;0m     /// otherwise every turn opens on noise and the broker gets silence again.
+[0;36m48 |[0;0m     func testRoomNoiseIsNotVoiced() {
+[0;36m49 |[0;0m         let detector = [4;39mEnergyVoiceDetector[0;0m()
+   [0;36m|[0;0m                        `- [1;31merror: [1;39mcannot find 'EnergyVoiceDetector' in scope[0;0m
+[0;36m50 |[0;0m         XCTAssertFalse(detector.isVoiced(frame(amplitude: 0.002)))
+[0;36m51 |[0;0m     }
+
+/home/user/Documents/GitHub/HiD/Tests/HidCoreTests/EnergyVoiceDetectorTests.swift:55:22: [1;31merror: [1;39mcannot find 'EnergyVoiceDetector' in scope[0;0m
+[0;36m53 |[0;0m     /// The floor itself is a pinned number, so a change to it is a visible decision.
+[0;36m54 |[0;0m     func testTheFloorSitsBetweenRoomNoiseAndConversationalSpeech() {
+[0;36m55 |[0;0m         let config = [4;39mEnergyVoiceDetector[0;0m.Config()
+   [0;36m|[0;0m                      `- [1;31merror: [1;39mcannot find 'EnergyVoiceDetector' in scope[0;0m
+[0;36m56 |[0;0m         XCTAssertGreaterThan(config.rmsFloor, 0.002, "must reject room noise")
+[0;36m57 |[0;0m         XCTAssertLessThan(config.rmsFloor, 0.01, "must accept conversational speech at arm's length")
+
+/home/user/Documents/GitHub/HiD/Tests/HidCoreTests/EnergyVoiceDetectorTests.swift:63:24: [1;31merror: [1;39mcannot find 'EnergyVoiceDetector' in scope[0;0m
+[0;36m61 |[0;0m 
+[0;36m62 |[0;0m     func testOddByteCountDoesNotCrashAndIgnoresTheTrailingByte() {
+[0;36m63 |[0;0m         let detector = [4;39mEnergyVoiceDetector[0;0m()
+   [0;36m|[0;0m                        `- [1;31merror: [1;39mcannot find 'EnergyVoiceDetector' in scope[0;0m
+[0;36m64 |[0;0m         var odd = frame(amplitude: 0.2)
+[0;36m65 |[0;0m         odd.append(0x7F)
+
+/home/user/Documents/GitHub/HiD/Tests/HidCoreTests/EnergyVoiceDetectorTests.swift:70:24: [1;31merror: [1;39mcannot find 'EnergyVoiceDetector' in scope[0;0m
+[0;36m68 |[0;0m 
+[0;36m69 |[0;0m     func testEmptyFrameIsNotVoiced() {
+[0;36m70 |[0;0m         let detector = [4;39mEnergyVoiceDetector[0;0m()
+   [0;36m|[0;0m                        `- [1;31merror: [1;39mcannot find 'EnergyVoiceDetector' in scope[0;0m
+[0;36m71 |[0;0m         XCTAssertFalse(detector.isVoiced(Data()))
+[0;36m72 |[0;0m     }
+
+/home/user/Documents/GitHub/HiD/Tests/HidCoreTests/EnergyVoiceDetectorTests.swift:76:24: [1;31merror: [1;39mcannot find 'EnergyVoiceDetector' in scope[0;0m
+[0;36m74 |[0;0m     /// The frame is little-endian PCM16; decoding must be explicit, not a memory rebind.
+[0;36m75 |[0;0m     func testDecodesLittleEndianSamples() {
+[0;36m76 |[0;0m         let detector = [4;39mEnergyVoiceDetector[0;0m()
+   [0;36m|[0;0m                        `- [1;31merror: [1;39mcannot find 'EnergyVoiceDetector' in scope[0;0m
+[0;36m77 |[0;0m         // 0x00 0x40 = 16384 (half scale), little-endian, repeated.
+[0;36m78 |[0;0m         let half = Data([0x00, 0x40, 0x00, 0x40])
+
+/home/user/Documents/GitHub/HiD/Tests/HidCoreTests/EnergyVoiceDetectorTests.swift:83:24: [1;31merror: [1;39mcannot find 'EnergyVoiceDetector' in scope[0;0m
+[0;36m81 |[0;0m 
+[0;36m82 |[0;0m     func testNegativeSamplesUseTheFullScale() {
+[0;36m83 |[0;0m         let detector = [4;39mEnergyVoiceDetector[0;0m()
+   [0;36m|[0;0m                        `- [1;31merror: [1;39mcannot find 'EnergyVoiceDetector' in scope[0;0m
+[0;36m84 |[0;0m         // 0x00 0x80 = Int16.min, i.e. −1.0 full scale.
+[0;36m85 |[0;0m         let negative = Data([0x00, 0x80, 0x00, 0x80])
+
+/home/user/Documents/GitHub/HiD/Tests/HidCoreTests/EnergyVoiceDetectorTests.swift:90:24: [1;31merror: [1;39mcannot find 'EnergyVoiceDetector' in scope[0;0m
+[0;36m88 |[0;0m 
+[0;36m89 |[0;0m     func testTheIdentifierStillSaysItIsASubstitute() {
+[0;36m90 |[0;0m         XCTAssertEqual([4;39mEnergyVoiceDetector[0;0m().identifier, "energy-rms-substitute",
+   [0;36m|[0;0m                        `- [1;31merror: [1;39mcannot find 'EnergyVoiceDetector' in scope[0;0m
+[0;36m91 |[0;0m                        "it is not the pinned WebRTC VAD and must never be labelled as it")
+[0;36m92 |[0;0m     }
+Failed frontend command:
+/home/user/.local/swift/usr/bin/swift-frontend -frontend -c /home/user/Documents/GitHub/HiD/.build/out/Intermediates.noindex/HidCore.build/Debug-linux-x86_64/HidCoreTests-p.build/DerivedSources/test_anchor.swift /home/user/Documents/GitHub/HiD/Tests/HidCoreTests/AudioRouteTests.swift /home/user/Documents/GitHub/HiD/Tests/HidCoreTests/BannerDispatchTests.swift /home/user/Documents/GitHub/HiD/Tests/HidCoreTests/BrokerAuthTests.swift /home/user/Documents/GitHub/HiD/Tests/HidCoreTests/BrokerCredentialItemTests.swift /home/user/Documents/GitHub/HiD/Tests/HidCoreTests/BrokerRestartTests.swift /home/user/Documents/GitHub/HiD/Tests/HidCoreTests/CaptionBudgetTests.swift /home/user/Documents/GitHub/HiD/Tests/HidCoreTests/ContractConformanceTests.swift /home/user/Documents/GitHub/HiD/Tests/HidCoreTests/CopyDeckTests.swift /home/user/Documents/GitHub/HiD/Tests/HidCoreTests/DirectionTests.swift -primary-file /home/user/Documents/GitHub/HiD/Tests/HidCoreTests/EnergyVoiceDetectorTests.swift /home/user/Documents/GitHub/HiD/Tests/HidCoreTests/FencingAndPlaybackTests.swift /home/user/Documents/GitHub/HiD/Tests/HidCoreTests/Harness.swift /home/user/Documents/GitHub/HiD/Tests/HidCoreTests/LocalProviderCopyTests.swift /home/user/Documents/GitHub/HiD/Tests/HidCoreTests/LocalVoiceFallbackTests.swift /home/user/Documents/GitHub/HiD/Tests/HidCoreTests/MicrophoneFirstRunTests.swift /home/user/Documents/GitHub/HiD/Tests/HidCoreTests/PartialFreeCaptureTests.swift /home/user/Documents/GitHub/HiD/Tests/HidCoreTests/SettingsPersistenceTests.swift /home/user/Documents/GitHub/HiD/Tests/HidCoreTests/TimingAndPermissionTests.swift /home/user/Documents/GitHub/HiD/Tests/HidCoreTests/TurnLifecycleTests.swift /home/user/Documents/GitHub/HiD/Tests/HidCoreTests/V1_2SurfaceTests.swift /home/user/Documents/GitHub/HiD/Tests/HidCoreTests/VADGateTests.swift /home/user/Documents/GitHub/HiD/Tests/HidCoreTests/WireCodecTests.swift -emit-dependencies-path /home/user/Documents/GitHub/HiD/.build/out/Intermediates.noindex/HidCore.build/Debug-linux-x86_64/HidCoreTests-p.build/Objects-normal/x86_64/EnergyVoiceDetectorTests.d -emit-const-values-path /home/user/Documents/GitHub/HiD/.build/out/Intermediates.noindex/HidCore.build/Debug-linux-x86_64/HidCoreTests-p.build/Objects-normal/x86_64/EnergyVoiceDetectorTests.swiftconstvalues -emit-reference-dependencies-path /home/user/Documents/GitHub/HiD/.build/out/Intermediates.noindex/HidCore.build/Debug-linux-x86_64/HidCoreTests-p.build/Objects-normal/x86_64/EnergyVoiceDetectorTests.swiftdeps -serialize-diagnostics-path /home/user/Documents/GitHub/HiD/.build/out/Intermediates.noindex/HidCore.build/Debug-linux-x86_64/HidCoreTests-p.build/Objects-normal/x86_64/EnergyVoiceDetectorTests.dia -target x86_64-unknown-linux-gnu -disable-objc-interop -I /home/user/Documents/GitHub/HiD/.build/out/Products/Debug-linux-x86_64 -module-cache-path /home/user/Documents/GitHub/HiD/.build/out/ModuleCache.noindex -color-diagnostics -Xcc -fcolor-diagnostics -enable-testing -g -debug-info-format\=dwarf -dwarf-version\=4 -swift-version 6 -Onone -D SWIFT_PACKAGE -D DEBUG -D Xcode -serialize-debugging-options -enable-experimental-feature DebugDescriptionMacro -empty-abi-descriptor -external-plugin-path /home/user/.local/swift/usr/lib/swift/host/plugins/testing\#/home/user/.local/swift/usr/bin/swift-plugin-server -validate-clang-modules-once -clang-build-session-file /home/user/Documents/GitHub/HiD/.build/out/ModuleCache.noindex/Session.modulevalidation -Xcc -working-directory -Xcc /home/user/Documents/GitHub -enable-anonymous-context-mangled-names -file-compilation-dir /home/user/Documents/GitHub -Xcc -fno-omit-frame-pointer -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -Xcc -fmodules-prune-interval\=86400 -Xcc -fmodules-prune-after\=345600 -Xcc -I/home/user/Documents/GitHub/HiD/.build/out/Products/Debug-linux-x86_64/include -Xcc -I/home/user/Documents/GitHub/HiD/.build/out/Intermediates.noindex/HidCore.build/Debug-linux-x86_64/HidCoreTests-p.build/DerivedSources-normal/x86_64 -Xcc -I/home/user/Documents/GitHub/HiD/.build/out/Intermediates.noindex/HidCore.build/Debug-linux-x86_64/HidCoreTests-p.build/DerivedSources/x86_64 -Xcc -I/home/user/Documents/GitHub/HiD/.build/out/Intermediates.noindex/HidCore.build/Debug-linux-x86_64/HidCoreTests-p.build/DerivedSources -Xcc -DSWIFT_PACKAGE -Xcc -DDEBUG\=1 -no-auto-bridging-header-chaining -module-name HidCoreTests -package-name hid -const-gather-protocols-file /home/user/Documents/GitHub/HiD/.build/out/Intermediates.noindex/HidCore.build/Debug-linux-x86_64/HidCoreTests-p.build/Objects-normal/x86_64/HidCoreTests_const_extract_protocols.json -in-process-plugin-server-path /home/user/.local/swift/usr/lib/swift/host/libSwiftInProcPluginServer.so -plugin-path /home/user/.local/swift/usr/lib/swift/host/plugins -plugin-path /home/user/.local/swift/usr/local/lib/swift/host/plugins -parse-as-library -o /home/user/Documents/GitHub/HiD/.build/out/Intermediates.noindex/HidCore.build/Debug-linux-x86_64/HidCoreTests-p.build/Objects-normal/x86_64/EnergyVoiceDetectorTests.o -index-unit-output-path /HidCore.build/Debug-linux-x86_64/HidCoreTests-p.build/Objects-normal/x86_64/EnergyVoiceDetectorTests.o -index-store-path /home/user/Documents/GitHub/HiD/.build/out -index-system-modules
+error: Build failed
+error: fatalError
