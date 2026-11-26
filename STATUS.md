@@ -3,20 +3,22 @@
 The single status surface. Everything else that describes state is a decision record (`docs/adr/`)
 or archived (`docs/archive/`). Every claim here is a digest, a command or a card id.
 
-**Identity.** `main` at `9893717` (1.1 (14)), `swift test` **233/233** (Swift 6.4.3).
+**Identity.** App version **1.1 (14)**; `swift test` **233/233** (Swift 6.4.3). The commit id is
+deliberately not repeated here — it changes with every commit of this file; read it with
+`git log -1 --format=%h -- STATUS.md`.
 Artifact: `hid-translator-t_6e84d048.tar.gz`, sha256 `7da1cc33…ffe9c`,
 pristine lane digest `b1646cac…381c` (valid for the tarball only; the git tree digest changes
 when docs move).
-On the phone: **1.1 (14)**, CDHash `8768e1b6…`, `bundleVersion "14"`, carrying the chat-window
+On the phone: **1.1 (14)**, CDHash `a8c785cf…`, `bundleVersion "14"`, carrying the chat-window
 redesign, the capture chain (`e72a9e8` route fix, `26fb2b7` tap isolation, `3476fd1` VAD floor,
 `1181995` pre-roll, `befe77a` 5 s pause tolerance), and the `asr.timeout` label fix (`65cde30`).
 
 ## What is true now
 
-- `HidCore`: built and tested — **231/231**, including the partial-free local turn.
+- `HidCore`: built and tested — **233/233**, including the partial-free local turn.
 - Broker: local stack (`asr local:faster-whisper/base-int8`, `mt local:opus-mt/hu-de+de-hu-int8`,
   `tts none`); host-side evidence only.
-- Device: **1.1 (13) installed and launched from this tree**; measured conversational-distance
+- Device: **1.1 (14) installed and launched from this tree**; measured conversational-distance
   turns exist in both directions.
 - Quality: **ADR-003 §10 — option B accepted (2026-11-26).** DE→HU good; HU→DE visibly imperfect,
   stated per direction. The app does **not** state it yet (§10.4), so that is an open v1 item.
@@ -54,8 +56,7 @@ documented as such, not fabricated.
 |---|---|---|
 | HU→DE per-direction disclosure in copy deck + surfaces (ADR-003 §10.4) | design → app | not created yet |
 | Speak the reference sentence on `your-phone` so gate #7 can be scored | owner | — |
-| `asr.timeout` reproducibility under local 3000 ms deadline / 2-thread CPU faster-whisper/base-int8 | dev | open reliability item; client label bug fixed by `t_2dc0e160` |
-| Re-cut the chat-window redesign as 1.1 (7+) | app | `t_76420548` |
+| `asr.timeout` reproducibility under local 3000 ms deadline / 2-thread CPU faster-whisper/base-int8 | dev | open reliability item; the client label bug is fixed (`t_2dc0e160`) |
 
 ## Document budget
 
