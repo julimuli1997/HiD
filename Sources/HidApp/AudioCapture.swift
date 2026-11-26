@@ -42,6 +42,8 @@ final class AudioCapture: AudioCapturing {
     private var onVoicedFrame: (@Sendable () -> Void)?
     private var onEnd: (@Sendable (EndReason) async -> Void)?
     private var running = false
+    /// The last `preRollFrames` slices, so `.opened` can upload the speech that opened the gate.
+    private var recent: [Data] = []
 
     func start(
         onFrame: @escaping @Sendable (Data) -> Void,
@@ -53,6 +55,7 @@ final class AudioCapture: AudioCapturing {
         self.onVoicedFrame = onVoicedFrame
         self.onEnd = onEnd
         gate = VADGate()
+        recent.removeAll(keepingCapacity: true)
 
         let session = AVAudioSession.sharedInstance()
         // Half-duplex (D6): record category while capturing, nothing else is playing.
@@ -117,13 +120,22 @@ final class AudioCapture: AudioCapturing {
     }
 
     private func consume(_ frame: Data, isVoiced voiced: Bool) {
+        // The gate promises that `.opened` also uploads its pre-roll ("200 ms ring buffer armed
+        // at Start"); until 1.1 (10) the app dropped the pre-roll frames, so the first ~200 ms of
+        // every sentence never reached the recogniser. Measured cost on the repo's own Hungarian
+        // fixture: WER 0.12 → 0.25 when the first 200 ms are removed.
+        let earlier = recent
+        recent.append(frame)
+        let keep = gate.config.preRollFrames
+        if recent.count > keep { recent.removeFirst(recent.count - keep) }
+
         switch gate.consume(frameIsVoiced: voiced) {
         case .buffering, .ignoring:
             break
         case .opened(let preRollFrames):
-            // The gate emitted the pre-roll with this frame; hand over everything it says
-            // it has emitted so far (frames are re-read from the assembler's ring).
-            _ = preRollFrames
+            // The gate emitted its pre-roll with this frame; upload those frames first so the
+            // recogniser sees the start of the sentence (the whole point of the ring buffer).
+            for earlierFrame in earlier.suffix(preRollFrames) { onFrame?(earlierFrame) }
             // This frame is the one that satisfied the 3-of-5 (60 ms) debounce: it is the first
             // unit of speech the broker will decode, so it is the first unit of client truth.
             if voiced { onVoicedFrame?() }

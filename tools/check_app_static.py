@@ -524,6 +524,12 @@ def audio_tap_checks(app: pathlib.Path | None = None) -> list[str]:
             "AudioCapture.swift: convertTapBuffer is not at file scope — a static member of the "
             "@MainActor class inherits its isolation"
         )
+    # The gate promises `.opened(preRollFrames:)` also uploads the pre-roll. Dropping it costs the
+    # recogniser the first ~200 ms of every sentence (Hungarian fixture: WER 0.12 → 0.25).
+    if "_ = preRollFrames" in text:
+        problems.append("AudioCapture.swift: the gate's pre-roll is discarded again")
+    if "suffix(preRollFrames)" not in text:
+        problems.append("AudioCapture.swift: `.opened` does not upload the pre-roll frames")
     return problems
 
 
