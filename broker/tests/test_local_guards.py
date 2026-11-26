@@ -329,6 +329,41 @@ class EchoMT:
                         latency_ms=1, attempts=1)
 
 
+def test_a_cancel_after_the_final_is_answered_not_obeyed(tmp_path: Path):
+    """Characterisation test for documented behaviour (LOCAL-STACK-EVIDENCE §10.7).
+
+    The turn's receive loop is busy inside ``end()`` while the decode runs, so a
+    cancel sent during finalization is handled *after* the final: the client gets
+    ``asr.final`` + ``mt.final`` and then ``turn.already_finished`` for its late
+    control frame. Nothing is emitted twice and no stale text appears.
+    """
+    settings = Settings(
+        mode="personal", auth_store_kind="memory", token_key=b"g" * 32,
+        static_bearer_sha256=bytes.fromhex(DIGEST),
+        budgets=Budgets(asr_final_deadline_s=3.0),
+        limits=Limits(max_concurrent_turns=1),
+        local_asr_dir=tmp_path, local_mt_dir=tmp_path,
+    )
+    providers = Providers(asr=EchoASR({"hu-HU": "egy", "de-DE": "eins"}),
+                          mt=EchoMT(), tts=NoTTS(), mode="local")
+    with TestClient(create_app(settings, providers=providers)) as client:
+        with client.websocket_connect("/v1/conversation", headers=HEADERS) as ws:
+            turn = str(uuid.uuid4())
+            ws.send_json({"v": 1, "type": "start", "turnId": turn, "seq": 1,
+                          "direction": "hu-de", "sampleRate": 16000,
+                          "format": "pcm_s16le", "channels": 1})
+            assert json.loads(ws.receive()["text"])["type"] == "ready"
+            ws.send_bytes(b"\x00\x40" * 320)
+            ws.send_json({"v": 1, "type": "end", "turnId": turn, "seq": 2, "reason": "stop"})
+            assert json.loads(ws.receive()["text"])["type"] == "asr.final"
+            assert json.loads(ws.receive()["text"])["type"] == "mt.final"
+            ws.send_json({"v": 1, "type": "cancel", "turnId": turn, "seq": 3,
+                          "reason": "user"})
+            late = json.loads(ws.receive()["text"])
+    assert late["type"] == "error"
+    assert late["code"] == "turn.already_finished"
+
+
 def test_a_cancelled_turn_emits_no_final_and_leaks_no_text(tmp_path: Path):
     settings = Settings(
         mode="personal", auth_store_kind="memory", token_key=b"g" * 32,

@@ -233,7 +233,15 @@ failure is covered by unit tests for both engines (`missing_model_files`, `load_
 6. **`ws.internal_error` appeared once**, on the first (buggy) probe run that sent a short frame
    and then closed immediately. It did not reproduce on any of the following five turns; the
    `except` handler in `ws.py` is pre-existing and unchanged.
-7. **No soak test, no concurrency test beyond the refusal**, no thermal measurement, no reboot
+7. **A `cancel` that arrives *while* the finalize is already running is not an abort.** The turn's
+   receive loop is busy inside `end()` (bounded by the 3 s deadline), so the cancel is handled
+   after it: the decode result is fenced (epoch check) and discarded, no `asr.final`/`mt.final` is
+   emitted for a cancelled turn, and the late control frame is answered with
+   `turn.already_finished`. A cancel *before* `end` discards the buffer **and** skips the decode
+   entirely (tested). Making a mid-finalize cancel pre-empt the worker would need a concurrent
+   receive path and would risk out-of-order events on a one-turn socket; that is not what this
+   deployment does.
+8. **No soak test, no concurrency test beyond the refusal**, no thermal measurement, no reboot
    test (the restart path was exercised, not a full reboot).
 
 ## 11. Test evidence
@@ -246,7 +254,7 @@ All tests run in `broker/.venv` (3.12), from `broker/`:
 | `tests/test_local_mt.py` | adapter contract, source-``</s>`` regression, `<pad>` validation, serialisation, no network | 15 passed |
 | `tests/test_local_asr.py` | one segment / no partials, measured decoding params, bounded buffer, cancel, fail-closed | 19 passed |
 | `tests/test_local_wiring.py` | provider selection, healthz names + readiness, advertised == enforced, TTS closed, legacy keys ignored | 15 passed |
-| `tests/test_local_guards.py` | auth before inference (spies), body cap, one turn at a time (`limit.concurrency`), cancel leaks nothing | 17 passed |
+| `tests/test_local_guards.py` | auth before inference (spies), body cap, one turn at a time (`limit.concurrency`), cancel leaks nothing, cancel-after-final is answered not obeyed | 18 passed |
 | `tests/test_local_log_fields.py` | the new log fields survive the payload-free allowlist | 2 passed |
 | `tests/test_local_integration.py` | **real int8 weights + real audio**: exact transcripts, exact translations, both RUNBOOK §3.4 MT assertions, healthz against the real cache | 13 passed |
 | rest of the suite (contract, auth, turns, REST, log hygiene, fixtures) | unchanged behaviour | 184 passed, 2 skipped (`azure-data-tables` not installed) |
