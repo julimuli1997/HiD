@@ -54,7 +54,7 @@ one phone, two speakers, one explicit turn at a time.
 | `Sources/HidCore/Generated/` | Generated from `contracts/*.json`. Never edit by hand. |
 | `Sources/HidCore/CopyDeckTable.swift` | Generated from the three documents in `docs/` by `tools/generate_copy_deck.py`. Never edit by hand. |
 | `Sources/HidApp/` | SwiftUI + AVFoundation app (iOS 17). Not in `Package.swift` — it needs Xcode. |
-| `Tests/HidCoreTests/` | 221 XCTest cases: state machine, fencing, playback gating, timings, VAD, wire, contract drift, copy deck, the v1.2 surfaces, the partial-free local turn, the audio-route policy (which route changes may end a capture), diagnostics. |
+| `Tests/HidCoreTests/` | 231 XCTest cases: state machine, fencing, playback gating, timings, VAD, wire, contract drift, copy deck, the v1.2 surfaces, the partial-free local turn, the audio-route policy (which route changes may end a capture), diagnostics. |
 | `tools/generate_contracts.py` | Regenerates `Generated/`; `--check` fails if it drifted. |
 | `tools/generate_copy_deck.py` | Regenerates `CopyDeckTable.swift` from the spec + both deltas; `--check` fails if it drifted. |
 | `tools/check_app_static.py` | Grep-level cross-check of the app layer (member names, copy keys, bearer-auth rules, the four local-provider rules that keep cloud TTS and provider names out, and the realtime-tap isolation rules from the 1.1 (7) SIGTRAP). `--self-test` fires the negative controls — **25** in total; the four realtime-tap controls additionally require their own message, not just any problem. |
