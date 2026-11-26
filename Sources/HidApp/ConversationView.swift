@@ -548,6 +548,9 @@ struct TurnCardView: View {
                 }
             }
             .padding(.horizontal, 12)
+            // The footer sits inside the bubble's own column, never wider than it: a long
+            // failure line wraps at 300 instead of stretching the whole card.
+            .frame(maxWidth: Theme.bubbleMaxWidth, alignment: isOut ? .trailing : .leading)
         }
     }
 
