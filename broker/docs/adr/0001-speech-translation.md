@@ -1,5 +1,17 @@
 # ADR-001 — Hungarian ↔ German real-time speech translation (speech-v1)
 
+> **Hosting superseded — 2026-11-26.** The Container Apps deployment assumed in §2, the Table
+> Storage + managed identity gate in §11.3 and the Key Vault gate in §11.4 no longer apply. The
+> broker runs as a systemd **user** service on the owner's own host, bound to `127.0.0.1:8090`,
+> published only to the tailnet by `tailscale serve`, authenticating with one static bearer token
+> kept as a SHA-256 digest, and reading provider keys from a 0600 env file. See
+> [`../../../docs/adr/0002-home-hosting.md`](../../../docs/adr/0002-home-hosting.md) and
+> [`../../../docs/RUNBOOK-DEPLOYMENT.md`](../../../docs/RUNBOOK-DEPLOYMENT.md). Two further
+> corrections to the text below: `BROKER_MODE` now has a **third** value, `personal` (§9 still
+> says "two modes"), and §11.5's App Attest gate is **withdrawn** for this candidate by the owner
+> override of 2026-11-24. Azure AI Speech and Translator remain the providers (§3) — only *where
+> the broker runs* changed.
+
 - **Status:** Accepted for the broker/contract baseline; provider, device and App Attest
   provisioning are open gates (see §11).
 - **Date:** 2026-11-24

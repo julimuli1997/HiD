@@ -1,5 +1,16 @@
 # ADR-001 — Hungarian ↔ German real-time speech translation (speech-v1)
 
+> **Hosting superseded — 2026-11-26.** §2's *"one stateless Python 3.12/FastAPI broker on Azure
+> Container Apps (West Europe, one warm replica)"*, §11.3 (Table Storage + managed identity) and
+> §11.4 (Key Vault secrets) are **withdrawn**. Hosting is decided in
+> [`0002-home-hosting.md`](0002-home-hosting.md): the existing broker as a systemd **user**
+> service on the owner's host, loopback only, published to the owner's tailnet by
+> `tailscale serve`, one static bearer token verified by digest, provider keys in a 0600 env
+> file. Azure AI Speech and Translator remain the providers (§3, §11.1–§11.2) — only *where the
+> broker runs* changed. Operate it with [`../RUNBOOK-DEPLOYMENT.md`](../RUNBOOK-DEPLOYMENT.md).
+> Everything else below (contract, deadlines, privacy, error registry, build pins,
+> personal-sideload auth in §11.5) is unchanged and still authoritative.
+
 - **Status:** Accepted for the broker/contract baseline. **Release scope of this candidate:
   personal sideload** on the owner's own iPhone 17 with a free Personal Team — no App Store
   distribution, no paid enrolment, no Apple capability (§11.5, owner override of 2026-11-24).
@@ -37,6 +48,10 @@ Constraints that are real and not negotiable in v1:
   (§11.5, owner override of 2026-11-24).
 
 ## 2. Decision
+
+> **Superseded for hosting only (2026-11-26) by [ADR-002](0002-home-hosting.md).** The broker
+> below runs as a systemd **user** service on the owner's own host, not on Container Apps. Read
+> the rest of this section as the broker/contract decision, not as a deployment plan.
 
 **Native SwiftUI iPhone app + one stateless Python 3.12/FastAPI broker on Azure
 Container Apps (West Europe, one warm replica).**
@@ -333,8 +348,13 @@ local-candidate pin, not a claim of App Store submission readiness.
 
 1. Azure AI Speech resource in `westeurope` (standard realtime, no custom endpoint).
 2. Azure AI Translator resource in `westeurope` with access to the `api-eur` endpoint.
-3. Azure Table Storage table for the auth registry in `westeurope` + managed identity roles.
-4. Key Vault secrets `azure-speech-key`, `azure-translator-key`, `speech-broker-token-key`.
+3. ~~Azure Table Storage table for the auth registry in `westeurope` + managed identity roles.~~
+   — **withdrawn 2026-11-26 by [ADR-002](0002-home-hosting.md)**: `personal` mode keeps auth
+   state in memory and refuses to boot with `BROKER_AUTH_STORE=table`.
+4. ~~Key Vault secrets `azure-speech-key`, `azure-translator-key`, `speech-broker-token-key`.~~
+   — **withdrawn 2026-11-26 by [ADR-002](0002-home-hosting.md)**: provider keys live in
+   `~/.config/hid-broker/env` (0600) on the host, behind `BROKER_ALLOW_ENV_SECRETS=1`; there is
+   no token key at all, because nothing is minted.
 5. **Signing and credential provisioning — personal-sideload scope.** This gate replaces the
    former "Apple Developer team + App Attest entitlement + Root CA bundle" gate. **Owner
    decision of 2026-11-24 21:39:12 UTC** (author `desktop`, kanban `t_73f156fd` comment

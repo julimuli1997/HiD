@@ -1,6 +1,7 @@
 # Integration gates — what this repository does **not** contain
 
-Each row is something the app needs that is not in this source tree. None of them is
+Each row is something the app needs that is not **verified working** — missing from this source
+tree, or present here but not yet provisioned on the host or the device. None of them is
 faked: the code either refuses to run the affected path or reports the substitute in
 diagnostics, so a green test run here can never be mistaken for a working cloud turn.
 
@@ -10,7 +11,8 @@ diagnostics, so a green test run here can never be mistaken for a working cloud 
 | 2 | **whisper.cpp + `ggml-base-q5_1.bin`** | runtime + model (~140 MB), ADR §10 pins vendor-origin artifacts | a local ASR gap is reported as a failed turn with the source kept (ADR §4 rule 5 forbids promoting a partial) | vendor both with recorded digests + MIT/model licences in `THIRD-PARTY-NOTICES`; then implement `LocalASR` behind the same seam |
 | 3 | **Google ML Kit `GoogleMLKit/Translate 8.0.0`** | CocoaPods dependency + hu/de model packs | `AppState.packs` stays `.notInstalled`, so `offlinePairAvailable == false` and the typed affordance is hidden exactly as spec §8.2 requires | add the pod, report pack presence into `packsChanged`, gate on Wi-Fi downloads |
 | 4 | **Credential, origin and signing — personal sideload** (App Attest removed 2026-11-24) | an owner-issued static bearer token, the approved HTTPS origin, and an unlocked login keychain on the signing host | the app carries **no** Apple capability (`Hid.entitlements` is an empty `<dict/>`); `BrokerBaseURL` is the `*.invalid` placeholder and the origin is entered on the device; with no token in the device-only Keychain, `bearerToken()` throws `BrokerTokenError.absent`, which `BrokerError.code(for:)` maps to `auth.unauthorized` → the turn fails closed with the F1 service-failure card and the source kept. No unauthenticated retry, no session minting, no plaintext fallback | provision the token and origin on the device (see gate #4 decision record below), then sign/install on a host whose login keychain is unlocked. A *signed* install, a launch and every on-device number stay open (rows 6–7) and release QC `t_73f156fd` must not be treated as passed |
-| 5 | **Azure Speech / Translator / Table Storage / Key Vault** | resources in `westeurope` + managed identity roles | `BrokerBaseURL` points at `*.not-provisioned.invalid`, so `BrokerConfiguration.isConfigured == false` and every cloud call throws `notConfigured` | follow the pipeline bundle `t_cec4ab1b` `docs/HANDOFF.md` §5 and ADR §11.1–11.4 |
+| 5a | **Provider credentials — Azure AI Speech + Azure AI Translator** (external services, *not* hosting) | two resources in `westeurope` and their KEY 1; the broker pins `westeurope` and `api-eur.cognitive.microsofttranslator.com` | `/v1/healthz` reports `providers={asr,mt,tts: unconfigured}` and every turn fails closed with `503 cloud.not_configured` — never a fake, never a silent success | create both resources in West Europe (F0 is enough), put the keys into `~/.config/hid-broker/env` **by hand on the host** (0600), restart, and prove it with a real `POST /v1/translate`. Exact steps: [`RUNBOOK-DEPLOYMENT.md`](RUNBOOK-DEPLOYMENT.md) §6. Prerequisite defect fix: §6.1. **Keys never travel through chat, a task comment or a commit** |
+| 5b | **Broker hosting — the owner's host, not a cloud** | nothing missing in this repository: the broker exists, is deployed and running | decided by [ADR-002](adr/0002-home-hosting.md): systemd **user** unit `hid-broker` on `your-host`, `127.0.0.1:8090`, published only to the tailnet via `tailscale serve`. Azure Container Apps, Key Vault, Table Storage and managed identity are **withdrawn requirements** — do not build them | publish the origin (`broker/deploy/enable-tailnet.sh`; the `sudo tailscale set --operator` step is already done) and enter `https://your-host.tailnet.ts.net` in Settings. Current state and evidence: [`DEPLOYMENT-INVENTORY.md`](DEPLOYMENT-INVENTORY.md) |
 | 6 | **A Mac with Xcode** | the toolchain (ADR §10 pins Xcode 26.2) | **compile-verified on this digest**: `xcodegen generate` clean; unsigned simulator build and unsigned `generic/platform=iOS` build both `BUILD SUCCEEDED` with 0 errors and 0 compiler warnings (Xcode 27.2 / iOS 27.2 SDK); the `DEVELOPMENT_TEAM=MGUHXFAC67 -allowProvisioningUpdates` device build compiles, links and creates the provisioning profile, then fails at `CodeSign` with `errSecInternalComponent` (host login keychain, reproduced for any binary). Evidence: `evidence/ios-build/` | unlock the login keychain for the signing session, then re-run the device build in `README.md`; the Xcode 26.2 pin itself is unverified (27.2 was the only toolchain available) |
 | 7 | **Physical iPhone 13+ (iOS 17+)** | the device | every latency number in ADR §6 stays an **open gate**; nothing in `evidence/` measures a device. The owner's iPhone 17 (iOS 27.2, UDID `00000000-0000000000000000`) is paired and is the intended target | install + launch via `xcrun devicectl` on the installed build and run the smoke procedure in `docs/EVIDENCE.md` §5, recording p50/p95 per ADR §6 |
 | 8 | **Consent/local-mode surface** | a design decision, not an artifact | `ConsentState.declined` never starts a speech turn and emits `specGap(.g1)`; no decline button is invented | see `docs/SPEC-GAPS.md` g1 |
@@ -65,11 +67,30 @@ Neither step starts capture, a stream or playback; both apply to the next turn o
 `grep` for the token value in the repository, the built bundle, `MANIFEST.sha256` and the
 diagnostics stream must return zero — the app has no copy of it other than the Keychain item.
 
+## Gate #5 — hosting and provider credentials are two separate gates
+
+Hosting was re-decided on 2026-11-26: **[ADR-002](adr/0002-home-hosting.md)** supersedes the
+Azure Container Apps / Key Vault / managed identity scope that gate #5 used to describe. Nothing
+in this repository should be read as asking for a cloud deployment, a vault, a managed identity
+or an auth table. The broker runs on the owner's own host.
+
+The two halves fail independently, and the health endpoint keeps them apart:
+
+| | Gate | Currently | What closes it |
+|---|---|---|---|
+| **Host readiness** | service + credential + transport + turn machine | **open only for the origin**: the unit is running on `127.0.0.1:8090`, the static bearer is issued and verified (`401`/`401`/`503-not_configured`), and the WSS probe passes on loopback. But `tailscale serve` has **no config**, so `https://your-host.tailnet.ts.net` currently refuses connections | one command: `broker/deploy/enable-tailnet.sh` (the `sudo tailscale set --operator` prerequisite is already satisfied). Then enter the origin in Settings |
+| **Provider readiness** | Azure AI Speech + Azure AI Translator | **open**: both keys are empty, so providers report `unconfigured` and every turn fails closed with `503 cloud.not_configured` | owner creates both resources **in West Europe**, writes KEY 1 into `~/.config/hid-broker/env` on the host by hand, restarts, and proves it with a real `POST /v1/translate`. Blocked one step earlier by the `personal`-mode env-wiring defect in runbook §6.1 |
+
+Neither half implies the other. A `200 /v1/healthz` with `mode=personal` proves the host, **not**
+translation; a provider key proves nothing about the transport. Do not report one as the other,
+and do not ask the owner to paste a key into chat — the file is theirs to edit.
+
 ## What is *not* a gate
 
 - The wire contract, error registry and limits: vendored from the broker and enforced by a
   bidirectional drift test.
 - Turn state, fencing, playback gating, timings, VAD *policy*, copy deck, diagnostics:
   fully implemented and tested in `HidCore`.
-- The broker itself: it exists in `t_cec4ab1b` and is contract-QC'd by `t_c671027c`; this
-  repo consumes it and does not re-implement it.
+- The broker itself: it is in **this** repository (`broker/services/speech-broker`) and runs as
+  `hid-broker.service` on `your-host`; contract-QC'd by `t_c671027c`. This repository does not
+  re-implement it, and a second broker must not be built (ADR-002 §5).

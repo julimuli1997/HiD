@@ -12,20 +12,28 @@ one phone, two speakers, one explicit turn at a time.
 > Release scope is **personal sideloading on the owner's iPhone** with the free Personal Team
 > (owner override of 2026-11-24; App Attest removed, static bearer token in the device-only
 > Keychain). It is **not installed anywhere yet**: the signing host's login keychain was
-> unavailable to the SSH session and no token/origin is provisioned. See
-> [`EVIDENCE.md`](EVIDENCE.md) for the exact pass/fail/untested ledger before treating
-> anything here as working.
+> unavailable to the SSH session. Hosting is decided — the existing broker on `your-host`
+> behind owner-only Tailscale Serve, see [`adr/0002-home-hosting.md`](adr/0002-home-hosting.md);
+> a bearer token **is** issued on that host, but the tailnet origin is **not yet published** and
+> provider credentials are **not yet configured**, so no cloud turn has run end to end. See
+> [`EVIDENCE.md`](EVIDENCE.md) for the exact pass/fail/untested ledger, and
+> [`DEPLOYMENT-INVENTORY.md`](DEPLOYMENT-INVENTORY.md) for the pinned deployment facts, before
+> treating anything here as working.
 
 ## The documents that decide things
 
 | Document | What it is |
 |---|---|
-| **[`docs/translation-ux-spec.md`](docs/translation-ux-spec.md)** | The approved UX interaction spec (v1.0, 19 sections), vendored unchanged from `t_5a176d33`. Source of truth for screens, states, transitions T1–T32 and copy. |
-| **[`docs/adr/0001-speech-translation.md`](docs/adr/0001-speech-translation.md)** | ADR-001 — providers, turn lifecycle, wire contract, deadlines, privacy, build pins, provisioning gates. Vendored from the pipeline bundle `t_cec4ab1b`. |
-| **[`docs/SPEC-GAPS.md`](docs/SPEC-GAPS.md)** | **Read this before changing any behaviour.** The eight questions the approved design and ADR do not answer (B1–B6 from QC `t_9f9d6f43`, plus G1/G2). The app takes the documented provisional decision and reports it at runtime. |
-| **[`docs/INTEGRATION-GATES.md`](docs/INTEGRATION-GATES.md)** | Everything that is *not* in this repository (WebRTC VAD, whisper.cpp, ML Kit packs, the owner-issued token/origin, Azure resources, a Mac) and exactly what each gate blocks. |
-| [`contracts/`](contracts/) | The broker's own `speech-v1` contract files, vendored. The Swift enums/tables are **generated** from them (`tools/generate_contracts.py`). |
-| [`docs/upstream/`](docs/upstream/) | The independent UX QC report and the SHA-256 of every upstream file, so provenance is checkable. |
+| **[`translation-ux-spec.md`](translation-ux-spec.md)** | The approved UX interaction spec (v1.0, 19 sections), vendored unchanged from `t_5a176d33`. Source of truth for screens, states, transitions T1–T32 and copy. |
+| **[`adr/0001-speech-translation.md`](adr/0001-speech-translation.md)** | ADR-001 — providers, turn lifecycle, wire contract, deadlines, privacy, build pins, provisioning gates. Vendored from the pipeline bundle `t_cec4ab1b`. |
+| **[`adr/0002-home-hosting.md`](adr/0002-home-hosting.md)** | **ADR-002 — where the broker runs.** Supersedes ADR-001's Azure Container Apps / Key Vault / managed identity hosting scope: systemd user service on `your-host`, loopback bind, owner-only Tailscale Serve HTTPS/WSS, digest-only static bearer, provider keys in a 0600 env file. Read this instead of ADR-001 §2/§11.3–§11.4 for anything about hosting. |
+| **[`RUNBOOK-DEPLOYMENT.md`](RUNBOOK-DEPLOYMENT.md)** | **How to operate that deployment:** verify, start/stop/restart, issue and rotate the token, provision provider keys, publish the tailnet origin, roll back, and the failure-code table (401 vs 503, `curl` exit 7, certificate hangs). |
+| **[`DEPLOYMENT-INVENTORY.md`](DEPLOYMENT-INVENTORY.md)** | The pinned audit record: repo commit, deployed revision, unit and port, the full endpoint/auth/status contract, and the command-by-command evidence behind every hosting claim — plus what is explicitly *not* verified. |
+| **[`SPEC-GAPS.md`](SPEC-GAPS.md)** | **Read this before changing any behaviour.** The eight questions the approved design and ADR do not answer (B1–B6 from QC `t_9f9d6f43`, plus G1/G2). The app takes the documented provisional decision and reports it at runtime. |
+| **[`INTEGRATION-GATES.md`](INTEGRATION-GATES.md)** | Everything that is *not* in this repository (WebRTC VAD, whisper.cpp, ML Kit packs, the owner-issued token/origin, the external speech providers, a Mac) and exactly what each gate blocks. Gate #5 now separates **provider credentials** from **home hosting**. |
+| [`contracts/`](../contracts/) | The broker's own `speech-v1` contract files, vendored. The Swift enums/tables are **generated** from them (`tools/generate_contracts.py`). |
+| [`upstream/`](upstream/) | The independent UX QC report and the SHA-256 of every upstream file, so provenance is checkable. |
+| [`CHANGELOG.md`](CHANGELOG.md) | What changed in these documents, when, and why. |
 
 ## What is where
 
@@ -80,11 +88,13 @@ removed after that run. The ADR §10 pin says Xcode 26.2 — that is the intende
 what was available; the deviation is recorded in `EVIDENCE.md` §7.
 
 Then, before a cloud-mode turn can work, close the provisioning gates in
-[`docs/INTEGRATION-GATES.md`](docs/INTEGRATION-GATES.md): set the broker origin and the
-owner-issued bearer token in **Settings → Cloud** on the device, and have a reachable broker
-that accepts that token. Ship configuration is fail-closed: `BrokerBaseURL` stays at the
-`*.invalid` placeholder, so an unprovisioned build refuses cloud mode and never retries
-unauthenticated.
+[`INTEGRATION-GATES.md`](INTEGRATION-GATES.md) and follow
+[`RUNBOOK-DEPLOYMENT.md`](RUNBOOK-DEPLOYMENT.md): the broker host, the tailnet origin and the
+owner-issued bearer token are **host** readiness; the external speech providers are a separate,
+independent gate. Set the origin and the token in **Settings → Cloud** on the device, and make
+sure the broker answers that token over the published origin. Ship configuration is fail-closed:
+`BrokerBaseURL` stays at the `*.invalid` placeholder, so an unprovisioned build refuses cloud
+mode and never retries unauthenticated.
 
 ## One thing to internalise
 
