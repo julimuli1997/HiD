@@ -108,7 +108,7 @@ for row in bench["mt_argos_pivot"]:
         f"{row['latency_ms']['max_warm']} ms |")
 add("")
 add("Cost of the dependency itself: `argostranslate` imports `stanza` → `torch` unconditionally, so")
-add("**610 MiB RSS is paid before the first translation**, and the venv is **4.6 GiB** of which")
+add("**610 MiB RSS is paid before the first translation**, and the venv is **5.8 GiB** of which")
 add("**3.0 GiB is `nvidia/*` CUDA libraries** on a host with no GPU.")
 add("")
 for row in bench["mt_argos_pivot"]:

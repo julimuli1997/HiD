@@ -109,12 +109,16 @@ for f in sorted(RESULTS.glob("direct_*.json")):
 pipes = []
 for f in sorted(RESULTS.glob("pipe_*.json")):
     d = json.loads(f.read_text())
+    if "opus-mt direct" in d.get("stack", ""):
+        continue          # the recommended-stack runs are reported separately below
     turns = [r["turn_ms"] for r in d["rows"]]
     asrs = [r["asr_ms"] for r in d["rows"]]
     mts = [r["mt_ms"] for r in d["rows"]]
     pipes.append({
         "asr_model": d["asr_model"], "threads": d["threads"], "beam": d["beam"],
-        "boot_s": d["boot_s"], "rss_both_engines_loaded_mib": d["rss_both_engines_loaded_mib"],
+        "boot_s": d["boot_s"],
+        "rss_both_engines_loaded_mib": d.get("rss_both_engines_loaded_mib",
+                                             d.get("rss_after_boot_mib")),
         "rss_peak_mib": d["rss_peak_mib"],
         "turn_ms": {"p50": pct(turns, 50), "p95": pct(turns, 95), "max": round(max(turns), 1)},
         "asr_ms": {"p50": pct(asrs, 50), "p95": pct(asrs, 95)},
@@ -142,6 +146,11 @@ for pair, fname in (("hu-de", "corrected_hu_de.json"), ("de-hu", "corrected_de_h
 env = {
     "host": "your-host", "cpu": "Intel Core i5-7200U @2.50GHz, 2C/4T, AVX2",
     "ram_mib_total": 7183, "swap_mib": 4095,
+    "host_memory_at_start": {
+        "ram_total_mib": 7183, "ram_used_mib": 2900, "ram_available_mib": 4100,
+        "swap_total_mib": 4095, "swap_used_mib": 1930,
+        "source": "free -h / swapon --show / uptime, 2026-11-26 13:17:53 UTC",
+    },
     "measured_while": "Hermes gateway + kanban worker resident (~1.6-2.0 GiB)",
     "python": "3.12.16", "benchmark_threads": 2, "concurrency": 1,
 }

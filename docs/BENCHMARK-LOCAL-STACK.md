@@ -149,7 +149,7 @@ of whatever the client already waited.
 | hu-de | 1 | 7.74 s | 602.8 MiB | 1165.9 MiB | 11537.9 ms | 445.9 ms | 698.7 ms |
 
 Cost of the dependency itself: `argostranslate` imports `stanza` → `torch` unconditionally, so
-**610 MiB RSS is paid before the first translation**, and the venv is **4.6 GiB** of which
+**610 MiB RSS is paid before the first translation**, and the venv is **5.8 GiB** of which
 **3.0 GiB is `nvidia/*` CUDA libraries** on a host with no GPU.
 
 ### 4.1 hu→de transcripts (stanza=0)

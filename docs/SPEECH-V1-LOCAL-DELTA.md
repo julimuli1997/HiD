@@ -115,7 +115,7 @@ Rules for the implementation:
 - The client **ignores** `asrFinalDeadlineMs`/`mtDeadlineMs` for enforcement — its own
   `Timings` (`slowTranslationMS` 4 000, `cancelAvailableMS` 12 000) drive the UI. So a 3 s server
   deadline is safe for the shipped client, and a ~1.6 s p50 turn stays under the 4 s "slow" copy
-  threshold. **A `small`-model turn (5–13 s) would cross 4 s and then 12 s** — another reason
+  threshold. **A `small`-model turn (5.2–13.5 s) would cross 4 s and then 12 s** — another reason
   `small` is not shippable (ADR-003 §4).
 
 ## 4. Delta 3 — synthesis

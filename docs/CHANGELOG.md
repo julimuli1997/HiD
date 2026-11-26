@@ -38,8 +38,8 @@ half of ADR-001.
 ~1.0 s (`tiny`) / ~1.6 s (`base`) per turn; **Hungarian→German is not usable at interactive
 latency** — every model that fits the latency budget mangles Hungarian enough that the translation
 is wrong (50 % WER with `base`+prompt, 68.8 % with `tiny`), and the model that gets Hungarian right
-(`small`) needs 5–13 s per turn and >1 GiB. The direct Apache-2.0 pair beats the named
-LibreTranslate/Argos stack on licence, memory (151 MiB vs 1.17 GiB plus a 4.6 GiB venv) and quality,
+(`small`) needs 5.2–13.5 s per turn and >1 GiB. The direct Apache-2.0 pair beats the named
+LibreTranslate/Argos stack on licence, memory (151 MiB vs 1.17 GiB plus a 5.8 GiB venv) and quality,
 **but that substitution deviates from the owner's named target and is therefore an open owner
 decision** (ADR-003 §10), not a silent choice.
 

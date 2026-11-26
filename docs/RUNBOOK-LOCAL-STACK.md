@@ -37,9 +37,9 @@ killed instead of taking Hermes down with it.
 
 - **Total for the recommended set: 289 MiB** (base + both MT directions). With the `tiny` fallback
   as well: 361 MiB.
-- Do **not** install Whisper `small` (461 MiB, 5–13 s per turn — measured and rejected).
+- Do **not** install Whisper `small` (461 MiB, 5.2–13.5 s per turn — measured and rejected).
 - Do **not** install the Argos set unless the owner chooses the fallback: 420 MiB of packages plus
-  a 4.6 GiB venv, 3.0 GiB of which is `nvidia/*` CUDA wheels on a GPU-less host.
+  a 5.8 GiB venv, 3.0 GiB of which is `nvidia/*` CUDA wheels on a GPU-less host.
 - Reset is one command: `rm -rf /var/lib/hid-models` (then re-run §3).
 
 ## 3. Install (no root, no GPU, bounded)

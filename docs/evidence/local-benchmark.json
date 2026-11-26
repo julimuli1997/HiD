@@ -22,6 +22,14 @@
     "cpu": "Intel Core i5-7200U @2.50GHz, 2C/4T, AVX2",
     "ram_mib_total": 7183,
     "swap_mib": 4095,
+    "host_memory_at_start": {
+      "ram_total_mib": 7183,
+      "ram_used_mib": 2900,
+      "ram_available_mib": 4100,
+      "swap_total_mib": 4095,
+      "swap_used_mib": 1930,
+      "source": "free -h / swapon --show / uptime, 2026-11-26 13:17:53 UTC"
+    },
     "measured_while": "Hermes gateway + kanban worker resident (~1.6-2.0 GiB)",
     "python": "3.12.16",
     "benchmark_threads": 2,

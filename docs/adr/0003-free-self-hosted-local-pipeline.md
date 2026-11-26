@@ -122,7 +122,7 @@ Long turns (the 20 s cap the contract allows; 16.4 s HU, 14.8 s DE concatenation
   ≈3.4 s for a near-cap turn. The deadline must change (§8.2) or the model must be `tiny`.
 - **`small` is not usable interactively.** 5.2 s median / 13.5 s worst for a 3 s utterance and
   ~1 GiB resident on a box with 4.1 GiB available. It is the quality tier that makes Hungarian
-  numbers and names right, and it costs 5–13× real time. Rejected for v1, kept documented.
+  numbers and names right, and it costs 5–13.5× real time. Rejected for v1, kept documented.
 - **Four threads make it slower**, because the host is not idle and this CPU has 2 physical cores.
 - A locale prompt is the cheapest quality lever found: **−9.4 pp WER overall, −9.4 pp on Hungarian,
   and it fixes the two errors that mattered most** (the greeting's "főpályaudvar" and
@@ -147,7 +147,7 @@ can lose or distort the same content twice.
 | first call (stanza on) | 11 537 ms | 4 804 ms |
 | first call (stanza off) | 5 170 ms | — |
 | warm p50 per sentence | 287–448 ms | 209–367 ms |
-| installed footprint | 420 MiB packages **+ 4.6 GiB venv** (torch 1.14 + triton 1.0 + `nvidia/*` 3.0 GiB) | same |
+| installed footprint | 420 MiB packages **+ 5.8 GiB venv** (`nvidia/*` 3.0 GiB + torch 1.1 GiB + triton 1.0 GiB) | same |
 
 Quality (real output, hu→de): greetings and names fine, but the name is **translated as a common
 noun** — *"Kovács úr"* → *"Herr Kovács"* in one sentence and *"Der Schmied"* (kov ács = smith) in
@@ -163,7 +163,7 @@ packages declare **no licence at all** in their metadata or README. Argos itself
 Argos has no way to run without `stanza` → `torch`: `argostranslate/sbd.py` imports `stanza` at
 module import, and `translate.py` imports `sbd` unconditionally. On this host that is **+610 MiB
 RSS before a single word is translated**, for a dependency used only for sentence splitting, plus
-a 4.6 GiB install that is 3.0 GiB of `nvidia/*` CUDA libraries on a machine with no GPU.
+a 5.8 GiB install that is 3.0 GiB of `nvidia/*` CUDA libraries on a machine with no GPU.
 `ARGOS_STANZA_AVAILABLE=false` avoids building the stanza pipelines (first call 11.5 s → 5.2 s)
 and changes nothing about quality, but does **not** avoid the torch import.
 
@@ -196,7 +196,7 @@ forintba kerül."* (4 500 preserved).
 acknowledgement (§10, item 1).** It is not a deviation from the owner's *decision*: it is still
 free, self-hosted, offline after install, and no content leaves the host. It wins on the three
 criteria the card set — licence clarity (Apache-2.0 vs CC-BY-4.0 + two undeclared), memory
-(151 MiB vs 1.17 GiB + 4.6 GiB install), and quality (direct vs English pivot). Argos stays
+(151 MiB vs 1.17 GiB + 5.8 GiB install), and quality (direct vs English pivot). Argos stays
 documented as the fallback should the owner prefer the named stack.
 
 ### 5.5 A conversion defect that a benchmark would have hidden
@@ -358,7 +358,7 @@ Verified working, end to end, on this host:
 - Hungarian → German is **not usable at interactive latency**: every model that fits the latency
   budget mangles Hungarian badly enough that the translation is wrong or meaningless
   (numbers, names, negation). The model that does get Hungarian right (`small`) needs
-  **5–13 s per turn and ~1 GiB**.
+  **5.2–13.5 s per turn and ~1 GiB**.
 - Typed text (no ASR) is unaffected and excellent in both directions at **~100 ms** — the typed path
   works today.
 
@@ -368,7 +368,7 @@ The tradeoff, with no recommendation hidden behind it:
 |---|---|---|---|---|
 | A. `tiny` + direct MT | ~1.0 s | poor (68.8 % WER) | 469 MiB | fast, honest, one direction |
 | B. `base` + direct MT + prompt | ~1.6–2.2 s | weak (50 % WER) | 533 MiB | **recommended default** |
-| C. `small` + direct MT | 5–13 s | fair (34.4 % WER) | >1 GiB | unusable as conversation |
+| C. `small` + direct MT | 5.2–13.5 s | fair (34.4 % WER) | >1 GiB | unusable as conversation |
 | D. Typed text only | ~0.1 s | n/a (no ASR) | 300 MiB | works today, no mic |
 
 **Owner decision required (one question, three answers):**
