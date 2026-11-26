@@ -136,6 +136,14 @@ RESULT PASS
 `RESULT PASS` here means: transport, credential and turn machine work. It does **not** mean
 translation works.
 
+```bash
+# 7. The same matrix as a table, including the closed surfaces and the 404s.
+~/Documents/GitHub/HiD/broker/.venv/bin/python \
+  ~/Documents/GitHub/HiD/broker/deploy/acceptance_probe.py \
+  --origin https://your-host.tailnet.ts.net
+#   -> nine "ok" rows, then RESULT PASS
+```
+
 ## 4. Lifecycle
 
 ```bash
@@ -213,7 +221,7 @@ no outbound provider call — the adapters are constructed, not exercised):
 
 | Step | Result |
 |---|---|
-| env file written with dummy `AZURE_SPEECH_KEY` / `AZURE_TRANSLATOR_KEY`, service restarted | `/v1/healthz` → `providers={"asr":"azure","mt":"azure","tts":"azure"}` |
+| env file with dummy keys (`probe_provider_keys.py --set`), service restarted | `/v1/healthz` → `providers={"asr":"azure","mt":"azure","tts":"azure"}` |
 | env file restored to empty keys (sha256 equal to the pre-probe backup), service restarted | `/v1/healthz` → `providers={"asr":"unconfigured","mt":"unconfigured","tts":"unconfigured"}` |
 | health body and journal after both steps | provider **names** only; no key value, no token (`grep` for the token and for the probe text → 0) |
 | test suite at `e278667` | `183 passed, 2 skipped` — includes keys-present / keys-absent / double-opt-in / one-key-only |

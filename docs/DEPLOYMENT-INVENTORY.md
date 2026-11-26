@@ -231,12 +231,12 @@ Proof after the fix, with **dummy values** written into `~/.config/hid-broker/en
 restarted (no real credential, no outbound provider call — adapters are constructed lazily):
 
 ```
-$ <scratch>/set_dummy_keys.py set          # writes both dummy keys, mode 600, prints names+lengths
+$ broker/.venv/bin/python broker/deploy/probe_provider_keys.py --set   # dummy keys, mode 600, names+lengths only
 $ systemctl --user try-restart hid-broker
 $ curl -s http://127.0.0.1:8090/v1/healthz | jq '.providers'
 { "asr": "azure", "mt": "azure", "tts": "azure" }
 
-$ <scratch>/set_dummy_keys.py clear        # back to empty keys
+$ broker/.venv/bin/python broker/deploy/probe_provider_keys.py --clear      # back to empty keys
 $ systemctl --user try-restart hid-broker
 $ curl -s http://127.0.0.1:8090/v1/healthz | jq '.providers'
 { "asr": "unconfigured", "mt": "unconfigured", "tts": "unconfigured" }
@@ -255,16 +255,16 @@ health body or the journal. The test suite pins the same behaviour (keys present
 **5.11 Acceptance probe over the published origin (TLS + WSS)**
 
 ```
-$ broker/.venv/bin/python <scratch>/acceptance_probe.py https://your-host.tailnet.ts.net
-GET /v1/healthz                                    200  -                       expected 200 -
-POST /v1/translate (no credential)                 401  auth.unauthorized       expected 401 auth.unauthorized
-POST /v1/translate (wrong token)                   401  auth.token_invalid      expected 401 auth.token_invalid
-POST /v1/translate (valid token -> provider gate)  503  cloud.not_configured    expected 503 cloud.not_configured
-POST /v1/session/challenge (closed)                503  auth.attest_unavailable expected 503 auth.attest_unavailable
-POST /v1/session (closed)                          503  auth.attest_unavailable expected 503 auth.attest_unavailable
-GET /openapi.json (not published)                  404  -                       expected 404 -
-POST /v1/translate/ (no slash redirect)            404  -                       expected 404 -
-GET /v1/nope (unknown path)                        404  -                       expected 404 -
+$ broker/.venv/bin/python broker/deploy/acceptance_probe.py --origin https://your-host.tailnet.ts.net
+ok   GET /v1/healthz                                    200 - (expected 200 -)
+ok   POST /v1/translate (no credential)                 401 auth.unauthorized (expected 401 auth.unauthorized)
+ok   POST /v1/translate (wrong token)                   401 auth.token_invalid (expected 401 auth.token_invalid)
+ok   POST /v1/translate (valid token -> provider gate)  503 cloud.not_configured (expected 503 cloud.not_configured)
+ok   POST /v1/session/challenge (closed)                503 auth.attest_unavailable (expected 503 auth.attest_unavailable)
+ok   POST /v1/session (closed)                          503 auth.attest_unavailable (expected 503 auth.attest_unavailable)
+ok   GET /openapi.json (not published)                  404 - (expected 404 -)
+ok   POST /v1/translate/ (no slash redirect)            404 - (expected 404 -)
+ok   GET /v1/nope (unknown path)                        404 - (expected 404 -)
 RESULT PASS
 ```
 

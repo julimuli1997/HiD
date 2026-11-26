@@ -28,6 +28,10 @@ and keeps the socket out of the LAN entirely.
 | `~/.config/hid-broker/broker-token.txt` (0600) | the token itself — type it into the app once, then delete |
 | `~/.config/systemd/user/hid-broker.service` | the service (bound to 127.0.0.1:8090) |
 | `tailscale serve --bg --https=443 http://127.0.0.1:8090` | TLS + tailnet exposure |
+| `ws_probe.py` | one conversation + both bad credentials against an origin; `RESULT PASS` = transport/auth/turn machine |
+| `acceptance_probe.py` | the same matrix as a table, plus the closed minting endpoints, `/openapi.json` and the 404s |
+| `probe_provider_keys.py` | writes **dummy** provider keys (or clears them) to prove the env→provider wiring; prints names and lengths only |
+| `issue-token.sh` / `enable-tailnet.sh` | token issuance/rotation and tailnet publication |
 
 ## One-time setup on the host
 
