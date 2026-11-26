@@ -1304,6 +1304,7 @@ surface, subtract the conversation content (§16.2), and diff against this secti
 | `card.retry` | Retry | `F1-failed`, `F1-cancelled`, `F3`, `F6`, `F7` |
 | `card.retryAudio` | Retry audio | `F2-transient` |
 | `card.failed` | Translation failed | `F1-failed`, `F6` (title) |
+| `card.asrFailed` | Speech recognition failed | `F1-failed` title when the ASR stage timed out |
 | `card.notTranslated` | Not translated | `F1-cancelled`, `F3`, `F7` (line prefix) |
 | `card.cancelled` | Cancelled | `F1-cancelled` |
 | `card.nothingHeard` | Nothing heard | `F7` |
@@ -1326,6 +1327,7 @@ surface, subtract the conversation content (§16.2), and diff against this secti
 | `error.noConnection` | No connection | `F1-failed` reason line (service) |
 | `error.serviceUnavailable` | Service unavailable | `F1-failed` reason line (service) |
 | `error.timeout` | Service took too long | `F1-failed` reason line (service) |
+| `error.asrTimeout` | Speech recognition took too long | `F1-failed` reason line (ASR timeout) |
 | `error.couldNotProcess` | Couldn't process this recording | `F6` reason line |
 
 ### 17.3 Reserve — HU / DE for the card and status strings (not rendered in v1)

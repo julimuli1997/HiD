@@ -203,6 +203,31 @@ final class V1_2SurfaceTests: XCTestCase {
         XCTAssertEqual(BrokerOutcome.forCode(.ttsVoiceUnavailable), .voiceUnavailable)
     }
 
+    func testAsrTimeoutMapsToAsrStageFailure() {
+        let outcome = BrokerOutcome.forCode(.asrTimeout)
+        guard case .turnLocal(let failure) = outcome else {
+            return XCTFail("asr.timeout must produce a turn-local failure, got \(String(describing: outcome))")
+        }
+        XCTAssertEqual(failure.diagnosticCode, "asr.timeout",
+                       "the logged stage code must name ASR, not MT")
+        XCTAssertEqual(failure.titleKey, .cardAsrFailed,
+                       "the failure title must name speech recognition, not translation")
+        XCTAssertEqual(failure.footerKey, .errorAsrTimeout,
+                       "the failure reason must name an ASR timeout")
+        XCTAssertTrue(failure.announcement.contains("Speech recognition"),
+                      "the accessibility announcement must name the ASR stage: \(failure.announcement)")
+    }
+
+    func testMtTimeoutStillMapsToTranslationTimeout() {
+        let outcome = BrokerOutcome.forCode(.mtTimeout)
+        XCTAssertEqual(outcome, .turnLocal(.timeout),
+                       "a real broker mt.timeout must stay a translation-stage timeout")
+        guard case .turnLocal(let failure) = outcome else { return }
+        XCTAssertEqual(failure.diagnosticCode, "mt.timeout")
+        XCTAssertEqual(failure.titleKey, .cardFailed)
+        XCTAssertEqual(failure.footerKey, .errorTimeout)
+    }
+
     // MARK: §3.6 revocation
 
     func testRevocationMidTurnTurnsTheCardNeutralAndAnnouncesOnce() throws {

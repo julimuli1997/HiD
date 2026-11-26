@@ -297,7 +297,9 @@ public enum BrokerOutcome: Sendable, Equatable {
         case .asrUnauthorized, .mtUnauthorized, .ttsUnauthorized:
             return .providerAuthFailed
         // --- turn-local: no persistent banner (§6.2) ------------------------------
-        case .asrTimeout, .mtTimeout:
+        case .asrTimeout:
+            return .turnLocal(.asrTimeout)
+        case .mtTimeout:
             return .turnLocal(.timeout)
         case .asrProviderUnavailable, .mtProviderUnavailable, .ttsProviderUnavailable,
              .mtTransientRetryExhausted, .limitRate, .limitConcurrency,

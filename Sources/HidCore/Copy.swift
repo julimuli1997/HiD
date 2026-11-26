@@ -40,6 +40,7 @@ public enum CopyKey: String, Sendable, CaseIterable, Hashable {
     case cardRetry = "card.retry"
     case cardRetryAudio = "card.retryAudio"
     case cardFailed = "card.failed"
+    case cardAsrFailed = "card.asrFailed"
     case cardNotTranslated = "card.notTranslated"
     case cardCancelled = "card.cancelled"
     case cardNothingHeard = "card.nothingHeard"
@@ -57,6 +58,7 @@ public enum CopyKey: String, Sendable, CaseIterable, Hashable {
     case errorNoConnection = "error.noConnection"
     case errorServiceUnavailable = "error.serviceUnavailable"
     case errorTimeout = "error.timeout"
+    case errorAsrTimeout = "error.asrTimeout"
     case errorCouldNotProcess = "error.couldNotProcess"
 
     // MARK: §17.4 banners, actions and toasts
@@ -289,6 +291,7 @@ extension TranslationFailure {
         case .noConnection: .errorNoConnection
         case .serviceUnavailable: .errorServiceUnavailable
         case .timeout: .errorTimeout
+        case .asrTimeout: .errorAsrTimeout
         case .couldNotProcess: .errorCouldNotProcess
         case .cancelledByUser: nil
         case .serviceAccessDenied: .cardReasonServiceAccessDenied
@@ -298,14 +301,18 @@ extension TranslationFailure {
     /// True when the card must not say "Translation failed".
     public var isServiceFailure: Bool {
         switch self {
-        case .noConnection, .serviceUnavailable, .timeout, .couldNotProcess, .serviceAccessDenied: true
+        case .noConnection, .serviceUnavailable, .timeout, .asrTimeout, .couldNotProcess, .serviceAccessDenied: true
         case .cancelledByUser: false
         }
     }
 
     /// The title key of the card in `F1`.
     public var titleKey: CopyKey {
-        isServiceFailure ? .cardFailed : .cardNotTranslated
+        switch self {
+        case .asrTimeout: .cardAsrFailed
+        case .cancelledByUser: .cardNotTranslated
+        default: .cardFailed
+        }
     }
 
     public var footerKey: CopyKey? { copyKey }

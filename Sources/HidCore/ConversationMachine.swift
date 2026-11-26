@@ -1168,6 +1168,7 @@ extension TranslationFailure {
         case .noConnection: "client.no_connection"
         case .serviceUnavailable: "mt.provider_unavailable"
         case .timeout: "mt.timeout"
+        case .asrTimeout: "asr.timeout"
         case .couldNotProcess: "asr.bad_audio"
         case .cancelledByUser: "turn.cancelled"
         case .serviceAccessDenied: "auth.token_invalid"
@@ -1184,6 +1185,8 @@ extension TranslationFailure {
             "Translation failed, service unavailable, Retry available"
         case .timeout:
             "Translation failed, service took too long, Retry available"
+        case .asrTimeout:
+            "Speech recognition failed, service took too long, Retry available"
         case .couldNotProcess:
             "Translation failed, this recording could not be processed, Retry available"
         case .cancelledByUser:

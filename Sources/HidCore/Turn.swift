@@ -45,6 +45,8 @@ public enum TranslationFailure: Sendable, Equatable, Hashable {
     case noConnection           // `error.noConnection`
     case serviceUnavailable     // `error.serviceUnavailable`
     case timeout                // `error.timeout`
+    /// ASR final did not arrive before the end-of-turn deadline (`asr.timeout`).
+    case asrTimeout             // `error.asrTimeout`
     /// `T16`: the user tapped Cancel. Never rendered as "Translation failed".
     case cancelledByUser
     /// `F6`: the pair is accepted but this utterance was rejected.
