@@ -13,7 +13,7 @@ Integration gates: [`docs/INTEGRATION-GATES.md`](docs/INTEGRATION-GATES.md).
 Archived pre-cap documents: [`docs/archive/2026-11-26-doc-cap/`](docs/archive/2026-11-26-doc-cap/).
 
 ```bash
-swift test                                        # 231 XCTest cases (HidCore, no iOS needed)
+swift test                                        # 233 XCTest cases (HidCore, no iOS needed)
 python3 tools/generate_contracts.py --check        # Swift contract sources match contracts/
 python3 tools/generate_copy_deck.py --check        # the deck still matches the three normative docs
 python3 tools/check_app_static.py                  # HidApp member/label/provider cross-check (grep)

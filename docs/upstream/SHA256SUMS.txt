@@ -14,7 +14,7 @@ c3bacd94f818a284a9b44235fa730cda2c72261aea720542eaf4def247a0b593  contracts/spee
 e18ba6584f9a64c12e09da99cea7292ad5373cd2c9cd18d151c1a53d7b5e6e4b  docs/adr/0001-speech-translation.md
 72aed0e0b6112540daf3e12c54df9f2f28a11d2d3445a49622ee9e2b55b33dcf  docs/adr/0002-home-hosting.md
 b3361a87b6918ef35e9f36360491e308d4103bb050a16e6ba4c5a93012e969e7  docs/adr/0003-free-self-hosted-local-pipeline.md
-aaaafd37b2ae642e28c6719c6fdc0e13461cbb183503aecd78907c851857bb37  docs/translation-ux-spec.md
+4d8749fce98ab9eb710ca56e1be0a709efae88e5fae8869de08cb069ea1a6016  docs/translation-ux-spec.md
 7c5c602d8d6cf6593d7f72ca55cdc19762068d1356ed3758bdd4f35f7cbc54dc  docs/specs/HID-UX-BROKER-CONSENT-DELTA-v1.2.md
 2b4340b176baba3c50f149c6d5a2342c2d36faa3e7fe5c0032dbd9b33194b274  docs/specs/HID-UX-LOCAL-PROVIDER-DELTA-v1.3.md
 4dcee457015646fa63ec40f765d1b75629501095ba0febdb23bd66f391710414  docs/archive/2026-11-26-doc-cap/docs/upstream/translation-ux-qc.md
@@ -174,4 +174,14 @@ aaaafd37b2ae642e28c6719c6fdc0e13461cbb183503aecd78907c851857bb37  docs/translati
 #                  local deadline and `providerMode` "local"). The mismatch was found when
 #                  `sha256sum -c docs/upstream/SHA256SUMS.txt` failed during this doc-cap apply;
 #                  the live digest is now pinned.
+#
+# B.9 Candidate 1.1 (14) re-base, task t_5ae83890 — the asr.timeout label fix landed on main:
+#
+#     docs/translation-ux-spec.md
+#       previous (B.4)   aaaafd37b2ae642e28c6719c6fdc0e13461cbb183503aecd78907c851857bb37
+#       as delivered     4d8749fce98ab9eb710ca56e1be0a709efae88e5fae8869de08cb069ea1a6016
+#       reason     commit `65cde30` (`fix(client): broker asr.timeout must surface as an
+#                  ASR-stage failure`) added the HU→DE per-direction disclosure clause and the
+#                  `F10-asr-timeout` fixture to the vendored UX spec. This doc-cap was rebased on
+#                  1.1 (14) (`9893717`) and the live digest is now pinned.
 

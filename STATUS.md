@@ -3,13 +3,13 @@
 The single status surface. Everything else that describes state is a decision record (`docs/adr/`)
 or archived (`docs/archive/`). Every claim here is a digest, a command or a card id.
 
-**Identity.** `main` at `9cd64d3` (1.1 (13)), `swift test` **231/231** (Swift 6.4.3).
+**Identity.** `main` at `9893717` (1.1 (14)), `swift test` **233/233** (Swift 6.4.3).
 Artifact: `hid-translator-t_6e84d048.tar.gz`, sha256 `7da1cc33…ffe9c`,
 pristine lane digest `b1646cac…381c` (valid for the tarball only; the git tree digest changes
 when docs move).
-On the phone: **1.1 (13)**, CDHash `8768e1b6…`, `bundleVersion "13"`, carrying the chat-window
-redesign and the capture chain (`e72a9e8` route fix, `26fb2b7` tap isolation, `3476fd1` VAD floor,
-`1181995` pre-roll, `befe77a` 5 s pause tolerance).
+On the phone: **1.1 (14)**, CDHash `8768e1b6…`, `bundleVersion "14"`, carrying the chat-window
+redesign, the capture chain (`e72a9e8` route fix, `26fb2b7` tap isolation, `3476fd1` VAD floor,
+`1181995` pre-roll, `befe77a` 5 s pause tolerance), and the `asr.timeout` label fix (`65cde30`).
 
 ## What is true now
 

@@ -1,6 +1,6 @@
 47d22759a538d4b527b02d18a833210a3d19f49b4db79aa74fbe0eb0770a513e  ./Package.swift
-d780172b0a58160fed09dd157d3b33fabecedb7a83540ef9925f1cf47783b042  ./README.md
-f2120fa768364c39ce215d60c428d776ea161ab26626b8e07d4ad84e34b0cf81  ./STATUS.md
+ef70184e660f337be36b3d010a74f3692be5ba9924d892a8be543781fbba2765  ./README.md
+f5ab88edf70fbb9ef132dbffddf8ae2cc2247f9901496dc3584f4a164005a4f3  ./STATUS.md
 8f2113aee6390176245b8ad22a5f6a422d85cd6c5bd854df8b0308e2ff559ac3  ./Sources/HidApp/AppModel.swift
 6e69e475eec66fddb2d0c20421fa2057df2a464f6c61c4995fc8a30a62039012  ./Sources/HidApp/AudioCapture.swift
 502cec2ae0ca45b8fe9727a0d4864fe0582bc2dc9691a58330cb65f22b9d26f8  ./Sources/HidApp/BrokerSession.swift
@@ -140,7 +140,7 @@ c36c5b816cac92e734c6082526d6c67fb6cc6b4be7c71c29aa33c2dadc4e7238  ./docs/evidenc
 7c5c602d8d6cf6593d7f72ca55cdc19762068d1356ed3758bdd4f35f7cbc54dc  ./docs/specs/HID-UX-BROKER-CONSENT-DELTA-v1.2.md
 2b4340b176baba3c50f149c6d5a2342c2d36faa3e7fe5c0032dbd9b33194b274  ./docs/specs/HID-UX-LOCAL-PROVIDER-DELTA-v1.3.md
 4d8749fce98ab9eb710ca56e1be0a709efae88e5fae8869de08cb069ea1a6016  ./docs/translation-ux-spec.md
-8ad70a949fa7a0fa32bb953cf8f281a69ee530ced3ca87d897226e233ffbf1d3  ./docs/upstream/SHA256SUMS.txt
+868a6a76df38698694e81dcce6570d921f7602e863bacbc450351005baaa6e3c  ./docs/upstream/SHA256SUMS.txt
 b827c74865063e6f81b3c7ea7df0c2db52c1d84541d0a44f6b48cf7ce4731fa1  ./evidence/app-static-check.log
 73238be8e981a07883e3664ca1c8af546cba5c9daf1f7c8b1b64ec06ccf36606  ./evidence/caption-metrics.txt
 d68add140c1fee6faa996412b5919878d8010d3f4e0a157f5c5f0380fa0ab239  ./evidence/checks.sh
