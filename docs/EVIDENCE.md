@@ -112,7 +112,7 @@ python3 tools/generate_contracts.py --check    →  generated contract sources a
 | `TurnLifecycleTests` | 11 | T1–T14: one turn, direction lock, provisional partials never translated, Stop → one end, committed final translated once, ordering by capture start |
 | `FencingAndPlaybackTests` | 16 | T16–T22/T30–T31: user cancel, late results for cancelled/cleared/older turns, playback never creates input, 250 ms guard, background/interruption, network loss and recovery |
 | `TimingAndPermissionTests` | 16 | §4.9 thresholds (3 s / 4 s / 12 s / 60 s / 300 ms), §7 permission flow, B2 banner precedence, B6 policy, offline capability gate |
-| `VADGateTests` | 9 | TV-01…TV-05: 640 B frames, 3-of-5 debounce, 200 ms pre-roll, 360 ms endpoint, 5 s no-speech, 1000-frame cap |
+| `VADGateTests` | 10 | TV-01…TV-05: 640 B frames, 3-of-5 debounce, 200 ms pre-roll, **1200 ms** endpoint (owner override of 360 ms), 5 s no-speech, 1000-frame cap |
 | `WireCodecTests` | 14 | start/end/cancel frames carry exactly the schema fields, seq strictly increasing, strict event decoding, fence drops duplicates and dead turns |
 | `ContractConformanceTests` | 8 | bidirectional drift vs `contracts/*.json` (48 codes, all attributes, all limits, all enums), ADR §7 recovery table |
 | `CopyDeckTests` | 12 | §17 strings verbatim, §17.4 forbidden strings absent, gap keys flagged provisional, gap registry ↔ `docs/SPEC-GAPS.md`, diagnostics carry no content |

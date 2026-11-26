@@ -7,6 +7,25 @@ document supersedes which.
 Format: newest first. Each entry names the files, the decision behind the change, and what it
 supersedes.
 
+## 2026-11-26 — End-of-turn silence lengthened to 1200 ms (owner decision)
+
+**What changed:** the client's VAD endpoint tolerates a speaking pause. `VADGate.Config.endSilenceMS`
+goes from **360 ms to 1200 ms**; the two vendored `speech-v1.client-adapter.md` copies (table row and
+TV-04 vector) say so, including that 1200 ms is an override.
+
+**Why:** measured on `your-phone`. With 360 ms — shorter than an ordinary breath pause (300–800 ms) —
+a normal sentence was cut in the middle and the recogniser received a fragment; the owner asked for
+pauses to be possible without the turn ending.
+
+**Cost, stated plainly:** every turn now ends 0.84 s later than before, and the uploaded PCM carries
+up to 1.2 s of trailing silence that the recogniser has to encode. Typical turn end-to-end will rise
+by roughly this amount. The wire is unchanged: `end(reason="vad")` is still what leaves the phone,
+so `speech-v1` needs no new event, no new error and no contract regeneration.
+
+**Supersedes** the 360 ms figure in ADR-001 §4 (diagram and the p50 latency row) for the shipped
+client; the ADR is left as the historical decision. `docs/EVIDENCE.md`'s VADGateTests row follows
+this entry.
+
 ## 2026-11-26 — Local ASR + MT implemented and deployed (`t_8e2144ac`)
 
 **What changed:** the broker runs the free self-hosted engines in-process on `your-host`. No cloud

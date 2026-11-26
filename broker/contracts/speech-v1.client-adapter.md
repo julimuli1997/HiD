@@ -31,7 +31,7 @@ the next turn.
 | VAD | WebRTC VAD, mode 2 (aggressiveness) | run on the 640-byte frames |
 | VAD open rule | **3 voiced frames out of the last 5** (60 ms) | debounce against clicks |
 | Pre-roll | **200 ms** (10 frames) ring buffer, armed at Start | inside the PCM cap |
-| End-of-turn silence | **360 ms** trailing silence → auto `end(reason="vad")` | explicit Stop sends `end(reason="stop")` |
+| End-of-turn silence | **1200 ms** trailing silence → auto `end(reason="vad")` (owner override of 360 ms, 2026-11-26: 360 ms cut sentences mid-pause) | explicit Stop sends `end(reason="stop")` |
 | PCM cap | **640 000 bytes = 20 s including pre-roll** | 1000 frames total; stop capture at the cap and end the turn |
 | Send queue ceiling | **400 ms** of audio | on overflow switch to Local; never silently drop, never defer-upload |
 | No-speech timeout | **5 s** without any voiced frame → return to Ready, nothing sent | |
@@ -132,7 +132,7 @@ Concrete, assertable behaviours. `[B]` = broker-verifiable (already covered by
 | TV-01 `[A]` | Frame size | 20 ms of 16 kHz mono PCM16 | exactly 640 bytes; 50 frames/s; 1000 frames = 640 000 B |
 | TV-02 `[A]` | VAD open debounce | 2 voiced of the last 5 frames | turn stays closed |
 | TV-03 `[A]` | VAD open | 3 voiced of the last 5 | turn opens, pre-roll (≤200 ms) included in the first frames sent |
-| TV-04 `[A]` | Auto endpoint | 360 ms trailing silence | `end(reason="vad")` sent, no further frames |
+| TV-04 `[A]` | Auto endpoint | 1200 ms trailing silence (owner override; contract default was 360 ms) | `end(reason="vad")` sent, no further frames |
 | TV-05 `[A]` | No speech | 5 s without a voiced frame | back to Ready, zero frames sent |
 | TV-06 `[A]` | Queue overflow | 400 ms of unsent audio | mode switches to Local, upload stops, nothing queued for later |
 | TV-07 `[A]` | Slow start | no `ready` within 2 s | turn marked Local, one reconnect attempt, never a retry loop |

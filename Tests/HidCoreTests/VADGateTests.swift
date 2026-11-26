@@ -55,26 +55,31 @@ final class VADGateTests: XCTestCase {
         XCTAssertEqual(gate.framesEmitted, 11, "the ring buffer is bounded at 200 ms")
     }
 
-    // TV-04: 360 ms of trailing silence ends the turn.
+    // TV-04, owner-overridden 2026-11-26: 1200 ms of trailing silence ends the turn.
+    // The contract pins 360 ms; that cut normal sentences in the middle on the device
+    // (a breath pause is 300–800 ms), so the endpoint was lengthened on purpose.
     func testTrailingSilenceEndsTheTurn() {
         var gate = VADGate()
         _ = silent(&gate, 2)
         _ = voiced(&gate, 3)
         XCTAssertTrue(gate.isOpen)
 
-        let decisions = silent(&gate, 18)   // 18 × 20 ms = 360 ms
+        let decisions = silent(&gate, 60)   // 60 × 20 ms = 1200 ms
 
         XCTAssertEqual(decisions.last, .ended(.vad))
         XCTAssertFalse(gate.isOpen)
         XCTAssertTrue(gate.hasEnded)
     }
 
-    func testShortGapMidSentenceDoesNotEndTheTurn() {
+    func testASpeakingPauseDoesNotEndTheTurn() {
         var gate = VADGate()
         _ = voiced(&gate, 3)
 
-        _ = silent(&gate, 17)   // 340 ms — one frame short
-        XCTAssertTrue(gate.isOpen, "a 340 ms pause is a pause, not an endpoint")
+        _ = silent(&gate, 55)   // 1100 ms — a breath, a hesitation, a look at the listener
+        XCTAssertTrue(gate.isOpen, "a one-second pause is a pause, not the end of the turn")
+
+        let decisions = silent(&gate, 5)   // 1200 ms in total — now it ends
+        XCTAssertEqual(decisions.last, .ended(.vad))
     }
 
     // TV-05: five seconds without a voiced frame discards the turn with zero frames sent.
