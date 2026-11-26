@@ -139,7 +139,9 @@ struct DockView: View {
         .padding(.horizontal, Theme.pageMargin)
         .padding(.top, 8)
         .padding(.bottom, 30)
-        .background(Theme.appBackground(scheme))
+        // The dock sits on the thread now (design §Scope: "apart from the surface swap they had
+        // to follow"), so it takes `Theme.thread`, not the grouped page.
+        .background(Theme.thread(scheme))
         .animation(Theme.dockMorphAnimation(reduceMotion: reduceMotion), value: state.dockMode)
         .sheet(isPresented: $showRationale) { RationaleSheet(model: model) }
     }
@@ -232,10 +234,16 @@ struct TalkButton: View {
             .padding(.horizontal, 14)
             .frame(maxWidth: .infinity)
             .frame(height: fullWidth ? 76 : 64)
-            .background(Theme.card(scheme), in: RoundedRectangle(cornerRadius: Theme.talkButtonRadius, style: .continuous))
+            .background(
+                // On the white thread a white card is invisible: the talk buttons take the panel
+                // fill (as `frames/chat-stacked.png` draws them), and only a disabled button keeps
+                // an outline so the blocked dock still reads as a surface.
+                enabled ? Theme.panel(scheme) : Color.clear,
+                in: RoundedRectangle(cornerRadius: Theme.talkButtonRadius, style: .continuous)
+            )
             .overlay(
                 RoundedRectangle(cornerRadius: Theme.talkButtonRadius, style: .continuous)
-                    .strokeBorder(enabled ? Theme.separator(scheme) : Theme.borderControl(scheme), lineWidth: 1)
+                    .strokeBorder(enabled ? Color.clear : Theme.borderControl(scheme), lineWidth: 1)
             )
         }
         .disabled(!enabled)
@@ -280,7 +288,7 @@ struct CaptureCard: View {
             }
         }
         .padding(EdgeInsets(top: 10, leading: 14, bottom: 12, trailing: 12))
-        .background(Theme.card(scheme), in: RoundedRectangle(cornerRadius: Theme.cardRadius, style: .continuous))
+        .background(Theme.panel(scheme), in: RoundedRectangle(cornerRadius: Theme.cardRadius, style: .continuous))
         .overlay(
             RoundedRectangle(cornerRadius: Theme.cardRadius, style: .continuous)
                 .strokeBorder(Theme.paint(role, scheme).fill, lineWidth: 1.5)
@@ -314,7 +322,7 @@ struct PlaybackCard: View {
                 .buttonStyle(.bordered)
         }
         .padding(EdgeInsets(top: 10, leading: 14, bottom: 12, trailing: 12))
-        .background(Theme.card(scheme), in: RoundedRectangle(cornerRadius: Theme.cardRadius, style: .continuous))
+        .background(Theme.panel(scheme), in: RoundedRectangle(cornerRadius: Theme.cardRadius, style: .continuous))
         .overlay(
             RoundedRectangle(cornerRadius: Theme.cardRadius, style: .continuous)
                 .strokeBorder(Theme.separator(scheme), lineWidth: 1.5)
