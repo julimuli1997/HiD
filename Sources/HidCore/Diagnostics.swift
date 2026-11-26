@@ -15,6 +15,7 @@ public struct DiagnosticEvent: Sendable, Equatable, Codable {
         case turnCancel = "turn.cancel"
         case turnStaleDropped = "turn.stale_dropped"
         case asrPartial = "asr.partial"
+        case captureVoiced = "capture.voiced"
         case asrFinal = "asr.final"
         case translationRequest = "mt.request"
         case translationFinal = "mt.final"

@@ -149,6 +149,10 @@ final class AppModel {
                     do {
                         try await speaker.prepare(text: text, locale: locale)
                         await MainActor.run { self.send(.audioPrepared(turnID: turnID)) }
+                    } catch SpeechError.noVoiceForLocale {
+                        // §Delta 3: no broker TTS to fall back to. The turn keeps its text and
+                        // the card explains the local fix.
+                        await MainActor.run { self.send(.voiceUnavailable(turnID: turnID)) }
                     } catch {
                         await MainActor.run { self.send(.audioUnavailable(turnID: turnID)) }
                     }
@@ -189,6 +193,11 @@ final class AppModel {
             try capture.start(
                 onFrame: { [weak self] frame in
                     Task { await self?.broker.sendAudio(frame: frame) }
+                },
+                onVoicedFrame: { [weak self] in
+                    // Client-owned truth for a partial-free ASR stage: one released voiced
+                    // frame is one 20 ms unit of speech the broker will actually decode.
+                    Task { @MainActor in self?.send(.captureVoiced(frames: 1)) }
                 },
                 onEnd: { [weak self] reason in
                     await MainActor.run {
@@ -444,6 +453,18 @@ final class AppModel {
         CopyDeck.resolve(key, language: state.uiLanguage)
     }
 
+    /// §Delta 1: what the card says while the client is capturing and the server has produced no
+    /// text yet (a partial-free ASR stage answers only after Stop).
+    func listeningHint() -> String {
+        CopyDeck.listeningWithoutTranscript(language: state.uiLanguage).text
+    }
+
+    /// §Delta 3: no installed voice matches the turn's target locale exactly. Names the language
+    /// and the one place a voice can be added — never a server, never a cloud voice.
+    func noVoiceHint(for turn: Turn) -> String {
+        CopyDeck.noVoiceInstructions(target: turn.direction.target, language: state.uiLanguage).text
+    }
+
     private static func preferredChromeLanguage() -> UILanguage {
         // §10: system language if it is HU or DE, otherwise English.
         switch Locale.current.language.languageCode?.identifier {
@@ -483,8 +504,12 @@ enum CaptureError: Error {
 /// `AudioCapture` (AVAudioEngine + AVAudioConverter + VAD); tests never touch audio.
 @MainActor
 protocol AudioCapturing: AnyObject {
+    /// `onVoicedFrame` fires for every frame the VAD gate **released** for upload and classified
+    /// as voiced — the client's own evidence that speech happened, which the machine needs when
+    /// the server emits no partials (`SPEECH-V1-LOCAL-DELTA` §2). It never carries audio or text.
     func start(
         onFrame: @escaping @Sendable (Data) -> Void,
+        onVoicedFrame: @escaping @Sendable () -> Void,
         onEnd: @escaping @Sendable (EndReason) async -> Void
     ) throws
     func stop()

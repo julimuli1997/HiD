@@ -186,6 +186,45 @@ public enum CopyDeck {
         }
     }
 
+    // MARK: local-pipeline copy (SPEECH-V1-LOCAL-DELTA §2 and §4)
+    //
+    // Deliberately **not** `CopyKey` cases: `CopyKey` is the closed §17 set, and neither string
+    // exists there because both states only arise once the engines are local (there is no
+    // partial before Stop, and there is no broker voice to fall back to). The app lane owns
+    // this copy (`t_2c30250d`); the B1–B6/G registry is deliberately left untouched.
+
+    /// §Delta 1: with a partial-free ASR stage the source line stays empty until Stop. The card
+    /// says so instead of standing blank, and it never invents placeholder text.
+    public static func listeningWithoutTranscript(language: UILanguage) -> CopyEntry {
+        CopyEntry(
+            text: pick(
+                language,
+                en: "Listening… the transcript appears when you stop.",
+                hu: "Hallgatom… a leirat megállításkor jelenik meg.",
+                de: "Ich höre zu… der Text erscheint, wenn Sie stoppen."
+            ),
+            isProvisional: true
+        )
+    }
+
+    /// §Delta 3: no installed voice matches the target locale exactly. The language is named by
+    /// its endonym (D9: never translated) and the one place a voice can be added is named in the
+    /// chrome language. Never a server, never a cloud voice.
+    public static func noVoiceInstructions(target: Language, language: UILanguage) -> CopyEntry {
+        CopyEntry(
+            text: pick(
+                language,
+                en: "No \(target.endonym) voice on this iPhone — add one in "
+                    + "Settings → Accessibility → Spoken Content → Voices.",
+                hu: "Nincs \(target.endonym) hang ezen az iPhone-on — adja hozzá: "
+                    + "Beállítások → Kisegítő lehetőségek → Felolvasott tartalom → Hangok.",
+                de: "Keine \(target.endonym)-Stimme auf diesem iPhone — hinzufügen unter "
+                    + "Einstellungen → Bedienungshilfen → Gesprochene Inhalte → Stimmen."
+            ),
+            isProvisional: true
+        )
+    }
+
     private static func pick(_ language: UILanguage, en: String, hu: String, de: String) -> String {
         switch language {
         case .english: en

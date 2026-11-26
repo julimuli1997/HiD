@@ -46,6 +46,14 @@ public enum TurnIncompleteReason: Sendable, Equatable, Hashable {
     case interruption
 }
 
+/// Why a completed turn has no audio (F2).
+public enum AudioUnavailableCause: Sendable, Equatable, Hashable {
+    /// No installed voice matches the target locale exactly — text only, never a cloud voice.
+    case noLocalVoice
+    /// Preparing or starting playback failed on the device.
+    case engine
+}
+
 /// Playback state of a completed turn's target audio (spec §6.4).
 public enum AudioState: Sendable, Equatable, Hashable {
     case none        // not requested yet
@@ -82,6 +90,10 @@ public struct Turn: Sendable, Equatable, Identifiable {
     public private(set) var submittedSourceText: String?
     /// When the translation request started (drives the 4 s / 12 s thresholds, §4.4).
     public private(set) var translationStartedAt: Date?
+    /// Voiced 20 ms frames the capture layer released for upload in this turn (client truth).
+    public private(set) var capturedVoicedFrames: Int
+    /// Why this turn has no audio, when it has none.
+    public private(set) var audioUnavailableCause: AudioUnavailableCause?
 
     public init(id: TurnID = TurnID(), direction: Direction, startedAt: Date) {
         self.id = id
@@ -97,13 +109,30 @@ public struct Turn: Sendable, Equatable, Identifiable {
         self.failure = nil
         self.stoppedAtCeiling = false
         self.submittedSourceText = nil
+        self.capturedVoicedFrames = 0
+        self.audioUnavailableCause = nil
     }
 
     /// §4.2/§4.3: text is provisional while listening, final afterwards. The *only*
     /// signal that words are fixed is this flag (rendered as 20 pt → 17 pt + no caret).
     public var isProvisional: Bool { phase == .listening }
 
-    public var hasContent: Bool { !sourceText.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty }
+    /// True when the server has produced any source text (a partial or a final).
+    public var hasSourceText: Bool {
+        !sourceText.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+    }
+
+    /// Whether the turn has content at all: text from the server **or** voiced audio the
+    /// client's own VAD gate released for upload.
+    ///
+    /// The second clause is what makes a *partial-free* ASR stage work (SPEECH-V1-LOCAL-DELTA
+    /// §2). Local full-turn ASR answers only after `end` and never emits `asr.partial`, so with
+    /// text-only truth a 4 s utterance looked empty: the 3 s hint fired over live speech, Stop
+    /// took the B6 "nothing heard" path, and the broker's real `asr.final` was then dropped as
+    /// stale. `capturedVoicedFrames` is client-owned truth — a frame count, never invented text
+    /// — and the ≥3-frame / 60 ms threshold belongs to `VADGate` (`openVotes`), which decides
+    /// whether a frame is released for upload at all.
+    public var hasContent: Bool { hasSourceText || capturedVoicedFrames > 0 }
 
     public var accessibilityLanguage: String { direction.sourceLocale }
     public var targetAccessibilityLanguage: String { direction.targetLocale }
@@ -129,4 +158,6 @@ public struct Turn: Sendable, Equatable, Identifiable {
     mutating func setStoppedAtCeiling(_ value: Bool) { stoppedAtCeiling = value }
     mutating func markSubmitted(text: String) { submittedSourceText = text }
     mutating func setTranslationStartedAt(_ date: Date?) { translationStartedAt = date }
+    mutating func recordVoicedFrames(_ count: Int) { capturedVoicedFrames += max(0, count) }
+    mutating func setAudioUnavailableCause(_ cause: AudioUnavailableCause?) { audioUnavailableCause = cause }
 }

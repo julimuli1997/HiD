@@ -29,6 +29,7 @@ public enum Action: Sendable, Equatable {
 
     // capture
     case partial(String)
+    case captureVoiced(frames: Int)
     case vadEnded
     case tick(Date)
 
@@ -38,6 +39,7 @@ public enum Action: Sendable, Equatable {
     case translationFailed(turnID: TurnID, failure: TranslationFailure)
     case audioPrepared(turnID: TurnID)
     case audioUnavailable(turnID: TurnID)
+    case voiceUnavailable(turnID: TurnID)
     case playbackFinished(turnID: TurnID)
     case toastExpired
 }

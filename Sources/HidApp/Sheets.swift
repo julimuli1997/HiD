@@ -126,13 +126,20 @@ struct RationaleSheet: View {
                 PairedRow(
                     language: .hungarian,
                     text: "A mikrofon csak akkor kapcsol be, amikor megérinti a saját nyelvét. "
-                        + "A beszédét a fordítási szolgáltatás dolgozza fel."
+                        + "A felvételt a saját szervere dolgozza fel — külső fordítási "
+                        + "szolgáltatást nem használ."
                 )
                 PairedRow(
                     language: .german,
                     text: "Das Mikrofon wird nur aktiv, wenn Sie Ihre Sprache antippen. "
-                        + "Ihre Sprache wird vom Übersetzungsdienst verarbeitet."
+                        + "Die Aufnahme wird auf Ihrem eigenen Server verarbeitet — ein externer "
+                        + "Übersetzungsdienst wird nicht verwendet."
                 )
+                Text("Your recording is processed on your own server — no external translation "
+                     + "service is involved.")
+                    .font(.system(size: 12))
+                    .foregroundStyle(Theme.inkSecondary(scheme))
+                    .padding(.top, 2)
             }
             .padding(14)
             .background(Theme.card(scheme), in: RoundedRectangle(cornerRadius: 16, style: .continuous))

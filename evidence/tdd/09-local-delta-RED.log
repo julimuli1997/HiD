@@ -1,0 +1,381 @@
+Building for debugging...
+[Computing dependencies]
+[Pre-planning 1 / 124]
+[Planning deferred tasks]
+[4 / 18] HidCore
+[9 / 23] HidCore
+[11 / 27] HidCore
+[12 / 27] HidCore
+[14 / 27] HidCore
+[16 / 29] HidCore
+[18 / 31] HidCoreTests-product
+[21 / 36] HidCoreTests-product
+[24 / 36] HidCoreTests-product
+[28 / 36] HidCoreTests-product
+[30 / 36] HidCoreTests-product
+[30 / 37] HidCoreTests-product
+[34 / 37] HidCoreTests-product
+[38 / 40] HidCoreTests-test-runner
+[42 / 42] HidCoreTests-test-runner
+Build complete! (7.20 secs)
+Test Suite 'All tests' started at 2026-11-26 13:41:36.743
+Test Suite 'Debug-linux-x86_64.xctest' started at 2026-11-26 13:41:36.744
+Test Suite 'BrokerAuthTests' started at 2026-11-26 13:41:36.744
+Test Case 'BrokerAuthTests.testARefusedCredentialStopsTheSessionInsteadOfRetrying' started at 2026-11-26 13:41:36.744
+Test Case 'BrokerAuthTests.testARefusedCredentialStopsTheSessionInsteadOfRetrying' passed (0.001 seconds)
+Test Case 'BrokerAuthTests.testAbsentTokenFailsClosed' started at 2026-11-26 13:41:36.745
+Test Case 'BrokerAuthTests.testAbsentTokenFailsClosed' passed (0.101 seconds)
+Test Case 'BrokerAuthTests.testAcceptsAHttpsOrigin' started at 2026-11-26 13:41:36.847
+Test Case 'BrokerAuthTests.testAcceptsAHttpsOrigin' passed (0.002 seconds)
+Test Case 'BrokerAuthTests.testAcceptsOpaqueTokenShapes' started at 2026-11-26 13:41:36.848
+Test Case 'BrokerAuthTests.testAcceptsOpaqueTokenShapes' passed (0.001 seconds)
+Test Case 'BrokerAuthTests.testAuthorizationValueUsesTheBearerSchemeAndTheRawValue' started at 2026-11-26 13:41:36.849
+Test Case 'BrokerAuthTests.testAuthorizationValueUsesTheBearerSchemeAndTheRawValue' passed (0.001 seconds)
+Test Case 'BrokerAuthTests.testClearingTheStoreRemovesTheCredential' started at 2026-11-26 13:41:36.850
+Test Case 'BrokerAuthTests.testClearingTheStoreRemovesTheCredential' passed (0.001 seconds)
+Test Case 'BrokerAuthTests.testDescriptionAndDebugDescriptionAreRedacted' started at 2026-11-26 13:41:36.851
+Test Case 'BrokerAuthTests.testDescriptionAndDebugDescriptionAreRedacted' passed (0.001 seconds)
+Test Case 'BrokerAuthTests.testNoDiagnosticsFieldCanCarryACredential' started at 2026-11-26 13:41:36.851
+Test Case 'BrokerAuthTests.testNoDiagnosticsFieldCanCarryACredential' passed (0.001 seconds)
+Test Case 'BrokerAuthTests.testOriginStoreRoundTripAndClear' started at 2026-11-26 13:41:36.853
+Test Case 'BrokerAuthTests.testOriginStoreRoundTripAndClear' passed (0.001 seconds)
+Test Case 'BrokerAuthTests.testProvisionedTokenIsReturnedUnchanged' started at 2026-11-26 13:41:36.853
+Test Case 'BrokerAuthTests.testProvisionedTokenIsReturnedUnchanged' passed (0.0 seconds)
+Test Case 'BrokerAuthTests.testRejectsEmptyAndWhitespaceOnlyTokens' started at 2026-11-26 13:41:36.854
+Test Case 'BrokerAuthTests.testRejectsEmptyAndWhitespaceOnlyTokens' passed (0.0 seconds)
+Test Case 'BrokerAuthTests.testRejectsEverythingThatIsNotABareHttpsOrigin' started at 2026-11-26 13:41:36.854
+Test Case 'BrokerAuthTests.testRejectsEverythingThatIsNotABareHttpsOrigin' passed (0.0 seconds)
+Test Case 'BrokerAuthTests.testRejectsInteriorWhitespaceAndABearerPrefix' started at 2026-11-26 13:41:36.855
+Test Case 'BrokerAuthTests.testRejectsInteriorWhitespaceAndABearerPrefix' passed (0.0 seconds)
+Test Case 'BrokerAuthTests.testRejectsNonASCIIAndControlCharacters' started at 2026-11-26 13:41:36.855
+Test Case 'BrokerAuthTests.testRejectsNonASCIIAndControlCharacters' passed (0.0 seconds)
+Test Case 'BrokerAuthTests.testRejectsToShortAndTooLongTokens' started at 2026-11-26 13:41:36.855
+Test Case 'BrokerAuthTests.testRejectsToShortAndTooLongTokens' passed (0.002 seconds)
+Test Case 'BrokerAuthTests.testStoreFailureIsReportedNotSwallowed' started at 2026-11-26 13:41:36.857
+Test Case 'BrokerAuthTests.testStoreFailureIsReportedNotSwallowed' passed (0.0 seconds)
+Test Case 'BrokerAuthTests.testTrimsSurroundingWhitespaceOnly' started at 2026-11-26 13:41:36.858
+Test Case 'BrokerAuthTests.testTrimsSurroundingWhitespaceOnly' passed (0.0 seconds)
+Test Suite 'BrokerAuthTests' passed at 2026-11-26 13:41:36.858
+	 Executed 17 tests, with 0 failures (0 unexpected) in 0.113 (0.113) seconds
+Test Suite 'ConsentCopyTests' started at 2026-11-26 13:41:36.858
+Test Case 'ConsentCopyTests.testTheConsentFlowAndItsTwoButtonsAreUnchanged' started at 2026-11-26 13:41:36.858
+Test Case 'ConsentCopyTests.testTheConsentFlowAndItsTwoButtonsAreUnchanged' passed (0.012 seconds)
+Test Case 'ConsentCopyTests.testTheRationaleNoLongerNamesAnExternalTranslationService' started at 2026-11-26 13:41:36.870
+/home/user/Documents/GitHub/HiD/Tests/HidCoreTests/ConsentCopyTests.swift:36: error: ConsentCopyTests.testTheRationaleNoLongerNamesAnExternalTranslationService : XCTAssertFalse failed - the rationale still claims a third party: A beszédét a fordítási szolgáltatás dolgozza fel
+/home/user/Documents/GitHub/HiD/Tests/HidCoreTests/ConsentCopyTests.swift:36: error: ConsentCopyTests.testTheRationaleNoLongerNamesAnExternalTranslationService : XCTAssertFalse failed - the rationale still claims a third party: Ihre Sprache wird vom Übersetzungsdienst verarbeitet
+Test Case 'ConsentCopyTests.testTheRationaleNoLongerNamesAnExternalTranslationService' failed (0.007 seconds)
+Test Case 'ConsentCopyTests.testTheRationaleSaysTheOwnersServerProcessesTheRecording' started at 2026-11-26 13:41:36.877
+/home/user/Documents/GitHub/HiD/Tests/HidCoreTests/ConsentCopyTests.swift:42: error: ConsentCopyTests.testTheRationaleSaysTheOwnersServerProcessesTheRecording : XCTAssertTrue failed - HU: the owner's own server
+/home/user/Documents/GitHub/HiD/Tests/HidCoreTests/ConsentCopyTests.swift:43: error: ConsentCopyTests.testTheRationaleSaysTheOwnersServerProcessesTheRecording : XCTAssertTrue failed - DE: the owner's own server
+/home/user/Documents/GitHub/HiD/Tests/HidCoreTests/ConsentCopyTests.swift:44: error: ConsentCopyTests.testTheRationaleSaysTheOwnersServerProcessesTheRecording : XCTAssertTrue failed - EN chrome names it explicitly
+/home/user/Documents/GitHub/HiD/Tests/HidCoreTests/ConsentCopyTests.swift:46: error: ConsentCopyTests.testTheRationaleSaysTheOwnersServerProcessesTheRecording : XCTAssertTrue failed - HU negation
+/home/user/Documents/GitHub/HiD/Tests/HidCoreTests/ConsentCopyTests.swift:47: error: ConsentCopyTests.testTheRationaleSaysTheOwnersServerProcessesTheRecording : XCTAssertTrue failed - DE negation
+Test Case 'ConsentCopyTests.testTheRationaleSaysTheOwnersServerProcessesTheRecording' failed (0.006 seconds)
+Test Case 'ConsentCopyTests.testTheSheetStillAsksForConsentBeforeAnyTurn' started at 2026-11-26 13:41:36.883
+Test Case 'ConsentCopyTests.testTheSheetStillAsksForConsentBeforeAnyTurn' passed (0.001 seconds)
+Test Suite 'ConsentCopyTests' failed at 2026-11-26 13:41:36.884
+	 Executed 4 tests, with 7 failures (0 unexpected) in 0.026 (0.026) seconds
+Test Suite 'ContractConformanceTests' started at 2026-11-26 13:41:36.884
+Test Case 'ContractConformanceTests.testDirectionCoversEveryWireValue' started at 2026-11-26 13:41:36.884
+Test Case 'ContractConformanceTests.testDirectionCoversEveryWireValue' passed (0.0 seconds)
+Test Case 'ContractConformanceTests.testEveryCodeHasARecoveryAndNoneIsUndefined' started at 2026-11-26 13:41:36.884
+Test Case 'ContractConformanceTests.testEveryCodeHasARecoveryAndNoneIsUndefined' passed (0.0 seconds)
+Test Case 'ContractConformanceTests.testEveryRegistryAttributeMatches' started at 2026-11-26 13:41:36.885
+Test Case 'ContractConformanceTests.testEveryRegistryAttributeMatches' passed (0.002 seconds)
+Test Case 'ContractConformanceTests.testEveryRegistryCodeExistsInSwiftAndViceVersa' started at 2026-11-26 13:41:36.887
+Test Case 'ContractConformanceTests.testEveryRegistryCodeExistsInSwiftAndViceVersa' passed (0.001 seconds)
+Test Case 'ContractConformanceTests.testRateLimitDoesNotWaitForACloseFrame' started at 2026-11-26 13:41:36.888
+Test Case 'ContractConformanceTests.testRateLimitDoesNotWaitForACloseFrame' passed (0.0 seconds)
+Test Case 'ContractConformanceTests.testRecoveryAssignmentsFollowTheADRFailureTable' started at 2026-11-26 13:41:36.888
+Test Case 'ContractConformanceTests.testRecoveryAssignmentsFollowTheADRFailureTable' passed (0.0 seconds)
+Test Case 'ContractConformanceTests.testTransportLimitsMatchTheWireContract' started at 2026-11-26 13:41:36.888
+Test Case 'ContractConformanceTests.testTransportLimitsMatchTheWireContract' passed (0.001 seconds)
+Test Case 'ContractConformanceTests.testWireEnumsMatchTheSchema' started at 2026-11-26 13:41:36.889
+Test Case 'ContractConformanceTests.testWireEnumsMatchTheSchema' passed (0.001 seconds)
+Test Suite 'ContractConformanceTests' passed at 2026-11-26 13:41:36.890
+	 Executed 8 tests, with 0 failures (0 unexpected) in 0.006 (0.006) seconds
+Test Suite 'CopyDeckTests' started at 2026-11-26 13:41:36.890
+Test Case 'CopyDeckTests.testClearConfirmationBodyIsBilingual' started at 2026-11-26 13:41:36.890
+Test Case 'CopyDeckTests.testClearConfirmationBodyIsBilingual' passed (0.0 seconds)
+Test Case 'CopyDeckTests.testDiagnosticEventHasNoFreeFormContentField' started at 2026-11-26 13:41:36.891
+Test Case 'CopyDeckTests.testDiagnosticEventHasNoFreeFormContentField' passed (0.0 seconds)
+Test Case 'CopyDeckTests.testDiagnosticRenderingDropsUnsafeValues' started at 2026-11-26 13:41:36.891
+Test Case 'CopyDeckTests.testDiagnosticRenderingDropsUnsafeValues' passed (0.0 seconds)
+Test Case 'CopyDeckTests.testDiagnosticsNeverCarryContent' started at 2026-11-26 13:41:36.891
+Test Case 'CopyDeckTests.testDiagnosticsNeverCarryContent' passed (0.001 seconds)
+Test Case 'CopyDeckTests.testDockAndStatusStringsMatchTheSpec' started at 2026-11-26 13:41:36.892
+Test Case 'CopyDeckTests.testDockAndStatusStringsMatchTheSpec' passed (0.0 seconds)
+Test Case 'CopyDeckTests.testEndonymsNeverTranslate' started at 2026-11-26 13:41:36.892
+Test Case 'CopyDeckTests.testEndonymsNeverTranslate' passed (0.0 seconds)
+Test Case 'CopyDeckTests.testEveryGapIsDocumentedInSpecGapsMarkdown' started at 2026-11-26 13:41:36.892
+Test Case 'CopyDeckTests.testEveryGapIsDocumentedInSpecGapsMarkdown' passed (0.002 seconds)
+Test Case 'CopyDeckTests.testEverySpecDefinedKeyResolvesInAllThreeChromeLanguages' started at 2026-11-26 13:41:36.894
+Test Case 'CopyDeckTests.testEverySpecDefinedKeyResolvesInAllThreeChromeLanguages' passed (0.0 seconds)
+Test Case 'CopyDeckTests.testGapKeysAreMarkedProvisionalAndNeverClaimedAsSpecCopy' started at 2026-11-26 13:41:36.894
+Test Case 'CopyDeckTests.testGapKeysAreMarkedProvisionalAndNeverClaimedAsSpecCopy' passed (0.0 seconds)
+Test Case 'CopyDeckTests.testNoCopyImpliesDetectionOrAnEstimate' started at 2026-11-26 13:41:36.894
+Test Case 'CopyDeckTests.testNoCopyImpliesDetectionOrAnEstimate' passed (0.002 seconds)
+Test Case 'CopyDeckTests.testOfflineClaimsAreQualified' started at 2026-11-26 13:41:36.896
+Test Case 'CopyDeckTests.testOfflineClaimsAreQualified' passed (0.0 seconds)
+Test Case 'CopyDeckTests.testReasonStringsAreExactlyTheThreePlusOne' started at 2026-11-26 13:41:36.896
+Test Case 'CopyDeckTests.testReasonStringsAreExactlyTheThreePlusOne' passed (0.0 seconds)
+Test Suite 'CopyDeckTests' passed at 2026-11-26 13:41:36.896
+	 Executed 12 tests, with 0 failures (0 unexpected) in 0.006 (0.006) seconds
+Test Suite 'DirectionTests' started at 2026-11-26 13:41:36.896
+Test Case 'DirectionTests.testDirectionIsDerivedFromSpeakerOnly' started at 2026-11-26 13:41:36.896
+Test Case 'DirectionTests.testDirectionIsDerivedFromSpeakerOnly' passed (0.0 seconds)
+Test Case 'DirectionTests.testDirectionLineAndAccessibilitySentence' started at 2026-11-26 13:41:36.897
+Test Case 'DirectionTests.testDirectionLineAndAccessibilitySentence' passed (0.101 seconds)
+Test Case 'DirectionTests.testSpeakerAHoldsHungarianToGerman' started at 2026-11-26 13:41:36.997
+Test Case 'DirectionTests.testSpeakerAHoldsHungarianToGerman' passed (0.0 seconds)
+Test Case 'DirectionTests.testSpeakerBHoldsGermanToHungarian' started at 2026-11-26 13:41:36.998
+Test Case 'DirectionTests.testSpeakerBHoldsGermanToHungarian' passed (0.0 seconds)
+Test Case 'DirectionTests.testTargetLanguageStringsFollowTheTargetNotTheUI' started at 2026-11-26 13:41:36.998
+Test Case 'DirectionTests.testTargetLanguageStringsFollowTheTargetNotTheUI' passed (0.0 seconds)
+Test Case 'DirectionTests.testWireCodeRoundTrip' started at 2026-11-26 13:41:36.998
+Test Case 'DirectionTests.testWireCodeRoundTrip' passed (0.0 seconds)
+Test Suite 'DirectionTests' passed at 2026-11-26 13:41:36.999
+	 Executed 6 tests, with 0 failures (0 unexpected) in 0.102 (0.102) seconds
+Test Suite 'FencingAndPlaybackTests' started at 2026-11-26 13:41:36.999
+Test Case 'FencingAndPlaybackTests.testBackgroundingEndsTheTurnAsIncompleteWithoutTranslating' started at 2026-11-26 13:41:36.999
+Test Case 'FencingAndPlaybackTests.testBackgroundingEndsTheTurnAsIncompleteWithoutTranslating' passed (0.001 seconds)
+Test Case 'FencingAndPlaybackTests.testClearRemovesEveryTurnAndStopsPlayback' started at 2026-11-26 13:41:37.000
+Test Case 'FencingAndPlaybackTests.testClearRemovesEveryTurnAndStopsPlayback' passed (0.001 seconds)
+Test Case 'FencingAndPlaybackTests.testForegroundingNeverRestoresCaptureOrStartsATurn' started at 2026-11-26 13:41:37.001
+Test Case 'FencingAndPlaybackTests.testForegroundingNeverRestoresCaptureOrStartsATurn' passed (0.001 seconds)
+Test Case 'FencingAndPlaybackTests.testInterruptionCancelsTheTurn' started at 2026-11-26 13:41:37.002
+Test Case 'FencingAndPlaybackTests.testInterruptionCancelsTheTurn' passed (0.001 seconds)
+Test Case 'FencingAndPlaybackTests.testLateResultForACancelledTurnCannotChangeIt' started at 2026-11-26 13:41:37.002
+Test Case 'FencingAndPlaybackTests.testLateResultForACancelledTurnCannotChangeIt' passed (0.001 seconds)
+Test Case 'FencingAndPlaybackTests.testLateResultForAClearedConversationIsSilent' started at 2026-11-26 13:41:37.003
+Test Case 'FencingAndPlaybackTests.testLateResultForAClearedConversationIsSilent' passed (0.001 seconds)
+Test Case 'FencingAndPlaybackTests.testLateResultForAnOlderTurnCannotTouchTheNewerTurn' started at 2026-11-26 13:41:37.004
+Test Case 'FencingAndPlaybackTests.testLateResultForAnOlderTurnCannotTouchTheNewerTurn' passed (0.001 seconds)
+Test Case 'FencingAndPlaybackTests.testMidTurnNetworkLossFailsImmediatelyWithNoConnection' started at 2026-11-26 13:41:37.005
+Test Case 'FencingAndPlaybackTests.testMidTurnNetworkLossFailsImmediatelyWithNoConnection' passed (0.001 seconds)
+Test Case 'FencingAndPlaybackTests.testPauseReturnsToDoneAndKeepsTheTurnReplayable' started at 2026-11-26 13:41:37.006
+Test Case 'FencingAndPlaybackTests.testPauseReturnsToDoneAndKeepsTheTurnReplayable' passed (0.001 seconds)
+Test Case 'FencingAndPlaybackTests.testPlaybackDoesNotCreateATurnAndDisarmsTheMic' started at 2026-11-26 13:41:37.007
+Test Case 'FencingAndPlaybackTests.testPlaybackDoesNotCreateATurnAndDisarmsTheMic' passed (0.001 seconds)
+Test Case 'FencingAndPlaybackTests.testPlaybackFinishedReturnsTheDockToIdle' started at 2026-11-26 13:41:37.008
+Test Case 'FencingAndPlaybackTests.testPlaybackFinishedReturnsTheDockToIdle' passed (0.001 seconds)
+Test Case 'FencingAndPlaybackTests.testRecoveryAfterNetworkReturnsAllowsTheNextTurn' started at 2026-11-26 13:41:37.009
+Test Case 'FencingAndPlaybackTests.testRecoveryAfterNetworkReturnsAllowsTheNextTurn' passed (0.001 seconds)
+Test Case 'FencingAndPlaybackTests.testStartingPlaybackStopsAnyOtherPlayback' started at 2026-11-26 13:41:37.010
+Test Case 'FencingAndPlaybackTests.testStartingPlaybackStopsAnyOtherPlayback' passed (0.101 seconds)
+Test Case 'FencingAndPlaybackTests.testTalkTapDuringPlaybackIsRejected' started at 2026-11-26 13:41:37.111
+Test Case 'FencingAndPlaybackTests.testTalkTapDuringPlaybackIsRejected' passed (0.001 seconds)
+Test Case 'FencingAndPlaybackTests.testTalkTapWithinThePlaybackGuardIsRejected' started at 2026-11-26 13:41:37.112
+Test Case 'FencingAndPlaybackTests.testTalkTapWithinThePlaybackGuardIsRejected' passed (0.001 seconds)
+Test Case 'FencingAndPlaybackTests.testUserCancelEndsTheWaitWithoutBlamingTheService' started at 2026-11-26 13:41:37.113
+Test Case 'FencingAndPlaybackTests.testUserCancelEndsTheWaitWithoutBlamingTheService' passed (0.001 seconds)
+Test Suite 'FencingAndPlaybackTests' passed at 2026-11-26 13:41:37.114
+	 Executed 16 tests, with 0 failures (0 unexpected) in 0.114 (0.114) seconds
+Test Suite 'LocalVoiceFallbackTests' started at 2026-11-26 13:41:37.114
+Test Case 'LocalVoiceFallbackTests.testMissingVoiceIsIgnoredForATurnThatHasNotFinished' started at 2026-11-26 13:41:37.114
+Test Case 'LocalVoiceFallbackTests.testMissingVoiceIsIgnoredForATurnThatHasNotFinished' passed (0.001 seconds)
+Test Case 'LocalVoiceFallbackTests.testMissingVoiceKeepsTheTranslationAndIsNotAFailedTurn' started at 2026-11-26 13:41:37.115
+/home/user/Documents/GitHub/HiD/Tests/HidCoreTests/LocalVoiceFallbackTests.swift:28: error: LocalVoiceFallbackTests.testMissingVoiceKeepsTheTranslationAndIsNotAFailedTurn : XCTAssertEqual failed: ("done") is not equal to ("audioUnavailable") - F2: the text is the result, only audio is missing
+/home/user/Documents/GitHub/HiD/Tests/HidCoreTests/LocalVoiceFallbackTests.swift:31: error: LocalVoiceFallbackTests.testMissingVoiceKeepsTheTranslationAndIsNotAFailedTurn : XCTAssertEqual failed: ("none") is not equal to ("unavailable") - 
+/home/user/Documents/GitHub/HiD/Tests/HidCoreTests/LocalVoiceFallbackTests.swift:32: error: LocalVoiceFallbackTests.testMissingVoiceKeepsTheTranslationAndIsNotAFailedTurn : XCTAssertEqual failed: ("nil") is not equal to ("Optional(HidCore.AudioUnavailableCause.noLocalVoice)") - 
+/home/user/Documents/GitHub/HiD/Tests/HidCoreTests/LocalVoiceFallbackTests.swift:36: error: LocalVoiceFallbackTests.testMissingVoiceKeepsTheTranslationAndIsNotAFailedTurn : XCTAssertTrue failed - the outcome is recorded once, content-free
+Test Case 'LocalVoiceFallbackTests.testMissingVoiceKeepsTheTranslationAndIsNotAFailedTurn' failed (0.003 seconds)
+Test Case 'LocalVoiceFallbackTests.testTheCaptureLayerReportsOnlyFramesTheGateReleased' started at 2026-11-26 13:41:37.118
+/home/user/Documents/GitHub/HiD/Tests/HidCoreTests/LocalVoiceFallbackTests.swift:127: error: LocalVoiceFallbackTests.testTheCaptureLayerReportsOnlyFramesTheGateReleased : XCTAssertTrue failed - the client's own VAD truth has to reach the machine
+Test Case 'LocalVoiceFallbackTests.testTheCaptureLayerReportsOnlyFramesTheGateReleased' failed (0.004 seconds)
+Test Case 'LocalVoiceFallbackTests.testTheCardShowsListeningStateAndTheLocalVoiceInstructions' started at 2026-11-26 13:41:37.121
+/home/user/Documents/GitHub/HiD/Tests/HidCoreTests/LocalVoiceFallbackTests.swift:135: error: LocalVoiceFallbackTests.testTheCardShowsListeningStateAndTheLocalVoiceInstructions : XCTAssertTrue failed - a partial-free turn shows its listening state
+/home/user/Documents/GitHub/HiD/Tests/HidCoreTests/LocalVoiceFallbackTests.swift:136: error: LocalVoiceFallbackTests.testTheCardShowsListeningStateAndTheLocalVoiceInstructions : XCTAssertTrue failed - the card renders the local-voice instruction
+/home/user/Documents/GitHub/HiD/Tests/HidCoreTests/LocalVoiceFallbackTests.swift:137: error: LocalVoiceFallbackTests.testTheCardShowsListeningStateAndTheLocalVoiceInstructions : XCTAssertTrue failed - the text line keys off text, not off content
+Test Case 'LocalVoiceFallbackTests.testTheCardShowsListeningStateAndTheLocalVoiceInstructions' failed (0.007 seconds)
+Test Case 'LocalVoiceFallbackTests.testTheInstructionNamesSettingsAndTheTargetLanguageInEveryChrome' started at 2026-11-26 13:41:37.128
+/home/user/Documents/GitHub/HiD/Tests/HidCoreTests/LocalVoiceFallbackTests.swift:76: error: LocalVoiceFallbackTests.testTheInstructionNamesSettingsAndTheTargetLanguageInEveryChrome : XCTAssertFalse failed - en has no local-voice instruction
+/home/user/Documents/GitHub/HiD/Tests/HidCoreTests/LocalVoiceFallbackTests.swift:77: error: LocalVoiceFallbackTests.testTheInstructionNamesSettingsAndTheTargetLanguageInEveryChrome : XCTAssertTrue failed - the instruction must name Magyar, never another language
+/home/user/Documents/GitHub/HiD/Tests/HidCoreTests/LocalVoiceFallbackTests.swift:76: error: LocalVoiceFallbackTests.testTheInstructionNamesSettingsAndTheTargetLanguageInEveryChrome : XCTAssertFalse failed - en has no local-voice instruction
+/home/user/Documents/GitHub/HiD/Tests/HidCoreTests/LocalVoiceFallbackTests.swift:77: error: LocalVoiceFallbackTests.testTheInstructionNamesSettingsAndTheTargetLanguageInEveryChrome : XCTAssertTrue failed - the instruction must name Deutsch, never another language
+/home/user/Documents/GitHub/HiD/Tests/HidCoreTests/LocalVoiceFallbackTests.swift:76: error: LocalVoiceFallbackTests.testTheInstructionNamesSettingsAndTheTargetLanguageInEveryChrome : XCTAssertFalse failed - hu has no local-voice instruction
+/home/user/Documents/GitHub/HiD/Tests/HidCoreTests/LocalVoiceFallbackTests.swift:77: error: LocalVoiceFallbackTests.testTheInstructionNamesSettingsAndTheTargetLanguageInEveryChrome : XCTAssertTrue failed - the instruction must name Magyar, never another language
+/home/user/Documents/GitHub/HiD/Tests/HidCoreTests/LocalVoiceFallbackTests.swift:76: error: LocalVoiceFallbackTests.testTheInstructionNamesSettingsAndTheTargetLanguageInEveryChrome : XCTAssertFalse failed - hu has no local-voice instruction
+/home/user/Documents/GitHub/HiD/Tests/HidCoreTests/LocalVoiceFallbackTests.swift:77: error: LocalVoiceFallbackTests.testTheInstructionNamesSettingsAndTheTargetLanguageInEveryChrome : XCTAssertTrue failed - the instruction must name Deutsch, never another language
+/home/user/Documents/GitHub/HiD/Tests/HidCoreTests/LocalVoiceFallbackTests.swift:76: error: LocalVoiceFallbackTests.testTheInstructionNamesSettingsAndTheTargetLanguageInEveryChrome : XCTAssertFalse failed - de has no local-voice instruction
+/home/user/Documents/GitHub/HiD/Tests/HidCoreTests/LocalVoiceFallbackTests.swift:77: error: LocalVoiceFallbackTests.testTheInstructionNamesSettingsAndTheTargetLanguageInEveryChrome : XCTAssertTrue failed - the instruction must name Magyar, never another language
+/home/user/Documents/GitHub/HiD/Tests/HidCoreTests/LocalVoiceFallbackTests.swift:76: error: LocalVoiceFallbackTests.testTheInstructionNamesSettingsAndTheTargetLanguageInEveryChrome : XCTAssertFalse failed - de has no local-voice instruction
+/home/user/Documents/GitHub/HiD/Tests/HidCoreTests/LocalVoiceFallbackTests.swift:77: error: LocalVoiceFallbackTests.testTheInstructionNamesSettingsAndTheTargetLanguageInEveryChrome : XCTAssertTrue failed - the instruction must name Deutsch, never another language
+/home/user/Documents/GitHub/HiD/Tests/HidCoreTests/LocalVoiceFallbackTests.swift:81: error: LocalVoiceFallbackTests.testTheInstructionNamesSettingsAndTheTargetLanguageInEveryChrome : XCTAssertTrue failed - 
+/home/user/Documents/GitHub/HiD/Tests/HidCoreTests/LocalVoiceFallbackTests.swift:83: error: LocalVoiceFallbackTests.testTheInstructionNamesSettingsAndTheTargetLanguageInEveryChrome : XCTAssertTrue failed - 
+/home/user/Documents/GitHub/HiD/Tests/HidCoreTests/LocalVoiceFallbackTests.swift:85: error: LocalVoiceFallbackTests.testTheInstructionNamesSettingsAndTheTargetLanguageInEveryChrome : XCTAssertTrue failed - 
+Test Case 'LocalVoiceFallbackTests.testTheInstructionNamesSettingsAndTheTargetLanguageInEveryChrome' failed (0.001 seconds)
+Test Case 'LocalVoiceFallbackTests.testTheInstructionNeverPointsAtAServerOrACloudVoice' started at 2026-11-26 13:41:37.129
+Test Case 'LocalVoiceFallbackTests.testTheInstructionNeverPointsAtAServerOrACloudVoice' passed (0.0 seconds)
+Test Case 'LocalVoiceFallbackTests.testTheListeningLineSaysTheTranscriptArrivesWhenYouStop' started at 2026-11-26 13:41:37.130
+/home/user/Documents/GitHub/HiD/Tests/HidCoreTests/LocalVoiceFallbackTests.swift:101: error: LocalVoiceFallbackTests.testTheListeningLineSaysTheTranscriptArrivesWhenYouStop : XCTAssertFalse failed - 
+/home/user/Documents/GitHub/HiD/Tests/HidCoreTests/LocalVoiceFallbackTests.swift:101: error: LocalVoiceFallbackTests.testTheListeningLineSaysTheTranscriptArrivesWhenYouStop : XCTAssertFalse failed - 
+/home/user/Documents/GitHub/HiD/Tests/HidCoreTests/LocalVoiceFallbackTests.swift:101: error: LocalVoiceFallbackTests.testTheListeningLineSaysTheTranscriptArrivesWhenYouStop : XCTAssertFalse failed - 
+/home/user/Documents/GitHub/HiD/Tests/HidCoreTests/LocalVoiceFallbackTests.swift:103: error: LocalVoiceFallbackTests.testTheListeningLineSaysTheTranscriptArrivesWhenYouStop : XCTAssertTrue failed - 
+/home/user/Documents/GitHub/HiD/Tests/HidCoreTests/LocalVoiceFallbackTests.swift:104: error: LocalVoiceFallbackTests.testTheListeningLineSaysTheTranscriptArrivesWhenYouStop : XCTAssertTrue failed - 
+/home/user/Documents/GitHub/HiD/Tests/HidCoreTests/LocalVoiceFallbackTests.swift:105: error: LocalVoiceFallbackTests.testTheListeningLineSaysTheTranscriptArrivesWhenYouStop : XCTAssertTrue failed - 
+Test Case 'LocalVoiceFallbackTests.testTheListeningLineSaysTheTranscriptArrivesWhenYouStop' failed (0.001 seconds)
+Test Case 'LocalVoiceFallbackTests.testThePlaybackPathHasNoBrokerSynthesisFallback' started at 2026-11-26 13:41:37.130
+/home/user/Documents/GitHub/HiD/Tests/HidCoreTests/LocalVoiceFallbackTests.swift:112: error: LocalVoiceFallbackTests.testThePlaybackPathHasNoBrokerSynthesisFallback : XCTAssertFalse failed - the local pipeline has no broker TTS
+/home/user/Documents/GitHub/HiD/Tests/HidCoreTests/LocalVoiceFallbackTests.swift:113: error: LocalVoiceFallbackTests.testThePlaybackPathHasNoBrokerSynthesisFallback : XCTAssertFalse failed - no second audio source may exist
+/home/user/Documents/GitHub/HiD/Tests/HidCoreTests/LocalVoiceFallbackTests.swift:118: error: LocalVoiceFallbackTests.testThePlaybackPathHasNoBrokerSynthesisFallback : XCTAssertFalse failed - /v1/synthesize is a 422 in the local pipeline
+/home/user/Documents/GitHub/HiD/Tests/HidCoreTests/LocalVoiceFallbackTests.swift:121: error: LocalVoiceFallbackTests.testThePlaybackPathHasNoBrokerSynthesisFallback : XCTAssertTrue failed - the app routes a missing voice to its own action, not to a generic audio failure
+Test Case 'LocalVoiceFallbackTests.testThePlaybackPathHasNoBrokerSynthesisFallback' failed (0.005 seconds)
+Test Case 'LocalVoiceFallbackTests.testTheUnavailableTurnIsNotReplayableAnyMore' started at 2026-11-26 13:41:37.135
+/home/user/Documents/GitHub/HiD/Tests/HidCoreTests/LocalVoiceFallbackTests.swift:66: error: LocalVoiceFallbackTests.testTheUnavailableTurnIsNotReplayableAnyMore : XCTAssertEqual failed: ("[HidCore.Effect.prepareSpeech(turnID: d6f67b34-6dee-4d76-935a-1660e67fb169, text: "Guten Tag!", locale: "de-DE")]") is not equal to ("[]") - the play control is disabled: no broker call, no substitution
+/home/user/Documents/GitHub/HiD/Tests/HidCoreTests/LocalVoiceFallbackTests.swift:67: error: LocalVoiceFallbackTests.testTheUnavailableTurnIsNotReplayableAnyMore : XCTAssertEqual failed: ("preparing") is not equal to ("unavailable") - 
+Test Case 'LocalVoiceFallbackTests.testTheUnavailableTurnIsNotReplayableAnyMore' failed (0.002 seconds)
+Test Suite 'LocalVoiceFallbackTests' failed at 2026-11-26 13:41:37.137
+	 Executed 9 tests, with 35 failures (0 unexpected) in 0.023 (0.023) seconds
+Test Suite 'PartialFreeCaptureTests' started at 2026-11-26 13:41:37.137
+Test Case 'PartialFreeCaptureTests.testAReleasedFrameClearsAnAlreadyVisibleSilenceHint' started at 2026-11-26 13:41:37.137
+/home/user/Documents/GitHub/HiD/Tests/HidCoreTests/PartialFreeCaptureTests.swift:137: error: PartialFreeCaptureTests.testAReleasedFrameClearsAnAlreadyVisibleSilenceHint : XCTAssertFalse failed - the hint is an invitation, not a state — the first released frame ends it
+Test Case 'PartialFreeCaptureTests.testAReleasedFrameClearsAnAlreadyVisibleSilenceHint' failed (0.001 seconds)
+Test Case 'PartialFreeCaptureTests.testASubThresholdTapStillDiscardsTheTurn' started at 2026-11-26 13:41:37.138
+Test Case 'PartialFreeCaptureTests.testASubThresholdTapStillDiscardsTheTurn' passed (0.001 seconds)
+Test Case 'PartialFreeCaptureTests.testTheCeilingAutoStopsAVoicedTurnWithEndNotCancel' started at 2026-11-26 13:41:37.139
+/home/user/Documents/GitHub/HiD/Tests/HidCoreTests/PartialFreeCaptureTests.swift:84: error: PartialFreeCaptureTests.testTheCeilingAutoStopsAVoicedTurnWithEndNotCancel : XCTAssertEqual failed: ("incomplete") is not equal to ("translating") - a voiced 60 s turn continues into S3
+/home/user/Documents/GitHub/HiD/Tests/HidCoreTests/PartialFreeCaptureTests.swift:86: error: PartialFreeCaptureTests.testTheCeilingAutoStopsAVoicedTurnWithEndNotCancel : XCTAssertTrue failed - 
+/home/user/Documents/GitHub/HiD/Tests/HidCoreTests/PartialFreeCaptureTests.swift:87: error: PartialFreeCaptureTests.testTheCeilingAutoStopsAVoicedTurnWithEndNotCancel : XCTAssertFalse failed - a voiced turn is never cancelled for having no text yet
+Test Case 'PartialFreeCaptureTests.testTheCeilingAutoStopsAVoicedTurnWithEndNotCancel' failed (0.001 seconds)
+Test Case 'PartialFreeCaptureTests.testTheSilenceHintStillArrivesAfterThreeSecondsOfTrueSilence' started at 2026-11-26 13:41:37.140
+Test Case 'PartialFreeCaptureTests.testTheSilenceHintStillArrivesAfterThreeSecondsOfTrueSilence' passed (0.001 seconds)
+Test Case 'PartialFreeCaptureTests.testTheSixtyMillisecondOpenRuleLivesInTheGate' started at 2026-11-26 13:41:37.141
+Test Case 'PartialFreeCaptureTests.testTheSixtyMillisecondOpenRuleLivesInTheGate' passed (0.001 seconds)
+Test Case 'PartialFreeCaptureTests.testTheVoicedCounterBelongsToItsOwnTurn' started at 2026-11-26 13:41:37.141
+Test Case 'PartialFreeCaptureTests.testTheVoicedCounterBelongsToItsOwnTurn' passed (0.101 seconds)
+Test Case 'PartialFreeCaptureTests.testVoicedFramesWithoutPartialsKeepTheTurnAndAcceptTheFinal' started at 2026-11-26 13:41:37.243
+/home/user/Documents/GitHub/HiD/Tests/HidCoreTests/PartialFreeCaptureTests.swift:47: error: PartialFreeCaptureTests.testVoicedFramesWithoutPartialsKeepTheTurnAndAcceptTheFinal : XCTAssertTrue failed - frames the gate released are content
+/home/user/Documents/GitHub/HiD/Tests/HidCoreTests/PartialFreeCaptureTests.swift:49: error: PartialFreeCaptureTests.testVoicedFramesWithoutPartialsKeepTheTurnAndAcceptTheFinal : XCTAssertFalse failed - the 3 s hint cannot fire over live speech
+/home/user/Documents/GitHub/HiD/Tests/HidCoreTests/PartialFreeCaptureTests.swift:56: error: PartialFreeCaptureTests.testVoicedFramesWithoutPartialsKeepTheTurnAndAcceptTheFinal : XCTAssertEqual failed: ("[HidCore.SpecGapID.b6StopWithoutWords]") is not equal to ("[]") - B6 "nothing heard" is never reached for a voiced turn
+/home/user/Documents/GitHub/HiD/Tests/HidCoreTests/PartialFreeCaptureTests.swift:58: error: PartialFreeCaptureTests.testVoicedFramesWithoutPartialsKeepTheTurnAndAcceptTheFinal : XCTAssertEqual failed: ("incomplete") is not equal to ("translating") - the turn goes to S4 with an empty source line
+/home/user/Documents/GitHub/HiD/Tests/HidCoreTests/PartialFreeCaptureTests.swift:61: error: PartialFreeCaptureTests.testVoicedFramesWithoutPartialsKeepTheTurnAndAcceptTheFinal : XCTAssertFalse failed - the broker's real asr.final must be accepted, not dropped as stale
+/home/user/Documents/GitHub/HiD/Tests/HidCoreTests/PartialFreeCaptureTests.swift:64: error: PartialFreeCaptureTests.testVoicedFramesWithoutPartialsKeepTheTurnAndAcceptTheFinal : XCTAssertEqual failed: ("") is not equal to ("Jó napot, hogyan jutok a főpályaudvarra?") - 
+/home/user/Documents/GitHub/HiD/Tests/HidCoreTests/PartialFreeCaptureTests.swift:65: error: PartialFreeCaptureTests.testVoicedFramesWithoutPartialsKeepTheTurnAndAcceptTheFinal : XCTAssertEqual failed: ("nil") is not equal to ("Optional("Jó napot, hogyan jutok a főpályaudvarra?")") - 
+/home/user/Documents/GitHub/HiD/Tests/HidCoreTests/PartialFreeCaptureTests.swift:69: error: PartialFreeCaptureTests.testVoicedFramesWithoutPartialsKeepTheTurnAndAcceptTheFinal : XCTAssertEqual failed: ("incomplete") is not equal to ("done") - 
+/home/user/Documents/GitHub/HiD/Tests/HidCoreTests/PartialFreeCaptureTests.swift:70: error: PartialFreeCaptureTests.testVoicedFramesWithoutPartialsKeepTheTurnAndAcceptTheFinal : XCTAssertEqual failed: ("nil") is not equal to ("Optional("Guten Tag, wie komme ich zum Hauptbahnhof?")") - 
+Test Case 'PartialFreeCaptureTests.testVoicedFramesWithoutPartialsKeepTheTurnAndAcceptTheFinal' failed (0.002 seconds)
+Test Suite 'PartialFreeCaptureTests' failed at 2026-11-26 13:41:37.245
+	 Executed 7 tests, with 13 failures (0 unexpected) in 0.107 (0.107) seconds
+Test Suite 'TimingAndPermissionTests' started at 2026-11-26 13:41:37.245
+Test Case 'TimingAndPermissionTests.testDeniedPermissionNeverCapturesAndKeepsTheDockDisabled' started at 2026-11-26 13:41:37.245
+Test Case 'TimingAndPermissionTests.testDeniedPermissionNeverCapturesAndKeepsTheDockDisabled' passed (0.001 seconds)
+Test Case 'TimingAndPermissionTests.testDismissingTheRationaleStartsNothingAndAsksAgainNextTime' started at 2026-11-26 13:41:37.245
+Test Case 'TimingAndPermissionTests.testDismissingTheRationaleStartsNothingAndAsksAgainNextTime' passed (0.0 seconds)
+Test Case 'TimingAndPermissionTests.testDropSilentlyPolicyRemovesTheCardAndStillReportsTheGap' started at 2026-11-26 13:41:37.246
+Test Case 'TimingAndPermissionTests.testDropSilentlyPolicyRemovesTheCardAndStillReportsTheGap' passed (0.001 seconds)
+Test Case 'TimingAndPermissionTests.testFirstTapWithUndeterminedPermissionAsksForTheRationale' started at 2026-11-26 13:41:37.246
+Test Case 'TimingAndPermissionTests.testFirstTapWithUndeterminedPermissionAsksForTheRationale' passed (0.0 seconds)
+Test Case 'TimingAndPermissionTests.testGrantingPermissionStartsTheTurnTheUserAskedFor' started at 2026-11-26 13:41:37.247
+Test Case 'TimingAndPermissionTests.testGrantingPermissionStartsTheTurnTheUserAskedFor' passed (0.001 seconds)
+Test Case 'TimingAndPermissionTests.testOfflineWithPacksUpgradesTheBannerToTheTypedVariant' started at 2026-11-26 13:41:37.248
+Test Case 'TimingAndPermissionTests.testOfflineWithPacksUpgradesTheBannerToTheTypedVariant' passed (0.001 seconds)
+Test Case 'TimingAndPermissionTests.testOfflineWithoutPacksDisablesSpeechAndOffersNoTypedEntry' started at 2026-11-26 13:41:37.248
+Test Case 'TimingAndPermissionTests.testOfflineWithoutPacksDisablesSpeechAndOffersNoTypedEntry' passed (0.0 seconds)
+Test Case 'TimingAndPermissionTests.testPairUnavailableDisablesTheDockAndPreservesPriorTurns' started at 2026-11-26 13:41:37.248
+Test Case 'TimingAndPermissionTests.testPairUnavailableDisablesTheDockAndPreservesPriorTurns' passed (0.001 seconds)
+Test Case 'TimingAndPermissionTests.testRevokingTheMicrophoneMidTurnEndsItWithoutCrashing' started at 2026-11-26 13:41:37.249
+Test Case 'TimingAndPermissionTests.testRevokingTheMicrophoneMidTurnEndsItWithoutCrashing' passed (0.001 seconds)
+Test Case 'TimingAndPermissionTests.testShortTapWithNoWordsLeavesNoCard' started at 2026-11-26 13:41:37.250
+Test Case 'TimingAndPermissionTests.testShortTapWithNoWordsLeavesNoCard' passed (0.001 seconds)
+Test Case 'TimingAndPermissionTests.testSilenceHintAppearsAfterThreeSecondsWithoutWords' started at 2026-11-26 13:41:37.251
+Test Case 'TimingAndPermissionTests.testSilenceHintAppearsAfterThreeSecondsWithoutWords' passed (0.0 seconds)
+Test Case 'TimingAndPermissionTests.testSilenceHintNeverAppliesToATurnThatAlreadyHasText' started at 2026-11-26 13:41:37.251
+Test Case 'TimingAndPermissionTests.testSilenceHintNeverAppliesToATurnThatAlreadyHasText' passed (0.001 seconds)
+Test Case 'TimingAndPermissionTests.testSixtySecondsAutoStopsWithTheOneMinuteNote' started at 2026-11-26 13:41:37.252
+Test Case 'TimingAndPermissionTests.testSixtySecondsAutoStopsWithTheOneMinuteNote' passed (0.001 seconds)
+Test Case 'TimingAndPermissionTests.testSlowChipAtFourSecondsAndCancelAtTwelveSeconds' started at 2026-11-26 13:41:37.253
+Test Case 'TimingAndPermissionTests.testSlowChipAtFourSecondsAndCancelAtTwelveSeconds' passed (0.001 seconds)
+Test Case 'TimingAndPermissionTests.testStopAfterTheSilenceHintFollowsTheGapPolicy' started at 2026-11-26 13:41:37.254
+Test Case 'TimingAndPermissionTests.testStopAfterTheSilenceHintFollowsTheGapPolicy' passed (0.001 seconds)
+Test Case 'TimingAndPermissionTests.testTwoSimultaneousConditionsUseTheProvisionalOrderAndReportTheGap' started at 2026-11-26 13:41:37.254
+Test Case 'TimingAndPermissionTests.testTwoSimultaneousConditionsUseTheProvisionalOrderAndReportTheGap' passed (0.001 seconds)
+Test Suite 'TimingAndPermissionTests' passed at 2026-11-26 13:41:37.255
+	 Executed 16 tests, with 0 failures (0 unexpected) in 0.01 (0.01) seconds
+Test Suite 'TurnLifecycleTests' started at 2026-11-26 13:41:37.255
+Test Case 'TurnLifecycleTests.testAutoplayEnabledPreparesSpeechForTheTargetLocale' started at 2026-11-26 13:41:37.255
+Test Case 'TurnLifecycleTests.testAutoplayEnabledPreparesSpeechForTheTargetLocale' passed (0.001 seconds)
+Test Case 'TurnLifecycleTests.testCommittedFinalIsTranslatedExactlyOnceOnTheClientRoute' started at 2026-11-26 13:41:37.256
+Test Case 'TurnLifecycleTests.testCommittedFinalIsTranslatedExactlyOnceOnTheClientRoute' passed (0.001 seconds)
+Test Case 'TurnLifecycleTests.testDuplicateTranslationResultIsDropped' started at 2026-11-26 13:41:37.257
+Test Case 'TurnLifecycleTests.testDuplicateTranslationResultIsDropped' passed (0.101 seconds)
+Test Case 'TurnLifecycleTests.testPartialIsIgnoredWhenNoTurnIsCapturing' started at 2026-11-26 13:41:37.358
+Test Case 'TurnLifecycleTests.testPartialIsIgnoredWhenNoTurnIsCapturing' passed (0.0 seconds)
+Test Case 'TurnLifecycleTests.testPartialIsProvisionalAndNeverRequestsTranslation' started at 2026-11-26 13:41:37.358
+Test Case 'TurnLifecycleTests.testPartialIsProvisionalAndNeverRequestsTranslation' passed (0.0 seconds)
+Test Case 'TurnLifecycleTests.testSecondTalkTapIsIgnoredWhileATurnIsRunning' started at 2026-11-26 13:41:37.358
+Test Case 'TurnLifecycleTests.testSecondTalkTapIsIgnoredWhileATurnIsRunning' passed (0.0 seconds)
+Test Case 'TurnLifecycleTests.testSpeakerBUsesGermanToHungarian' started at 2026-11-26 13:41:37.359
+Test Case 'TurnLifecycleTests.testSpeakerBUsesGermanToHungarian' passed (0.0 seconds)
+Test Case 'TurnLifecycleTests.testStopFreezesSourceAndSendsExactlyOneEnd' started at 2026-11-26 13:41:37.359
+Test Case 'TurnLifecycleTests.testStopFreezesSourceAndSendsExactlyOneEnd' passed (0.0 seconds)
+Test Case 'TurnLifecycleTests.testTalkTapWithPermissionStartsOneTurnInTheLockedDirection' started at 2026-11-26 13:41:37.359
+Test Case 'TurnLifecycleTests.testTalkTapWithPermissionStartsOneTurnInTheLockedDirection' passed (0.0 seconds)
+Test Case 'TurnLifecycleTests.testTranslationSuccessRendersTargetAndDoesNotAutoplay' started at 2026-11-26 13:41:37.360
+Test Case 'TurnLifecycleTests.testTranslationSuccessRendersTargetAndDoesNotAutoplay' passed (0.0 seconds)
+Test Case 'TurnLifecycleTests.testTurnsAreOrderedByCaptureStartNotByCompletion' started at 2026-11-26 13:41:37.360
+Test Case 'TurnLifecycleTests.testTurnsAreOrderedByCaptureStartNotByCompletion' passed (0.001 seconds)
+Test Suite 'TurnLifecycleTests' passed at 2026-11-26 13:41:37.361
+	 Executed 11 tests, with 0 failures (0 unexpected) in 0.106 (0.106) seconds
+Test Suite 'VADGateTests' started at 2026-11-26 13:41:37.361
+Test Case 'VADGateTests.testFrameGeometry' started at 2026-11-26 13:41:37.361
+Test Case 'VADGateTests.testFrameGeometry' passed (0.0 seconds)
+Test Case 'VADGateTests.testGateReportsBytesForTheCap' started at 2026-11-26 13:41:37.361
+Test Case 'VADGateTests.testGateReportsBytesForTheCap' passed (0.0 seconds)
+Test Case 'VADGateTests.testNoSpeechTimeoutDiscardsWithoutSending' started at 2026-11-26 13:41:37.362
+Test Case 'VADGateTests.testNoSpeechTimeoutDiscardsWithoutSending' passed (0.001 seconds)
+Test Case 'VADGateTests.testPCMCapStopsCaptureAtOneThousandFrames' started at 2026-11-26 13:41:37.363
+Test Case 'VADGateTests.testPCMCapStopsCaptureAtOneThousandFrames' passed (0.002 seconds)
+Test Case 'VADGateTests.testPreRollNeverExceedsTwoHundredMilliseconds' started at 2026-11-26 13:41:37.365
+Test Case 'VADGateTests.testPreRollNeverExceedsTwoHundredMilliseconds' passed (0.001 seconds)
+Test Case 'VADGateTests.testShortGapMidSentenceDoesNotEndTheTurn' started at 2026-11-26 13:41:37.366
+Test Case 'VADGateTests.testShortGapMidSentenceDoesNotEndTheTurn' passed (0.0 seconds)
+Test Case 'VADGateTests.testThreeVoicedFramesOpenTheGateWithPreRoll' started at 2026-11-26 13:41:37.366
+Test Case 'VADGateTests.testThreeVoicedFramesOpenTheGateWithPreRoll' passed (0.0 seconds)
+Test Case 'VADGateTests.testTrailingSilenceEndsTheTurn' started at 2026-11-26 13:41:37.367
+Test Case 'VADGateTests.testTrailingSilenceEndsTheTurn' passed (0.0 seconds)
+Test Case 'VADGateTests.testTwoVoicedFramesOfFiveKeepTheGateClosed' started at 2026-11-26 13:41:37.367
+Test Case 'VADGateTests.testTwoVoicedFramesOfFiveKeepTheGateClosed' passed (0.0 seconds)
+Test Suite 'VADGateTests' passed at 2026-11-26 13:41:37.367
+	 Executed 9 tests, with 0 failures (0 unexpected) in 0.006 (0.006) seconds
+Test Suite 'WireCodecTests' started at 2026-11-26 13:41:37.367
+Test Case 'WireCodecTests.testClientSequenceIsStrictlyIncreasingPerConnection' started at 2026-11-26 13:41:37.367
+Test Case 'WireCodecTests.testClientSequenceIsStrictlyIncreasingPerConnection' passed (0.0 seconds)
+Test Case 'WireCodecTests.testDecodesErrorWithAndWithoutTurnID' started at 2026-11-26 13:41:37.367
+Test Case 'WireCodecTests.testDecodesErrorWithAndWithoutTurnID' passed (0.0 seconds)
+Test Case 'WireCodecTests.testDecodesPartialFinalAndMtFinal' started at 2026-11-26 13:41:37.368
+Test Case 'WireCodecTests.testDecodesPartialFinalAndMtFinal' passed (0.0 seconds)
+Test Case 'WireCodecTests.testDecodesReady' started at 2026-11-26 13:41:37.368
+Test Case 'WireCodecTests.testDecodesReady' passed (0.0 seconds)
+Test Case 'WireCodecTests.testEncodedDataIsValidJSON' started at 2026-11-26 13:41:37.368
+Test Case 'WireCodecTests.testEncodedDataIsValidJSON' passed (0.001 seconds)
+Test Case 'WireCodecTests.testEndAndCancelFramesMatchTheSchema' started at 2026-11-26 13:41:37.369
+Test Case 'WireCodecTests.testEndAndCancelFramesMatchTheSchema' passed (0.0 seconds)
+Test Case 'WireCodecTests.testFenceAcceptsAnErrorWithoutATurnID' started at 2026-11-26 13:41:37.370
+Test Case 'WireCodecTests.testFenceAcceptsAnErrorWithoutATurnID' passed (0.0 seconds)
+Test Case 'WireCodecTests.testFenceDeliversIncreasingSeq' started at 2026-11-26 13:41:37.370
+Test Case 'WireCodecTests.testFenceDeliversIncreasingSeq' passed (0.0 seconds)
+Test Case 'WireCodecTests.testFenceDropsDuplicateAndOutOfOrderSeq' started at 2026-11-26 13:41:37.370
+Test Case 'WireCodecTests.testFenceDropsDuplicateAndOutOfOrderSeq' passed (0.0 seconds)
+Test Case 'WireCodecTests.testFenceDropsEventsForADeadTurn' started at 2026-11-26 13:41:37.370
+Test Case 'WireCodecTests.testFenceDropsEventsForADeadTurn' passed (0.0 seconds)
+Test Case 'WireCodecTests.testRejectsUnknownErrorCode' started at 2026-11-26 13:41:37.370
+Test Case 'WireCodecTests.testRejectsUnknownErrorCode' passed (0.0 seconds)
+Test Case 'WireCodecTests.testRejectsUnknownType' started at 2026-11-26 13:41:37.371
+Test Case 'WireCodecTests.testRejectsUnknownType' passed (0.0 seconds)
+Test Case 'WireCodecTests.testRejectsWrongVersionAndMissingFields' started at 2026-11-26 13:41:37.371
+Test Case 'WireCodecTests.testRejectsWrongVersionAndMissingFields' passed (0.0 seconds)
+Test Case 'WireCodecTests.testStartFrameHasExactlyTheSchemaFields' started at 2026-11-26 13:41:37.371
+Test Case 'WireCodecTests.testStartFrameHasExactlyTheSchemaFields' passed (0.0 seconds)
+Test Suite 'WireCodecTests' passed at 2026-11-26 13:41:37.371
+	 Executed 14 tests, with 0 failures (0 unexpected) in 0.004 (0.004) seconds
+Test Suite 'Debug-linux-x86_64.xctest' failed at 2026-11-26 13:41:37.371
+	 Executed 129 tests, with 55 failures (0 unexpected) in 0.623 (0.623) seconds
+Test Suite 'All tests' failed at 2026-11-26 13:41:37.372
+	 Executed 129 tests, with 55 failures (0 unexpected) in 0.623 (0.623) seconds
+◇ Test run started.
+↳ Testing Library Version: 6.4.3 (ba0861fb203553c)
+↳ Target Platform: x86_64-unknown-linux-gnu
+✔ Test run with 0 tests in 0 suites passed after 0.001 seconds.
+Note: Some test targets reported failures:
+  - HidCoreTests (XCTest)

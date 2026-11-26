@@ -222,7 +222,7 @@ struct TurnCardView: View {
 
     @ViewBuilder
     private var sourceText: some View {
-        if turn.hasContent {
+        if turn.hasSourceText {
             HStack(alignment: .firstTextBaseline, spacing: 2) {
                 PronouncedText(
                     text: turn.sourceText,
@@ -235,6 +235,13 @@ struct TurnCardView: View {
                     PartialCaret(role: role, reduceMotion: reduceMotion)
                 }
             }
+        } else if turn.phase.isCapturing {
+            // §Delta 1: a partial-free ASR stage answers only after Stop, so the text line is
+            // empty while the person speaks. Show the listening state instead of a blank card,
+            // and say plainly when the transcript arrives. No placeholder words, ever.
+            Text(turn.silenceHintVisible ? model.copy(.cardListeningPrompt) : model.listeningHint())
+                .font(.system(size: 17))
+                .foregroundStyle(Theme.inkTertiary(scheme))
         } else if turn.silenceHintVisible {
             Text(model.copy(.cardListeningPrompt))
                 .font(.system(size: 17))
@@ -278,6 +285,11 @@ struct TurnCardView: View {
             }
             return model.copy(failure.titleKey) + " · " + model.copy(failure.footerKey ?? .errorServiceUnavailable)
         case .audioUnavailable:
+            // §Delta 3: with no broker TTS a missing exact voice is a local, fixable condition —
+            // the same complete result, plus the one place a voice can be added.
+            if turn.audioUnavailableCause == .noLocalVoice {
+                return model.noVoiceHint(for: turn)
+            }
             return model.copy(.cardAudioUnavailable)
         case .incomplete:
             return turn.footer.map(model.copy)

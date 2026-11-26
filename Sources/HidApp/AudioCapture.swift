@@ -48,15 +48,18 @@ final class AudioCapture: AudioCapturing {
     private let classifier: VoiceActivityClassifier = EnergyVAD()
     private var gate = VADGate()
     private var onFrame: (@Sendable (Data) -> Void)?
+    private var onVoicedFrame: (@Sendable () -> Void)?
     private var onEnd: (@Sendable (EndReason) async -> Void)?
     private var running = false
 
     func start(
         onFrame: @escaping @Sendable (Data) -> Void,
+        onVoicedFrame: @escaping @Sendable () -> Void,
         onEnd: @escaping @Sendable (EndReason) async -> Void
     ) throws {
         guard !running else { return }
         self.onFrame = onFrame
+        self.onVoicedFrame = onVoicedFrame
         self.onEnd = onEnd
         gate = VADGate()
 
@@ -124,8 +127,12 @@ final class AudioCapture: AudioCapturing {
             // The gate emitted the pre-roll with this frame; hand over everything it says
             // it has emitted so far (frames are re-read from the assembler's ring).
             _ = preRollFrames
+            // This frame is the one that satisfied the 3-of-5 (60 ms) debounce: it is the
+            // first unit of speech the broker will decode, so it is the first unit of truth.
+            if voiced { onVoicedFrame?() }
             onFrame?(frame)
         case .sending:
+            if voiced { onVoicedFrame?() }
             onFrame?(frame)
         case .ended(let reason):
             stop()

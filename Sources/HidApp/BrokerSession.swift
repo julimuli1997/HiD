@@ -228,24 +228,6 @@ actor BrokerSession {
         return translated
     }
 
-    /// Cloud TTS fallback, only when no exact-locale local voice exists (ADR §3).
-    func synthesize(text: String, locale: String) async throws -> Data {
-        guard configuration.isConfigured else { throw BrokerError.notConfigured }
-        let token = try bearerToken()
-        var request = URLRequest(url: configuration.synthesizeURL)
-        request.httpMethod = "POST"
-        request.setValue(
-            BrokerTokenRules.authorizationValue(for: token),
-            forHTTPHeaderField: "Authorization"
-        )
-        request.setValue("application/json", forHTTPHeaderField: "Content-Type")
-        request.httpBody = try JSONSerialization.data(withJSONObject: ["text": text, "locale": locale])
-
-        let (data, response) = try await transport.data(for: request)
-        try check(response: response, data: data)
-        return data
-    }
-
     /// Non-2xx handling. The stable code drives the UI; the message is never parsed and never
     /// logged. A 401/403 or any `auth.*` code latches `authRejected`, so the same credential is
     /// not retried in this session.
@@ -376,7 +358,9 @@ struct BrokerConfiguration: Sendable {
 
     var conversationURL: URL { baseURL.appendingPathComponent("v1/conversation") }
     var translateURL: URL { baseURL.appendingPathComponent("v1/translate") }
-    var synthesizeURL: URL { baseURL.appendingPathComponent("v1/synthesize") }
+    // No `synthesizeURL`: `/v1/synthesize` is closed in the local pipeline
+    // (`422 tts.voice_unavailable`), and playback never calls a server
+    // (`SPEECH-V1-LOCAL-DELTA` §4).
 
     static func fromBundle() -> BrokerConfiguration {
         let raw = Bundle.main.object(forInfoDictionaryKey: "BrokerBaseURL") as? String

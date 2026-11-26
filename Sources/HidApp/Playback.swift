@@ -2,21 +2,22 @@ import AVFoundation
 import Foundation
 import HidCore
 
-/// Playback: local `AVSpeechSynthesizer` first, broker fallback only when no installed voice
-/// matches the target locale **exactly** (ADR §3 TTS; client adapter §4 rule 4/6).
+/// Playback: **the installed Apple voice, or text.** There is no broker TTS any more.
 ///
-/// The rule that matters most: never substitute a wrong-language voice. `de-AT` is not
-/// `de-DE`, and an `en-*` voice is never used for Hungarian.
+/// With the local pipeline `/v1/synthesize` answers `422 tts.voice_unavailable`
+/// (`SPEECH-V1-LOCAL-DELTA` §4), so this type has exactly one audio source and two outcomes:
+/// speak with an exact-locale local voice, or throw `SpeechError.noVoiceForLocale` and let the
+/// app keep the translation on screen with the local-voice instructions. It never asks a server
+/// for audio, never substitutes a near-miss locale and never falls back to another language —
+/// `de-AT` is not `de-DE`, and an `en-*` voice is never used for Hungarian (ADR §3, TV-14).
 @MainActor
 final class SpeechPlayer: NSObject, SpeechPlaying, AVSpeechSynthesizerDelegate {
 
     private let synthesizer = AVSpeechSynthesizer()
-    private var prepared: (text: String, locale: String, voice: AVSpeechSynthesisVoice?, fallbackAudio: Data?)?
+    private var prepared: (text: String, voice: AVSpeechSynthesisVoice)?
     private var finishContinuation: CheckedContinuation<Void, Never>?
-    private let broker: BrokerSession
 
-    init(broker: BrokerSession = BrokerSession()) {
-        self.broker = broker
+    override init() {
         super.init()
         synthesizer.delegate = self
     }
@@ -29,15 +30,12 @@ final class SpeechPlayer: NSObject, SpeechPlaying, AVSpeechSynthesizerDelegate {
     func prepare(text: String, locale: String) async throws {
         let trimmed = text.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !trimmed.isEmpty else { throw SpeechError.emptyText }
-
-        if let voice = Self.exactVoice(for: locale) {
-            prepared = (trimmed, locale, voice, nil)
-            return
+        guard let voice = Self.exactVoice(for: locale) else {
+            // Reported to the machine as `.voiceUnavailable`: text only, with local
+            // instructions. Not a failure, and emphatically not a cloud voice.
+            throw SpeechError.noVoiceForLocale
         }
-
-        // No local voice: broker fallback with the final translated text only.
-        let audio = try await broker.synthesize(text: trimmed, locale: locale)
-        prepared = (trimmed, locale, nil, audio)
+        prepared = (trimmed, voice)
     }
 
     func play() async throws {
@@ -47,18 +45,12 @@ final class SpeechPlayer: NSObject, SpeechPlaying, AVSpeechSynthesizerDelegate {
         try session.setCategory(.playback, mode: .spokenAudio, options: [.duckOthers])
         try session.setActive(true, options: [])
 
-        if let voice = prepared.voice {
-            let utterance = AVSpeechUtterance(string: prepared.text)
-            utterance.voice = voice
-            synthesizer.speak(utterance)
-            await withCheckedContinuation { continuation in
-                finishContinuation = continuation
-            }
-            return
+        let utterance = AVSpeechUtterance(string: prepared.text)
+        utterance.voice = prepared.voice
+        synthesizer.speak(utterance)
+        await withCheckedContinuation { continuation in
+            finishContinuation = continuation
         }
-
-        guard let audio = prepared.fallbackAudio else { throw SpeechError.notPrepared }
-        try await playPCM(audio, sampleRate: 16_000)
     }
 
     func stop() {
@@ -71,35 +63,6 @@ final class SpeechPlayer: NSObject, SpeechPlaying, AVSpeechSynthesizerDelegate {
         finishContinuation?.resume()
         finishContinuation = nil
         try? AVAudioSession.sharedInstance().setActive(false, options: .notifyOthersOnDeactivation)
-    }
-
-    private func playPCM(_ data: Data, sampleRate: Double) async throws {
-        let player = try AVAudioPlayer(data: Self.wavContainer(pcm: data, sampleRate: sampleRate))
-        player.play()
-        try await Task.sleep(for: .milliseconds(Int(Double(data.count) / (sampleRate * 2) * 1_000)))
-    }
-
-    /// Wraps raw 16 kHz mono PCM16 LE in a WAV container so `AVAudioPlayer` can play it.
-    static func wavContainer(pcm: Data, sampleRate: Double) -> Data {
-        var data = Data()
-        func append<T: FixedWidthInteger>(_ value: T) {
-            withUnsafeBytes(of: value.littleEndian) { data.append(contentsOf: $0) }
-        }
-        let byteRate = UInt32(sampleRate) * 2
-        data.append(contentsOf: Array("RIFF".utf8))
-        append(UInt32(36 + pcm.count))
-        data.append(contentsOf: Array("WAVEfmt ".utf8))
-        append(UInt32(16))
-        append(UInt16(1))
-        append(UInt16(1))
-        append(UInt32(sampleRate))
-        append(byteRate)
-        append(UInt16(2))
-        append(UInt16(16))
-        data.append(contentsOf: Array("data".utf8))
-        append(UInt32(pcm.count))
-        data.append(pcm)
-        return data
     }
 
     // MARK: AVSpeechSynthesizerDelegate
@@ -119,6 +82,7 @@ final class SpeechPlayer: NSObject, SpeechPlaying, AVSpeechSynthesizerDelegate {
 enum SpeechError: Error {
     case emptyText
     case notPrepared
+    /// No installed voice matches the target locale exactly — render the text instead.
     case noVoiceForLocale
     case synthesisFailed
 }

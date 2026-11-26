@@ -24,6 +24,8 @@ public struct ConversationMachine: Sendable {
             return []
         case .partial(let text):
             return partial(&state, text)
+        case .captureVoiced(let frames):
+            return captureVoiced(&state, frames: frames)
         case .stopTapped:
             return stopTapped(&state)
         case .vadEnded:
@@ -59,6 +61,8 @@ public struct ConversationMachine: Sendable {
             return audioPrepared(&state, turnID: turnID)
         case .audioUnavailable(let turnID):
             return audioUnavailable(&state, turnID: turnID)
+        case .voiceUnavailable(let turnID):
+            return voiceUnavailable(&state, turnID: turnID)
         case .clearConfirmed:
             return clear(&state)
         case .backgrounded:
@@ -182,6 +186,39 @@ public struct ConversationMachine: Sendable {
             turnID: id,
             [.byteCount: text.utf8.count, .disposition: "provisional"]
         ))]
+    }
+
+    /// Client-owned truth for a partial-free ASR stage (SPEECH-V1-LOCAL-DELTA §2).
+    ///
+    /// The capture layer reports only frames its own `VADGate` released for upload, so a count
+    /// above zero means the ≥3-of-5-frame (60 ms) open rule was satisfied and audio was really
+    /// sent. Nothing here writes `sourceText`: a frame count is never a transcript, and the
+    /// turn's text still comes from the broker's `asr.final` alone.
+    private func captureVoiced(_ state: inout AppState, frames: Int) -> [Effect] {
+        guard frames > 0 else { return [] }
+        guard let id = state.activeTurnID,
+              let index = state.turns.firstIndex(where: { $0.id == id }),
+              state.turns[index].phase.isCapturing
+        else { return [] }
+
+        let hadContent = state.turns[index].hasContent
+        state.turns[index].recordVoicedFrames(frames)
+        guard state.turns[index].hasContent else { return [] }
+
+        // §4.6: the hint is an invitation for a turn with nothing in it. Like the first
+        // partial, the first released frame ends it.
+        let wasHinted = state.turns[index].silenceHintVisible
+        state.turns[index].setSilenceHint(false)
+        guard !hadContent else { return [] }
+
+        return [
+            .diagnostic(DiagnosticEvent(
+                name: .captureVoiced,
+                turnID: id,
+                [.count: state.turns[index].capturedVoicedFrames,
+                 .disposition: wasHinted ? "voiced_after_hint" : "voiced"]
+            ))
+        ]
     }
 
     // MARK: - Stop (§4.3, §15 T6–T10)
@@ -530,6 +567,7 @@ public struct ConversationMachine: Sendable {
         guard let index = state.turns.firstIndex(where: { $0.id == turnID }) else { return [] }
         guard state.turns[index].phase == .done else { return [] }
         state.turns[index].setAudio(.unavailable)
+        state.turns[index].setAudioUnavailableCause(.engine)
         state.turns[index].setPhase(.audioUnavailable)
         state.turns[index].setFooter(.cardAudioUnavailable)
         if state.playback.turnID == turnID { state.playback = .idle }
@@ -538,6 +576,38 @@ public struct ConversationMachine: Sendable {
             .diagnostic(DiagnosticEvent(
                 name: .playbackUnavailable, turnID: turnID, [.disposition: "text_only"]
             ))
+        ]
+    }
+
+    /// §Delta 3: no installed Apple voice matches the target locale **exactly**, and there is no
+    /// broker TTS any more (`/v1/synthesize` answers `422 tts.voice_unavailable`). The
+    /// translation is the complete result, so the turn moves to F2 — never to `failed` — keeps
+    /// the target text on screen and carries no footer: the card explains the local fix
+    /// (`CopyDeck.noVoiceInstructions`) instead. No cloud voice, no wrong-language voice.
+    private func voiceUnavailable(_ state: inout AppState, turnID: TurnID) -> [Effect] {
+        guard let index = state.turns.firstIndex(where: { $0.id == turnID }) else {
+            return staleDrop(&state, turnID: turnID, stage: "tts.play")
+        }
+        // Only a finished translation can lose its audio; anything else is not this state.
+        guard state.turns[index].phase == .done else { return [] }
+
+        let target = state.turns[index].direction.target
+        state.turns[index].setAudio(.unavailable)
+        state.turns[index].setAudioUnavailableCause(.noLocalVoice)
+        state.turns[index].setPhase(.audioUnavailable)
+        state.turns[index].setFooter(nil)
+        state.turns[index].setCancelAffordance(false)
+        if state.playback.turnID == turnID { state.playback = .idle }
+
+        return [
+            .stopPlayback,
+            .diagnostic(DiagnosticEvent(
+                name: .playbackUnavailable,
+                turnID: turnID,
+                [.disposition: "no_local_voice", .direction: state.turns[index].direction.wireCode]
+            )),
+            // §12.2: one actionable announcement, never repeated on re-render.
+            .announce("Audio unavailable, no \(target.englishName) voice installed, text only")
         ]
     }
 

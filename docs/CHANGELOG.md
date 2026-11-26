@@ -7,6 +7,48 @@ document supersedes which.
 Format: newest first. Each entry names the files, the decision behind the change, and what it
 supersedes.
 
+## 2026-11-26 — Client works with a partial-free local ASR (`t_2c30250d`)
+
+**What changed:** the three client deltas `SPEECH-V1-LOCAL-DELTA.md` §2, §4 and §5 require before a
+local broker can serve a turn. No wire event, error code, auth, transport, PCM framing or turn
+ordering changed.
+
+- **`Turn.hasContent` is no longer text-only** (`Sources/HidCore/Turn.swift`,
+  `ConversationMachine.swift`, `Actions.swift`, `AudioCapture.swift`, `AppModel.swift`). Local
+  full-turn ASR emits no `asr.partial`, so "the server produced text" was false for a whole
+  utterance: the 3 s hint fired over live speech, Stop took the B6 *nothing heard* path, and the
+  broker's real `asr.final` was dropped as stale. Content is now `text || voiced frames the
+  client's own `VADGate` released for upload` — a frame count, never placeholder text. The
+  ≥3-of-5-frame (60 ms) threshold stays in `VADGate.openVotes`; the machine carries no second
+  copy of it. New diagnostic `capture.voiced` (count only, no content).
+- **Consent copy names the owner's server** (`Sources/HidApp/Sheets.swift`). Both languages said
+  the recording "is processed by the translation service"; they now say it is processed on your
+  own server and that no external translation service is used, with one English chrome sentence
+  naming that server. Rationale-before-system-prompt, "mic permission is not consent" and
+  Continue/Not now are unchanged; `SPEC-GAPS` g1 is untouched — no third button.
+- **No local voice is text, not a cloud voice** (`Playback.swift`, `BrokerSession.swift`,
+  `ConversationView.swift`, `Turn.swift`, `CopyDeck.swift`). `SpeechPlayer` lost its broker
+  fallback (`/v1/synthesize` → `422 tts.voice_unavailable`; the client-side `synthesize()` call and
+  `synthesizeURL` are gone). A missing exact-locale voice now reports `.voiceUnavailable`: the
+  turn moves to F2 — not `failed` — keeps the translation on screen and shows *iOS Settings →
+  Accessibility → Spoken Content → Voices* in the chrome language, naming the target language by
+  its endonym. `exactVoice` still refuses near-miss locales (`de-AT` ≠ `de-DE`).
+- **The card shows its listening state** while the source line is empty and capture is running,
+  and says the transcript arrives when you stop (`CopyDeck.listeningWithoutTranscript`).
+
+**Tests:** 109 → 129, all green (`evidence/tdd/10-local-delta-GREEN.log`). The failing-first run is
+`evidence/tdd/09-local-delta-RED.log` (55 failures, including the exact shipped-app failure: B6
+gap, phase `.incomplete`, `asr.final` dropped as stale). `python3 tools/check_app_static.py` →
+0 problems; `python3 tools/generate_contracts.py --check` → clean; `MANIFEST.sha256` regenerated;
+every `Sources/HidApp/*.swift` passes `swiftc -parse` (syntax only).
+
+**Not verified — no claim is made:** no signed build, no install, no device run, no simulator run
+and no latency measurement. `HidApp` needs SwiftUI/AVFoundation, i.e. Xcode on a Mac with an
+unlocked login keychain (gate 6); on this host only `HidCore` is compiled. The local broker side
+(`t_8e2144ac`) does not exist yet, so no end-to-end turn was observed. `contracts/speech-v1.client-
+adapter.md` TV-15 still describes the Azure synthesis fallback — that row belongs to the contract
+delta lane, not to the client.
+
 ## 2026-11-26 — Free self-hosted stack: measured, and the provider gates withdrawn (ADR-003)
 
 **What changed:** the owner decided Híd runs with **no external speech provider at all** — no Azure
