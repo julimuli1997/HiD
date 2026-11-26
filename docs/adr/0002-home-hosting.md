@@ -95,31 +95,31 @@ contract. `personal` refuses to boot when it is configured as anything it is not
 That refusal behaviour is the reason this ADR can be enforced by the code rather than by a
 paragraph in a document.
 
-## 3. Verified state (2026-11-26, audited live)
+## 3. Verified state (2026-11-26 11:18 UTC, executed live)
 
 Everything in this section was executed against the running service, not read from a plan.
 Commands and outputs are reproduced in `docs/DEPLOYMENT-INVENTORY.md` §5.
 
 | Item | Observed |
 |---|---|
-| Repository | `github.com/julimuli1997/HiD`, branch `main`, `28bc68f97e0e7e367196b19305d01b125b24543f`, working tree clean |
-| Deployed revision | **identical to `28bc68f`** — the unit's `WorkingDirectory` is inside that working tree and `git status` is empty, so no deployed-but-uncommitted code exists |
-| Unit | `hid-broker.service` — `enabled`, `active (running)` since 2026-11-25 07:25:19 UTC, `Restart=on-failure`, `RestartSec=3`, `MemoryMax=512M` |
+| Repository | `github.com/julimuli1997/HiD`, branch `main`, `e278667eb937955bd488b47a55650f26427a88ec`, working tree clean; `origin/main` read back equal |
+| Deployed revision | **identical to `e278667`** — the unit's `WorkingDirectory` is inside that working tree, the service was restarted into it at 11:17:35 UTC, and `git status` is empty |
+| Unit | `hid-broker.service` — `enabled`, `active (running)` since 2026-11-26 11:17:35 UTC after three controlled restarts, `Restart=on-failure`, `RestartSec=3`, `MemoryMax=512M` |
 | Boot persistence | `loginctl show-user` → `Linger=yes` (so "at boot" is true, not just "while logged in") |
-| Bind | `ss -lntp` → `LISTEN 127.0.0.1:8090` only; nothing listening on `:443` |
+| Bind | `ss -lntp` → `LISTEN 127.0.0.1:8090` only. `:443` is `tailscaled` bound to the tailnet interface (`100.64.0.10%tailscale0`, `[2001:db8::…]%tailscale0`) — never `0.0.0.0` |
 | Runtime | `broker/.venv/bin/python` 3.12.16; pins `fastapi==0.133.1`, `uvicorn[standard]==0.54.0`, `pydantic==2.14.1`, `httpx==0.28.1`, `websockets==15.0.1`, `cryptography==50.0.2`, `cbor2==5.7.1` |
 | `GET /v1/healthz` | `200`, `mode=personal`, `region=westeurope`, `build=home-your-host`, `auth={store: memory, attest: not_used}`, `providers={asr,mt,tts: unconfigured}` |
 | Missing credential | `401 auth.unauthorized` |
 | Wrong credential | `401 auth.token_invalid` — a **different** code from missing, so auth is diagnosable |
 | Correct credential | clears auth and reaches the next gate: `503 cloud.not_configured` |
 | Closed minting | `/v1/session` and `/v1/session/challenge` → `503 auth.attest_unavailable` (schema-valid bodies) |
-| WSS end-to-end | `broker/deploy/ws_probe.py --origin http://127.0.0.1:8090` → **PASS**: healthz 200, 401/401 on both bad credentials, real token upgrades, turn machine answers `ready`, then `cloud.not_configured` |
-| Test suite | `pytest` → **174 passed, 2 skipped** (skips are the `azure-data-tables` cloud-only cases) |
+| WSS end-to-end | `broker/deploy/ws_probe.py --origin https://your-host.tailnet.ts.net` → **PASS**: healthz 200, 401/401 on both bad credentials, real token upgrades, turn machine answers `ready`, then `cloud.not_configured` |
+| Test suite | `pytest` → **183 passed, 2 skipped** (skips are the `azure-data-tables` cloud-only cases) |
 | Digest ↔ token agreement | `sha256(token file content)` equals `BROKER_STATIC_TOKEN_SHA256` (compared, never printed) |
-| Tailnet exposure | `tailscale serve status` → **`No serve config`**; `https://your-host.tailnet.ts.net` refuses connections (`curl` exit 7). **The origin is documented but not currently published.** |
+| Tailnet exposure | `tailscale serve status` → `https://your-host.tailnet.ts.net (tailnet only)` → proxy `http://127.0.0.1:8090`; `curl https://…/v1/healthz` → `200`; `funnel status` shows the same line, marked tailnet-only. **Published, tailnet-only, not public.** |
 | Operator grant | `tailscale debug prefs` → `"OperatorUser": "user"` — the one-time `sudo tailscale set --operator` prerequisite **is already satisfied** |
 | Provider keys | `AZURE_SPEECH_KEY` and `AZURE_TRANSLATOR_KEY` present but **empty** → providers `unconfigured` |
-| Provider-key wiring | **Defect, verified with dummy keys:** `app/main.py:64` builds `SecretResolver(settings)` without the environment, so a key placed in the env file would never reach the providers. `SecretResolver(settings, env=os.environ)` does work. Owned by `t_94c39bb7` (one-line fix + regression test); see [`RUNBOOK-DEPLOYMENT.md`](../RUNBOOK-DEPLOYMENT.md) §6.1 |
+| Provider-key wiring | **Fixed in `e278667` and proven live with dummy keys:** the resolver now defaults to the process environment, so keys in the env file reach the providers (`providers=azure/azure/azure`), and empty keys leave all three `unconfigured`. Still behind `BROKER_ALLOW_ENV_SECRETS=1`; never a fixture fallback. See [`RUNBOOK-DEPLOYMENT.md`](../RUNBOOK-DEPLOYMENT.md) §6.1 |
 
 **Host readiness ≠ provider readiness.** The host, service, credential, transport and turn
 machine are verified. Translation is not: with no provider keys the first turn fails at
@@ -170,19 +170,20 @@ machine are verified. Translation is not: with no provider keys the first turn f
 
 ## 6. Open items this ADR does not close
 
-1. **Provider credentials (owner action, and one code fix first).** `AZURE_SPEECH_KEY` and
+1. **Provider credentials (owner action; host side ready).** `AZURE_SPEECH_KEY` and
    `AZURE_TRANSLATOR_KEY` are empty; both resources must be **West Europe** (the code pins
    `westeurope` and `api-eur.cognitive.microsofttranslator.com`; a key from another region
-   yields 401). Before the owner's keys can take effect, the `personal`-mode wiring defect in
-   §3 must be fixed by `t_94c39bb7` — as it stands the env file is never consulted. Exact steps
-   and the verification sequence are in the runbook §6. Keys go into the file by the owner's own
-   hand — never through chat, a task comment, or a commit.
-2. **Tailnet publication (one command).** The operator grant is satisfied; the serve config is
-   not. `broker/deploy/enable-tailnet.sh` publishes and probes it. It was **not** run by the
-   documentation lane: the deployment is parked (commit `28bc68f`), and un-parking is the
-   owner's decision.
-3. **Device-side evidence.** No iPhone-side measurement exists. `t_ef222305` owns independent
-   security/readiness QC; nothing in this ADR may be read as a release verdict.
+   yields 401). The `personal`-mode wiring defect recorded in the audit is **fixed in `e278667`**
+   and proven live with dummy keys, so an owner-supplied key now reaches the provider. Exact
+   steps and the verification sequence are in the runbook §6. Keys go into the file by the
+   owner's own hand — never through chat, a task comment, or a commit.
+2. **Tailnet publication — done 2026-11-26 11:14 UTC.** `broker/deploy/enable-tailnet.sh` ran
+   `tailscale serve --bg --https=443 http://127.0.0.1:8090`; the origin answers `200` over HTTPS
+   and the serve config is marked `(tailnet only)` (no Funnel). Nothing is exposed beyond the
+   owner's tailnet.
+3. **Device-side evidence.** No iPhone-side measurement exists; `your-phone` was offline for four
+   days. `t_ef222305` owns independent security/readiness QC; nothing in this ADR may be read as a
+   release verdict.
 4. **Real-provider turn.** Once keys exist, a consented non-personal script must run in both
    directions (`docs/INTEGRATION-GATES.md` gate #7). A health endpoint or a fixture run is not
    that evidence.

@@ -14,8 +14,10 @@ one phone, two speakers, one explicit turn at a time.
 > Keychain). It is **not installed anywhere yet**: the signing host's login keychain was
 > unavailable to the SSH session. Hosting is decided — the existing broker on `your-host`
 > behind owner-only Tailscale Serve, see [`adr/0002-home-hosting.md`](adr/0002-home-hosting.md);
-> a bearer token **is** issued on that host, but the tailnet origin is **not yet published** and
-> provider credentials are **not yet configured**, so no cloud turn has run end to end. See
+> a bearer token **is** issued on that host, the tailnet origin **is published**
+> (`https://your-host.tailnet.ts.net`, tailnet only, HTTPS health `200`, WSS probe PASS), and
+> the env-wiring fix means owner keys will take effect — but provider credentials are **not yet
+> configured**, so no cloud turn has run end to end. See
 > [`EVIDENCE.md`](EVIDENCE.md) for the exact pass/fail/untested ledger, and
 > [`DEPLOYMENT-INVENTORY.md`](DEPLOYMENT-INVENTORY.md) for the pinned deployment facts, before
 > treating anything here as working.

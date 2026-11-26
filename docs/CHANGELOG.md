@@ -7,6 +7,37 @@ document supersedes which.
 Format: newest first. Each entry names the files, the decision behind the change, and what it
 supersedes.
 
+## 2026-11-26 — Broker completed and deployed on the tailnet (`e278667`)
+
+**What changed:** the host-side blocker the previous entry handed off is fixed, and the deployment
+is now reachable at its documented origin.
+
+- `personal` mode reads provider keys from the process environment again (the resolver defaulted
+  to an empty mapping, so the env file was never consulted). Still double-gated by
+  `BROKER_ALLOW_ENV_SECRETS=1`, never a fixture fallback. Proven on the deployed service with
+  dummy keys (`providers=azure/azure/azure`), then the keys were removed again.
+- Exact-path routing: `redirect_slashes=False`. Starlette's automatic slash redirect answered with
+  an absolute `Location` built from the request URL — `http://…` behind the TLS terminator, which
+  the app's ATS rule rejects. Unknown paths, including trailing-slash variants, are a plain 404.
+- `+9` tests (183 passed / 2 skipped): env keys present/absent/partial/double-opt-in,
+  digest-rotation revocation, WSS denial codes, connection-ceiling release, per-identity rate
+  limit, no slash redirect. A session-wide fixture keeps ambient `AZURE_*` variables from turning
+  the cloud "refused without credentials" tests into real provider calls.
+- Deployment: unit restarted into `e278667` (three controlled restarts, each health-checked);
+  `tailscale serve --bg --https=443 http://127.0.0.1:8090` published the origin tailnet-only;
+  `ws_probe.py` and the endpoint matrix (`acceptance_probe.py`) PASS over HTTPS/WSS.
+
+| File | Change |
+|---|---|
+| `docs/DEPLOYMENT-INVENTORY.md` | pin `e278667`; exposure, health, evidence and non-verified sections updated |
+| `docs/RUNBOOK-DEPLOYMENT.md` | §1 pin, §3 probe over the published origin, §6.1 rewritten as a fix record, §7 publication done, §11 suite count |
+| `docs/adr/0002-home-hosting.md` | §3 verified state, §6 open items |
+| `docs/CHANGELOG.md` | this entry |
+
+**Still open, unchanged in kind:** the two provider keys are empty (owner action, West Europe),
+the real-provider turn is unproven by definition, and no iPhone-side evidence exists (`your-phone`
+offline). Host readiness ≠ provider readiness ≠ release approval; independent QC is `t_ef222305`.
+
 ## 2026-11-26 — Hosting moved to the owner's host (ADR-002)
 
 **Decision:** the Azure hosting pipeline (Container Apps, Key Vault, managed identity, Table
