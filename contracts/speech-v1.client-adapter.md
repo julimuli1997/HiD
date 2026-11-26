@@ -15,7 +15,7 @@ iPhone 13, Xcode 26.2, Swift 6 language mode. Foreground only. One actor owns tu
 
 | Mode | ASR | MT | TTS | Content egress |
 |---|---|---|---|---|
-| **Cloud** (default, consent required) | broker-side recogniser via `WSS /v1/conversation` — with the free self-hosted deployment the broker runs it **locally** (`providers.asr = local:faster-whisper/base-int8`, `providerMode: local`) | broker-side translator (same deployment: `local:opus-mt/hu-de+de-hu-int8`) | **local Apple voice only** — there is no cloud voice (`providers.tts = none`, `POST /v1/synthesize` → `422 tts.voice_unavailable`) | VAD-released PCM, final source text |
+| **Cloud** (default, consent required) | Azure Speech realtime via `WSS /v1/conversation` | Azure Translator via the broker | local Apple voice, Azure fallback via `POST /v1/synthesize` | VAD-released PCM, final source text, final translated text (fallback only) |
 | **Local** (no consent / offline) | bundled whisper.cpp `ggml-base-q5_1.bin`, explicit `hu`/`de`, final-only | Google ML Kit (`GoogleMLKit/Translate 8.0.0`), explicit `hu`/`de`, installed packs | local Apple voice only | **none** (only ML Kit pack downloads, and only on explicit user request) |
 
 Mode switching never happens silently mid-turn. A turn that starts in Cloud cannot become
@@ -45,31 +45,12 @@ code-switching detection and no guessed rerouting: a wrong pick means `cancel` +
 
 ## 3. Session and socket sequence
 
-### 3.0 Client profile in force: personal sideload, static bearer (2026-11-24)
-
-The handshake below is the **published baseline** for a client that can provision an Apple
-capability. The candidate in this bundle is a **personal-sideload client** (owner override of
-2026-11-24, ADR §11.5) and uses neither endpoint: it presents one owner-issued static token,
-stored in a device-only Keychain item, and goes straight to the socket.
-
-```
-(no /v1/session/challenge, no /v1/session — nothing is minted)
-WSS /v1/conversation                 Authorization: Bearer <static per-install token>
-POST /v1/translate, /v1/synthesize    Authorization: Bearer <same token>
-```
-
-A missing token, a non-HTTPS origin or a refused credential ends the cloud attempt for the
-session with a visible error (`auth.unauthorized` / `cloud.not_configured`): **no**
-re-authentication, no unauthenticated retry, no redirect that keeps the header. Token rotation
-is an owner action on the device, not a client behaviour. The baseline sequence follows for
-reference.
-
 ```
 POST /v1/session/challenge           (once per session; 5 min single-use)
 POST /v1/session                     kind=attest (first launch ever) | kind=assertion (every time)
    → token (10 min), scopes [conversation, translate, synthesize]
 
-WSS /v1/conversation                 Authorization: Bearer ***   (never a query param)
+WSS /v1/conversation                 Authorization: Bearer <token>   (never a query param)
    → start(turnId, seq=1, direction) → ready{turnId, sourceLocale, targetLocale, caps}
    ← binary 640 B frames × N
    → end(turnId, seq=2, reason) | cancel(turnId, seq=2, reason)
@@ -80,14 +61,12 @@ Client `seq` is strictly increasing per connection across all control messages. 
 `seq` is monotonic per connection from 1. Drop any server event whose `turnId` is not the
 active turn (fence) — including a late `asr.partial`/`asr.final` after cancel.
 
-On `auth.*` (401/403 or close 4401/4403) the **sideload profile** stops cloud use for the
-rest of the session (`localModeForSession`); the attestation profile re-attests once. Either
-way there is no third attempt. On close 4429/`limit.rate`: back off for `Retry-After` seconds,
-then a new turn only. Close 1011/`internal.error`: Local path.
+On `auth.*` (401/403 or close 4401/4403): clear the token, re-attest **once**, and if that
+fails go Local for the rest of the session. On close 4429/`limit.rate`: back off for
+`Retry-After` seconds, then a new turn only. Close 1011/`internal.error`: Local path.
 
-Token refresh: the attestation profile mints a new token before the 10 minute TTL expires; a
-token is *not* refreshed mid-turn. The sideload profile has no TTL — the token is static until
-the owner replaces it.
+Token refresh: mint a new token before the 10 minute TTL expires; a token is *not*
+refreshed mid-turn.
 
 ## 4. Display and playback rules
 
@@ -100,11 +79,9 @@ the owner replaces it.
    on an explicit Play/Replay tap. With autoplay enabled, the first audible output is the
    latency metric target.
 4. TTS order: (a) installed `AVSpeechSynthesisVoice` whose language **exactly** matches the
-   target locale (`de-DE` / `hu-HU`); (b) the translated text, plus the one local Settings path
-   that adds a voice. **There is no (c):** `POST /v1/synthesize` is closed in the self-hosted
-   deployment (`422 tts.voice_unavailable`), so a missing voice is a text-only result with local
-   instructions. Never substitute a wrong-language voice, never fall back to `en-*`, never ask a
-   server for audio.
+   target locale (`de-DE` / `hu-HU`); (b) broker `POST /v1/synthesize` with the final
+   translated text; (c) translated text with a manual Retry. Never substitute a
+   wrong-language voice, never fall back to `en-*`.
 5. Playback and capture are mutually exclusive: disarm the mic (and stop the WS audio) before
    playback, re-arm no earlier than 250 ms after output completes. No automatic resume after
    an interruption (call, background, route change) — cancel the turn instead.
@@ -141,7 +118,7 @@ already committed, so it is translated once and may be spoken on explicit Play.
 | `mt.unauthorized`, `tts.unauthorized` | cloud disabled for this session | Local path |
 | `limit.rate`, `limit.concurrency`, `mt.quota_exceeded` | "Please wait" with the `Retry-After` delay | new turn after backoff |
 | `tts.first_frame_timeout`, `tts.provider_unavailable` | translated text + Retry | manual only |
-| `cloud.not_configured`, `cloud.disabled`, `auth.attest_unavailable`, `auth.unauthorized` | "Cloud unavailable — using on-device" | Local path, no retry (`auth.unauthorized` is also what a missing/refused **static** token produces in the sideload profile) |
+| `cloud.not_configured`, `cloud.disabled`, `auth.attest_unavailable` | "Cloud unavailable — using on-device" | Local path |
 | `pcm.bad_frame`, `pcm.overflow`, `ws.*`, `turn.*` | "Something went wrong" (client bug) | cancel + new turn |
 | `internal.error` (close 1011) | generic failure | Local path |
 
@@ -165,8 +142,8 @@ Concrete, assertable behaviours. `[B]` = broker-verifiable (already covered by
 | TV-11 `[A]` | Direction lock | user switches direction mid-turn | `cancel(reason="direction_change")` then a new `start` with a new `turnId`; no mixed-language output |
 | TV-12 `[A]` | Playback guard | playback just finished | Start accepted only after ≥250 ms; mic disarmed during playback |
 | TV-13 `[A]` | Autoplay off | `mt.final` arrives | text rendered, no audio until an explicit tap |
-| TV-14 `[A]` | Exact-locale voice | target `de-DE`, installed `de-AT` only | **no** playback with the wrong voice → text-only with the local-voice instructions (there is no broker fallback) |
-| TV-15 `[A]` | Fallback synthesis | no local voice | **retired** for the self-hosted deployment: `POST /v1/synthesize` is `422 tts.voice_unavailable`, so the card shows the translation as text plus `Settings → Accessibility → Spoken Content → Voices`. No cloud voice may be asked for. |
+| TV-14 `[A]` | Exact-locale voice | target `de-DE`, installed `de-AT` only | **no** playback with the wrong voice → broker fallback or text-only |
+| TV-15 `[A]` | Fallback synthesis | no local voice | `POST /v1/synthesize` with the final translated text only |
 | TV-16 `[A]` | Cloud dies mid-turn | socket drops after 1 s of audio | turn finished locally from the in-RAM buffer; no re-upload |
 | TV-17 `[A]` | Local mode egress | Local mode turn | zero HTTP/WSS requests with content (pack download only on request) |
 | TV-18 `[A]` | Missing whisper model | Local mode | typed/source text offered, no silent cloud call |

@@ -154,4 +154,24 @@ final class ContractConformanceTests: XCTestCase {
             return XCTFail("limit.rate must back off, not wait for a 4429 close")
         }
     }
+
+    /// The contract authority for this deployment is the broker's own copy: the free local
+    /// stack is what runs, so `providerMode: local`, the [1500, 3000] ASR deadline enum and
+    /// the 3000 ms local deadline must survive every re-vendor of `contracts/`.
+    func testLocalProviderDeploymentIsTheContractAuthority() throws {
+        let events = try loadJSON("contracts/speech-v1.events.json")
+        let transport = try XCTUnwrap(events["transport"] as? [String: Any])
+        let limits = try XCTUnwrap(transport["limits"] as? [String: Any])
+        XCTAssertEqual(limits["asrFinalDeadlineMsLocal"] as? Int, 3000)
+        XCTAssertEqual(WireLimits.asrFinalDeadlineMsLocal, 3000)
+        XCTAssertEqual(WireLimits.asrFinalDeadlineMs, 1500)
+
+        let defs = try XCTUnwrap(events["$defs"] as? [String: Any])
+        let ready = try XCTUnwrap(defs["serverReady"] as? [String: Any])
+        let properties = try XCTUnwrap(ready["properties"] as? [String: Any])
+        let deadline = try XCTUnwrap(properties["asrFinalDeadlineMs"] as? [String: Any])
+        XCTAssertEqual(deadline["enum"] as? [Int], [1500, 3000])
+        let mode = try XCTUnwrap(properties["providerMode"] as? [String: Any])
+        XCTAssertEqual(mode["enum"] as? [String], ["cloud", "fixture", "local"])
+    }
 }

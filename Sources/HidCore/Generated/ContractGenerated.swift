@@ -1,8 +1,8 @@
 // GENERATED FILE — do not edit.
 //
 // Produced by tools/generate_contracts.py from the broker's own contract files:
-//   contracts/speech-v1.errors.json  sha256 88a1a40371f6c9c0ba0eff0ad19dd0513dee2b519d089299c5f072f7f1bcf173
-//   contracts/speech-v1.events.json  sha256 1e10383673f6929be940cee9498ae2733197164087564d857304504d7fbcc302
+//   contracts/speech-v1.errors.json  sha256 4d54028a9082e9b39d76a8859bcfe7e4ab751195e9088c84124c9fa618f184d3
+//   contracts/speech-v1.events.json  sha256 2283a46080fe6958ccff7be05f8bcb8d71d7dbfb6a65fd413f38ef80c5dda8e1
 //
 // `ContractConformanceTests` re-reads those JSON files and fails if this file drifts in
 // either direction (a code added here, a code added upstream, or a changed attribute).
@@ -96,7 +96,7 @@ public enum ErrorRegistry {
         .turnAlreadyFinished: ErrorRegistryEntry(stage: "turn", http: nil, wsClose: nil, retryable: false, message: "Turn already produced its terminal result; duplicate end ignored."),
         .turnNotFound: ErrorRegistryEntry(stage: "turn", http: nil, wsClose: nil, retryable: false, message: "No turn with this turnId is open."),
         .turnCancelled: ErrorRegistryEntry(stage: "turn", http: nil, wsClose: nil, retryable: true, message: "Turn cancelled; no final transcript or translation will be emitted for it."),
-        .asrTimeout: ErrorRegistryEntry(stage: "asr", http: nil, wsClose: nil, retryable: true, message: "No ASR final within the 1.5 s end-of-turn deadline."),
+        .asrTimeout: ErrorRegistryEntry(stage: "asr", http: nil, wsClose: nil, retryable: true, message: "No ASR final within the end-of-turn deadline (1.5 s cloud/fixture, 3 s local)."),
         .asrNoSpeech: ErrorRegistryEntry(stage: "asr", http: nil, wsClose: nil, retryable: false, message: "No recognisable speech in the turn; nothing is translated."),
         .asrProviderUnavailable: ErrorRegistryEntry(stage: "asr", http: 503, wsClose: nil, retryable: true, message: "Speech provider unreachable."),
         .asrUnauthorized: ErrorRegistryEntry(stage: "asr", http: 502, wsClose: nil, retryable: false, message: "Speech provider rejected the broker credentials."),
@@ -141,6 +141,7 @@ public enum WireLimits {
     public static let pcmCapBytes = 640000
     public static let pcmCapSeconds = 20
     public static let asrFinalDeadlineMs = 1500
+    public static let asrFinalDeadlineMsLocal = 3000
     public static let startDeadlineMs = 2000
     public static let mtDeadlineMs = 1000
     public static let mtTransientRetryBackoffMs = 200
