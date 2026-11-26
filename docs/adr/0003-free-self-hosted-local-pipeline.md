@@ -5,6 +5,11 @@
   [`../BENCHMARK-LOCAL-STACK.md`](../BENCHMARK-LOCAL-STACK.md) and
   [`../evidence/local-benchmark.json`](../evidence/local-benchmark.json).
 - **Date:** 2026-11-26
+- **Evidence commit:** `7145f962a3fdfefa974ebe533054fc3d1856e370` — the commit that introduced this
+  ADR together with `BENCHMARK-LOCAL-STACK.md`, `SPEECH-V1-LOCAL-DELTA.md`,
+  `RUNBOOK-LOCAL-STACK.md`, `evidence/local-benchmark.json` and the benchmark scripts. A commit
+  cannot name itself, so this pin lives in the commit that follows it; re-derive from the JSON, not
+  from the prose.
 - **Owner decision this implements** (board card `t_7946a7d2`, owner directive): *switch Híd to a
   FREE SELF-HOSTED stack. No Azure Speech, Azure Translator, paid APIs, metered cloud inference,
   trials needing billing, or external fallback. Keep the existing your-host/Tailscale

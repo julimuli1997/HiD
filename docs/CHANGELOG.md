@@ -48,6 +48,10 @@ resource touched (none exists), no model installed on a live path, no credential
 running service is untouched and still reports `providers: unconfigured`. No release approval is
 implied and no device evidence exists.
 
+**Evidence commit:** `7145f96` (`7145f962a3fdfefa974ebe533054fc3d1856e370`) introduced ADR-003, the
+benchmark, the contract delta, the runbook and the machine-readable evidence; the pin line itself
+ships in the following commit.
+
 ## 2026-11-26 — Broker completed and deployed on the tailnet (`e278667`)
 
 **What changed:** the host-side blocker the previous entry handed off is fixed, and the deployment
