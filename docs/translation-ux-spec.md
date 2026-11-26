@@ -247,6 +247,10 @@ dock rather than in the exact middle.
 
 ### 5.2 Conversation — turns (`S5-done`)
 
+> **Superseded rendering (owner decision, 2026-11-26).** The screen ships as a chat
+> window: see `docs/DESIGN-CHAT-WINDOW.md` for the shipped tokens, geometry and states.
+> The behaviour and copy rules below still apply.
+
 * Nav bar: pair chip (tap → language sheet), trash (only when ≥ 1 turn), gear.
 * No title, no tab bar, no segmented control. The pair chip is the screen's identity.
 * Turn list: 16 pt side margins, 10 pt gaps, newest at the bottom, dock pinned below.
@@ -300,6 +304,10 @@ change: no "undo", no summary of what was removed.
 
 ### 6.1 Turn card
 
+> **Superseded rendering (owner decision, 2026-11-26).** The screen ships as a chat
+> window: see `docs/DESIGN-CHAT-WINDOW.md` for the shipped tokens, geometry and states.
+> The behaviour and copy rules below still apply.
+
 ```
 ┌───────────────────────────────────────────────┐
 │▌ (A)  MAGYAR → DEUTSCH              12:04     │  4 pt strip · 26 pt disc · 10.5 pt tags · 10.5 pt time
@@ -332,6 +340,10 @@ colour, endonyms and target-language label. Rationale: a mirrored layout is unre
 opposite, who already sees the phone upside down.
 
 ### 6.2 Dock — idle
+
+> **Superseded rendering (owner decision, 2026-11-26).** The screen ships as a chat
+> window: see `docs/DESIGN-CHAT-WINDOW.md` for the shipped tokens, geometry and states.
+> The behaviour and copy rules below still apply.
 
 * Container: `--bgApp`, 16 pt side padding, 8 pt top padding, 34 pt home-indicator area.
 * Two buttons 173 × 64 pt, 10 pt gap, radius 20, fill `--bgCard`, 1 pt inset `--sep` border.
@@ -603,6 +615,10 @@ The toast exists only to prevent "I saw a spinner and then nothing", never to re
 
 ---
 ## 10. Settings (`SET-1`)
+
+> **Superseded rendering (owner decision, 2026-11-26).** The screen ships as a chat
+> window: see `docs/DESIGN-CHAT-WINDOW.md` for the shipped tokens, geometry and states.
+> The behaviour and copy rules below still apply.
 
 Pushed screen. Inset grouped list: section label (10.5 pt / 700 uppercase, `--inkTertiary`, 11 pt top padding),
 then a `--bgCard` group with radius 16 and 14 pt horizontal padding. Rows are 52 pt minimum, 15.5 pt label,

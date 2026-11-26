@@ -32,7 +32,7 @@ struct DockView: View {
         .padding(.horizontal, Theme.pageMargin)
         .padding(.top, 8)
         .padding(.bottom, 34)
-        .background(Theme.appBackground(scheme))
+        .background(Theme.thread(scheme))
         .animation(Theme.dockMorphAnimation(reduceMotion: reduceMotion), value: state.dock)
         .sheet(isPresented: showRationaleBinding) {
             RationaleSheet(model: model)
@@ -122,11 +122,14 @@ struct TalkButton: View {
             .padding(.horizontal, 14)
             .frame(maxWidth: .infinity)
             .frame(height: fullWidth ? 76 : 64)
-            .background(Theme.card(scheme), in: RoundedRectangle(cornerRadius: Theme.talkButtonRadius, style: .continuous))
+            .background(
+                enabled ? Theme.panel(scheme) : Color.clear,
+                in: RoundedRectangle(cornerRadius: Theme.talkButtonRadius, style: .continuous)
+            )
             .overlay(
                 RoundedRectangle(cornerRadius: Theme.talkButtonRadius, style: .continuous)
                     .strokeBorder(
-                        enabled ? Theme.separator(scheme) : Theme.borderControl(scheme),
+                        enabled ? Color.clear : Theme.borderControl(scheme),
                         lineWidth: 1
                     )
             )
@@ -171,7 +174,7 @@ struct CaptureCard: View {
             }
         }
         .padding(EdgeInsets(top: 10, leading: 14, bottom: 12, trailing: 12))
-        .background(Theme.card(scheme), in: RoundedRectangle(cornerRadius: Theme.cardRadius, style: .continuous))
+        .background(Theme.panel(scheme), in: RoundedRectangle(cornerRadius: Theme.cardRadius, style: .continuous))
         .overlay(
             RoundedRectangle(cornerRadius: Theme.cardRadius, style: .continuous)
                 .strokeBorder(Theme.paint(role, scheme).fill, lineWidth: 1.5)
@@ -206,7 +209,7 @@ struct PlaybackCard: View {
                 .buttonStyle(.bordered)
         }
         .padding(EdgeInsets(top: 10, leading: 14, bottom: 12, trailing: 12))
-        .background(Theme.card(scheme), in: RoundedRectangle(cornerRadius: Theme.cardRadius, style: .continuous))
+        .background(Theme.panel(scheme), in: RoundedRectangle(cornerRadius: Theme.cardRadius, style: .continuous))
         .overlay(
             RoundedRectangle(cornerRadius: Theme.cardRadius, style: .continuous)
                 .strokeBorder(Theme.separator(scheme), lineWidth: 1.5)

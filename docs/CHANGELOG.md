@@ -7,6 +7,31 @@ document supersedes which.
 Format: newest first. Each entry names the files, the decision behind the change, and what it
 supersedes.
 
+## 2026-11-26 — Conversation screen rebuilt as a chat window (`DESIGN-CHAT-WINDOW.md`)
+
+**What changed:** the conversation is a Messages-style thread — one bubble per turn, speaker A
+left in grey, speaker B right in blue, tail on the outer bottom corner, translation 18 pt first,
+original 14 pt below a 1 pt hairline, replay disc in the bubble's corner. Settings became a list
+of one-line destinations and the broker address/token form moved to its own pushed screen.
+
+- **`Sources/HidApp/Theme.swift`** — `--bgThread`, bubble fills/inks/hairline/control, ghost
+  tokens, bubble geometry (`bubbleMaxWidth` 300, radius 20, tail 8 × 16, 6 pt tail corner).
+  The sent blue is `#0B6FD4` (**4.95 : 1** with white), not iMessage's `#0B84FF` (**3.65 : 1**),
+  which fails the §12.5 floor.
+- **`Sources/HidApp/ConversationView.swift`** — `BubbleShape`, `TurnBubbleView`, `ReplayControl`,
+  `TypingDots`; the pair chip moved from the leading toolbar slot to the centred title.
+- **`Sources/HidApp/SettingsView.swift`** — one-line rows, single value column, `BrokerSettingsView`,
+  `SettingsRow`; `PrivacyView` unchanged in copy.
+- **`Sources/HidApp/DockView.swift`** — dock follows the new surface (panel-filled talk buttons,
+  panel capture/playback cards); structure and hit areas unchanged.
+- **Supersedes** the *renderings* (not the behaviour or copy) of spec §5.2, §6.1, §6.2 and §10;
+  each now carries a pointer to `docs/DESIGN-CHAT-WINDOW.md`. Rejected structures (reply-quote,
+  subtitle) stay in `docs/design/chat-window/frames/alt-*.png` as the record of the choice.
+
+**Not verified here:** SwiftUI has no Linux compiler; `swiftc -parse` and
+`tools/check_app_static.py` pass, and `swift test` is red only on the pre-existing
+`ContractConformanceTests.testEveryRegistryAttributeMatches` drift.
+
 ## 2026-11-26 — Local ASR + MT implemented and deployed (`t_8e2144ac`)
 
 **What changed:** the broker runs the free self-hosted engines in-process on `your-host`. No cloud

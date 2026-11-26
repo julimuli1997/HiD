@@ -1,0 +1,574 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Híd — chat window study</title>
+<style>
+  @font-face { font-family:'Inter'; src:url(fonts/web/InterVariable.woff2) format('woff2'); font-weight:100 900; font-style:normal; font-display:block; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  html,body { background:#101018; }
+  body {
+    font-family:'Inter', system-ui, sans-serif;
+    -webkit-font-smoothing:antialiased;
+    color:#EDECF2;
+    padding:44px 48px 80px;
+    width:1290px;
+  }
+  header.lab { margin-bottom:34px; max-width:1180px; }
+  header.lab h1 { font-size:22px; font-weight:650; letter-spacing:-.3px; }
+  header.lab p { margin-top:8px; font-size:13.5px; line-height:19px; color:#9C9AAB; max-width:820px; }
+  header.lab .meta { margin-top:14px; font-size:11.5px; color:#6E6C7E; font-variant-numeric:tabular-nums; }
+
+  .grid { display:grid; grid-template-columns:repeat(3, 390px); gap:40px 34px; align-items:start; }
+  .cell { width:390px; }
+  .cap { margin-bottom:12px; }
+  .cap .k { font-size:12px; font-weight:700; letter-spacing:.6px; color:#C7C5D6; }
+  .cap .k b { color:#fff; }
+  .cap .d { margin-top:4px; font-size:12px; line-height:16.5px; color:#8B8999; min-height:33px; }
+
+  /* ── phone ─────────────────────────────────────────────── */
+  .phone {
+    position:relative; width:390px; height:844px; background:#fff; overflow:hidden;
+    border-radius:5px;
+    box-shadow:0 0 0 1px rgba(255,255,255,.10), 0 24px 60px -20px rgba(0,0,0,.75);
+    display:flex; flex-direction:column;
+    --ink:#111114; --ink2:#4E4E57; --ink3:#6B6A74;
+    --in:#E9E9EB; --inInk:#111114;
+    --out:#0B6FD4; --outInk:#ffffff;
+    --sep:#E4E4EA; --panel:#F2F2F7; --card:#ffffff;
+    --red:#D93025;
+  }
+  .statusbar { height:54px; flex:0 0 54px; display:flex; align-items:flex-end; justify-content:space-between; padding:0 26px 12px; }
+  .statusbar .t { font-size:15px; font-weight:600; letter-spacing:-.2px; color:#111114; }
+  .statusbar .r { display:flex; align-items:center; gap:6px; color:#111114; }
+  .sb-ic { background:currentColor; -webkit-mask-repeat:no-repeat; mask-repeat:no-repeat; -webkit-mask-position:center; mask-position:center; -webkit-mask-size:contain; mask-size:contain; }
+
+  .nav { position:relative; height:44px; flex:0 0 44px; display:flex; align-items:center; border-bottom:.5px solid #E9E9EE; padding:0 10px; }
+  .nav .title { position:absolute; left:0; right:0; text-align:center; font-size:17px; font-weight:600; letter-spacing:-.25px; color:#111114; display:flex; align-items:center; justify-content:center; gap:4px; pointer-events:none; }
+  .ic { display:inline-block; background:currentColor; -webkit-mask-image:var(--m); mask-image:var(--m); -webkit-mask-repeat:no-repeat; mask-repeat:no-repeat; -webkit-mask-position:center; mask-position:center; -webkit-mask-size:contain; mask-size:contain; flex:0 0 auto; }
+  .nav .acts { margin-left:auto; display:flex; gap:0; align-items:center; }
+  .nav .btn { width:44px; height:44px; display:grid; place-items:center; color:#111114; }
+
+  /* ── thread ────────────────────────────────────────────── */
+  .thread { flex:1 1 auto; min-height:0; overflow:hidden; padding:6px 14px 10px; display:flex; flex-direction:column; justify-content:flex-end; }
+  .daysep { text-align:center; font-size:11px; font-weight:500; color:#6B6A74; padding:14px 0 12px; letter-spacing:-.05px; }
+
+  .msg { display:flex; flex-direction:column; margin-top:10px; }
+  .msg.in  { align-items:flex-start; }
+  .msg.out { align-items:flex-end; }
+  .msg.first { margin-top:14px; }
+
+  .tag { font-size:10px; font-weight:700; letter-spacing:.55px; color:#6B6A74; margin:0 0 4px 12px; }
+  .msg.out .tag { margin:0 12px 4px 0; }
+
+  .bubble {
+    position:relative; max-width:300px; border-radius:18px; padding:8px 13px;
+    font-size:17px; line-height:22px; letter-spacing:-.21px;
+    display:flex; align-items:flex-end; gap:9px;
+  }
+  .bubble .txt { min-width:0; }
+  .msg.in  .bubble { background:var(--in);  color:var(--inInk); }
+  .msg.out .bubble { background:var(--out); color:var(--outInk); }
+  .bubble.tail { border-bottom-left-radius:6px; }
+  .msg.out .bubble.tail { border-bottom-left-radius:18px; border-bottom-right-radius:6px; }
+  .bubble.tail::after { content:""; position:absolute; bottom:0; width:12px; height:16px; background:inherit; }
+  .msg.in  .bubble.tail::after { left:-6px;  clip-path:path('M6,0 C6,9 3,13.5 0,16 L12,16 L12,0 Z'); }
+  .msg.out .bubble.tail::after { right:-6px; clip-path:path('M6,0 C6,9 9,13.5 12,16 L0,16 L0,0 Z'); }
+
+  .quote { display:flex; gap:7px; margin-bottom:5px; }
+  .quote .rule { width:2px; border-radius:1px; flex:0 0 2px; }
+  .msg.in  .quote .rule { background:rgba(17,17,20,.28); }
+  .msg.out .quote .rule { background:rgba(255,255,255,.45); }
+  .quote .q { font-size:13px; line-height:17px; letter-spacing:-.1px; }
+  .msg.in  .quote .q { color:rgba(17,17,20,.62); }
+  .msg.out .quote .q { color:rgba(255,255,255,.86); }
+
+  .play { width:26px; height:26px; border-radius:50%; display:grid; place-items:center; flex:0 0 auto; }
+  .msg.in  .play { background:rgba(17,17,20,.12); color:#111114; }
+  .msg.out .play { background:rgba(255,255,255,.26); color:#fff; }
+  .play.off { background:transparent; color:rgba(17,17,20,.35); }
+  .msg.out .play.off { color:rgba(255,255,255,.6); background:rgba(255,255,255,.14); }
+
+  .npm { font-size:11px; line-height:14px; color:#6B6A74; margin:5px 12px 0; }
+  .msg.out .npm { margin:5px 12px 0 0; }
+
+  /* variant B: caption above the bubble */
+  .cap2 { max-width:292px; margin:0 0 5px 12px; }
+  .msg.out .cap2 { margin:0 12px 5px 0; text-align:right; }
+  .cap2 .who { font-size:10px; font-weight:700; letter-spacing:.55px; color:#6B6A74; }
+  .cap2 .src { margin-top:3px; font-size:12.5px; line-height:17px; color:#4E4E57; }
+
+  /* variant C: stacked, both texts in the bubble */
+  .stack { display:block; padding:10px 12px 11px 14px; }
+  .stack .tr { font-size:18px; line-height:23px; letter-spacing:-.32px; font-weight:600; }
+  .stack .hr { height:1px; margin:8px 0 7px; }
+  .msg.in  .stack .hr { background:rgba(17,17,20,.14); }
+  .msg.out .stack .hr { background:rgba(255,255,255,.30); }
+  .stack .row { display:flex; align-items:flex-end; gap:10px; }
+  .stack .or { flex:1 1 auto; min-width:0; font-size:14px; line-height:18px; letter-spacing:-.1px; }
+  .msg.in  .stack .or { color:rgba(17,17,20,.72); }
+  .msg.out .stack .or { color:#ffffff; }
+  .stack .play { width:28px; height:28px; margin-bottom:-1px; }
+
+  /* typing / listening / failed */
+  .bubble.typing { padding:12px 14px; }
+  .dots { display:flex; gap:4px; align-items:center; height:10px; }
+  .dots i { width:7px; height:7px; border-radius:50%; background:rgba(17,17,20,.38); display:block; }
+  .ghost { background:rgba(11,111,212,.09); border:1.5px dashed rgba(11,111,212,.5); color:#0B4F73; }
+  .ghost .lbl { font-size:17px; letter-spacing:-.2px; display:flex; align-items:center; gap:7px; }
+  .ghost .lbl b { font-weight:600; }
+  .meter { display:flex; align-items:center; gap:2px; height:14px; }
+  .meter i { width:2.5px; border-radius:2px; background:#0B84FF; display:block; }
+  .failrow { display:flex; align-items:center; gap:6px; margin:5px 12px 0 0; }
+  .failrow .bang { width:17px; height:17px; border-radius:50%; background:#D93025; color:#fff; font-size:11px; font-weight:800; display:grid; place-items:center; }
+  .failrow .ft { font-size:11px; color:#D93025; font-weight:600; }
+
+  /* ── dock ──────────────────────────────────────────────── */
+  .dock { flex:0 0 auto; padding:8px 14px 30px; background:#fff; }
+  .dockrow { display:flex; gap:8px; }
+  .talk { flex:1 1 0; height:64px; border-radius:22px; background:var(--panel); display:flex; align-items:center; gap:9px; padding:0 12px; }
+  .disc { width:26px; height:26px; border-radius:50%; display:grid; place-items:center; font-size:13px; font-weight:700; flex:0 0 auto; }
+  .disc.a { background:#0B6373; color:#fff; }
+  .disc.b { background:#8A4A0F; color:#fff; }
+  .talk .nm { font-size:16.5px; font-weight:600; letter-spacing:-.3px; color:#111114; }
+  .talk .sb { font-size:12.5px; color:#4E4E57; margin-top:-1px; letter-spacing:-.1px; }
+
+  .capture { background:var(--panel); border-radius:22px; padding:10px 12px 12px; }
+  .capture .head { display:flex; align-items:center; gap:8px; }
+  .capture .head .nm { font-size:16.5px; font-weight:600; letter-spacing:-.3px; color:#111114; }
+  .capture .head .st { margin-left:auto; font-size:12.5px; color:#4E4E57; }
+  .capture .body { display:flex; align-items:center; gap:12px; margin-top:9px; }
+  .capture .body .meter { flex:1 1 auto; }
+  .stop { width:104px; height:48px; border-radius:14px; background:#8A4A0F; color:#fff; display:flex; align-items:center; justify-content:center; gap:7px; font-size:16px; font-weight:600; letter-spacing:-.2px; }
+
+  /* ── settings ──────────────────────────────────────────── */
+  .screen { flex:1 1 auto; min-height:0; overflow:hidden; background:#F2F2F7; padding:0 16px; }
+  .grp { margin-top:22px; }
+  .grp:first-child { margin-top:14px; }
+  .grp h6 { font-size:11px; font-weight:700; letter-spacing:.55px; color:#6B6A74; margin:0 0 7px 16px; }
+  .card { background:#fff; border-radius:16px; overflow:hidden; }
+  .r { display:flex; align-items:center; gap:12px; min-height:52px; padding:0 16px; position:relative; }
+  .r + .r::before { content:""; position:absolute; top:0; left:16px; right:0; height:.5px; background:#E4E4EA; }
+  .r .lab { font-size:15.5px; letter-spacing:-.2px; color:#111114; flex:1 1 auto; min-width:0; }
+  .r .lab .sub { display:block; font-size:11.5px; line-height:15px; color:#4E4E57; margin-top:2px; letter-spacing:-.05px; }
+  .r .val { font-size:15.5px; color:#6B6A74; letter-spacing:-.2px; flex:0 0 auto; }
+  .r .ch { color:#8A8994; }
+  .r.danger .lab { color:#D93025; }
+  .r.danger .val { color:#D93025; font-weight:500; }
+  .sw { width:51px; height:31px; border-radius:16px; background:#E4E4EA; position:relative; flex:0 0 auto; }
+  .sw::after { content:""; position:absolute; top:2px; left:2px; width:27px; height:27px; border-radius:50%; background:#fff; box-shadow:0 1px 3px rgba(0,0,0,.18); }
+  .foot { text-align:center; font-size:11.5px; line-height:16px; color:#6B6A74; padding:22px 24px 0; }
+  .foot .v { display:block; margin-top:10px; font-size:11.5px; color:#8A8994; font-variant-numeric:tabular-nums; }
+  .settingsnav { border-bottom:.5px solid #E9E9EE; background:#F2F2F7; }
+  .settingsnav .title { font-size:17px; font-weight:600; }
+  .back { color:#111114; }
+
+  /* legend */
+  .legend { margin-top:46px; max-width:1180px; display:grid; grid-template-columns:repeat(3,1fr); gap:26px; }
+  .legend div { font-size:12.5px; line-height:18px; color:#9C9AAB; }
+  .legend b { color:#fff; font-weight:600; }
+</style>
+</head>
+<body>
+
+<header class="lab">
+  <h1>Híd — chat window, three structures</h1>
+  <p>Same thread in every frame (spec fixtures t1–t4). A = Magyar, B = Deutsch; left bubble grey, right bubble blue, tail on every bubble, one bubble per turn. Tokens from <code>Theme.swift</code>: page margin 16, thread on <code>#FFFFFF</code>, dock buttons re-seated on <code>#F2F2F7</code> because they were white-on-white against the new surface. Nothing else on the screen moves.</p>
+  <div class="meta">390 × 844 · light scheme · 4 turns · autoplay off · audio unavailable on the last turn (spec §16.2 t4)</div>
+</header>
+
+<div class="grid">
+
+  <!-- ═══════════ A · REPLY ═══════════ -->
+  <div class="cell">
+    <div class="cap"><div class="k"><b>A · REPLY</b> — one bubble, original quoted inside</div>
+      <div class="d">Translation is the bubble. The transcript sits inside as a 13 pt reply-quote, clamped to 2 lines. Densest, most iMessage-native.</div></div>
+    <div class="phone">
+      <div class="statusbar"><span class="t">9:41</span><span class="r">
+        <span class="ic sb-ic" style="width:18px;height:11px;--m:url(icons/signal.svg);background:#111114"></span>
+        <span class="ic sb-ic" style="width:16px;height:11px;--m:url(icons/wifi.svg);background:#111114"></span>
+        <span class="ic sb-ic" style="width:25px;height:12px;--m:url(icons/battery.svg);background:#111114"></span>
+      </span></div>
+      <div class="nav">
+        <div class="title">Magyar ⇄ Deutsch <span class="ic" style="width:11px;height:11px;--m:url(icons/chevron-down.svg)"></span></div>
+        <div class="acts">
+          <div class="btn"><span class="ic" style="width:18px;height:18px;--m:url(icons/trash-2.svg)"></span></div>
+          <div class="btn"><span class="ic" style="width:19px;height:19px;--m:url(icons/settings.svg)"></span></div>
+        </div>
+      </div>
+
+      <div class="thread">
+        <div class="daysep">Today 12:04</div>
+
+        <div class="msg in">
+          <div class="tag">MAGYAR → DEUTSCH</div>
+          <div class="bubble tail">
+            <div class="txt">
+              <div class="quote"><span class="rule"></span><span class="q">Jó napot! Hogyan jutok a főpályaudvarra?</span></div>
+              Guten Tag! Wie komme ich zum Hauptbahnhof?
+            </div>
+            <div class="play"><span class="ic" style="width:11px;height:11px;--m:url(icons/play.svg)"></span></div>
+          </div>
+        </div>
+
+        <div class="msg out">
+          <div class="tag">DEUTSCH → MAGYAR</div>
+          <div class="bubble tail">
+            <div class="txt">
+              <div class="quote"><span class="rule"></span><span class="q">Nehmen Sie die Linie 4 bis Keleti, dann fünf Minuten zu Fuß.</span></div>
+              A 4-es vonallal a Keletiig, onnan öt perc gyalog.
+            </div>
+            <div class="play"><span class="ic" style="width:11px;height:11px;--m:url(icons/play.svg)"></span></div>
+          </div>
+        </div>
+
+        <div class="daysep">12:06</div>
+
+        <div class="msg in">
+          <div class="tag">MAGYAR → DEUTSCH</div>
+          <div class="bubble tail">
+            <div class="txt">
+              <div class="quote"><span class="rule"></span><span class="q">Köszönöm! Mennyibe kerül a jegy?</span></div>
+              Danke! Was kostet die Fahrkarte?
+            </div>
+            <div class="play"><span class="ic" style="width:11px;height:11px;--m:url(icons/play.svg)"></span></div>
+          </div>
+        </div>
+
+        <div class="msg out">
+          <div class="tag">DEUTSCH → MAGYAR</div>
+          <div class="bubble tail">
+            <div class="txt">
+              <div class="quote"><span class="rule"></span><span class="q">450 Forint am Automaten, mit Karte auch im Bus.</span></div>
+              450 forint a jegyautomatánál, kártyával a buszon is.
+            </div>
+            <div class="play off"><span class="ic" style="width:11px;height:11px;--m:url(icons/volume-x.svg)"></span></div>
+          </div>
+          <div class="npm">Audio unavailable · text only</div>
+        </div>
+      </div>
+
+      <div class="dock"><div class="dockrow">
+        <div class="talk"><span class="disc a">A</span><span><span class="nm">Magyar</span><br><span class="sb">→ Deutsch</span></span></div>
+        <div class="talk"><span class="disc b">B</span><span><span class="nm">Deutsch</span><br><span class="sb">→ Magyar</span></span></div>
+      </div></div>
+    </div>
+  </div>
+
+  <!-- ═══════════ B · SUBTITLE ═══════════ -->
+  <div class="cell">
+    <div class="cap"><div class="k"><b>B · SUBTITLE</b> — transcript above the bubble</div>
+      <div class="d">Bubble carries the translation only; the original is a 12.5 pt line above it, never clamped. Calmest bubbles, one more line per turn.</div></div>
+    <div class="phone">
+      <div class="statusbar"><span class="t">9:41</span><span class="r">
+        <span class="ic sb-ic" style="width:18px;height:11px;--m:url(icons/signal.svg);background:#111114"></span>
+        <span class="ic sb-ic" style="width:16px;height:11px;--m:url(icons/wifi.svg);background:#111114"></span>
+        <span class="ic sb-ic" style="width:25px;height:12px;--m:url(icons/battery.svg);background:#111114"></span>
+      </span></div>
+      <div class="nav">
+        <div class="title">Magyar ⇄ Deutsch <span class="ic" style="width:11px;height:11px;--m:url(icons/chevron-down.svg)"></span></div>
+        <div class="acts">
+          <div class="btn"><span class="ic" style="width:18px;height:18px;--m:url(icons/trash-2.svg)"></span></div>
+          <div class="btn"><span class="ic" style="width:19px;height:19px;--m:url(icons/settings.svg)"></span></div>
+        </div>
+      </div>
+
+      <div class="thread">
+        <div class="daysep">Today 12:04</div>
+
+        <div class="msg in">
+          <div class="cap2"><span class="who">MAGYAR · 12:04</span><div class="src">Jó napot! Hogyan jutok a főpályaudvarra?</div></div>
+          <div class="bubble tail">
+            <div class="txt">Guten Tag! Wie komme ich zum Hauptbahnhof?</div>
+            <div class="play"><span class="ic" style="width:11px;height:11px;--m:url(icons/play.svg)"></span></div>
+          </div>
+        </div>
+
+        <div class="msg out">
+          <div class="cap2"><span class="who">DEUTSCH · 12:05</span><div class="src">Nehmen Sie die Linie 4 bis Keleti, dann fünf Minuten zu Fuß.</div></div>
+          <div class="bubble tail">
+            <div class="txt">A 4-es vonallal a Keletiig, onnan öt perc gyalog.</div>
+            <div class="play"><span class="ic" style="width:11px;height:11px;--m:url(icons/play.svg)"></span></div>
+          </div>
+        </div>
+
+        <div class="daysep">12:06</div>
+
+        <div class="msg in">
+          <div class="cap2"><span class="who">MAGYAR · 12:06</span><div class="src">Köszönöm! Mennyibe kerül a jegy?</div></div>
+          <div class="bubble tail">
+            <div class="txt">Danke! Was kostet die Fahrkarte?</div>
+            <div class="play"><span class="ic" style="width:11px;height:11px;--m:url(icons/play.svg)"></span></div>
+          </div>
+        </div>
+
+        <div class="msg out">
+          <div class="cap2"><span class="who">DEUTSCH · 12:09</span><div class="src">450 Forint am Automaten, mit Karte auch im Bus.</div></div>
+          <div class="bubble tail">
+            <div class="txt">450 forint a jegyautomatánál, kártyával a buszon is.</div>
+            <div class="play off"><span class="ic" style="width:11px;height:11px;--m:url(icons/volume-x.svg)"></span></div>
+          </div>
+          <div class="npm">Audio unavailable · text only</div>
+        </div>
+      </div>
+
+      <div class="dock"><div class="dockrow">
+        <div class="talk"><span class="disc a">A</span><span><span class="nm">Magyar</span><br><span class="sb">→ Deutsch</span></span></div>
+        <div class="talk"><span class="disc b">B</span><span><span class="nm">Deutsch</span><br><span class="sb">→ Magyar</span></span></div>
+      </div></div>
+    </div>
+  </div>
+
+  <!-- ═══════════ C · STACKED ═══════════ -->
+  <div class="cell">
+    <div class="cap"><div class="k"><b>C · STACKED</b> — translation first, original below it</div>
+      <div class="d">One bubble, both texts full size, hairline between. Closest to today's card, least text hidden, tallest bubbles.</div></div>
+    <div class="phone">
+      <div class="statusbar"><span class="t">9:41</span><span class="r">
+        <span class="ic sb-ic" style="width:18px;height:11px;--m:url(icons/signal.svg);background:#111114"></span>
+        <span class="ic sb-ic" style="width:16px;height:11px;--m:url(icons/wifi.svg);background:#111114"></span>
+        <span class="ic sb-ic" style="width:25px;height:12px;--m:url(icons/battery.svg);background:#111114"></span>
+      </span></div>
+      <div class="nav">
+        <div class="title">Magyar ⇄ Deutsch <span class="ic" style="width:11px;height:11px;--m:url(icons/chevron-down.svg)"></span></div>
+        <div class="acts">
+          <div class="btn"><span class="ic" style="width:18px;height:18px;--m:url(icons/trash-2.svg)"></span></div>
+          <div class="btn"><span class="ic" style="width:19px;height:19px;--m:url(icons/settings.svg)"></span></div>
+        </div>
+      </div>
+
+      <div class="thread">
+        <div class="daysep">Today 12:04</div>
+
+        <div class="msg in">
+          <div class="tag">MAGYAR → DEUTSCH</div>
+          <div class="bubble tail stack">
+            <div class="tr">Guten Tag! Wie komme ich zum Hauptbahnhof?</div>
+            <div class="hr"></div>
+            <div class="row">
+              <div class="or">Jó napot! Hogyan jutok a főpályaudvarra?</div>
+              <div class="play"><span class="ic" style="width:11px;height:11px;--m:url(icons/play.svg)"></span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="msg out">
+          <div class="tag">DEUTSCH → MAGYAR</div>
+          <div class="bubble tail stack">
+            <div class="tr">A 4-es vonallal a Keletiig, onnan öt perc gyalog.</div>
+            <div class="hr"></div>
+            <div class="row">
+              <div class="or">Nehmen Sie die Linie 4 bis Keleti, dann fünf Minuten zu Fuß.</div>
+              <div class="play"><span class="ic" style="width:11px;height:11px;--m:url(icons/play.svg)"></span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="daysep">12:06</div>
+
+        <div class="msg in">
+          <div class="tag">MAGYAR → DEUTSCH</div>
+          <div class="bubble tail stack">
+            <div class="tr">Danke! Was kostet die Fahrkarte?</div>
+            <div class="hr"></div>
+            <div class="row">
+              <div class="or">Köszönöm! Mennyibe kerül a jegy?</div>
+              <div class="play"><span class="ic" style="width:11px;height:11px;--m:url(icons/play.svg)"></span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="msg out">
+          <div class="tag">DEUTSCH → MAGYAR</div>
+          <div class="bubble tail stack">
+            <div class="tr">450 forint a jegyautomatánál, kártyával a buszon is.</div>
+            <div class="hr"></div>
+            <div class="row">
+              <div class="or">450 Forint am Automaten, mit Karte auch im Bus.</div>
+              <div class="play off"><span class="ic" style="width:11px;height:11px;--m:url(icons/volume-x.svg)"></span></div>
+            </div>
+          </div>
+          <div class="npm">Audio unavailable · text only</div>
+        </div>
+      </div>
+
+      <div class="dock"><div class="dockrow">
+        <div class="talk"><span class="disc a">A</span><span><span class="nm">Magyar</span><br><span class="sb">→ Deutsch</span></span></div>
+        <div class="talk"><span class="disc b">B</span><span><span class="nm">Deutsch</span><br><span class="sb">→ Magyar</span></span></div>
+      </div></div>
+    </div>
+  </div>
+
+  <!-- ═══════════ D · STATES ═══════════ -->
+  <div class="cell">
+    <div class="cap"><div class="k"><b>STATE MAPPING</b> — drawn in C's shape</div>
+      <div class="d">Listening = dashed ghost bubble + level meter. Translating = the typing bubble + Cancel. Failed = red bang, "Not delivered · Retry". Audio missing = slashed speaker.</div></div>
+    <div class="phone">
+      <div class="statusbar"><span class="t">9:41</span><span class="r">
+        <span class="ic sb-ic" style="width:18px;height:11px;--m:url(icons/signal.svg);background:#111114"></span>
+        <span class="ic sb-ic" style="width:16px;height:11px;--m:url(icons/wifi.svg);background:#111114"></span>
+        <span class="ic sb-ic" style="width:25px;height:12px;--m:url(icons/battery.svg);background:#111114"></span>
+      </span></div>
+      <div class="nav">
+        <div class="title">Magyar ⇄ Deutsch <span class="ic" style="width:11px;height:11px;--m:url(icons/chevron-down.svg)"></span></div>
+        <div class="acts">
+          <div class="btn"><span class="ic" style="width:18px;height:18px;--m:url(icons/trash-2.svg)"></span></div>
+          <div class="btn"><span class="ic" style="width:19px;height:19px;--m:url(icons/settings.svg)"></span></div>
+        </div>
+      </div>
+
+      <div class="thread">
+        <div class="daysep">Today 12:04</div>
+
+        <div class="msg in">
+          <div class="tag">MAGYAR → DEUTSCH</div>
+          <div class="bubble tail stack">
+            <div class="tr">Guten Tag! Wie komme ich zum Hauptbahnhof?</div>
+            <div class="hr"></div>
+            <div class="row">
+              <div class="or">Jó napot! Hogyan jutok a főpályaudvarra?</div>
+              <div class="play"><span class="ic" style="width:11px;height:11px;--m:url(icons/play.svg)"></span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="msg out first">
+          <div class="bubble tail ghost" style="display:block;padding:10px 14px 11px">
+            <div class="lbl"><span class="ic" style="width:14px;height:14px;--m:url(icons/mic.svg)"></span><b>Listening…</b> 0:07</div>
+            <div class="meter" style="margin-top:8px">
+              <i style="height:5px"></i><i style="height:9px"></i><i style="height:14px"></i><i style="height:7px"></i><i style="height:12px"></i>
+              <i style="height:16px"></i><i style="height:10px"></i><i style="height:6px"></i><i style="height:13px"></i><i style="height:8px"></i>
+              <i style="height:11px"></i><i style="height:15px"></i><i style="height:7px"></i><i style="height:4px"></i><i style="height:9px"></i>
+            </div>
+          </div>
+        </div>
+
+        <div class="msg in first">
+          <div class="bubble typing tail"><div class="dots"><i></i><i></i><i></i></div></div>
+          <div class="npm">Translating… · <span style="color:#111114;font-weight:600">Cancel</span></div>
+        </div>
+
+        <div class="msg out first">
+          <div style="display:flex;flex-direction:row;align-items:flex-end;gap:7px">
+            <div class="failrow" style="margin:0 0 10px 0"><span class="bang">!</span></div>
+            <div class="bubble tail" style="background:#F2F2F7;color:#4E4E57;display:block;padding:10px 14px 11px">
+              <div style="font-size:15px;line-height:20px;letter-spacing:-.15px">450 Forint am Automaten, mit Karte auch im Bus.</div>
+            </div>
+          </div>
+          <div class="failrow" style="margin:5px 12px 0 0"><span class="ft">Not delivered · Retry</span></div>
+        </div>
+      </div>
+
+      <div class="dock">
+        <div class="capture">
+          <div class="head"><span class="disc b">B</span><span class="nm">Deutsch</span><span class="st">Listening · 0:07</span></div>
+          <div class="body">
+            <div class="meter">
+              <i style="height:6px"></i><i style="height:11px"></i><i style="height:15px"></i><i style="height:8px"></i><i style="height:13px"></i>
+              <i style="height:6px"></i><i style="height:10px"></i><i style="height:16px"></i><i style="height:9px"></i><i style="height:5px"></i>
+              <i style="height:12px"></i><i style="height:14px"></i><i style="height:7px"></i><i style="height:11px"></i><i style="height:6px"></i>
+              <i style="height:9px"></i><i style="height:13px"></i><i style="height:5px"></i><i style="height:10px"></i><i style="height:14px"></i>
+              <i style="height:8px"></i><i style="height:12px"></i><i style="height:6px"></i><i style="height:9px"></i><i style="height:11px"></i><i style="height:7px"></i>
+            </div>
+            <div class="stop"><span class="ic" style="width:13px;height:13px;--m:url(icons/square.svg);background:#fff"></span>Stop</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════ E · SETTINGS MENU ═══════════ -->
+  <div class="cell">
+    <div class="cap"><div class="k"><b>SETTINGS · MENU</b> — one line per setting, no prose in the list</div>
+      <div class="d">Every row is a destination; explanations live on the destination. Values right-aligned on one vertical line at a 16 pt inset. The broker form moves to its own screen.</div></div>
+    <div class="phone">
+      <div class="statusbar"><span class="t">9:41</span><span class="r">
+        <span class="ic sb-ic" style="width:18px;height:11px;--m:url(icons/signal.svg);background:#111114"></span>
+        <span class="ic sb-ic" style="width:16px;height:11px;--m:url(icons/wifi.svg);background:#111114"></span>
+        <span class="ic sb-ic" style="width:25px;height:12px;--m:url(icons/battery.svg);background:#111114"></span>
+      </span></div>
+      <div class="nav settingsnav">
+        <div class="btn back"><span class="ic" style="width:12px;height:12px;--m:url(icons/chevron-left.svg)"></span></div>
+        <div class="title">Settings</div>
+      </div>
+
+      <div class="screen">
+        <div class="grp"><h6>CONVERSATION</h6><div class="card">
+          <div class="r"><span class="lab">Languages</span><span class="val">Magyar ⇄ Deutsch</span><span class="ic ch" style="width:11px;height:11px;--m:url(icons/chevron-right.svg)"></span></div>
+          <div class="r"><span class="lab">App language</span><span class="val">English</span><span class="ic ch" style="width:11px;height:11px;--m:url(icons/chevron-right.svg)"></span></div>
+        </div></div>
+
+        <div class="grp"><h6>AUDIO &amp; MICROPHONE</h6><div class="card">
+          <div class="r"><span class="lab">Play translations automatically</span><span class="sw"></span></div>
+          <div class="r"><span class="lab">Microphone access</span><span class="val">Allowed</span><span class="ic ch" style="width:11px;height:11px;--m:url(icons/chevron-right.svg)"></span></div>
+          <div class="r"><span class="lab">On-device Hungarian ↔ German</span><span class="val">Installed</span></div>
+        </div></div>
+
+        <div class="grp"><h6>PRIVACY</h6><div class="card">
+          <div class="r"><span class="lab">What happens to your audio and text</span><span class="ic ch" style="width:11px;height:11px;--m:url(icons/chevron-right.svg)"></span></div>
+          <div class="r danger"><span class="lab">Clear conversation</span></div>
+        </div></div>
+
+        <div class="grp"><h6>CLOUD</h6><div class="card">
+          <div class="r"><span class="lab">Broker</span><span class="val">Set</span><span class="ic ch" style="width:11px;height:11px;--m:url(icons/chevron-right.svg)"></span></div>
+        </div></div>
+
+        <div class="foot">
+          For everyday conversation. Not for medical, legal or emergency use.
+          <span class="v">Híd 1.0 (1) · iPhone</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════ F · SETTINGS EXPLAINED ═══════════ -->
+  <div class="cell">
+    <div class="cap"><div class="k"><b>SETTINGS · EXPLAINED</b> — subline under every label</div>
+      <div class="d">Keeps today's explanations inline, on a strict grid: label+subline left, one plain value right, no pills, no inline fields. Taller page.</div></div>
+    <div class="phone">
+      <div class="statusbar"><span class="t">9:41</span><span class="r">
+        <span class="ic sb-ic" style="width:18px;height:11px;--m:url(icons/signal.svg);background:#111114"></span>
+        <span class="ic sb-ic" style="width:16px;height:11px;--m:url(icons/wifi.svg);background:#111114"></span>
+        <span class="ic sb-ic" style="width:25px;height:12px;--m:url(icons/battery.svg);background:#111114"></span>
+      </span></div>
+      <div class="nav settingsnav">
+        <div class="btn back"><span class="ic" style="width:12px;height:12px;--m:url(icons/chevron-left.svg)"></span></div>
+        <div class="title">Settings</div>
+      </div>
+
+      <div class="screen">
+        <div class="grp"><h6>CONVERSATION</h6><div class="card">
+          <div class="r" style="min-height:60px"><span class="lab">Languages<span class="sub">Fixed pair in this version — no other languages.</span></span><span class="val">Magyar ⇄ Deutsch</span><span class="ic ch" style="width:11px;height:11px;--m:url(icons/chevron-right.svg)"></span></div>
+          <div class="r" style="min-height:60px"><span class="lab">App language<span class="sub">Changes menus only. Never what you speak or hear.</span></span><span class="val">English</span><span class="ic ch" style="width:11px;height:11px;--m:url(icons/chevron-right.svg)"></span></div>
+        </div></div>
+
+        <div class="grp"><h6>AUDIO &amp; MICROPHONE</h6><div class="card">
+          <div class="r" style="min-height:60px"><span class="lab">Play translations automatically<span class="sub">Off by default. When off, tap ▶ on any turn.</span></span><span class="sw"></span></div>
+          <div class="r" style="min-height:60px"><span class="lab">Microphone access<span class="sub">Only while you hold a turn.</span></span><span class="val">Allowed</span></div>
+          <div class="r" style="min-height:60px"><span class="lab">On-device Hungarian ↔ German<span class="sub">Typed translation only. Speech always needs a connection.</span></span><span class="val">Installed</span></div>
+        </div></div>
+
+        <div class="grp"><h6>PRIVACY</h6><div class="card">
+          <div class="r" style="min-height:60px"><span class="lab">What happens to your audio and text<span class="sub">Microphone, storage, and what leaves the phone.</span></span><span class="ic ch" style="width:11px;height:11px;--m:url(icons/chevron-right.svg)"></span></div>
+          <div class="r danger" style="min-height:60px"><span class="lab">Clear conversation<span class="sub">Removes every turn from this iPhone.</span></span></div>
+        </div></div>
+
+        <div class="grp"><h6>CLOUD</h6><div class="card">
+          <div class="r" style="min-height:60px"><span class="lab">Broker<span class="sub">Address and token are stored on this iPhone.</span></span><span class="val">Set</span><span class="ic ch" style="width:11px;height:11px;--m:url(icons/chevron-right.svg)"></span></div>
+        </div></div>
+
+        <div class="foot">For everyday conversation. Not for medical, legal or emergency use.<span class="v">Híd 1.0 (1) · iPhone</span></div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<div class="legend">
+  <div><b>Shared, unchanged:</b> dock structure (two 173 × 64 talk buttons), nav bar height 44, page margin 16, replay hit area 44 pt, all copy verbatim from the spec.</div>
+  <div><b>New surface:</b> the thread sits on <code>#FFFFFF</code> (was <code>#F2F2F7</code>) because every bubble is now the card. Bubbles: grey <code>#E9E9EB</code> left, blue <code>#0B84FF</code> right.</div>
+  <div><b>Not drawn yet:</b> empty state, dark scheme, typed sheet, banners. They follow the picked shape in the next round.</div>
+</div>
+
+</body>
+</html>

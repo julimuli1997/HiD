@@ -1,11 +1,14 @@
 import HidCore
 import SwiftUI
 
-/// §5.1–§5.3 Conversation screen: pair chip, trash, gear, turn list, dock.
+/// §5.1–§5.3 Conversation screen, read as a chat: a white thread, bubbles that hug their
+/// text, one bubble per turn, and a dock that owns every control.
+///
+/// The pair identity moved from a leading chip to the nav title, so the screen has one
+/// centred identity instead of a left-weighted header.
 struct ConversationView: View {
     @Bindable var model: AppModel
     @Environment(\.colorScheme) private var scheme
-    @Environment(\.dynamicTypeSize) private var typeSize
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var showLanguages = false
     @State private var showSettings = false
@@ -13,6 +16,7 @@ struct ConversationView: View {
     @State private var showTyped = false
 
     private var state: AppState { model.state }
+    private var pairTitle: String { "\(Language.hungarian.endonym) ⇄ \(Language.german.endonym)" }
 
     var body: some View {
         NavigationStack {
@@ -25,24 +29,21 @@ struct ConversationView: View {
                     .padding(.top, 8)
                 }
 
-                turnList
+                thread
 
                 DockView(model: model, showTyped: $showTyped)
             }
-            .background(Theme.appBackground(scheme).ignoresSafeArea())
+            .background(Theme.thread(scheme).ignoresSafeArea())
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
-                ToolbarItem(placement: .topBarLeading) {
+                ToolbarItem(placement: .principal) {
                     Button {
                         showLanguages = true
                     } label: {
                         HStack(spacing: 4) {
-                            Text("Magyar ⇄ Deutsch").font(.system(size: 14, weight: .semibold))
+                            Text(pairTitle).font(.system(size: 17, weight: .semibold))
                             Image(systemName: "chevron.down").font(.system(size: 11, weight: .semibold))
                         }
-                        .padding(.horizontal, 12)
-                        .frame(height: 32)
-                        .background(Theme.card(scheme), in: Capsule())
                     }
                     .accessibilityLabel("Languages, Hungarian and German, button")
                 }
@@ -84,20 +85,30 @@ struct ConversationView: View {
     }
 
     @ViewBuilder
-    private var turnList: some View {
+    private var thread: some View {
         if state.turns.isEmpty {
             EmptyConversationView(model: model)
         } else {
             ScrollViewReader { proxy in
                 ScrollView {
-                    LazyVStack(spacing: Theme.turnGap) {
-                        ForEach(state.turns) { turn in
-                            TurnCardView(turn: turn, model: model)
+                    LazyVStack(alignment: .leading, spacing: 0) {
+                        ForEach(Array(state.turns.enumerated()), id: \.element.id) { index, turn in
+                            if showsSeparator(at: index) {
+                                Text(separatorText(turn.startedAt))
+                                    .font(.system(size: 11, weight: .medium))
+                                    .foregroundStyle(Theme.inkTertiary(scheme))
+                                    .frame(maxWidth: .infinity)
+                                    .padding(.top, index == 0 ? 6 : 14)
+                                    .padding(.bottom, 2)
+                                    .accessibilityHidden(true)
+                            }
+                            TurnBubbleView(turn: turn, model: model, tail: isLastInRun(index))
                                 .id(turn.id)
                         }
                     }
                     .padding(.horizontal, Theme.pageMargin)
-                    .padding(.vertical, 10)
+                    .padding(.top, 4)
+                    .padding(.bottom, 10)
                 }
                 .defaultScrollAnchor(.bottom)
                 .onChange(of: state.turns.count) { _, _ in
@@ -109,6 +120,444 @@ struct ConversationView: View {
                 }
             }
         }
+    }
+
+    /// A chat shows a time separator when the thread resumes after a pause; the first turn
+    /// always gets one so the thread carries a date.
+    private func showsSeparator(at index: Int) -> Bool {
+        guard index > 0 else { return true }
+        return state.turns[index].startedAt
+            .timeIntervalSince(state.turns[index - 1].startedAt) > Theme.separatorGap
+    }
+
+    /// Only the last bubble of a speaker's run carries the tail, as in Messages.
+    private func isLastInRun(_ index: Int) -> Bool {
+        guard index + 1 < state.turns.count else { return true }
+        return state.turns[index + 1].direction.speaker != state.turns[index].direction.speaker
+    }
+
+    private func separatorText(_ date: Date) -> String {
+        let time = date.formatted(date: .omitted, time: .shortened)
+        if Calendar.current.isDateInToday(date) { return "Today \(time)" }
+        return date.formatted(date: .abbreviated, time: .shortened)
+    }
+}
+
+// MARK: - bubble outline
+
+/// A rounded bubble with the tail Messages draws: three 20 pt corners, the tail corner
+/// squared to 6 pt, and an 8 × 16 pt flare that leaves the body.
+///
+/// The path is built from sampled arc points rather than `addArc`: SwiftUI's arc direction
+/// flips with the flipped y-axis, and a corner drawn the wrong way round is a visible notch.
+struct BubbleShape: Shape {
+    let isOut: Bool
+    var tail: Bool = true
+
+    func path(in rect: CGRect) -> Path {
+        let r = Theme.bubbleRadius
+        let tr = tail ? Theme.bubbleTailRadius : r
+        let tw = tail ? Theme.bubbleTailWidth : 0
+        let th = Theme.bubbleTailHeight
+        let x0 = rect.minX, x1 = rect.maxX, y0 = rect.minY, y1 = rect.maxY
+
+        var p = Path()
+        p.move(to: CGPoint(x: x0 + r, y: y0))
+        p.addLine(to: CGPoint(x: x1 - r, y: y0))
+        arc(&p, center: CGPoint(x: x1 - r, y: y0 + r), r: r, from: .pi * 1.5, to: .pi * 2)
+
+        if isOut {
+            p.addLine(to: CGPoint(x: x1, y: y1 - tr))
+            if tail {
+                // Out of the vertical edge, not across the corner: a control point on the
+                // bottom line leaves a step where the side meets the flare.
+                p.addCurve(to: CGPoint(x: x1 + tw, y: y1),
+                           control1: CGPoint(x: x1, y: y1 - 6),
+                           control2: CGPoint(x: x1 + tw - 2, y: y1 - 2))
+                p.addCurve(to: CGPoint(x: x1 - 6, y: y1),
+                           control1: CGPoint(x: x1 + tw - 2, y: y1),
+                           control2: CGPoint(x: x1 - 2, y: y1))
+            } else {
+                arc(&p, center: CGPoint(x: x1 - r, y: y1 - r), r: r, from: 0, to: .pi * 0.5)
+            }
+            p.addLine(to: CGPoint(x: x0 + r, y: y1))
+            arc(&p, center: CGPoint(x: x0 + r, y: y1 - r), r: r, from: .pi * 0.5, to: .pi)
+        } else {
+            p.addLine(to: CGPoint(x: x1, y: y1 - r))
+            arc(&p, center: CGPoint(x: x1 - r, y: y1 - r), r: r, from: 0, to: .pi * 0.5)
+            if tail {
+                p.addLine(to: CGPoint(x: x0 + 6, y: y1))
+                p.addCurve(to: CGPoint(x: x0 - tw, y: y1),
+                           control1: CGPoint(x: x0 + 2, y: y1),
+                           control2: CGPoint(x: x0 - tw + 2, y: y1))
+                p.addCurve(to: CGPoint(x: x0, y: y1 - th),
+                           control1: CGPoint(x: x0 - tw + 2, y: y1 - 2),
+                           control2: CGPoint(x: x0, y: y1 - 6))
+            } else {
+                p.addLine(to: CGPoint(x: x0 + r, y: y1))
+                arc(&p, center: CGPoint(x: x0 + r, y: y1 - r), r: r, from: .pi * 0.5, to: .pi)
+            }
+        }
+
+        p.addLine(to: CGPoint(x: x0, y: y0 + r))
+        arc(&p, center: CGPoint(x: x0 + r, y: y0 + r), r: r, from: .pi, to: .pi * 1.5)
+        p.closeSubpath()
+        return p
+    }
+
+    private func arc(_ p: inout Path, center c: CGPoint, r: CGFloat,
+                     from a0: CGFloat, to a1: CGFloat) {
+        let steps = 8
+        for i in 1...steps {
+            let t = CGFloat(i) / CGFloat(steps)
+            let a = a0 + (a1 - a0) * t
+            p.addLine(to: CGPoint(x: c.x + r * cos(a), y: c.y + r * sin(a)))
+        }
+    }
+}
+
+// MARK: - one turn, as a bubble
+
+/// §6.1 turn, drawn as one chat bubble: translation 18 pt, hairline, original 14 pt.
+struct TurnBubbleView: View {
+    let turn: Turn
+    @Bindable var model: AppModel
+    let tail: Bool
+    @Environment(\.colorScheme) private var scheme
+    @Environment(\.dynamicTypeSize) private var typeSize
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+
+    private var role: Theme.Role { turn.direction.speaker == .a ? .speakerA : .speakerB }
+    private var isOut: Bool { turn.direction.speaker == .b }
+
+    /// 300 pt bubble − 2 × 14 pt padding.
+    private var measure: CGFloat { Theme.bubbleMaxWidth - 28 }
+
+    var body: some View {
+        VStack(alignment: isOut ? .trailing : .leading, spacing: 4) {
+            Text(turn.direction.headerLine)
+                .font(.system(size: 10, weight: .bold))
+                .tracking(0.55)
+                .foregroundStyle(Theme.inkTertiary(scheme))
+                .padding(.horizontal, 12)
+                .accessibilityElement()
+                .accessibilityLabel(turn.direction.accessibilitySentence)
+
+            bubble
+
+            caption
+        }
+        .frame(maxWidth: .infinity, alignment: isOut ? .trailing : .leading)
+        .padding(.top, Theme.bubbleGap)
+        .accessibilityElement(children: .contain)
+    }
+
+    // MARK: bubble body
+
+    @ViewBuilder
+    private var bubble: some View {
+        switch turn.phase {
+        case .listening:
+            listeningBubble
+        case .translating, .slowTranslating:
+            translatingBubble
+        case .failed, .rejected:
+            failedBubble
+        default:
+            contentBubble
+        }
+    }
+
+    /// Both languages in one bubble. The translation leads because that is the line the
+    /// other person reads; the original stays full size below it, never clamped.
+    private var contentBubble: some View {
+        VStack(alignment: .leading, spacing: 0) {
+            if let target = turn.targetText, !target.isEmpty {
+                PronouncedText(
+                    text: target,
+                    language: turn.direction.targetLocale,
+                    fontSize: typeSize.isAccessibilitySize ? 22 : 18,
+                    weight: .semibold,
+                    tracking: -0.32,
+                    color: Theme.bubbleInk(role, scheme)
+                )
+                .frame(maxWidth: measure, alignment: .leading)
+
+                if turn.hasSourceText {
+                    Rectangle()
+                        .fill(Theme.bubbleHairline(role, scheme))
+                        .frame(height: 1)
+                        .padding(.vertical, 7)
+                }
+            }
+
+            if turn.hasSourceText {
+                HStack(alignment: .bottom, spacing: 3) {
+                    PronouncedText(
+                        text: turn.sourceText,
+                        language: turn.direction.sourceLocale,
+                        fontSize: typeSize.isAccessibilitySize ? 17 : 14,
+                        weight: .regular,
+                        color: Theme.bubbleOriginalInk(role, scheme)
+                    )
+                    .frame(maxWidth: measure - (replayAvailable ? 36 : 0), alignment: .leading)
+
+                    if turn.isProvisional {
+                        PartialCaret(role: role, reduceMotion: reduceMotion)
+                            .padding(.bottom, 1)
+                    }
+                }
+            }
+        }
+        .padding(.horizontal, 14)
+        .padding(.top, 10)
+        .padding(.bottom, 11)
+        .fixedSize(horizontal: true, vertical: false)
+        .background {
+            BubbleShape(isOut: isOut, tail: tail).fill(Theme.bubbleFill(role, scheme))
+        }
+        .overlay(alignment: .bottomTrailing) {
+            if replayAvailable {
+                ReplayControl(turn: turn, model: model, role: role)
+                    .padding(.trailing, 5)
+                    .padding(.bottom, -5)
+            }
+        }
+    }
+
+    /// Nothing said yet: a dashed, tinted ghost so an empty turn is never a solid bubble.
+    /// A placeholder is the one bubble that keeps the full measure — it stands in for the
+    /// message that is about to arrive.
+    @ViewBuilder
+    private var listeningBubble: some View {
+        if turn.hasSourceText {
+            HStack(alignment: .bottom, spacing: 3) {
+                PronouncedText(
+                    text: turn.sourceText,
+                    language: turn.direction.sourceLocale,
+                    fontSize: 17,
+                    weight: .regular,
+                    color: Theme.bubbleInk(role, scheme)
+                )
+                .frame(maxWidth: measure, alignment: .leading)
+
+                PartialCaret(role: role, reduceMotion: reduceMotion)
+                    .padding(.bottom, 1)
+            }
+            .padding(.horizontal, 14)
+            .padding(.vertical, 10)
+            .fixedSize(horizontal: true, vertical: false)
+            .background {
+                BubbleShape(isOut: isOut, tail: tail).fill(Theme.bubbleFill(role, scheme))
+            }
+        } else {
+            Text(turn.silenceHintVisible ? model.copy(.cardListeningPrompt) : model.listeningHint())
+                .font(.system(size: 14))
+                .foregroundStyle(Theme.inkSecondary(scheme))
+                .fixedSize(horizontal: false, vertical: true)
+                .frame(maxWidth: measure, alignment: .leading)
+                .padding(.horizontal, 14)
+                .padding(.vertical, 11)
+                .background {
+                    BubbleShape(isOut: isOut, tail: tail)
+                        .fill(Theme.bubbleGhostFill(scheme))
+                }
+                .overlay {
+                    BubbleShape(isOut: isOut, tail: tail)
+                        .stroke(
+                            Theme.bubbleGhostBorder(scheme),
+                            style: StrokeStyle(lineWidth: 1.5, dash: [4, 3])
+                        )
+                }
+        }
+    }
+
+    /// The words are frozen; the translation slot holds the typing indicator until it lands.
+    private var translatingBubble: some View {
+        VStack(alignment: .leading, spacing: 0) {
+            PronouncedText(
+                text: turn.sourceText,
+                language: turn.direction.sourceLocale,
+                fontSize: 17,
+                weight: .regular,
+                color: Theme.bubbleInk(role, scheme)
+            )
+            .frame(maxWidth: measure, alignment: .leading)
+
+            Rectangle()
+                .fill(Theme.bubbleHairline(role, scheme))
+                .frame(height: 1)
+                .padding(.vertical, 7)
+
+            TypingDots(reduceMotion: reduceMotion, ink: Theme.bubbleOriginalInk(role, scheme))
+        }
+        .padding(.horizontal, 14)
+        .padding(.top, 10)
+        .padding(.bottom, 11)
+        .fixedSize(horizontal: true, vertical: false)
+        .background {
+            BubbleShape(isOut: isOut, tail: tail).fill(Theme.bubbleFill(role, scheme))
+        }
+    }
+
+    /// F1 / F6: the utterance is kept, but nobody claims it was translated.
+    private var failedBubble: some View {
+        Text(turn.hasSourceText ? turn.sourceText : model.copy(.cardNotTranslated))
+            .font(.system(size: 15))
+            .foregroundStyle(Theme.inkSecondary(scheme))
+            .fixedSize(horizontal: false, vertical: true)
+            .frame(maxWidth: measure, alignment: .leading)
+            .padding(.horizontal, 14)
+            .padding(.vertical, 10)
+            .background {
+                BubbleShape(isOut: isOut, tail: tail).fill(Theme.panel(scheme))
+            }
+            .overlay(alignment: .topTrailing) {
+                Image(systemName: "exclamationmark.circle.fill")
+                    .font(.system(size: 16))
+                    .foregroundStyle(Theme.paint(.danger, scheme).fill)
+                    .offset(x: 6, y: -6)
+                    .accessibilityHidden(true)
+            }
+    }
+
+    // MARK: footer line
+
+    @ViewBuilder
+    private var caption: some View {
+        switch turn.phase {
+        case .translating, .slowTranslating:
+            HStack(spacing: 8) {
+                Text(model.copy(turn.phase == .slowTranslating ? .cardStillTranslating : .cardTranslating))
+                    .font(.system(size: 11))
+                    .foregroundStyle(Theme.inkSecondary(scheme))
+                if turn.cancelAffordanceVisible {
+                    Button(model.copy(.cardCancel)) { model.send(.cancelTranslation(turn.id)) }
+                        .font(.system(size: 11, weight: .semibold))
+                        .buttonStyle(.plain)
+                        .foregroundStyle(Theme.inkPrimary(scheme))
+                        .frame(minHeight: 44)
+                        .contentShape(Rectangle())
+                }
+            }
+            .padding(.horizontal, 12)
+
+        case .failed, .rejected:
+            HStack(spacing: 8) {
+                Text(failureLine)
+                    .font(.system(size: 11))
+                    .foregroundStyle(Theme.paint(.danger, scheme).fill)
+                    .fixedSize(horizontal: false, vertical: true)
+                if turn.failure != .cancelledByUser {
+                    Button(model.copy(.cardRetry)) { model.send(.retryTranslation(turn.id)) }
+                        .font(.system(size: 11, weight: .semibold))
+                        .buttonStyle(.plain)
+                        .foregroundStyle(Theme.inkPrimary(scheme))
+                        .frame(minHeight: 44)
+                        .contentShape(Rectangle())
+                }
+            }
+            .padding(.horizontal, 12)
+
+        default:
+            if let line = footerLine {
+                Text(line)
+                    .font(.system(size: 11))
+                    .foregroundStyle(Theme.inkSecondary(scheme))
+                    .fixedSize(horizontal: false, vertical: true)
+                    .padding(.horizontal, 12)
+            }
+        }
+    }
+
+    private var replayAvailable: Bool {
+        turn.phase == .done || turn.phase == .audioUnavailable || turn.phase == .incomplete
+    }
+
+    private var failureLine: String {
+        guard let failure = turn.failure else { return model.copy(.cardNotTranslated) }
+        if failure == .cancelledByUser { return model.copyEntry(.cardCancelledByUser).text }
+        let reason = failure.footerKey.map { model.copy($0) } ?? model.copy(.errorServiceUnavailable)
+        return model.copy(failure.titleKey) + " · " + reason
+    }
+
+    private var footerLine: String? {
+        switch turn.phase {
+        case .audioUnavailable:
+            if turn.audioUnavailableCause == .noLocalVoice {
+                return model.noVoiceHint(for: turn)
+            }
+            return model.copy(.cardAudioUnavailable)
+        case .incomplete:
+            return turn.footer.map(model.copy)
+        default:
+            if turn.stoppedAtCeiling { return model.copy(.cardStoppedAtOneMinute) }
+            return turn.footer.map(model.copy)
+        }
+    }
+}
+
+/// §6.4 replay control, sized for a bubble corner: 30 pt disc, 44 pt target.
+struct ReplayControl: View {
+    let turn: Turn
+    @Bindable var model: AppModel
+    let role: Theme.Role
+    @Environment(\.colorScheme) private var scheme
+
+    private var isPlaying: Bool { turn.audio == .playing }
+
+    var body: some View {
+        Button {
+            isPlaying ? model.send(.pauseTapped) : model.send(.playTapped(turn.id))
+        } label: {
+            Image(systemName: glyph)
+                .font(.system(size: 12, weight: .bold))
+                .foregroundStyle(turn.audio == .unavailable
+                                 ? Theme.bubbleOriginalInk(role, scheme)
+                                 : Theme.bubbleInk(role, scheme))
+                .frame(width: 30, height: 30)
+                .background(Theme.bubbleControl(role, scheme), in: Circle())
+                .frame(width: 44, height: 44)
+                .contentShape(Rectangle())
+        }
+        .disabled(turn.audio == .unavailable)
+        .accessibilityLabel(turn.direction.playAccessibilityLabel)
+        .accessibilityValue(isPlaying ? "Playing" : "")
+    }
+
+    private var glyph: String {
+        switch turn.audio {
+        case .playing: "pause.fill"
+        case .preparing: "ellipsis"
+        case .unavailable: "speaker.slash.fill"
+        case .ready, .none: "play.fill"
+        }
+    }
+}
+
+/// The three-dot "translation is being typed" indicator, drawn in the bubble's own ink.
+struct TypingDots: View {
+    let reduceMotion: Bool
+    let ink: Color
+    @State private var animating = false
+
+    var body: some View {
+        HStack(spacing: 4) {
+            ForEach(0..<3, id: \.self) { i in
+                Circle()
+                    .fill(ink)
+                    .frame(width: 7, height: 7)
+                    .opacity(animating ? 1 : 0.35)
+                    .animation(
+                        reduceMotion ? nil
+                            : .easeInOut(duration: 0.6).repeatForever(autoreverses: true).delay(Double(i) * 0.18),
+                        value: animating
+                    )
+            }
+        }
+        .frame(height: 12)
+        .onAppear { animating = true }
+        .accessibilityHidden(true)
     }
 }
 
@@ -125,7 +574,7 @@ struct EmptyConversationView: View {
                     .foregroundStyle(Theme.inkTertiary(scheme))
                 LetterDisc(letter: "B", role: .speakerB, size: 26)
             }
-            Text("Magyar ⇄ Deutsch")
+            Text("\(Language.hungarian.endonym) ⇄ \(Language.german.endonym)")
                 .font(.system(size: 26, weight: .bold))
                 .tracking(-0.8)
                 .foregroundStyle(Theme.inkPrimary(scheme))
@@ -141,7 +590,8 @@ struct EmptyConversationView: View {
                 )
             }
             .padding(14)
-            .background(Theme.card(scheme), in: RoundedRectangle(cornerRadius: 20, style: .continuous))
+            // The thread is white now, so the instruction card borrows the panel fill.
+            .background(Theme.panel(scheme), in: RoundedRectangle(cornerRadius: 20, style: .continuous))
 
             Text("A beszélgetés nem kerül mentésre · Das Gespräch wird nicht gespeichert")
                 .font(.system(size: 11.5))
@@ -151,215 +601,6 @@ struct EmptyConversationView: View {
         .padding(.horizontal, 28)
         .padding(.bottom, 40)
         .frame(maxWidth: .infinity, maxHeight: .infinity)
-    }
-}
-
-/// §6.1 turn card.
-struct TurnCardView: View {
-    let turn: Turn
-    @Bindable var model: AppModel
-    @Environment(\.colorScheme) private var scheme
-    @Environment(\.dynamicTypeSize) private var typeSize
-    @Environment(\.accessibilityReduceMotion) private var reduceMotion
-
-    private var role: Theme.Role {
-        turn.direction.speaker == .a ? .speakerA : .speakerB
-    }
-
-    var body: some View {
-        HStack(alignment: .top, spacing: 0) {
-            Rectangle()
-                .fill(Theme.paint(role, scheme).fill)
-                .frame(width: 4)
-
-            VStack(alignment: .leading, spacing: 9) {
-                header
-                sourceText
-                if turn.phase.isTranslating {
-                    TranslatingChip(slow: turn.phase == .slowTranslating, model: model)
-                }
-                if let target = turn.targetText {
-                    targetPanel(target)
-                }
-                if let footer = footerText {
-                    Text(footer)
-                        .font(.system(size: 12.5))
-                        .foregroundStyle(Theme.inkSecondary(scheme))
-                }
-                actions
-            }
-            .padding(.top, 12)
-            .padding(.bottom, 13)
-            .padding(.leading, 16)
-            .padding(.trailing, 15)
-        }
-        .background(Theme.card(scheme), in: RoundedRectangle(cornerRadius: Theme.cardRadius, style: .continuous))
-        .overlay(
-            RoundedRectangle(cornerRadius: Theme.cardRadius, style: .continuous)
-                .strokeBorder(
-                    turn.phase.isCapturing ? Theme.paint(role, scheme).fill : Theme.separator(scheme),
-                    lineWidth: turn.phase.isCapturing ? 1.5 : 1
-                )
-        )
-        .accessibilityElement(children: .contain)
-    }
-
-    private var header: some View {
-        HStack(spacing: 8) {
-            LetterDisc(letter: turn.direction.speaker.letter, role: role, size: 26)
-            Text(turn.direction.headerLine)
-                .font(.system(size: 10.5, weight: .bold))
-                .tracking(0.55)
-                .foregroundStyle(Theme.inkTertiary(scheme))
-            Spacer(minLength: 6)
-            Text(turn.phase.isCapturing ? "now" : turn.startedAt.formatted(date: .omitted, time: .shortened))
-                .font(.system(size: 10.5, design: .monospaced))
-                .foregroundStyle(Theme.inkTertiary(scheme))
-        }
-        .accessibilityElement(children: .ignore)
-        .accessibilityLabel(turn.direction.accessibilitySentence)
-    }
-
-    @ViewBuilder
-    private var sourceText: some View {
-        if turn.hasSourceText {
-            HStack(alignment: .firstTextBaseline, spacing: 2) {
-                PronouncedText(
-                    text: turn.sourceText,
-                    language: turn.accessibilityLanguage,
-                    fontSize: turn.isProvisional ? 20 : 17,
-                    weight: .regular,
-                    color: Theme.inkPrimary(scheme)
-                )
-                if turn.isProvisional {
-                    PartialCaret(role: role, reduceMotion: reduceMotion)
-                }
-            }
-        } else if turn.phase.isCapturing {
-            // §Delta 1: a partial-free ASR stage answers only after Stop, so the text line is
-            // empty while the person speaks. Show the listening state instead of a blank card,
-            // and say plainly when the transcript arrives. No placeholder words, ever.
-            Text(turn.silenceHintVisible ? model.copy(.cardListeningPrompt) : model.listeningHint())
-                .font(.system(size: 17))
-                .foregroundStyle(Theme.inkTertiary(scheme))
-        } else if turn.silenceHintVisible {
-            Text(model.copy(.cardListeningPrompt))
-                .font(.system(size: 17))
-                .foregroundStyle(Theme.inkTertiary(scheme))
-        }
-    }
-
-    private func targetPanel(_ target: String) -> some View {
-        VStack(alignment: .leading, spacing: 6) {
-            HStack {
-                Text(turn.direction.targetLanguageTag)
-                    .font(.system(size: 10.5, weight: .bold))
-                    .tracking(0.55)
-                    .foregroundStyle(Theme.inkTertiary(scheme))
-                Spacer()
-                ReplayControl(turn: turn, model: model)
-            }
-            .frame(height: 38)
-
-            PronouncedText(
-                text: target,
-                language: turn.targetAccessibilityLanguage,
-                fontSize: typeSize.isAccessibilitySize ? 30 : 20,
-                weight: .semibold,
-                tracking: -0.35,
-                color: Theme.inkPrimary(scheme)
-            )
-        }
-        .padding(EdgeInsets(top: 7, leading: 12, bottom: 10, trailing: 12))
-        .background(Theme.panel(scheme), in: RoundedRectangle(cornerRadius: Theme.panelRadius, style: .continuous))
-        .accessibilityElement(children: .contain)
-        .accessibilityLabel(turn.direction.targetPanelAccessibilityLabel)
-    }
-
-    private var footerText: String? {
-        switch turn.phase {
-        case .failed:
-            guard let failure = turn.failure else { return nil }
-            if failure == .cancelledByUser {
-                return model.copyEntry(.cardCancelledByUser).text
-            }
-            return model.copy(failure.titleKey) + " · " + model.copy(failure.footerKey ?? .errorServiceUnavailable)
-        case .audioUnavailable:
-            // §Delta 3: with no broker TTS a missing exact voice is a local, fixable condition —
-            // the same complete result, plus the one place a voice can be added.
-            if turn.audioUnavailableCause == .noLocalVoice {
-                return model.noVoiceHint(for: turn)
-            }
-            return model.copy(.cardAudioUnavailable)
-        case .incomplete:
-            return turn.footer.map(model.copy)
-        default:
-            if turn.stoppedAtCeiling { return model.copy(.cardStoppedAtOneMinute) }
-            return turn.footer.map(model.copy)
-        }
-    }
-
-    @ViewBuilder
-    private var actions: some View {
-        if turn.phase == .failed || turn.phase == .rejected {
-            HStack(spacing: 8) {
-                Button(model.copy(.cardRetry)) { model.send(.retryTranslation(turn.id)) }
-                    .buttonStyle(.borderedProminent)
-                    .controlSize(.regular)
-                Button(model.copy(.cardCancel)) {}
-                    .buttonStyle(.bordered)
-                Spacer()
-            }
-            .font(.system(size: 13, weight: .semibold))
-        } else if turn.cancelAffordanceVisible {
-            HStack {
-                Spacer()
-                Button(model.copy(.cardCancel)) { model.send(.cancelTranslation(turn.id)) }
-                    .buttonStyle(.bordered)
-                    // §12.7: 34 pt visual + ≥10 pt slop keeps the target ≥44 pt (gap N3/P6).
-                    .controlSize(.regular)
-                    .contentShape(Rectangle())
-            }
-        }
-    }
-}
-
-/// §6.4 replay control.
-struct ReplayControl: View {
-    let turn: Turn
-    @Bindable var model: AppModel
-    @Environment(\.colorScheme) private var scheme
-
-    private var isPlaying: Bool { turn.audio == .playing }
-
-    var body: some View {
-        Button {
-            isPlaying ? model.send(.pauseTapped) : model.send(.playTapped(turn.id))
-        } label: {
-            Image(systemName: glyph)
-                .font(.system(size: 14, weight: .semibold))
-                .foregroundStyle(turn.audio == .unavailable
-                                 ? Theme.inkSecondary(scheme)
-                                 : Theme.paint(turn.direction.speaker == .a ? .speakerA : .speakerB, scheme).fill)
-                .frame(width: 38, height: 38)
-                .background(Theme.card(scheme), in: Circle())
-                .overlay(Circle().strokeBorder(Theme.borderControl(scheme), lineWidth: 1))
-                // 38 pt visual + 3 pt slop = 44 pt hit area (§6.4).
-                .contentShape(Circle().inset(by: -3))
-        }
-        .disabled(turn.audio == .unavailable)
-        .frame(width: 44, height: 44)
-        .accessibilityLabel(turn.direction.playAccessibilityLabel)
-        .accessibilityValue(isPlaying ? "Playing" : "")
-    }
-
-    private var glyph: String {
-        switch turn.audio {
-        case .playing: "pause.fill"
-        case .preparing: "ellipsis"
-        case .unavailable: "speaker.slash"
-        case .ready, .none: "play.fill"
-        }
     }
 }
 
@@ -387,41 +628,11 @@ struct PartialCaret: View {
 
     var body: some View {
         Rectangle()
-            .fill(Theme.paint(role, scheme).fill)
-            .frame(width: 2, height: 20)
+            .fill(Theme.bubbleInk(role, scheme))
+            .frame(width: 2, height: 16)
             .opacity(reduceMotion ? 1 : (dim ? 0.2 : 1))
             .animation(reduceMotion ? nil : .easeInOut(duration: 0.6).repeatForever(), value: dim)
             .onAppear { dim = reduceMotion ? false : true }
-    }
-}
-
-struct TranslatingChip: View {
-    let slow: Bool
-    @Bindable var model: AppModel
-    @Environment(\.colorScheme) private var scheme
-
-    var body: some View {
-        VStack(alignment: .leading, spacing: 6) {
-            HStack(spacing: 6) {
-                ProgressView().controlSize(.mini)
-                Text(model.copy(slow ? .cardStillTranslating : .cardTranslating))
-                    .font(.system(size: 11.5, weight: .semibold))
-            }
-            .padding(.horizontal, 9)
-            .padding(.vertical, 5)
-            .overlay(
-                Capsule().strokeBorder(Theme.separator(scheme), lineWidth: 1)
-            )
-            .accessibilityElement(children: .combine)
-
-            if slow {
-                // §4.4: no ETA, no percentage — and the copy says so explicitly.
-                Text(model.copy(.cardSlowBody))
-                    .font(.system(size: 12.5))
-                    .foregroundStyle(Theme.inkSecondary(scheme))
-                    .lineLimit(2)
-            }
-        }
     }
 }
 
