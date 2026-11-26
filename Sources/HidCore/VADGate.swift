@@ -36,15 +36,16 @@ public struct VADGate: Sendable {
         public var openVotes: Int = 3
         /// 200 ms ring buffer armed at Start.
         public var preRollFrames: Int = 10
-        /// 1200 ms of trailing silence ends the turn.
+        /// 5000 ms of trailing silence ends the turn.
         ///
-        /// The client adapter pins 360 ms (TV-04). That is shorter than an ordinary breath pause:
-        /// on `your-phone` a normal sentence was cut in the middle, and the recogniser received a
-        /// fragment. Owner decision 2026-11-26: the endpoint must tolerate pauses while speaking,
-        /// at the cost of ending the turn later — 1200 ms covers breath and thinking pauses.
-        /// This is a client-side policy value; the wire contract is unchanged (`end(reason="vad")`
-        /// is still what leaves the phone).
-        public var endSilenceMS: Int = 1_200
+        /// The client adapter pins 360 ms (TV-04) — shorter than an ordinary breath pause, so a
+        /// normal sentence was cut mid-word on `your-phone`. The owner then asked twice for pauses
+        /// to be possible at all; 1200 ms was still "far too short" for him, so the endpoint now
+        /// sits at 5 s. `Stop` still ends the turn immediately, so this is only the fallback for a
+        /// speaker who simply stops talking.
+        /// Client-side policy value; the wire contract is unchanged (`end(reason="vad")` is still
+        /// what leaves the phone).
+        public var endSilenceMS: Int = 5_000
         /// 640 000 B = 20 s including pre-roll.
         public var pcmCapBytes: Int = 640_000
         /// 5 s without a voiced frame → back to Ready, nothing sent.

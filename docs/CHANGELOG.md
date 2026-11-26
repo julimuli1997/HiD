@@ -7,19 +7,22 @@ document supersedes which.
 Format: newest first. Each entry names the files, the decision behind the change, and what it
 supersedes.
 
-## 2026-11-26 — End-of-turn silence lengthened to 1200 ms (owner decision)
+## 2026-11-26 — End-of-turn silence lengthened to 5000 ms (owner decision)
 
 **What changed:** the client's VAD endpoint tolerates a speaking pause. `VADGate.Config.endSilenceMS`
-goes from **360 ms to 1200 ms**; the two vendored `speech-v1.client-adapter.md` copies (table row and
-TV-04 vector) say so, including that 1200 ms is an override.
+goes from **360 ms to 5000 ms**; the two vendored `speech-v1.client-adapter.md` copies (table row and
+TV-04 vector) say so, including that 5000 ms is an override. 1200 ms was tried first and rejected by
+the owner on the device ("far too short") in the same session — the endpoint is now a fallback for a
+speaker who simply stops talking, not an interaction; `Stop` still ends a turn immediately.
 
 **Why:** measured on `your-phone`. With 360 ms — shorter than an ordinary breath pause (300–800 ms) —
 a normal sentence was cut in the middle and the recogniser received a fragment; the owner asked for
 pauses to be possible without the turn ending.
 
-**Cost, stated plainly:** every turn now ends 0.84 s later than before, and the uploaded PCM carries
-up to 1.2 s of trailing silence that the recogniser has to encode. Typical turn end-to-end will rise
-by roughly this amount. The wire is unchanged: `end(reason="vad")` is still what leaves the phone,
+**Cost, stated plainly:** a turn that is left to end by itself now ends 5 s after the last word, and
+the uploaded PCM carries up to 5 s of trailing silence that the recogniser has to encode (~+2 s of
+encode time on this host). In practice `Stop` is the fast path: the pause tolerance only exists so a
+hesitation does not cost the sentence. The wire is unchanged: `end(reason="vad")` is still what leaves the phone,
 so `speech-v1` needs no new event, no new error and no contract regeneration.
 
 **Supersedes** the 360 ms figure in ADR-001 §4 (diagram and the p50 latency row) for the shipped
