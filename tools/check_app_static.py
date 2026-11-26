@@ -496,6 +496,37 @@ def local_provider_checks(app: pathlib.Path | None = None,
     return problems
 
 
+def audio_tap_checks(app: pathlib.Path | None = None) -> list[str]:
+    """Regression guard for the realtime-tap isolation trap (1.1 (7) device crash).
+
+    A tap block declared as a plain trailing closure inside the `@MainActor` capture class
+    inherits main-actor isolation, while AVFoundation calls it on its own RealtimeMessenger
+    queue: the first buffer traps with `_dispatch_assert_queue_fail` / SIGTRAP (measured on
+    your-phone, crash report `Hid-2026-11-26-220338.ips`). The block must be an explicitly
+    `@Sendable` value passed as `block:`.
+    """
+    path = (app or APP) / "AudioCapture.swift"
+    if not path.exists():
+        return [f"{path.name}: missing"]
+    text = path.read_text()
+    problems: list[str] = []
+    if not re.search(r"let tapBlock:\s*@Sendable\s*\(", text):
+        problems.append("AudioCapture.swift: installTap is not given an explicitly @Sendable block")
+    if "block: tapBlock" not in text:
+        problems.append("AudioCapture.swift: the tap block is not passed as `block:`")
+    if re.search(r"installTap\([^)]*\)\s*\{", text, re.S):
+        problems.append(
+            "AudioCapture.swift: installTap uses a trailing closure — it would inherit @MainActor "
+            "isolation and trap on the audio thread"
+        )
+    if not re.search(r"^func convertTapBuffer\(", text, re.M):
+        problems.append(
+            "AudioCapture.swift: convertTapBuffer is not at file scope — a static member of the "
+            "@MainActor class inherits its isolation"
+        )
+    return problems
+
+
 def _scratch_trees() -> tuple[pathlib.Path, pathlib.Path]:
     """A throwaway (app, core) pair holding the real files, for negative controls."""
     root = pathlib.Path(tempfile.mkdtemp(prefix="hid-rules-"))
@@ -672,6 +703,7 @@ def main() -> int:
     problems.extend(banner_dispatch_checks())
     problems.extend(settings_persistence_checks())
     problems.extend(local_provider_checks())
+    problems.extend(audio_tap_checks())
 
     print(f"AppModel members: {len(app_model)} · Theme members: {len(theme)} · CopyKey cases: {len(copy_keys)}")
     if problems:

@@ -96,14 +96,20 @@ final class AudioCapture: AudioCapturing {
                 self?.consume(slice, isVoiced: voiced)
             }
         }
-
-        input.installTap(onBus: 0, bufferSize: 1_600, format: inputFormat) { buffer, _ in
-            guard let frame = Self.convert(buffer, with: converter, to: outputFormat) else { return }
+        // The block must be **explicitly `@Sendable`**. Declared as a plain closure inside this
+        // `@MainActor` type it inherits main-actor isolation, and AVFoundation calls it on its own
+        // `RealtimeMessenger` queue: Swift 6 then traps on the first buffer with
+        // `_dispatch_assert_queue_fail` / SIGTRAP. That is what killed the first 1.1 (7) turns.
+        let converterBox = ConverterBox(converter: converter, format: outputFormat)
+        let tapBlock: @Sendable (AVAudioPCMBuffer, AVAudioTime) -> Void = { buffer, _ in
+            guard let frame = convertTapBuffer(buffer, using: converterBox) else { return }
             assemblerLocal.append(frame) { slice in
                 let voiced = classifierLocal.isVoiced(slice)
                 emitQueue.async { onSlice(slice, voiced) }
             }
         }
+
+        input.installTap(onBus: 0, bufferSize: 1_600, format: inputFormat, block: tapBlock)
 
         engine.prepare()
         try engine.start()
@@ -147,31 +153,47 @@ final class AudioCapture: AudioCapturing {
         }
     }
 
-    /// Convert one tap buffer to 16 kHz mono PCM16 LE.
-    private static func convert(
-        _ buffer: AVAudioPCMBuffer,
-        with converter: AVAudioConverter,
-        to format: AVAudioFormat
-    ) -> Data? {
-        let ratio = format.sampleRate / buffer.format.sampleRate
-        let capacity = AVAudioFrameCount(Double(buffer.frameLength) * ratio) + 1
-        guard let output = AVAudioPCMBuffer(pcmFormat: format, frameCapacity: capacity) else { return nil }
+}
 
-        var supplied = false
-        var error: NSError?
-        let status = converter.convert(to: output, error: &error) { _, statusPointer in
-            if supplied {
-                statusPointer.pointee = .noDataNow
-                return nil
-            }
-            supplied = true
-            statusPointer.pointee = .haveData
-            return buffer
-        }
-        guard status == .haveData || status == .inputRanDry, error == nil else { return nil }
-        guard let channel = output.int16ChannelData?[0] else { return nil }
-        return Data(bytes: channel, count: Int(output.frameLength) * MemoryLayout<Int16>.size)
+/// Carries the converter and its target format into the realtime tap.
+///
+/// `AVAudioConverter` and `AVAudioFormat` are not `Sendable`, but the tap block must be
+/// `@Sendable` (see `AudioCapture.start`). The box is the honest statement of the ownership that
+/// already exists: only the tap thread ever touches either object.
+final class ConverterBox: @unchecked Sendable {
+    let converter: AVAudioConverter
+    let format: AVAudioFormat
+
+    init(converter: AVAudioConverter, format: AVAudioFormat) {
+        self.converter = converter
+        self.format = format
     }
+}
+
+/// Convert one tap buffer to 16 kHz mono PCM16 LE.
+///
+/// File scope on purpose: a static member of the `@MainActor` capture class would inherit that
+/// isolation, and calling it from the audio thread traps.
+func convertTapBuffer(_ buffer: AVAudioPCMBuffer, using box: ConverterBox) -> Data? {
+    let format = box.format
+    let ratio = format.sampleRate / buffer.format.sampleRate
+    let capacity = AVAudioFrameCount(Double(buffer.frameLength) * ratio) + 1
+    guard let output = AVAudioPCMBuffer(pcmFormat: format, frameCapacity: capacity) else { return nil }
+
+    var supplied = false
+    var error: NSError?
+    let status = box.converter.convert(to: output, error: &error) { _, statusPointer in
+        if supplied {
+            statusPointer.pointee = .noDataNow
+            return nil
+        }
+        supplied = true
+        statusPointer.pointee = .haveData
+        return buffer
+    }
+    guard status == .haveData || status == .inputRanDry, error == nil else { return nil }
+    guard let channel = output.int16ChannelData?[0] else { return nil }
+    return Data(bytes: channel, count: Int(output.frameLength) * MemoryLayout<Int16>.size)
 }
 
 /// Accumulates arbitrary byte counts into exact 640-byte frames. Lock-protected because it
