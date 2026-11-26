@@ -1,0 +1,1301 @@
+Command line invocation:
+    /Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild test -project Hid.xcodeproj -scheme Hid -destination "platform=iOS Simulator,id=16E721B0-E5DB-4F96-8737-5C4681276FE0" CODE_SIGNING_ALLOWED=NO
+
+Build settings from command line:
+    CODE_SIGNING_ALLOWED = NO
+
+Resolve Package Graph
+
+
+Resolved source packages:
+  HidCore: /tmp/hid-run
+
+ComputePackagePrebuildTargetDependencyGraph
+
+Prepare packages
+
+CreateBuildRequest
+
+SendProjectDescription
+
+CreateBuildOperation
+
+ComputeTargetDependencyGraph
+note: Building targets in dependency order
+note: Target dependency graph (4 targets)
+    Target 'HidUITests' in project 'Hid'
+        ➜ Explicit dependency on target 'Hid' in project 'Hid'
+    Target 'Hid' in project 'Hid'
+        ➜ Explicit dependency on target 'HidCore-product' in project 'HidCore'
+    Target 'HidCore-product' in project 'HidCore'
+        ➜ Explicit dependency on target 'HidCore' in project 'HidCore'
+    Target 'HidCore' in project 'HidCore' (no dependencies)
+
+GatherProvisioningInputs
+
+CreateBuildDescription
+
+ExecuteExternalTool /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc --version
+
+ExecuteExternalTool /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -v -E -dM -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk -x c -c /dev/null
+
+ExecuteExternalTool /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/ld -version_details
+
+Build description signature: 283c1e3cb172a343c859b3c493214416
+Build description path: /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Intermediates.noindex/XCBuildData/283c1e3cb172a343c859b3c493214416.xcbuilddata
+ClangStatCache /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk /Users/user/Library/Developer/Xcode/DerivedData/SDKStatCaches.noindex/iphonesimulator27.2-24B8118-cc78df9d8a9de6526dea716b1c70fd8e.sdkstatcache
+    cd /tmp/hid-run/Hid.xcodeproj
+    /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk -o /Users/user/Library/Developer/Xcode/DerivedData/SDKStatCaches.noindex/iphonesimulator27.2-24B8118-cc78df9d8a9de6526dea716b1c70fd8e.sdkstatcache
+
+Copy /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Intermediates.noindex/GeneratedModuleMaps-iphonesimulator/HidCore.modulemap /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Intermediates.noindex/HidCore.build/Debug-iphonesimulator/HidCore-t.build/HidCore.modulemap (in target 'HidCore' from project 'HidCore')
+    cd /tmp/hid-run
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Intermediates.noindex/HidCore.build/Debug-iphonesimulator/HidCore-t.build/HidCore.modulemap /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Intermediates.noindex/GeneratedModuleMaps-iphonesimulator
+
+WriteAuxiliaryFile /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Intermediates.noindex/Hid.build/Debug-iphonesimulator/HidUITests.build/empty-HidUITests.plist (in target 'HidUITests' from project 'Hid')
+    cd /tmp/hid-run
+    write-file /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Intermediates.noindex/Hid.build/Debug-iphonesimulator/HidUITests.build/empty-HidUITests.plist
+
+WriteAuxiliaryFile /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Intermediates.noindex/Hid.build/Debug-iphonesimulator/HidUITests.build/ProductTypeInfoPlistAdditions.plist (in target 'HidUITests' from project 'Hid')
+    cd /tmp/hid-run
+    write-file /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Intermediates.noindex/Hid.build/Debug-iphonesimulator/HidUITests.build/ProductTypeInfoPlistAdditions.plist
+
+WriteAuxiliaryFile /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Intermediates.noindex/Hid.build/Debug-iphonesimulator/HidUITests.build/Objects-normal/arm64/HidUITests.SwiftFileList (in target 'HidUITests' from project 'Hid')
+    cd /tmp/hid-run
+    write-file /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Intermediates.noindex/Hid.build/Debug-iphonesimulator/HidUITests.build/Objects-normal/arm64/HidUITests.SwiftFileList
+
+WriteAuxiliaryFile /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Intermediates.noindex/Hid.build/Debug-iphonesimulator/HidUITests.build/Objects-normal/arm64/HidUITests.LinkFileList (in target 'HidUITests' from project 'Hid')
+    cd /tmp/hid-run
+    write-file /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Intermediates.noindex/Hid.build/Debug-iphonesimulator/HidUITests.build/Objects-normal/arm64/HidUITests.LinkFileList
+
+WriteAuxiliaryFile /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Intermediates.noindex/Hid.build/Debug-iphonesimulator/HidUITests.build/Objects-normal/arm64/HidUITests-OutputFileMap.json (in target 'HidUITests' from project 'Hid')
+    cd /tmp/hid-run
+    write-file /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Intermediates.noindex/Hid.build/Debug-iphonesimulator/HidUITests.build/Objects-normal/arm64/HidUITests-OutputFileMap.json
+
+WriteAuxiliaryFile /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Intermediates.noindex/Hid.build/Debug-iphonesimulator/HidUITests.build/Objects-normal/arm64/HidUITests.SwiftConstValuesFileList (in target 'HidUITests' from project 'Hid')
+    cd /tmp/hid-run
+    write-file /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Intermediates.noindex/Hid.build/Debug-iphonesimulator/HidUITests.build/Objects-normal/arm64/HidUITests.SwiftConstValuesFileList
+
+WriteAuxiliaryFile /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Intermediates.noindex/Hid.build/Debug-iphonesimulator/HidUITests.build/Objects-normal/arm64/HidUITests_const_extract_protocols.json (in target 'HidUITests' from project 'Hid')
+    cd /tmp/hid-run
+    write-file /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Intermediates.noindex/Hid.build/Debug-iphonesimulator/HidUITests.build/Objects-normal/arm64/HidUITests_const_extract_protocols.json
+
+WriteAuxiliaryFile /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Intermediates.noindex/Hid.build/Debug-iphonesimulator/HidUITests.build/HidUITests.hmap (in target 'HidUITests' from project 'Hid')
+    cd /tmp/hid-run
+    write-file /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Intermediates.noindex/Hid.build/Debug-iphonesimulator/HidUITests.build/HidUITests.hmap
+
+WriteAuxiliaryFile /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Intermediates.noindex/Hid.build/Debug-iphonesimulator/HidUITests.build/HidUITests.DependencyStaticMetadataFileList (in target 'HidUITests' from project 'Hid')
+    cd /tmp/hid-run
+    write-file /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Intermediates.noindex/Hid.build/Debug-iphonesimulator/HidUITests.build/HidUITests.DependencyStaticMetadataFileList
+
+WriteAuxiliaryFile /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Intermediates.noindex/Hid.build/Debug-iphonesimulator/HidUITests.build/HidUITests.DependencyMetadataFileList (in target 'HidUITests' from project 'Hid')
+    cd /tmp/hid-run
+    write-file /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Intermediates.noindex/Hid.build/Debug-iphonesimulator/HidUITests.build/HidUITests.DependencyMetadataFileList
+
+WriteAuxiliaryFile /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Intermediates.noindex/Hid.build/Debug-iphonesimulator/HidUITests.build/HidUITests-project-headers.hmap (in target 'HidUITests' from project 'Hid')
+    cd /tmp/hid-run
+    write-file /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Intermediates.noindex/Hid.build/Debug-iphonesimulator/HidUITests.build/HidUITests-project-headers.hmap
+
+WriteAuxiliaryFile /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Intermediates.noindex/Hid.build/Debug-iphonesimulator/HidUITests.build/HidUITests-own-target-headers.hmap (in target 'HidUITests' from project 'Hid')
+    cd /tmp/hid-run
+    write-file /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Intermediates.noindex/Hid.build/Debug-iphonesimulator/HidUITests.build/HidUITests-own-target-headers.hmap
+
+WriteAuxiliaryFile /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Intermediates.noindex/Hid.build/Debug-iphonesimulator/HidUITests.build/HidUITests-generated-files.hmap (in target 'HidUITests' from project 'Hid')
+    cd /tmp/hid-run
+    write-file /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Intermediates.noindex/Hid.build/Debug-iphonesimulator/HidUITests.build/HidUITests-generated-files.hmap
+
+WriteAuxiliaryFile /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Intermediates.noindex/Hid.build/Debug-iphonesimulator/HidUITests.build/HidUITests-all-target-headers.hmap (in target 'HidUITests' from project 'Hid')
+    cd /tmp/hid-run
+    write-file /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Intermediates.noindex/Hid.build/Debug-iphonesimulator/HidUITests.build/HidUITests-all-target-headers.hmap
+
+WriteAuxiliaryFile /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Intermediates.noindex/Hid.build/Debug-iphonesimulator/HidUITests.build/HidUITests-all-non-framework-target-headers.hmap (in target 'HidUITests' from project 'Hid')
+    cd /tmp/hid-run
+    write-file /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Intermediates.noindex/Hid.build/Debug-iphonesimulator/HidUITests.build/HidUITests-all-non-framework-target-headers.hmap
+
+MkDir /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Products/Debug-iphonesimulator/HidUITests-Runner.app/PlugIns/HidUITests.xctest (in target 'HidUITests' from project 'Hid')
+    cd /tmp/hid-run
+    /bin/mkdir -p /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Products/Debug-iphonesimulator/HidUITests-Runner.app/PlugIns/HidUITests.xctest
+
+SwiftDriver HidCore normal arm64 com.apple.xcode.tools.swift.compiler (in target 'HidCore' from project 'HidCore')
+    cd /tmp/hid-run/Hid.xcodeproj
+    builtin-SwiftDriver -- /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -parse-as-library -module-name HidCore -Onone @/Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Intermediates.noindex/HidCore.build/Debug-iphonesimulator/HidCore-t.build/Objects-normal/arm64/HidCore.SwiftFileList -DSWIFT_PACKAGE -DDEBUG -DSWIFT_MODULE_RESOURCE_BUNDLE_UNAVAILABLE -DXcode -plugin-path /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk -target arm64-apple-ios17.0-simulator -g -module-cache-path /Users/user/Library/Developer/Xcode/DerivedData/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 6 -I /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Products/Debug-iphonesimulator -Isystem /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib -F /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Products/Debug-iphonesimulator -F /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -F /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/Developer/Library/Frameworks -c -j10 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/user/Library/Developer/Xcode/DerivedData/SDKStatCaches.noindex/iphonesimulator27.2-24B8118-cc78df9d8a9de6526dea716b1c70fd8e.sdkstatcache -output-file-map /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Intermediates.noindex/HidCore.build/Debug-iphonesimulator/HidCore-t.build/Objects-normal/arm64/HidCore-OutputFileMap.json -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/user/Library/Developer/Xcode/DerivedData/ModuleCache.noindex -sdk-module-cache-path /Users/user/Library/Developer/Xcode/DerivedData/SDKExplicitPrecompiledModules -emit-dependencies -emit-module -emit-module-path /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Intermediates.noindex/HidCore.build/Debug-iphonesimulator/HidCore-t.build/Objects-normal/arm64/HidCore.swiftmodule -serialize-diagnostics -dependency-scan-serialize-diagnostics-path /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Intermediates.noindex/HidCore.build/Debug-iphonesimulator/HidCore-t.build/Objects-normal/arm64/HidCore-dependency-scan.dia -validate-clang-modules-once -clang-build-session-file /Users/user/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/Session.modulevalidation -Xcc -fmodules-prune-interval\=86400 -Xcc -fmodules-prune-after\=345600 -package-name hid_run -emit-const-values -const-gather-protocols-list /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Intermediates.noindex/HidCore.build/Debug-iphonesimulator/HidCore-t.build/Objects-normal/arm64/HidCore_const_extract_protocols.json -Xcc -I/Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Products/Debug-iphonesimulator/include -Xcc -I/Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Intermediates.noindex/HidCore.build/Debug-iphonesimulator/HidCore-t.build/DerivedSources-normal/arm64 -Xcc -I/Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Intermediates.noindex/HidCore.build/Debug-iphonesimulator/HidCore-t.build/DerivedSources/arm64 -Xcc -I/Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Intermediates.noindex/HidCore.build/Debug-iphonesimulator/HidCore-t.build/DerivedSources -Xcc -DSWIFT_PACKAGE -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Intermediates.noindex/HidCore.build/Debug-iphonesimulator/HidCore-t.build/Objects-normal/arm64/HidCore-Swift.h -working-directory /tmp/hid-run/Hid.xcodeproj -experimental-emit-module-separately -disable-cmo
+
+SwiftDriver\ Compilation\ Requirements HidCore normal arm64 com.apple.xcode.tools.swift.compiler (in target 'HidCore' from project 'HidCore')
+    cd /tmp/hid-run/Hid.xcodeproj
+    builtin-Swift-Compilation-Requirements -- /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -parse-as-library -module-name HidCore -Onone @/Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Intermediates.noindex/HidCore.build/Debug-iphonesimulator/HidCore-t.build/Objects-normal/arm64/HidCore.SwiftFileList -DSWIFT_PACKAGE -DDEBUG -DSWIFT_MODULE_RESOURCE_BUNDLE_UNAVAILABLE -DXcode -plugin-path /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk -target arm64-apple-ios17.0-simulator -g -module-cache-path /Users/user/Library/Developer/Xcode/DerivedData/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 6 -I /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Products/Debug-iphonesimulator -Isystem /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib -F /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Products/Debug-iphonesimulator -F /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -F /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/Developer/Library/Frameworks -c -j10 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/user/Library/Developer/Xcode/DerivedData/SDKStatCaches.noindex/iphonesimulator27.2-24B8118-cc78df9d8a9de6526dea716b1c70fd8e.sdkstatcache -output-file-map /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Intermediates.noindex/HidCore.build/Debug-iphonesimulator/HidCore-t.build/Objects-normal/arm64/HidCore-OutputFileMap.json -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/user/Library/Developer/Xcode/DerivedData/ModuleCache.noindex -sdk-module-cache-path /Users/user/Library/Developer/Xcode/DerivedData/SDKExplicitPrecompiledModules -emit-dependencies -emit-module -emit-module-path /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Intermediates.noindex/HidCore.build/Debug-iphonesimulator/HidCore-t.build/Objects-normal/arm64/HidCore.swiftmodule -serialize-diagnostics -dependency-scan-serialize-diagnostics-path /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Intermediates.noindex/HidCore.build/Debug-iphonesimulator/HidCore-t.build/Objects-normal/arm64/HidCore-dependency-scan.dia -validate-clang-modules-once -clang-build-session-file /Users/user/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/Session.modulevalidation -Xcc -fmodules-prune-interval\=86400 -Xcc -fmodules-prune-after\=345600 -package-name hid_run -emit-const-values -const-gather-protocols-list /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Intermediates.noindex/HidCore.build/Debug-iphonesimulator/HidCore-t.build/Objects-normal/arm64/HidCore_const_extract_protocols.json -Xcc -I/Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Products/Debug-iphonesimulator/include -Xcc -I/Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Intermediates.noindex/HidCore.build/Debug-iphonesimulator/HidCore-t.build/DerivedSources-normal/arm64 -Xcc -I/Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Intermediates.noindex/HidCore.build/Debug-iphonesimulator/HidCore-t.build/DerivedSources/arm64 -Xcc -I/Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Intermediates.noindex/HidCore.build/Debug-iphonesimulator/HidCore-t.build/DerivedSources -Xcc -DSWIFT_PACKAGE -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Intermediates.noindex/HidCore.build/Debug-iphonesimulator/HidCore-t.build/Objects-normal/arm64/HidCore-Swift.h -working-directory /tmp/hid-run/Hid.xcodeproj -experimental-emit-module-separately -disable-cmo
+
+SwiftDriver\ Compilation HidCore normal arm64 com.apple.xcode.tools.swift.compiler (in target 'HidCore' from project 'HidCore')
+    cd /tmp/hid-run/Hid.xcodeproj
+    builtin-Swift-Compilation -- /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -parse-as-library -module-name HidCore -Onone @/Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Intermediates.noindex/HidCore.build/Debug-iphonesimulator/HidCore-t.build/Objects-normal/arm64/HidCore.SwiftFileList -DSWIFT_PACKAGE -DDEBUG -DSWIFT_MODULE_RESOURCE_BUNDLE_UNAVAILABLE -DXcode -plugin-path /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk -target arm64-apple-ios17.0-simulator -g -module-cache-path /Users/user/Library/Developer/Xcode/DerivedData/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 6 -I /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Products/Debug-iphonesimulator -Isystem /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib -F /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Products/Debug-iphonesimulator -F /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -F /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/Developer/Library/Frameworks -c -j10 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/user/Library/Developer/Xcode/DerivedData/SDKStatCaches.noindex/iphonesimulator27.2-24B8118-cc78df9d8a9de6526dea716b1c70fd8e.sdkstatcache -output-file-map /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Intermediates.noindex/HidCore.build/Debug-iphonesimulator/HidCore-t.build/Objects-normal/arm64/HidCore-OutputFileMap.json -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/user/Library/Developer/Xcode/DerivedData/ModuleCache.noindex -sdk-module-cache-path /Users/user/Library/Developer/Xcode/DerivedData/SDKExplicitPrecompiledModules -emit-dependencies -emit-module -emit-module-path /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Intermediates.noindex/HidCore.build/Debug-iphonesimulator/HidCore-t.build/Objects-normal/arm64/HidCore.swiftmodule -serialize-diagnostics -dependency-scan-serialize-diagnostics-path /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Intermediates.noindex/HidCore.build/Debug-iphonesimulator/HidCore-t.build/Objects-normal/arm64/HidCore-dependency-scan.dia -validate-clang-modules-once -clang-build-session-file /Users/user/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/Session.modulevalidation -Xcc -fmodules-prune-interval\=86400 -Xcc -fmodules-prune-after\=345600 -package-name hid_run -emit-const-values -const-gather-protocols-list /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Intermediates.noindex/HidCore.build/Debug-iphonesimulator/HidCore-t.build/Objects-normal/arm64/HidCore_const_extract_protocols.json -Xcc -I/Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Products/Debug-iphonesimulator/include -Xcc -I/Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Intermediates.noindex/HidCore.build/Debug-iphonesimulator/HidCore-t.build/DerivedSources-normal/arm64 -Xcc -I/Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Intermediates.noindex/HidCore.build/Debug-iphonesimulator/HidCore-t.build/DerivedSources/arm64 -Xcc -I/Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Intermediates.noindex/HidCore.build/Debug-iphonesimulator/HidCore-t.build/DerivedSources -Xcc -DSWIFT_PACKAGE -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Intermediates.noindex/HidCore.build/Debug-iphonesimulator/HidCore-t.build/Objects-normal/arm64/HidCore-Swift.h -working-directory /tmp/hid-run/Hid.xcodeproj -experimental-emit-module-separately -disable-cmo
+
+SwiftMergeGeneratedHeaders /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Intermediates.noindex/GeneratedModuleMaps-iphonesimulator/HidCore-Swift.h /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Intermediates.noindex/HidCore.build/Debug-iphonesimulator/HidCore-t.build/Objects-normal/arm64/HidCore-Swift.h (in target 'HidCore' from project 'HidCore')
+    cd /tmp/hid-run
+    builtin-swiftHeaderTool -arch arm64 /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Intermediates.noindex/HidCore.build/Debug-iphonesimulator/HidCore-t.build/Objects-normal/arm64/HidCore-Swift.h -o /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Intermediates.noindex/GeneratedModuleMaps-iphonesimulator/HidCore-Swift.h
+
+Copy /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Products/Debug-iphonesimulator/HidCore.swiftmodule/arm64-apple-ios-simulator.swiftmodule /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Intermediates.noindex/HidCore.build/Debug-iphonesimulator/HidCore-t.build/Objects-normal/arm64/HidCore.swiftmodule (in target 'HidCore' from project 'HidCore')
+    cd /tmp/hid-run
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Intermediates.noindex/HidCore.build/Debug-iphonesimulator/HidCore-t.build/Objects-normal/arm64/HidCore.swiftmodule /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Products/Debug-iphonesimulator/HidCore.swiftmodule/arm64-apple-ios-simulator.swiftmodule
+
+Copy /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Products/Debug-iphonesimulator/HidCore.swiftmodule/arm64-apple-ios-simulator.swiftdoc /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Intermediates.noindex/HidCore.build/Debug-iphonesimulator/HidCore-t.build/Objects-normal/arm64/HidCore.swiftdoc (in target 'HidCore' from project 'HidCore')
+    cd /tmp/hid-run
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Intermediates.noindex/HidCore.build/Debug-iphonesimulator/HidCore-t.build/Objects-normal/arm64/HidCore.swiftdoc /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Products/Debug-iphonesimulator/HidCore.swiftmodule/arm64-apple-ios-simulator.swiftdoc
+
+Copy /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Products/Debug-iphonesimulator/HidCore.swiftmodule/arm64-apple-ios-simulator.abi.json /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Intermediates.noindex/HidCore.build/Debug-iphonesimulator/HidCore-t.build/Objects-normal/arm64/HidCore.abi.json (in target 'HidCore' from project 'HidCore')
+    cd /tmp/hid-run
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Intermediates.noindex/HidCore.build/Debug-iphonesimulator/HidCore-t.build/Objects-normal/arm64/HidCore.abi.json /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Products/Debug-iphonesimulator/HidCore.swiftmodule/arm64-apple-ios-simulator.abi.json
+
+Copy /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Products/Debug-iphonesimulator/HidCore.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Intermediates.noindex/HidCore.build/Debug-iphonesimulator/HidCore-t.build/Objects-normal/arm64/HidCore.swiftsourceinfo (in target 'HidCore' from project 'HidCore')
+    cd /tmp/hid-run
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Intermediates.noindex/HidCore.build/Debug-iphonesimulator/HidCore-t.build/Objects-normal/arm64/HidCore.swiftsourceinfo /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Products/Debug-iphonesimulator/HidCore.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo
+
+Ld /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Products/Debug-iphonesimulator/HidCore.o normal (in target 'HidCore' from project 'HidCore')
+    cd /tmp/hid-run
+    /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-ios17.0-simulator -r -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk -O0 -Xlinker -no_warn_duplicate_libraries -F/Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator -F/Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Products/Debug-iphonesimulator -iframework /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -iframework /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/Developer/Library/Frameworks -filelist /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Intermediates.noindex/HidCore.build/Debug-iphonesimulator/HidCore-t.build/Objects-normal/arm64/HidCore.LinkFileList -nostdlib -Xlinker -object_path_lto -Xlinker /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Intermediates.noindex/HidCore.build/Debug-iphonesimulator/HidCore-t.build/Objects-normal/arm64/HidCore_lto.o -Xlinker -no_deduplicate -Xlinker -objc_abi_version -Xlinker 2 -Xlinker -dependency_info -Xlinker /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Intermediates.noindex/HidCore.build/Debug-iphonesimulator/HidCore-t.build/Objects-normal/arm64/HidCore_dependency_info.dat -fobjc-link-runtime -L/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphonesimulator -L/usr/lib/swift -Xlinker -add_ast_path -Xlinker /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Intermediates.noindex/HidCore.build/Debug-iphonesimulator/HidCore-t.build/Objects-normal/arm64/HidCore.swiftmodule -o /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Products/Debug-iphonesimulator/HidCore.o
+
+SwiftDriver Hid normal arm64 com.apple.xcode.tools.swift.compiler (in target 'Hid' from project 'Hid')
+    cd /tmp/hid-run
+    builtin-SwiftDriver -- /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name Hid -Onone @/Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Intermediates.noindex/Hid.build/Debug-iphonesimulator/Hid.build/Objects-normal/arm64/Hid.SwiftFileList -DDEBUG -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk -target arm64-apple-ios17.0-simulator -g -module-cache-path /Users/user/Library/Developer/Xcode/DerivedData/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 6 -I /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Products/Debug-iphonesimulator -F /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Products/Debug-iphonesimulator/PackageFrameworks -F /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Products/Debug-iphonesimulator -emit-localized-strings -emit-localized-strings-path /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Intermediates.noindex/Hid.build/Debug-iphonesimulator/Hid.build/Objects-normal/arm64 -c -j10 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/user/Library/Developer/Xcode/DerivedData/SDKStatCaches.noindex/iphonesimulator27.2-24B8118-cc78df9d8a9de6526dea716b1c70fd8e.sdkstatcache -output-file-map /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Intermediates.noindex/Hid.build/Debug-iphonesimulator/Hid.build/Objects-normal/arm64/Hid-OutputFileMap.json -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/user/Library/Developer/Xcode/DerivedData/ModuleCache.noindex -sdk-module-cache-path /Users/user/Library/Developer/Xcode/DerivedData/SDKExplicitPrecompiledModules -emit-dependencies -emit-module -emit-module-path /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Intermediates.noindex/Hid.build/Debug-iphonesimulator/Hid.build/Objects-normal/arm64/Hid.swiftmodule -serialize-diagnostics -dependency-scan-serialize-diagnostics-path /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Intermediates.noindex/Hid.build/Debug-iphonesimulator/Hid.build/Objects-normal/arm64/Hid-dependency-scan.dia -validate-clang-modules-once -clang-build-session-file /Users/user/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/Session.modulevalidation -Xcc -fmodules-prune-interval\=86400 -Xcc -fmodules-prune-after\=345600 -emit-const-values -const-gather-protocols-list /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Intermediates.noindex/Hid.build/Debug-iphonesimulator/Hid.build/Objects-normal/arm64/Hid_const_extract_protocols.json -Xcc -iquote -Xcc /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Intermediates.noindex/Hid.build/Debug-iphonesimulator/Hid.build/Hid-generated-files.hmap -Xcc -I/Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Intermediates.noindex/Hid.build/Debug-iphonesimulator/Hid.build/Hid-own-target-headers.hmap -Xcc -I/Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Intermediates.noindex/Hid.build/Debug-iphonesimulator/Hid.build/Hid-all-non-framework-target-headers.hmap -Xcc -ivfsoverlay -Xcc /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Intermediates.noindex/Hid.build/Debug-iphonesimulator/Hid-f68dbab3a987b62dfc436142c75e488d-VFS-iphonesimulator/all-product-headers.yaml -Xcc -iquote -Xcc /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Intermediates.noindex/Hid.build/Debug-iphonesimulator/Hid.build/Hid-project-headers.hmap -Xcc -I/Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Products/Debug-iphonesimulator/include -Xcc -I/Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Intermediates.noindex/Hid.build/Debug-iphonesimulator/Hid.build/DerivedSources-normal/arm64 -Xcc -I/Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Intermediates.noindex/Hid.build/Debug-iphonesimulator/Hid.build/DerivedSources/arm64 -Xcc -I/Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Intermediates.noindex/Hid.build/Debug-iphonesimulator/Hid.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Intermediates.noindex/Hid.build/Debug-iphonesimulator/Hid.build/Objects-normal/arm64/Hid-Swift.h -working-directory /tmp/hid-run -experimental-emit-module-separately -disable-cmo
+
+ExtractAppIntentsMetadata (in target 'HidCore' from project 'HidCore')
+    cd /tmp/hid-run
+    /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsmetadataprocessor --toolchain-dir /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --module-name HidCore --sdk-root /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk --xcode-version 27B52 --platform-family iOS --deployment-target 17.0 --bundle-identifier hid-run.HidCore --output /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Products/Debug-iphonesimulator/HidCore.appintents --target-triple arm64-apple-ios17.0-simulator --binary-file /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Products/Debug-iphonesimulator/HidCore.o --dependency-file /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Intermediates.noindex/HidCore.build/Debug-iphonesimulator/HidCore-t.build/Objects-normal/arm64/HidCore_dependency_info.dat --stringsdata-file /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Intermediates.noindex/HidCore.build/Debug-iphonesimulator/HidCore-t.build/Objects-normal/arm64/ExtractedAppShortcutsMetadata.stringsdata --source-file-list /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Intermediates.noindex/HidCore.build/Debug-iphonesimulator/HidCore-t.build/Objects-normal/arm64/HidCore.SwiftFileList --metadata-file-list /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Intermediates.noindex/HidCore.build/Debug-iphonesimulator/HidCore-t.build/HidCore.DependencyMetadataFileList --static-metadata-file-list /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Intermediates.noindex/HidCore.build/Debug-iphonesimulator/HidCore-t.build/HidCore.DependencyStaticMetadataFileList --swift-const-vals-list /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Intermediates.noindex/HidCore.build/Debug-iphonesimulator/HidCore-t.build/Objects-normal/arm64/HidCore.SwiftConstValuesFileList --force --compile-time-extraction --deployment-aware-processing --no-app-shortcuts-localization
+2026-11-26 14:36:31.150 appintentsmetadataprocessor[25568:4117447] Starting App Intents metadata extraction
+2026-11-26 14:36:31.250 appintentsmetadataprocessor[25568:4117447] Extracted no relevant App Intents symbols, skipping writing output
+
+ProcessInfoPlistFile /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Products/Debug-iphonesimulator/Hid.app/Info.plist /tmp/hid-run/Sources/HidApp/Info.plist (in target 'Hid' from project 'Hid')
+    cd /tmp/hid-run
+    builtin-infoPlistUtility /tmp/hid-run/Sources/HidApp/Info.plist -producttype com.apple.product-type.application -genpkginfo /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Products/Debug-iphonesimulator/Hid.app/PkgInfo -expandbuildsettings -format binary -platform iphonesimulator -o /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Products/Debug-iphonesimulator/Hid.app/Info.plist
+
+CpResource /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Products/Debug-iphonesimulator/Hid.app/PrivacyInfo.xcprivacy /tmp/hid-run/Sources/HidApp/PrivacyInfo.xcprivacy (in target 'Hid' from project 'Hid')
+    cd /tmp/hid-run
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks /tmp/hid-run/Sources/HidApp/PrivacyInfo.xcprivacy /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Products/Debug-iphonesimulator/Hid.app
+
+Ld /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Products/Debug-iphonesimulator/Hid.app/__preview.dylib normal (in target 'Hid' from project 'Hid')
+    cd /tmp/hid-run
+    /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-ios17.0-simulator -dynamiclib -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk -O0 -Xlinker -no_warn_duplicate_libraries -L/Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Products/Debug-iphonesimulator -F/Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Products/Debug-iphonesimulator/PackageFrameworks -F/Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Products/Debug-iphonesimulator -install_name @rpath/Hid.debug.dylib -Xlinker -dead_strip -rdynamic -Xlinker -no_deduplicate -Xlinker -objc_abi_version -Xlinker 2 -Xlinker -dependency_info -Xlinker /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Intermediates.noindex/Hid.build/Debug-iphonesimulator/Hid.build/Objects-normal/arm64/Hid_dependency_info.dat -o /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Products/Debug-iphonesimulator/Hid.app/__preview.dylib
+
+SwiftDriver\ Compilation\ Requirements Hid normal arm64 com.apple.xcode.tools.swift.compiler (in target 'Hid' from project 'Hid')
+    cd /tmp/hid-run
+    builtin-Swift-Compilation-Requirements -- /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name Hid -Onone @/Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Intermediates.noindex/Hid.build/Debug-iphonesimulator/Hid.build/Objects-normal/arm64/Hid.SwiftFileList -DDEBUG -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk -target arm64-apple-ios17.0-simulator -g -module-cache-path /Users/user/Library/Developer/Xcode/DerivedData/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 6 -I /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Products/Debug-iphonesimulator -F /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Products/Debug-iphonesimulator/PackageFrameworks -F /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Products/Debug-iphonesimulator -emit-localized-strings -emit-localized-strings-path /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Intermediates.noindex/Hid.build/Debug-iphonesimulator/Hid.build/Objects-normal/arm64 -c -j10 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/user/Library/Developer/Xcode/DerivedData/SDKStatCaches.noindex/iphonesimulator27.2-24B8118-cc78df9d8a9de6526dea716b1c70fd8e.sdkstatcache -output-file-map /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Intermediates.noindex/Hid.build/Debug-iphonesimulator/Hid.build/Objects-normal/arm64/Hid-OutputFileMap.json -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/user/Library/Developer/Xcode/DerivedData/ModuleCache.noindex -sdk-module-cache-path /Users/user/Library/Developer/Xcode/DerivedData/SDKExplicitPrecompiledModules -emit-dependencies -emit-module -emit-module-path /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Intermediates.noindex/Hid.build/Debug-iphonesimulator/Hid.build/Objects-normal/arm64/Hid.swiftmodule -serialize-diagnostics -dependency-scan-serialize-diagnostics-path /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Intermediates.noindex/Hid.build/Debug-iphonesimulator/Hid.build/Objects-normal/arm64/Hid-dependency-scan.dia -validate-clang-modules-once -clang-build-session-file /Users/user/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/Session.modulevalidation -Xcc -fmodules-prune-interval\=86400 -Xcc -fmodules-prune-after\=345600 -emit-const-values -const-gather-protocols-list /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Intermediates.noindex/Hid.build/Debug-iphonesimulator/Hid.build/Objects-normal/arm64/Hid_const_extract_protocols.json -Xcc -iquote -Xcc /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Intermediates.noindex/Hid.build/Debug-iphonesimulator/Hid.build/Hid-generated-files.hmap -Xcc -I/Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Intermediates.noindex/Hid.build/Debug-iphonesimulator/Hid.build/Hid-own-target-headers.hmap -Xcc -I/Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Intermediates.noindex/Hid.build/Debug-iphonesimulator/Hid.build/Hid-all-non-framework-target-headers.hmap -Xcc -ivfsoverlay -Xcc /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Intermediates.noindex/Hid.build/Debug-iphonesimulator/Hid-f68dbab3a987b62dfc436142c75e488d-VFS-iphonesimulator/all-product-headers.yaml -Xcc -iquote -Xcc /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Intermediates.noindex/Hid.build/Debug-iphonesimulator/Hid.build/Hid-project-headers.hmap -Xcc -I/Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Products/Debug-iphonesimulator/include -Xcc -I/Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Intermediates.noindex/Hid.build/Debug-iphonesimulator/Hid.build/DerivedSources-normal/arm64 -Xcc -I/Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Intermediates.noindex/Hid.build/Debug-iphonesimulator/Hid.build/DerivedSources/arm64 -Xcc -I/Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Intermediates.noindex/Hid.build/Debug-iphonesimulator/Hid.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Intermediates.noindex/Hid.build/Debug-iphonesimulator/Hid.build/Objects-normal/arm64/Hid-Swift.h -working-directory /tmp/hid-run -experimental-emit-module-separately -disable-cmo
+
+SwiftDriver\ Compilation Hid normal arm64 com.apple.xcode.tools.swift.compiler (in target 'Hid' from project 'Hid')
+    cd /tmp/hid-run
+    builtin-Swift-Compilation -- /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name Hid -Onone @/Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Intermediates.noindex/Hid.build/Debug-iphonesimulator/Hid.build/Objects-normal/arm64/Hid.SwiftFileList -DDEBUG -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk -target arm64-apple-ios17.0-simulator -g -module-cache-path /Users/user/Library/Developer/Xcode/DerivedData/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 6 -I /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Products/Debug-iphonesimulator -F /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Products/Debug-iphonesimulator/PackageFrameworks -F /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Products/Debug-iphonesimulator -emit-localized-strings -emit-localized-strings-path /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Intermediates.noindex/Hid.build/Debug-iphonesimulator/Hid.build/Objects-normal/arm64 -c -j10 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/user/Library/Developer/Xcode/DerivedData/SDKStatCaches.noindex/iphonesimulator27.2-24B8118-cc78df9d8a9de6526dea716b1c70fd8e.sdkstatcache -output-file-map /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Intermediates.noindex/Hid.build/Debug-iphonesimulator/Hid.build/Objects-normal/arm64/Hid-OutputFileMap.json -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/user/Library/Developer/Xcode/DerivedData/ModuleCache.noindex -sdk-module-cache-path /Users/user/Library/Developer/Xcode/DerivedData/SDKExplicitPrecompiledModules -emit-dependencies -emit-module -emit-module-path /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Intermediates.noindex/Hid.build/Debug-iphonesimulator/Hid.build/Objects-normal/arm64/Hid.swiftmodule -serialize-diagnostics -dependency-scan-serialize-diagnostics-path /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Intermediates.noindex/Hid.build/Debug-iphonesimulator/Hid.build/Objects-normal/arm64/Hid-dependency-scan.dia -validate-clang-modules-once -clang-build-session-file /Users/user/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/Session.modulevalidation -Xcc -fmodules-prune-interval\=86400 -Xcc -fmodules-prune-after\=345600 -emit-const-values -const-gather-protocols-list /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Intermediates.noindex/Hid.build/Debug-iphonesimulator/Hid.build/Objects-normal/arm64/Hid_const_extract_protocols.json -Xcc -iquote -Xcc /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Intermediates.noindex/Hid.build/Debug-iphonesimulator/Hid.build/Hid-generated-files.hmap -Xcc -I/Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Intermediates.noindex/Hid.build/Debug-iphonesimulator/Hid.build/Hid-own-target-headers.hmap -Xcc -I/Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Intermediates.noindex/Hid.build/Debug-iphonesimulator/Hid.build/Hid-all-non-framework-target-headers.hmap -Xcc -ivfsoverlay -Xcc /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Intermediates.noindex/Hid.build/Debug-iphonesimulator/Hid-f68dbab3a987b62dfc436142c75e488d-VFS-iphonesimulator/all-product-headers.yaml -Xcc -iquote -Xcc /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Intermediates.noindex/Hid.build/Debug-iphonesimulator/Hid.build/Hid-project-headers.hmap -Xcc -I/Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Products/Debug-iphonesimulator/include -Xcc -I/Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Intermediates.noindex/Hid.build/Debug-iphonesimulator/Hid.build/DerivedSources-normal/arm64 -Xcc -I/Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Intermediates.noindex/Hid.build/Debug-iphonesimulator/Hid.build/DerivedSources/arm64 -Xcc -I/Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Intermediates.noindex/Hid.build/Debug-iphonesimulator/Hid.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Intermediates.noindex/Hid.build/Debug-iphonesimulator/Hid.build/Objects-normal/arm64/Hid-Swift.h -working-directory /tmp/hid-run -experimental-emit-module-separately -disable-cmo
+
+Copy /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Products/Debug-iphonesimulator/Hid.swiftmodule/arm64-apple-ios-simulator.swiftmodule /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Intermediates.noindex/Hid.build/Debug-iphonesimulator/Hid.build/Objects-normal/arm64/Hid.swiftmodule (in target 'Hid' from project 'Hid')
+    cd /tmp/hid-run
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Intermediates.noindex/Hid.build/Debug-iphonesimulator/Hid.build/Objects-normal/arm64/Hid.swiftmodule /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Products/Debug-iphonesimulator/Hid.swiftmodule/arm64-apple-ios-simulator.swiftmodule
+
+SwiftMergeGeneratedHeaders /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Intermediates.noindex/Hid.build/Debug-iphonesimulator/Hid.build/DerivedSources/Hid-Swift.h /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Intermediates.noindex/Hid.build/Debug-iphonesimulator/Hid.build/Objects-normal/arm64/Hid-Swift.h (in target 'Hid' from project 'Hid')
+    cd /tmp/hid-run
+    builtin-swiftHeaderTool -arch arm64 /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Intermediates.noindex/Hid.build/Debug-iphonesimulator/Hid.build/Objects-normal/arm64/Hid-Swift.h -o /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Intermediates.noindex/Hid.build/Debug-iphonesimulator/Hid.build/DerivedSources/Hid-Swift.h
+
+Copy /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Products/Debug-iphonesimulator/Hid.swiftmodule/arm64-apple-ios-simulator.abi.json /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Intermediates.noindex/Hid.build/Debug-iphonesimulator/Hid.build/Objects-normal/arm64/Hid.abi.json (in target 'Hid' from project 'Hid')
+    cd /tmp/hid-run
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Intermediates.noindex/Hid.build/Debug-iphonesimulator/Hid.build/Objects-normal/arm64/Hid.abi.json /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Products/Debug-iphonesimulator/Hid.swiftmodule/arm64-apple-ios-simulator.abi.json
+
+Copy /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Products/Debug-iphonesimulator/Hid.swiftmodule/arm64-apple-ios-simulator.swiftdoc /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Intermediates.noindex/Hid.build/Debug-iphonesimulator/Hid.build/Objects-normal/arm64/Hid.swiftdoc (in target 'Hid' from project 'Hid')
+    cd /tmp/hid-run
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Intermediates.noindex/Hid.build/Debug-iphonesimulator/Hid.build/Objects-normal/arm64/Hid.swiftdoc /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Products/Debug-iphonesimulator/Hid.swiftmodule/arm64-apple-ios-simulator.swiftdoc
+
+Copy /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Products/Debug-iphonesimulator/Hid.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Intermediates.noindex/Hid.build/Debug-iphonesimulator/Hid.build/Objects-normal/arm64/Hid.swiftsourceinfo (in target 'Hid' from project 'Hid')
+    cd /tmp/hid-run
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Intermediates.noindex/Hid.build/Debug-iphonesimulator/Hid.build/Objects-normal/arm64/Hid.swiftsourceinfo /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Products/Debug-iphonesimulator/Hid.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo
+
+Ld /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Products/Debug-iphonesimulator/Hid.app/Hid.debug.dylib normal (in target 'Hid' from project 'Hid')
+    cd /tmp/hid-run
+    /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-ios17.0-simulator -dynamiclib -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk -O0 -Xlinker -no_warn_duplicate_libraries -L/Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator -L/Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Products/Debug-iphonesimulator -F/Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator -F/Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Products/Debug-iphonesimulator/PackageFrameworks -F/Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Products/Debug-iphonesimulator -filelist /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Intermediates.noindex/Hid.build/Debug-iphonesimulator/Hid.build/Objects-normal/arm64/Hid.LinkFileList -install_name @rpath/Hid.debug.dylib -Xlinker -rpath -Xlinker /usr/lib/swift -Xlinker -rpath -Xlinker @loader_path -Xlinker -rpath -Xlinker /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Products/Debug-iphonesimulator/PackageFrameworks -Xlinker -rpath -Xlinker @executable_path/Frameworks -Xlinker -dead_strip -Xlinker -object_path_lto -Xlinker /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Intermediates.noindex/Hid.build/Debug-iphonesimulator/Hid.build/Objects-normal/arm64/Hid_lto.o -rdynamic -Xlinker -no_deduplicate -Xlinker -objc_abi_version -Xlinker 2 -Xlinker -dependency_info -Xlinker /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Intermediates.noindex/Hid.build/Debug-iphonesimulator/Hid.build/Objects-normal/arm64/Hid_dependency_info.dat -fobjc-link-runtime -L/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphonesimulator -L/usr/lib/swift -Xlinker -add_ast_path -Xlinker /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Intermediates.noindex/Hid.build/Debug-iphonesimulator/Hid.build/Objects-normal/arm64/Hid.swiftmodule -Xlinker -alias -Xlinker _main -Xlinker ___debug_main_executable_dylib_entry_point -o /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Products/Debug-iphonesimulator/Hid.app/Hid.debug.dylib
+
+SwiftDriver HidUITests normal arm64 com.apple.xcode.tools.swift.compiler (in target 'HidUITests' from project 'Hid')
+    cd /tmp/hid-run
+    builtin-SwiftDriver -- /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name HidUITests -Onone @/Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Intermediates.noindex/Hid.build/Debug-iphonesimulator/HidUITests.build/Objects-normal/arm64/HidUITests.SwiftFileList -DDEBUG -module-alias Testing\=_Testing_Unavailable -plugin-path /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk -target arm64-apple-ios17.0-simulator -g -module-cache-path /Users/user/Library/Developer/Xcode/DerivedData/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 6 -I /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Products/Debug-iphonesimulator -Isystem /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib -F /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Products/Debug-iphonesimulator -F /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -F /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/Developer/Library/Frameworks -parse-as-library -c -j10 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/user/Library/Developer/Xcode/DerivedData/SDKStatCaches.noindex/iphonesimulator27.2-24B8118-cc78df9d8a9de6526dea716b1c70fd8e.sdkstatcache -output-file-map /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Intermediates.noindex/Hid.build/Debug-iphonesimulator/HidUITests.build/Objects-normal/arm64/HidUITests-OutputFileMap.json -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/user/Library/Developer/Xcode/DerivedData/ModuleCache.noindex -sdk-module-cache-path /Users/user/Library/Developer/Xcode/DerivedData/SDKExplicitPrecompiledModules -emit-dependencies -emit-module -emit-module-path /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Intermediates.noindex/Hid.build/Debug-iphonesimulator/HidUITests.build/Objects-normal/arm64/HidUITests.swiftmodule -serialize-diagnostics -dependency-scan-serialize-diagnostics-path /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Intermediates.noindex/Hid.build/Debug-iphonesimulator/HidUITests.build/Objects-normal/arm64/HidUITests-dependency-scan.dia -validate-clang-modules-once -clang-build-session-file /Users/user/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/Session.modulevalidation -Xcc -fmodules-prune-interval\=86400 -Xcc -fmodules-prune-after\=345600 -emit-const-values -const-gather-protocols-list /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Intermediates.noindex/Hid.build/Debug-iphonesimulator/HidUITests.build/Objects-normal/arm64/HidUITests_const_extract_protocols.json -Xcc -iquote -Xcc /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Intermediates.noindex/Hid.build/Debug-iphonesimulator/HidUITests.build/HidUITests-generated-files.hmap -Xcc -I/Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Intermediates.noindex/Hid.build/Debug-iphonesimulator/HidUITests.build/HidUITests-own-target-headers.hmap -Xcc -I/Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Intermediates.noindex/Hid.build/Debug-iphonesimulator/HidUITests.build/HidUITests-all-non-framework-target-headers.hmap -Xcc -ivfsoverlay -Xcc /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Intermediates.noindex/Hid.build/Debug-iphonesimulator/Hid-f68dbab3a987b62dfc436142c75e488d-VFS-iphonesimulator/all-product-headers.yaml -Xcc -iquote -Xcc /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Intermediates.noindex/Hid.build/Debug-iphonesimulator/HidUITests.build/HidUITests-project-headers.hmap -Xcc -I/Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Products/Debug-iphonesimulator/include -Xcc -I/Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Intermediates.noindex/Hid.build/Debug-iphonesimulator/HidUITests.build/DerivedSources-normal/arm64 -Xcc -I/Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Intermediates.noindex/Hid.build/Debug-iphonesimulator/HidUITests.build/DerivedSources/arm64 -Xcc -I/Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Intermediates.noindex/Hid.build/Debug-iphonesimulator/HidUITests.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Intermediates.noindex/Hid.build/Debug-iphonesimulator/HidUITests.build/Objects-normal/arm64/HidUITests-Swift.h -working-directory /tmp/hid-run -experimental-emit-module-separately -disable-cmo
+
+ConstructStubExecutorLinkFileList /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Intermediates.noindex/Hid.build/Debug-iphonesimulator/Hid.build/Hid-ExecutorLinkFileList-normal-arm64.txt (in target 'Hid' from project 'Hid')
+    cd /tmp/hid-run
+    construct-stub-executor-link-file-list /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Products/Debug-iphonesimulator/Hid.app/Hid.debug.dylib /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libPreviewsJITStubExecutor_no_swift_entry_point.a /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libPreviewsJITStubExecutor.a --output /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Intermediates.noindex/Hid.build/Debug-iphonesimulator/Hid.build/Hid-ExecutorLinkFileList-normal-arm64.txt
+note: Using stub executor library with Swift entry point. (in target 'Hid' from project 'Hid')
+
+Ld /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Products/Debug-iphonesimulator/Hid.app/Hid normal (in target 'Hid' from project 'Hid')
+    cd /tmp/hid-run
+    /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-ios17.0-simulator -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk -O0 -Xlinker -no_warn_duplicate_libraries -L/Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Products/Debug-iphonesimulator -F/Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Products/Debug-iphonesimulator/PackageFrameworks -F/Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Products/Debug-iphonesimulator -Xlinker -rpath -Xlinker @executable_path -Xlinker -rpath -Xlinker @loader_path -Xlinker -rpath -Xlinker /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Products/Debug-iphonesimulator/PackageFrameworks -Xlinker -rpath -Xlinker @executable_path/Frameworks -rdynamic -Xlinker -no_deduplicate -Xlinker -objc_abi_version -Xlinker 2 -e ___debug_blank_executor_main -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __debug_dylib -Xlinker /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Intermediates.noindex/Hid.build/Debug-iphonesimulator/Hid.build/Hid-DebugDylibPath-normal-arm64.txt -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __debug_instlnm -Xlinker /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Intermediates.noindex/Hid.build/Debug-iphonesimulator/Hid.build/Hid-DebugDylibInstallName-normal-arm64.txt -Xlinker -filelist -Xlinker /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Intermediates.noindex/Hid.build/Debug-iphonesimulator/Hid.build/Hid-ExecutorLinkFileList-normal-arm64.txt /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Products/Debug-iphonesimulator/Hid.app/Hid.debug.dylib -o /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Products/Debug-iphonesimulator/Hid.app/Hid
+
+CopySwiftLibs /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Products/Debug-iphonesimulator/Hid.app (in target 'Hid' from project 'Hid')
+    cd /tmp/hid-run
+    builtin-swiftStdLibTool --copy --verbose --scan-executable /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Products/Debug-iphonesimulator/Hid.app/Hid.debug.dylib --scan-folder /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Products/Debug-iphonesimulator/Hid.app/Frameworks --scan-folder /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Products/Debug-iphonesimulator/Hid.app/PlugIns --scan-folder /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Products/Debug-iphonesimulator/Hid.app/SystemExtensions --scan-folder /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Products/Debug-iphonesimulator/Hid.app/Extensions --platform iphonesimulator --toolchain /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --destination /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Products/Debug-iphonesimulator/Hid.app/Frameworks --strip-bitcode --strip-bitcode-tool /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/bitcode_strip --emit-dependency-info /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Intermediates.noindex/Hid.build/Debug-iphonesimulator/Hid.build/SwiftStdLibToolInputDependencies.dep --filter-for-swift-os
+Ignoring --strip-bitcode because --sign was not passed
+
+ExtractAppIntentsMetadata (in target 'Hid' from project 'Hid')
+    cd /tmp/hid-run
+    /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsmetadataprocessor --toolchain-dir /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --module-name Hid --sdk-root /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk --xcode-version 27B52 --platform-family iOS --deployment-target 17.0 --bundle-identifier com.hid.translator.Hid --output /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Products/Debug-iphonesimulator/Hid.app --target-triple arm64-apple-ios17.0-simulator --binary-file /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Products/Debug-iphonesimulator/Hid.app/Hid --dependency-file /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Intermediates.noindex/Hid.build/Debug-iphonesimulator/Hid.build/Objects-normal/arm64/Hid_dependency_info.dat --stringsdata-file /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Intermediates.noindex/Hid.build/Debug-iphonesimulator/Hid.build/Objects-normal/arm64/ExtractedAppShortcutsMetadata.stringsdata --source-file-list /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Intermediates.noindex/Hid.build/Debug-iphonesimulator/Hid.build/Objects-normal/arm64/Hid.SwiftFileList --metadata-file-list /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Intermediates.noindex/Hid.build/Debug-iphonesimulator/Hid.build/Hid.DependencyMetadataFileList --static-metadata-file-list /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Intermediates.noindex/Hid.build/Debug-iphonesimulator/Hid.build/Hid.DependencyStaticMetadataFileList --swift-const-vals-list /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Intermediates.noindex/Hid.build/Debug-iphonesimulator/Hid.build/Objects-normal/arm64/Hid.SwiftConstValuesFileList --compile-time-extraction --deployment-aware-processing --no-app-shortcuts-localization
+2026-11-26 14:36:31.882 appintentsmetadataprocessor[25577:4117563] Starting App Intents metadata extraction
+2026-11-26 14:36:31.884 appintentsmetadataprocessor[25577:4117563] warning: Metadata extraction skipped, no AppIntents.framework dependency found
+
+AppIntentsSSUTraining (in target 'Hid' from project 'Hid')
+    cd /tmp/hid-run
+    /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsnltrainingprocessor --infoplist-path /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Products/Debug-iphonesimulator/Hid.app/Info.plist --temp-dir-path /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Intermediates.noindex/Hid.build/Debug-iphonesimulator/Hid.build/ssu --bundle-id com.hid.translator.Hid --product-path /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Products/Debug-iphonesimulator/Hid.app --extracted-metadata-path /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Products/Debug-iphonesimulator/Hid.app/Metadata.appintents --metadata-file-list /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Intermediates.noindex/Hid.build/Debug-iphonesimulator/Hid.build/Hid.DependencyMetadataFileList --source-file /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Products/Debug-iphonesimulator/Hid.app/Info.plist --archive-ssu-assets
+2026-11-26 14:36:31.925 appintentsnltrainingprocessor[25578:4117567] Parsing options for appintentsnltrainingprocessor
+2026-11-26 14:36:31.925 appintentsnltrainingprocessor[25578:4117567] Starting AppIntents SSU YAML Generation
+2026-11-26 14:36:31.926 appintentsnltrainingprocessor[25578:4117567] No AppShortcuts found - Skipping.
+
+ProcessInfoPlistFile /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Products/Debug-iphonesimulator/HidUITests-Runner.app/PlugIns/HidUITests.xctest/Info.plist /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Intermediates.noindex/Hid.build/Debug-iphonesimulator/HidUITests.build/empty-HidUITests.plist (in target 'HidUITests' from project 'Hid')
+    cd /tmp/hid-run
+    builtin-infoPlistUtility /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Intermediates.noindex/Hid.build/Debug-iphonesimulator/HidUITests.build/empty-HidUITests.plist -producttype com.apple.product-type.bundle.ui-testing -expandbuildsettings -format binary -platform iphonesimulator -additionalcontentfile /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Intermediates.noindex/Hid.build/Debug-iphonesimulator/HidUITests.build/ProductTypeInfoPlistAdditions.plist -o /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Products/Debug-iphonesimulator/HidUITests-Runner.app/PlugIns/HidUITests.xctest/Info.plist
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules/XCUIAutomation-8EGDLACX4DCRG1AH7H3O9EITH.pcm
+
+SwiftExplicitDependencyCompileModuleFromInterface arm64 /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules/XCUIAutomation-2YRBHENJBB0LW.swiftmodule
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules/XCTest-Z4HV0MQYW416Z9YMIT46A8KV.pcm
+
+SwiftExplicitDependencyCompileModuleFromInterface arm64 /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules/XCTest-2TDQP7YFMLF52.swiftmodule
+
+SwiftEmitModule normal arm64 Emitting\ module\ for\ HidUITests (in target 'HidUITests' from project 'Hid')
+
+SwiftCompile normal arm64 (in target 'HidUITests' from project 'Hid')
+    cd /tmp/hid-run
+    
+
+SwiftCompile normal arm64 Compiling\ HidUITests.swift /tmp/hid-run/UITests/HidUITests.swift (in target 'HidUITests' from project 'Hid')
+/tmp/hid-run/UITests/HidUITests.swift:24:19: warning: call to main actor-isolated initializer 'init()' in a synchronous nonisolated context [#ActorIsolatedCall]
+21 |     /// `SET-1` **inside the app** — not jump to the iOS Settings app — and it must keep working on a
+22 |     /// second tap after coming back.
+23 |     func testTheFrontPageOpenSettingsButtonOpensTheAppSettingsScreen() {
+   |          `- note: add '@MainActor' to make instance method 'testTheFrontPageOpenSettingsButtonOpensTheAppSettingsScreen()' part of global actor 'MainActor'
+24 |         let app = XCUIApplication()
+   |                   `- warning: call to main actor-isolated initializer 'init()' in a synchronous nonisolated context [#ActorIsolatedCall]
+25 |         app.launch()
+26 | 
+
+/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCUIAutomation.framework/Headers/XCUIApplication.h:29:1: note: calls to initializer 'init()' from outside of its actor context are implicitly asynchronous
+ 27 |  * Returns a proxy for the application specified by the "Target Application" target setting.
+ 28 |  */
+ 29 | - (instancetype)init NS_DESIGNATED_INITIALIZER;
+    | `- note: calls to initializer 'init()' from outside of its actor context are implicitly asynchronous
+ 30 | + (instancetype)new;
+ 31 | 
+
+/tmp/hid-run/UITests/HidUITests.swift:25:13: warning: call to main actor-isolated instance method 'launch()' in a synchronous nonisolated context [#ActorIsolatedCall]
+21 |     /// `SET-1` **inside the app** — not jump to the iOS Settings app — and it must keep working on a
+22 |     /// second tap after coming back.
+23 |     func testTheFrontPageOpenSettingsButtonOpensTheAppSettingsScreen() {
+   |          `- note: add '@MainActor' to make instance method 'testTheFrontPageOpenSettingsButtonOpensTheAppSettingsScreen()' part of global actor 'MainActor'
+24 |         let app = XCUIApplication()
+25 |         app.launch()
+   |             `- warning: call to main actor-isolated instance method 'launch()' in a synchronous nonisolated context [#ActorIsolatedCall]
+26 | 
+27 |         let openSettings = app.buttons["Open Settings"]
+
+/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCUIAutomation.framework/Headers/XCUIApplication.h:54:1: note: calls to instance method 'launch()' from outside of its actor context are implicitly asynchronous
+ 52 |  * at that point.
+ 53 | */
+ 54 | - (void)launch;
+    | `- note: calls to instance method 'launch()' from outside of its actor context are implicitly asynchronous
+ 55 | 
+ 56 | /*!
+
+/tmp/hid-run/UITests/HidUITests.swift:27:39: warning: main actor-isolated subscript 'subscript(_:)' can not be referenced from a nonisolated context
+21 |     /// `SET-1` **inside the app** — not jump to the iOS Settings app — and it must keep working on a
+22 |     /// second tap after coming back.
+23 |     func testTheFrontPageOpenSettingsButtonOpensTheAppSettingsScreen() {
+   |          `- note: add '@MainActor' to make instance method 'testTheFrontPageOpenSettingsButtonOpensTheAppSettingsScreen()' part of global actor 'MainActor'
+24 |         let app = XCUIApplication()
+25 |         app.launch()
+26 | 
+27 |         let openSettings = app.buttons["Open Settings"]
+   |                                       `- warning: main actor-isolated subscript 'subscript(_:)' can not be referenced from a nonisolated context
+28 |         XCTAssertTrue(openSettings.waitForExistence(timeout: 30),
+29 |                       "a fresh install shows the B01 banner with its one action")
+
+/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCUIAutomation.framework/Headers/XCUIElementQuery.h:46:1: note: subscript declared here
+44 | 
+45 | /*! Keyed subscripting is implemented as a shortcut for matching an identifier only. For example, app.descendants["Foo"] -> XCUIElement. */
+46 | - (XCUIElement *)objectForKeyedSubscript:(NSString *)key;
+   | `- note: subscript declared here
+47 | 
+48 | /*! Immediately evaluates the query and returns an array of elements bound to the resulting accessibility elements. */
+
+/tmp/hid-run/UITests/HidUITests.swift:27:32: warning: main actor-isolated property 'buttons' can not be referenced from a nonisolated context
+21 |     /// `SET-1` **inside the app** — not jump to the iOS Settings app — and it must keep working on a
+22 |     /// second tap after coming back.
+23 |     func testTheFrontPageOpenSettingsButtonOpensTheAppSettingsScreen() {
+   |          `- note: add '@MainActor' to make instance method 'testTheFrontPageOpenSettingsButtonOpensTheAppSettingsScreen()' part of global actor 'MainActor'
+24 |         let app = XCUIApplication()
+25 |         app.launch()
+26 | 
+27 |         let openSettings = app.buttons["Open Settings"]
+   |                                `- warning: main actor-isolated property 'buttons' can not be referenced from a nonisolated context
+28 |         XCTAssertTrue(openSettings.waitForExistence(timeout: 30),
+29 |                       "a fresh install shows the B01 banner with its one action")
+
+/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCUIAutomation.framework/Headers/XCUIElementTypeQueryProvider.h:22:46: note: property declared here
+ 20 | @property (readonly, copy) XCUIElementQuery *alerts;
+ 21 | @property (readonly, copy) XCUIElementQuery *dialogs;
+ 22 | @property (readonly, copy) XCUIElementQuery *buttons;
+    |                                              `- note: property declared here
+ 23 | @property (readonly, copy) XCUIElementQuery *radioButtons;
+ 24 | @property (readonly, copy) XCUIElementQuery *radioGroups;
+
+/tmp/hid-run/UITests/HidUITests.swift:28:36: warning: call to main actor-isolated instance method 'waitForExistence(timeout:)' in a synchronous nonisolated context [#ActorIsolatedCall]
+26 | 
+27 |         let openSettings = app.buttons["Open Settings"]
+28 |         XCTAssertTrue(openSettings.waitForExistence(timeout: 30),
+   |                                    `- warning: call to main actor-isolated instance method 'waitForExistence(timeout:)' in a synchronous nonisolated context [#ActorIsolatedCall]
+29 |                       "a fresh install shows the B01 banner with its one action")
+30 | 
+
+/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCUIAutomation.framework/Headers/XCUIElement.h:57:1: note: calls to instance method 'waitForExistence(timeout:)' from outside of its actor context are implicitly asynchronous
+ 55 | 
+ 56 | /*! Waits the specified amount of time for the element's exist property to be true and returns false if the timeout expires without the element coming into existence. */
+ 57 | - (BOOL)waitForExistenceWithTimeout:(NSTimeInterval)timeout XCUI_WARN_UNUSED;
+    | `- note: calls to instance method 'waitForExistence(timeout:)' from outside of its actor context are implicitly asynchronous
+ 58 | 
+ 59 | /*! Waits the specified amount of time for the element's exist property to be false and returns false if the timeout expires without the element disappearing. */
+
+/tmp/hid-run/UITests/HidUITests.swift:31:22: warning: call to main actor-isolated instance method 'tap()' in a synchronous nonisolated context [#ActorIsolatedCall]
+21 |     /// `SET-1` **inside the app** — not jump to the iOS Settings app — and it must keep working on a
+22 |     /// second tap after coming back.
+23 |     func testTheFrontPageOpenSettingsButtonOpensTheAppSettingsScreen() {
+   |          `- note: add '@MainActor' to make instance method 'testTheFrontPageOpenSettingsButtonOpensTheAppSettingsScreen()' part of global actor 'MainActor'
+24 |         let app = XCUIApplication()
+25 |         app.launch()
+   :
+29 |                       "a fresh install shows the B01 banner with its one action")
+30 | 
+31 |         openSettings.tap()
+   |                      `- warning: call to main actor-isolated instance method 'tap()' in a synchronous nonisolated context [#ActorIsolatedCall]
+32 | 
+33 |         XCTAssertTrue(app.navigationBars["Settings"].waitForExistence(timeout: 10),
+
+/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCUIAutomation.framework/Headers/XCUIElement.h:139:1: note: calls to instance method 'tap()' from outside of its actor context are implicitly asynchronous
+137 |  * Sends a tap event to a hittable point computed for the element.
+138 |  */
+139 | - (void)tap API_UNAVAILABLE(tvos);
+    | `- note: calls to instance method 'tap()' from outside of its actor context are implicitly asynchronous
+140 | 
+141 | /*!
+
+/tmp/hid-run/UITests/HidUITests.swift:33:54: warning: call to main actor-isolated instance method 'waitForExistence(timeout:)' in a synchronous nonisolated context [#ActorIsolatedCall]
+31 |         openSettings.tap()
+32 | 
+33 |         XCTAssertTrue(app.navigationBars["Settings"].waitForExistence(timeout: 10),
+   |                                                      `- warning: call to main actor-isolated instance method 'waitForExistence(timeout:)' in a synchronous nonisolated context [#ActorIsolatedCall]
+34 |                       "tapping Open Settings must push the in-app Settings screen")
+35 |         XCTAssertEqual(app.state, .runningForeground,
+
+/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCUIAutomation.framework/Headers/XCUIElement.h:57:1: note: calls to instance method 'waitForExistence(timeout:)' from outside of its actor context are implicitly asynchronous
+ 55 | 
+ 56 | /*! Waits the specified amount of time for the element's exist property to be true and returns false if the timeout expires without the element coming into existence. */
+ 57 | - (BOOL)waitForExistenceWithTimeout:(NSTimeInterval)timeout XCUI_WARN_UNUSED;
+    | `- note: calls to instance method 'waitForExistence(timeout:)' from outside of its actor context are implicitly asynchronous
+ 58 | 
+ 59 | /*! Waits the specified amount of time for the element's exist property to be false and returns false if the timeout expires without the element disappearing. */
+
+/tmp/hid-run/UITests/HidUITests.swift:33:41: warning: main actor-isolated subscript 'subscript(_:)' can not be referenced from a nonisolated autoclosure
+31 |         openSettings.tap()
+32 | 
+33 |         XCTAssertTrue(app.navigationBars["Settings"].waitForExistence(timeout: 10),
+   |                                         `- warning: main actor-isolated subscript 'subscript(_:)' can not be referenced from a nonisolated autoclosure
+34 |                       "tapping Open Settings must push the in-app Settings screen")
+35 |         XCTAssertEqual(app.state, .runningForeground,
+
+/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCUIAutomation.framework/Headers/XCUIElementQuery.h:46:1: note: subscript declared here
+44 | 
+45 | /*! Keyed subscripting is implemented as a shortcut for matching an identifier only. For example, app.descendants["Foo"] -> XCUIElement. */
+46 | - (XCUIElement *)objectForKeyedSubscript:(NSString *)key;
+   | `- note: subscript declared here
+47 | 
+48 | /*! Immediately evaluates the query and returns an array of elements bound to the resulting accessibility elements. */
+
+/tmp/hid-run/UITests/HidUITests.swift:33:27: warning: main actor-isolated property 'navigationBars' can not be referenced from a nonisolated autoclosure
+31 |         openSettings.tap()
+32 | 
+33 |         XCTAssertTrue(app.navigationBars["Settings"].waitForExistence(timeout: 10),
+   |                           `- warning: main actor-isolated property 'navigationBars' can not be referenced from a nonisolated autoclosure
+34 |                       "tapping Open Settings must push the in-app Settings screen")
+35 |         XCTAssertEqual(app.state, .runningForeground,
+
+/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCUIAutomation.framework/Headers/XCUIElementTypeQueryProvider.h:34:46: note: property declared here
+ 32 | @property (readonly, copy) XCUIElementQuery *keyboards;
+ 33 | @property (readonly, copy) XCUIElementQuery *keys;
+ 34 | @property (readonly, copy) XCUIElementQuery *navigationBars;
+    |                                              `- note: property declared here
+ 35 | @property (readonly, copy) XCUIElementQuery *tabBars;
+ 36 | @property (readonly, copy) XCUIElementQuery *tabGroups;
+
+/tmp/hid-run/UITests/HidUITests.swift:35:28: warning: main actor-isolated property 'state' can not be referenced from a nonisolated autoclosure
+33 |         XCTAssertTrue(app.navigationBars["Settings"].waitForExistence(timeout: 10),
+34 |                       "tapping Open Settings must push the in-app Settings screen")
+35 |         XCTAssertEqual(app.state, .runningForeground,
+   |                            `- warning: main actor-isolated property 'state' can not be referenced from a nonisolated autoclosure
+36 |                        "and it stays in the app: this is not the iOS Settings app")
+37 | 
+
+/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCUIAutomation.framework/Headers/XCUIApplication.h:118:43: note: property declared here
+116 |  *      XCUIApplicationStateNotRunning.
+117 |  */
+118 | @property (readonly) XCUIApplicationState state;
+    |                                           `- note: property declared here
+119 | 
+120 | /*!
+
+/tmp/hid-run/UITests/HidUITests.swift:39:59: warning: call to main actor-isolated instance method 'tap()' in a synchronous nonisolated context [#ActorIsolatedCall]
+21 |     /// `SET-1` **inside the app** — not jump to the iOS Settings app — and it must keep working on a
+22 |     /// second tap after coming back.
+23 |     func testTheFrontPageOpenSettingsButtonOpensTheAppSettingsScreen() {
+   |          `- note: add '@MainActor' to make instance method 'testTheFrontPageOpenSettingsButtonOpensTheAppSettingsScreen()' part of global actor 'MainActor'
+24 |         let app = XCUIApplication()
+25 |         app.launch()
+   :
+37 | 
+38 |         // Back out and tap again: the request must not be consumed once and lost.
+39 |         app.navigationBars["Settings"].buttons.firstMatch.tap()
+   |                                                           `- warning: call to main actor-isolated instance method 'tap()' in a synchronous nonisolated context [#ActorIsolatedCall]
+40 |         XCTAssertTrue(openSettings.waitForExistence(timeout: 10))
+41 |         openSettings.tap()
+
+/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCUIAutomation.framework/Headers/XCUIElement.h:139:1: note: calls to instance method 'tap()' from outside of its actor context are implicitly asynchronous
+137 |  * Sends a tap event to a hittable point computed for the element.
+138 |  */
+139 | - (void)tap API_UNAVAILABLE(tvos);
+    | `- note: calls to instance method 'tap()' from outside of its actor context are implicitly asynchronous
+140 | 
+141 | /*!
+
+/tmp/hid-run/UITests/HidUITests.swift:39:48: warning: main actor-isolated property 'firstMatch' can not be referenced from a nonisolated context
+21 |     /// `SET-1` **inside the app** — not jump to the iOS Settings app — and it must keep working on a
+22 |     /// second tap after coming back.
+23 |     func testTheFrontPageOpenSettingsButtonOpensTheAppSettingsScreen() {
+   |          `- note: add '@MainActor' to make instance method 'testTheFrontPageOpenSettingsButtonOpensTheAppSettingsScreen()' part of global actor 'MainActor'
+24 |         let app = XCUIApplication()
+25 |         app.launch()
+   :
+37 | 
+38 |         // Back out and tap again: the request must not be consumed once and lost.
+39 |         app.navigationBars["Settings"].buttons.firstMatch.tap()
+   |                                                `- warning: main actor-isolated property 'firstMatch' can not be referenced from a nonisolated context
+40 |         XCTAssertTrue(openSettings.waitForExistence(timeout: 10))
+41 |         openSettings.tap()
+
+/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCUIAutomation.framework/Headers/XCUIElementTypeQueryProvider.h:105:35: note: property declared here
+103 |  * matches will not be detected.
+104 |  */
+105 | @property (readonly) XCUIElement *firstMatch;
+    |                                   `- note: property declared here
+106 | 
+107 | @end
+
+/tmp/hid-run/UITests/HidUITests.swift:39:40: warning: main actor-isolated property 'buttons' can not be referenced from a nonisolated context
+21 |     /// `SET-1` **inside the app** — not jump to the iOS Settings app — and it must keep working on a
+22 |     /// second tap after coming back.
+23 |     func testTheFrontPageOpenSettingsButtonOpensTheAppSettingsScreen() {
+   |          `- note: add '@MainActor' to make instance method 'testTheFrontPageOpenSettingsButtonOpensTheAppSettingsScreen()' part of global actor 'MainActor'
+24 |         let app = XCUIApplication()
+25 |         app.launch()
+   :
+37 | 
+38 |         // Back out and tap again: the request must not be consumed once and lost.
+39 |         app.navigationBars["Settings"].buttons.firstMatch.tap()
+   |                                        `- warning: main actor-isolated property 'buttons' can not be referenced from a nonisolated context
+40 |         XCTAssertTrue(openSettings.waitForExistence(timeout: 10))
+41 |         openSettings.tap()
+
+/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCUIAutomation.framework/Headers/XCUIElementTypeQueryProvider.h:22:46: note: property declared here
+ 20 | @property (readonly, copy) XCUIElementQuery *alerts;
+ 21 | @property (readonly, copy) XCUIElementQuery *dialogs;
+ 22 | @property (readonly, copy) XCUIElementQuery *buttons;
+    |                                              `- note: property declared here
+ 23 | @property (readonly, copy) XCUIElementQuery *radioButtons;
+ 24 | @property (readonly, copy) XCUIElementQuery *radioGroups;
+
+/tmp/hid-run/UITests/HidUITests.swift:39:27: warning: main actor-isolated subscript 'subscript(_:)' can not be referenced from a nonisolated context
+21 |     /// `SET-1` **inside the app** — not jump to the iOS Settings app — and it must keep working on a
+22 |     /// second tap after coming back.
+23 |     func testTheFrontPageOpenSettingsButtonOpensTheAppSettingsScreen() {
+   |          `- note: add '@MainActor' to make instance method 'testTheFrontPageOpenSettingsButtonOpensTheAppSettingsScreen()' part of global actor 'MainActor'
+24 |         let app = XCUIApplication()
+25 |         app.launch()
+   :
+37 | 
+38 |         // Back out and tap again: the request must not be consumed once and lost.
+39 |         app.navigationBars["Settings"].buttons.firstMatch.tap()
+   |                           `- warning: main actor-isolated subscript 'subscript(_:)' can not be referenced from a nonisolated context
+40 |         XCTAssertTrue(openSettings.waitForExistence(timeout: 10))
+41 |         openSettings.tap()
+
+/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCUIAutomation.framework/Headers/XCUIElementQuery.h:46:1: note: subscript declared here
+44 | 
+45 | /*! Keyed subscripting is implemented as a shortcut for matching an identifier only. For example, app.descendants["Foo"] -> XCUIElement. */
+46 | - (XCUIElement *)objectForKeyedSubscript:(NSString *)key;
+   | `- note: subscript declared here
+47 | 
+48 | /*! Immediately evaluates the query and returns an array of elements bound to the resulting accessibility elements. */
+
+/tmp/hid-run/UITests/HidUITests.swift:39:13: warning: main actor-isolated property 'navigationBars' can not be referenced from a nonisolated context
+21 |     /// `SET-1` **inside the app** — not jump to the iOS Settings app — and it must keep working on a
+22 |     /// second tap after coming back.
+23 |     func testTheFrontPageOpenSettingsButtonOpensTheAppSettingsScreen() {
+   |          `- note: add '@MainActor' to make instance method 'testTheFrontPageOpenSettingsButtonOpensTheAppSettingsScreen()' part of global actor 'MainActor'
+24 |         let app = XCUIApplication()
+25 |         app.launch()
+   :
+37 | 
+38 |         // Back out and tap again: the request must not be consumed once and lost.
+39 |         app.navigationBars["Settings"].buttons.firstMatch.tap()
+   |             `- warning: main actor-isolated property 'navigationBars' can not be referenced from a nonisolated context
+40 |         XCTAssertTrue(openSettings.waitForExistence(timeout: 10))
+41 |         openSettings.tap()
+
+/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCUIAutomation.framework/Headers/XCUIElementTypeQueryProvider.h:34:46: note: property declared here
+ 32 | @property (readonly, copy) XCUIElementQuery *keyboards;
+ 33 | @property (readonly, copy) XCUIElementQuery *keys;
+ 34 | @property (readonly, copy) XCUIElementQuery *navigationBars;
+    |                                              `- note: property declared here
+ 35 | @property (readonly, copy) XCUIElementQuery *tabBars;
+ 36 | @property (readonly, copy) XCUIElementQuery *tabGroups;
+
+/tmp/hid-run/UITests/HidUITests.swift:40:36: warning: call to main actor-isolated instance method 'waitForExistence(timeout:)' in a synchronous nonisolated context [#ActorIsolatedCall]
+38 |         // Back out and tap again: the request must not be consumed once and lost.
+39 |         app.navigationBars["Settings"].buttons.firstMatch.tap()
+40 |         XCTAssertTrue(openSettings.waitForExistence(timeout: 10))
+   |                                    `- warning: call to main actor-isolated instance method 'waitForExistence(timeout:)' in a synchronous nonisolated context [#ActorIsolatedCall]
+41 |         openSettings.tap()
+42 |         XCTAssertTrue(app.navigationBars["Settings"].waitForExistence(timeout: 10),
+
+/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCUIAutomation.framework/Headers/XCUIElement.h:57:1: note: calls to instance method 'waitForExistence(timeout:)' from outside of its actor context are implicitly asynchronous
+ 55 | 
+ 56 | /*! Waits the specified amount of time for the element's exist property to be true and returns false if the timeout expires without the element coming into existence. */
+ 57 | - (BOOL)waitForExistenceWithTimeout:(NSTimeInterval)timeout XCUI_WARN_UNUSED;
+    | `- note: calls to instance method 'waitForExistence(timeout:)' from outside of its actor context are implicitly asynchronous
+ 58 | 
+ 59 | /*! Waits the specified amount of time for the element's exist property to be false and returns false if the timeout expires without the element disappearing. */
+
+/tmp/hid-run/UITests/HidUITests.swift:41:22: warning: call to main actor-isolated instance method 'tap()' in a synchronous nonisolated context [#ActorIsolatedCall]
+21 |     /// `SET-1` **inside the app** — not jump to the iOS Settings app — and it must keep working on a
+22 |     /// second tap after coming back.
+23 |     func testTheFrontPageOpenSettingsButtonOpensTheAppSettingsScreen() {
+   |          `- note: add '@MainActor' to make instance method 'testTheFrontPageOpenSettingsButtonOpensTheAppSettingsScreen()' part of global actor 'MainActor'
+24 |         let app = XCUIApplication()
+25 |         app.launch()
+   :
+39 |         app.navigationBars["Settings"].buttons.firstMatch.tap()
+40 |         XCTAssertTrue(openSettings.waitForExistence(timeout: 10))
+41 |         openSettings.tap()
+   |                      `- warning: call to main actor-isolated instance method 'tap()' in a synchronous nonisolated context [#ActorIsolatedCall]
+42 |         XCTAssertTrue(app.navigationBars["Settings"].waitForExistence(timeout: 10),
+43 |                       "a second tap after a dismissal must work as well")
+
+/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCUIAutomation.framework/Headers/XCUIElement.h:139:1: note: calls to instance method 'tap()' from outside of its actor context are implicitly asynchronous
+137 |  * Sends a tap event to a hittable point computed for the element.
+138 |  */
+139 | - (void)tap API_UNAVAILABLE(tvos);
+    | `- note: calls to instance method 'tap()' from outside of its actor context are implicitly asynchronous
+140 | 
+141 | /*!
+
+/tmp/hid-run/UITests/HidUITests.swift:42:54: warning: call to main actor-isolated instance method 'waitForExistence(timeout:)' in a synchronous nonisolated context [#ActorIsolatedCall]
+40 |         XCTAssertTrue(openSettings.waitForExistence(timeout: 10))
+41 |         openSettings.tap()
+42 |         XCTAssertTrue(app.navigationBars["Settings"].waitForExistence(timeout: 10),
+   |                                                      `- warning: call to main actor-isolated instance method 'waitForExistence(timeout:)' in a synchronous nonisolated context [#ActorIsolatedCall]
+43 |                       "a second tap after a dismissal must work as well")
+44 |     }
+
+/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCUIAutomation.framework/Headers/XCUIElement.h:57:1: note: calls to instance method 'waitForExistence(timeout:)' from outside of its actor context are implicitly asynchronous
+ 55 | 
+ 56 | /*! Waits the specified amount of time for the element's exist property to be true and returns false if the timeout expires without the element coming into existence. */
+ 57 | - (BOOL)waitForExistenceWithTimeout:(NSTimeInterval)timeout XCUI_WARN_UNUSED;
+    | `- note: calls to instance method 'waitForExistence(timeout:)' from outside of its actor context are implicitly asynchronous
+ 58 | 
+ 59 | /*! Waits the specified amount of time for the element's exist property to be false and returns false if the timeout expires without the element disappearing. */
+
+/tmp/hid-run/UITests/HidUITests.swift:42:41: warning: main actor-isolated subscript 'subscript(_:)' can not be referenced from a nonisolated autoclosure
+40 |         XCTAssertTrue(openSettings.waitForExistence(timeout: 10))
+41 |         openSettings.tap()
+42 |         XCTAssertTrue(app.navigationBars["Settings"].waitForExistence(timeout: 10),
+   |                                         `- warning: main actor-isolated subscript 'subscript(_:)' can not be referenced from a nonisolated autoclosure
+43 |                       "a second tap after a dismissal must work as well")
+44 |     }
+
+/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCUIAutomation.framework/Headers/XCUIElementQuery.h:46:1: note: subscript declared here
+44 | 
+45 | /*! Keyed subscripting is implemented as a shortcut for matching an identifier only. For example, app.descendants["Foo"] -> XCUIElement. */
+46 | - (XCUIElement *)objectForKeyedSubscript:(NSString *)key;
+   | `- note: subscript declared here
+47 | 
+48 | /*! Immediately evaluates the query and returns an array of elements bound to the resulting accessibility elements. */
+
+/tmp/hid-run/UITests/HidUITests.swift:42:27: warning: main actor-isolated property 'navigationBars' can not be referenced from a nonisolated autoclosure
+40 |         XCTAssertTrue(openSettings.waitForExistence(timeout: 10))
+41 |         openSettings.tap()
+42 |         XCTAssertTrue(app.navigationBars["Settings"].waitForExistence(timeout: 10),
+   |                           `- warning: main actor-isolated property 'navigationBars' can not be referenced from a nonisolated autoclosure
+43 |                       "a second tap after a dismissal must work as well")
+44 |     }
+
+/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCUIAutomation.framework/Headers/XCUIElementTypeQueryProvider.h:34:46: note: property declared here
+ 32 | @property (readonly, copy) XCUIElementQuery *keyboards;
+ 33 | @property (readonly, copy) XCUIElementQuery *keys;
+ 34 | @property (readonly, copy) XCUIElementQuery *navigationBars;
+    |                                              `- note: property declared here
+ 35 | @property (readonly, copy) XCUIElementQuery *tabBars;
+ 36 | @property (readonly, copy) XCUIElementQuery *tabGroups;
+
+/tmp/hid-run/UITests/HidUITests.swift:52:19: warning: call to main actor-isolated initializer 'init()' in a synchronous nonisolated context [#ActorIsolatedCall]
+49 |     /// `app.launch()` is a new process, which is exactly what the owner does when they swipe the app
+50 |     /// away and open it again.
+51 |     func testTheAutoplaySwitchSurvivesAColdRelaunch() {
+   |          `- note: add '@MainActor' to make instance method 'testTheAutoplaySwitchSurvivesAColdRelaunch()' part of global actor 'MainActor'
+52 |         let app = XCUIApplication()
+   |                   `- warning: call to main actor-isolated initializer 'init()' in a synchronous nonisolated context [#ActorIsolatedCall]
+53 |         app.launch()
+54 |         openSettings(app)
+
+/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCUIAutomation.framework/Headers/XCUIApplication.h:29:1: note: calls to initializer 'init()' from outside of its actor context are implicitly asynchronous
+ 27 |  * Returns a proxy for the application specified by the "Target Application" target setting.
+ 28 |  */
+ 29 | - (instancetype)init NS_DESIGNATED_INITIALIZER;
+    | `- note: calls to initializer 'init()' from outside of its actor context are implicitly asynchronous
+ 30 | + (instancetype)new;
+ 31 | 
+
+/tmp/hid-run/UITests/HidUITests.swift:53:13: warning: call to main actor-isolated instance method 'launch()' in a synchronous nonisolated context [#ActorIsolatedCall]
+49 |     /// `app.launch()` is a new process, which is exactly what the owner does when they swipe the app
+50 |     /// away and open it again.
+51 |     func testTheAutoplaySwitchSurvivesAColdRelaunch() {
+   |          `- note: add '@MainActor' to make instance method 'testTheAutoplaySwitchSurvivesAColdRelaunch()' part of global actor 'MainActor'
+52 |         let app = XCUIApplication()
+53 |         app.launch()
+   |             `- warning: call to main actor-isolated instance method 'launch()' in a synchronous nonisolated context [#ActorIsolatedCall]
+54 |         openSettings(app)
+55 | 
+
+/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCUIAutomation.framework/Headers/XCUIApplication.h:54:1: note: calls to instance method 'launch()' from outside of its actor context are implicitly asynchronous
+ 52 |  * at that point.
+ 53 | */
+ 54 | - (void)launch;
+    | `- note: calls to instance method 'launch()' from outside of its actor context are implicitly asynchronous
+ 55 | 
+ 56 | /*!
+
+/tmp/hid-run/UITests/HidUITests.swift:56:34: warning: main actor-isolated subscript 'subscript(_:)' can not be referenced from a nonisolated context
+49 |     /// `app.launch()` is a new process, which is exactly what the owner does when they swipe the app
+50 |     /// away and open it again.
+51 |     func testTheAutoplaySwitchSurvivesAColdRelaunch() {
+   |          `- note: add '@MainActor' to make instance method 'testTheAutoplaySwitchSurvivesAColdRelaunch()' part of global actor 'MainActor'
+52 |         let app = XCUIApplication()
+53 |         app.launch()
+54 |         openSettings(app)
+55 | 
+56 |         let toggle = app.switches["settings.autoplay"]
+   |                                  `- warning: main actor-isolated subscript 'subscript(_:)' can not be referenced from a nonisolated context
+57 |         XCTAssertTrue(toggle.waitForExistence(timeout: 10), "SET-1 shows the autoplay switch")
+58 | 
+
+/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCUIAutomation.framework/Headers/XCUIElementQuery.h:46:1: note: subscript declared here
+44 | 
+45 | /*! Keyed subscripting is implemented as a shortcut for matching an identifier only. For example, app.descendants["Foo"] -> XCUIElement. */
+46 | - (XCUIElement *)objectForKeyedSubscript:(NSString *)key;
+   | `- note: subscript declared here
+47 | 
+48 | /*! Immediately evaluates the query and returns an array of elements bound to the resulting accessibility elements. */
+
+/tmp/hid-run/UITests/HidUITests.swift:56:26: warning: main actor-isolated property 'switches' can not be referenced from a nonisolated context
+49 |     /// `app.launch()` is a new process, which is exactly what the owner does when they swipe the app
+50 |     /// away and open it again.
+51 |     func testTheAutoplaySwitchSurvivesAColdRelaunch() {
+   |          `- note: add '@MainActor' to make instance method 'testTheAutoplaySwitchSurvivesAColdRelaunch()' part of global actor 'MainActor'
+52 |         let app = XCUIApplication()
+53 |         app.launch()
+54 |         openSettings(app)
+55 | 
+56 |         let toggle = app.switches["settings.autoplay"]
+   |                          `- warning: main actor-isolated property 'switches' can not be referenced from a nonisolated context
+57 |         XCTAssertTrue(toggle.waitForExistence(timeout: 10), "SET-1 shows the autoplay switch")
+58 | 
+
+/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCUIAutomation.framework/Headers/XCUIElementTypeQueryProvider.h:54:46: note: property declared here
+ 52 | @property (readonly, copy) XCUIElementQuery *pickers;
+ 53 | @property (readonly, copy) XCUIElementQuery *pickerWheels;
+ 54 | @property (readonly, copy) XCUIElementQuery *switches;
+    |                                              `- note: property declared here
+ 55 | @property (readonly, copy) XCUIElementQuery *toggles;
+ 56 | @property (readonly, copy) XCUIElementQuery *links;
+
+/tmp/hid-run/UITests/HidUITests.swift:57:30: warning: call to main actor-isolated instance method 'waitForExistence(timeout:)' in a synchronous nonisolated context [#ActorIsolatedCall]
+55 | 
+56 |         let toggle = app.switches["settings.autoplay"]
+57 |         XCTAssertTrue(toggle.waitForExistence(timeout: 10), "SET-1 shows the autoplay switch")
+   |                              `- warning: call to main actor-isolated instance method 'waitForExistence(timeout:)' in a synchronous nonisolated context [#ActorIsolatedCall]
+58 | 
+59 |         // Normalise first, so the test does not depend on what an earlier run left on disk.
+
+/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCUIAutomation.framework/Headers/XCUIElement.h:57:1: note: calls to instance method 'waitForExistence(timeout:)' from outside of its actor context are implicitly asynchronous
+ 55 | 
+ 56 | /*! Waits the specified amount of time for the element's exist property to be true and returns false if the timeout expires without the element coming into existence. */
+ 57 | - (BOOL)waitForExistenceWithTimeout:(NSTimeInterval)timeout XCUI_WARN_UNUSED;
+    | `- note: calls to instance method 'waitForExistence(timeout:)' from outside of its actor context are implicitly asynchronous
+ 58 | 
+ 59 | /*! Waits the specified amount of time for the element's exist property to be false and returns false if the timeout expires without the element disappearing. */
+
+/tmp/hid-run/UITests/HidUITests.swift:60:20: warning: main actor-isolated property 'value' can not be referenced from a nonisolated context
+49 |     /// `app.launch()` is a new process, which is exactly what the owner does when they swipe the app
+50 |     /// away and open it again.
+51 |     func testTheAutoplaySwitchSurvivesAColdRelaunch() {
+   |          `- note: add '@MainActor' to make instance method 'testTheAutoplaySwitchSurvivesAColdRelaunch()' part of global actor 'MainActor'
+52 |         let app = XCUIApplication()
+53 |         app.launch()
+   :
+58 | 
+59 |         // Normalise first, so the test does not depend on what an earlier run left on disk.
+60 |         if (toggle.value as? String) == "1" { toggle.tap() }
+   |                    `- warning: main actor-isolated property 'value' can not be referenced from a nonisolated context
+61 |         XCTAssertEqual(toggle.value as? String, "0", "the switch starts off")
+62 | 
+
+/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCUIAutomation.framework/Headers/XCUIElementAttributes.h:41:35: note: property declared here
+ 39 | 
+ 40 | /*! The raw value attribute of the element. Depending on the element, the actual type can vary. */
+ 41 | @property (readonly, nullable) id value;
+    |                                   `- note: property declared here
+ 42 | 
+ 43 | /*! The title attribute of the element. */
+
+/tmp/hid-run/UITests/HidUITests.swift:60:54: warning: call to main actor-isolated instance method 'tap()' in a synchronous nonisolated context [#ActorIsolatedCall]
+49 |     /// `app.launch()` is a new process, which is exactly what the owner does when they swipe the app
+50 |     /// away and open it again.
+51 |     func testTheAutoplaySwitchSurvivesAColdRelaunch() {
+   |          `- note: add '@MainActor' to make instance method 'testTheAutoplaySwitchSurvivesAColdRelaunch()' part of global actor 'MainActor'
+52 |         let app = XCUIApplication()
+53 |         app.launch()
+   :
+58 | 
+59 |         // Normalise first, so the test does not depend on what an earlier run left on disk.
+60 |         if (toggle.value as? String) == "1" { toggle.tap() }
+   |                                                      `- warning: call to main actor-isolated instance method 'tap()' in a synchronous nonisolated context [#ActorIsolatedCall]
+61 |         XCTAssertEqual(toggle.value as? String, "0", "the switch starts off")
+62 | 
+
+/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCUIAutomation.framework/Headers/XCUIElement.h:139:1: note: calls to instance method 'tap()' from outside of its actor context are implicitly asynchronous
+137 |  * Sends a tap event to a hittable point computed for the element.
+138 |  */
+139 | - (void)tap API_UNAVAILABLE(tvos);
+    | `- note: calls to instance method 'tap()' from outside of its actor context are implicitly asynchronous
+140 | 
+141 | /*!
+
+/tmp/hid-run/UITests/HidUITests.swift:61:31: warning: main actor-isolated property 'value' can not be referenced from a nonisolated autoclosure
+59 |         // Normalise first, so the test does not depend on what an earlier run left on disk.
+60 |         if (toggle.value as? String) == "1" { toggle.tap() }
+61 |         XCTAssertEqual(toggle.value as? String, "0", "the switch starts off")
+   |                               `- warning: main actor-isolated property 'value' can not be referenced from a nonisolated autoclosure
+62 | 
+63 |         toggle.tap()
+
+/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCUIAutomation.framework/Headers/XCUIElementAttributes.h:41:35: note: property declared here
+ 39 | 
+ 40 | /*! The raw value attribute of the element. Depending on the element, the actual type can vary. */
+ 41 | @property (readonly, nullable) id value;
+    |                                   `- note: property declared here
+ 42 | 
+ 43 | /*! The title attribute of the element. */
+
+/tmp/hid-run/UITests/HidUITests.swift:63:16: warning: call to main actor-isolated instance method 'tap()' in a synchronous nonisolated context [#ActorIsolatedCall]
+49 |     /// `app.launch()` is a new process, which is exactly what the owner does when they swipe the app
+50 |     /// away and open it again.
+51 |     func testTheAutoplaySwitchSurvivesAColdRelaunch() {
+   |          `- note: add '@MainActor' to make instance method 'testTheAutoplaySwitchSurvivesAColdRelaunch()' part of global actor 'MainActor'
+52 |         let app = XCUIApplication()
+53 |         app.launch()
+   :
+61 |         XCTAssertEqual(toggle.value as? String, "0", "the switch starts off")
+62 | 
+63 |         toggle.tap()
+   |                `- warning: call to main actor-isolated instance method 'tap()' in a synchronous nonisolated context [#ActorIsolatedCall]
+64 |         XCTAssertEqual(toggle.value as? String, "1")
+65 | 
+
+/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCUIAutomation.framework/Headers/XCUIElement.h:139:1: note: calls to instance method 'tap()' from outside of its actor context are implicitly asynchronous
+137 |  * Sends a tap event to a hittable point computed for the element.
+138 |  */
+139 | - (void)tap API_UNAVAILABLE(tvos);
+    | `- note: calls to instance method 'tap()' from outside of its actor context are implicitly asynchronous
+140 | 
+141 | /*!
+
+/tmp/hid-run/UITests/HidUITests.swift:64:31: warning: main actor-isolated property 'value' can not be referenced from a nonisolated autoclosure
+62 | 
+63 |         toggle.tap()
+64 |         XCTAssertEqual(toggle.value as? String, "1")
+   |                               `- warning: main actor-isolated property 'value' can not be referenced from a nonisolated autoclosure
+65 | 
+66 |         app.terminate()
+
+/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCUIAutomation.framework/Headers/XCUIElementAttributes.h:41:35: note: property declared here
+ 39 | 
+ 40 | /*! The raw value attribute of the element. Depending on the element, the actual type can vary. */
+ 41 | @property (readonly, nullable) id value;
+    |                                   `- note: property declared here
+ 42 | 
+ 43 | /*! The title attribute of the element. */
+
+/tmp/hid-run/UITests/HidUITests.swift:66:13: warning: call to main actor-isolated instance method 'terminate()' in a synchronous nonisolated context [#ActorIsolatedCall]
+49 |     /// `app.launch()` is a new process, which is exactly what the owner does when they swipe the app
+50 |     /// away and open it again.
+51 |     func testTheAutoplaySwitchSurvivesAColdRelaunch() {
+   |          `- note: add '@MainActor' to make instance method 'testTheAutoplaySwitchSurvivesAColdRelaunch()' part of global actor 'MainActor'
+52 |         let app = XCUIApplication()
+53 |         app.launch()
+   :
+64 |         XCTAssertEqual(toggle.value as? String, "1")
+65 | 
+66 |         app.terminate()
+   |             `- warning: call to main actor-isolated instance method 'terminate()' in a synchronous nonisolated context [#ActorIsolatedCall]
+67 |         app.launch()
+68 | 
+
+/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCUIAutomation.framework/Headers/XCUIApplication.h:84:1: note: calls to instance method 'terminate()' from outside of its actor context are implicitly asynchronous
+ 82 |  * is sent to the process.
+ 83 |  */
+ 84 | - (void)terminate;
+    | `- note: calls to instance method 'terminate()' from outside of its actor context are implicitly asynchronous
+ 85 | 
+ 86 | /*!
+
+/tmp/hid-run/UITests/HidUITests.swift:67:13: warning: call to main actor-isolated instance method 'launch()' in a synchronous nonisolated context [#ActorIsolatedCall]
+49 |     /// `app.launch()` is a new process, which is exactly what the owner does when they swipe the app
+50 |     /// away and open it again.
+51 |     func testTheAutoplaySwitchSurvivesAColdRelaunch() {
+   |          `- note: add '@MainActor' to make instance method 'testTheAutoplaySwitchSurvivesAColdRelaunch()' part of global actor 'MainActor'
+52 |         let app = XCUIApplication()
+53 |         app.launch()
+   :
+65 | 
+66 |         app.terminate()
+67 |         app.launch()
+   |             `- warning: call to main actor-isolated instance method 'launch()' in a synchronous nonisolated context [#ActorIsolatedCall]
+68 | 
+69 |         openSettings(app)
+
+/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCUIAutomation.framework/Headers/XCUIApplication.h:54:1: note: calls to instance method 'launch()' from outside of its actor context are implicitly asynchronous
+ 52 |  * at that point.
+ 53 | */
+ 54 | - (void)launch;
+    | `- note: calls to instance method 'launch()' from outside of its actor context are implicitly asynchronous
+ 55 | 
+ 56 | /*!
+
+/tmp/hid-run/UITests/HidUITests.swift:70:41: warning: main actor-isolated subscript 'subscript(_:)' can not be referenced from a nonisolated context
+49 |     /// `app.launch()` is a new process, which is exactly what the owner does when they swipe the app
+50 |     /// away and open it again.
+51 |     func testTheAutoplaySwitchSurvivesAColdRelaunch() {
+   |          `- note: add '@MainActor' to make instance method 'testTheAutoplaySwitchSurvivesAColdRelaunch()' part of global actor 'MainActor'
+52 |         let app = XCUIApplication()
+53 |         app.launch()
+   :
+68 | 
+69 |         openSettings(app)
+70 |         let afterRelaunch = app.switches["settings.autoplay"]
+   |                                         `- warning: main actor-isolated subscript 'subscript(_:)' can not be referenced from a nonisolated context
+71 |         XCTAssertTrue(afterRelaunch.waitForExistence(timeout: 10))
+72 |         XCTAssertEqual(afterRelaunch.value as? String, "1",
+
+/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCUIAutomation.framework/Headers/XCUIElementQuery.h:46:1: note: subscript declared here
+44 | 
+45 | /*! Keyed subscripting is implemented as a shortcut for matching an identifier only. For example, app.descendants["Foo"] -> XCUIElement. */
+46 | - (XCUIElement *)objectForKeyedSubscript:(NSString *)key;
+   | `- note: subscript declared here
+47 | 
+48 | /*! Immediately evaluates the query and returns an array of elements bound to the resulting accessibility elements. */
+
+/tmp/hid-run/UITests/HidUITests.swift:70:33: warning: main actor-isolated property 'switches' can not be referenced from a nonisolated context
+49 |     /// `app.launch()` is a new process, which is exactly what the owner does when they swipe the app
+50 |     /// away and open it again.
+51 |     func testTheAutoplaySwitchSurvivesAColdRelaunch() {
+   |          `- note: add '@MainActor' to make instance method 'testTheAutoplaySwitchSurvivesAColdRelaunch()' part of global actor 'MainActor'
+52 |         let app = XCUIApplication()
+53 |         app.launch()
+   :
+68 | 
+69 |         openSettings(app)
+70 |         let afterRelaunch = app.switches["settings.autoplay"]
+   |                                 `- warning: main actor-isolated property 'switches' can not be referenced from a nonisolated context
+71 |         XCTAssertTrue(afterRelaunch.waitForExistence(timeout: 10))
+72 |         XCTAssertEqual(afterRelaunch.value as? String, "1",
+
+/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCUIAutomation.framework/Headers/XCUIElementTypeQueryProvider.h:54:46: note: property declared here
+ 52 | @property (readonly, copy) XCUIElementQuery *pickers;
+ 53 | @property (readonly, copy) XCUIElementQuery *pickerWheels;
+ 54 | @property (readonly, copy) XCUIElementQuery *switches;
+    |                                              `- note: property declared here
+ 55 | @property (readonly, copy) XCUIElementQuery *toggles;
+ 56 | @property (readonly, copy) XCUIElementQuery *links;
+
+/tmp/hid-run/UITests/HidUITests.swift:71:37: warning: call to main actor-isolated instance method 'waitForExistence(timeout:)' in a synchronous nonisolated context [#ActorIsolatedCall]
+69 |         openSettings(app)
+70 |         let afterRelaunch = app.switches["settings.autoplay"]
+71 |         XCTAssertTrue(afterRelaunch.waitForExistence(timeout: 10))
+   |                                     `- warning: call to main actor-isolated instance method 'waitForExistence(timeout:)' in a synchronous nonisolated context [#ActorIsolatedCall]
+72 |         XCTAssertEqual(afterRelaunch.value as? String, "1",
+73 |                        "an ordinary setting must survive close/reopen")
+
+/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCUIAutomation.framework/Headers/XCUIElement.h:57:1: note: calls to instance method 'waitForExistence(timeout:)' from outside of its actor context are implicitly asynchronous
+ 55 | 
+ 56 | /*! Waits the specified amount of time for the element's exist property to be true and returns false if the timeout expires without the element coming into existence. */
+ 57 | - (BOOL)waitForExistenceWithTimeout:(NSTimeInterval)timeout XCUI_WARN_UNUSED;
+    | `- note: calls to instance method 'waitForExistence(timeout:)' from outside of its actor context are implicitly asynchronous
+ 58 | 
+ 59 | /*! Waits the specified amount of time for the element's exist property to be false and returns false if the timeout expires without the element disappearing. */
+
+/tmp/hid-run/UITests/HidUITests.swift:72:38: warning: main actor-isolated property 'value' can not be referenced from a nonisolated autoclosure
+70 |         let afterRelaunch = app.switches["settings.autoplay"]
+71 |         XCTAssertTrue(afterRelaunch.waitForExistence(timeout: 10))
+72 |         XCTAssertEqual(afterRelaunch.value as? String, "1",
+   |                                      `- warning: main actor-isolated property 'value' can not be referenced from a nonisolated autoclosure
+73 |                        "an ordinary setting must survive close/reopen")
+74 |     }
+
+/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCUIAutomation.framework/Headers/XCUIElementAttributes.h:41:35: note: property declared here
+ 39 | 
+ 40 | /*! The raw value attribute of the element. Depending on the element, the actual type can vary. */
+ 41 | @property (readonly, nullable) id value;
+    |                                   `- note: property declared here
+ 42 | 
+ 43 | /*! The title attribute of the element. */
+
+/tmp/hid-run/UITests/HidUITests.swift:79:31: warning: main actor-isolated subscript 'subscript(_:)' can not be referenced from a nonisolated context
+76 |     // MARK: - helpers
+77 | 
+78 |     private func openSettings(_ app: XCUIApplication) {
+   |                  `- note: add '@MainActor' to make instance method 'openSettings' part of global actor 'MainActor'
+79 |         let gear = app.buttons["nav.settings.gear"]
+   |                               `- warning: main actor-isolated subscript 'subscript(_:)' can not be referenced from a nonisolated context
+80 |         XCTAssertTrue(gear.waitForExistence(timeout: 30), "the toolbar gear is on the front page")
+81 |         gear.tap()
+
+/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCUIAutomation.framework/Headers/XCUIElementQuery.h:46:1: note: subscript declared here
+44 | 
+45 | /*! Keyed subscripting is implemented as a shortcut for matching an identifier only. For example, app.descendants["Foo"] -> XCUIElement. */
+46 | - (XCUIElement *)objectForKeyedSubscript:(NSString *)key;
+   | `- note: subscript declared here
+47 | 
+48 | /*! Immediately evaluates the query and returns an array of elements bound to the resulting accessibility elements. */
+
+/tmp/hid-run/UITests/HidUITests.swift:79:24: warning: main actor-isolated property 'buttons' can not be referenced from a nonisolated context
+76 |     // MARK: - helpers
+77 | 
+78 |     private func openSettings(_ app: XCUIApplication) {
+   |                  `- note: add '@MainActor' to make instance method 'openSettings' part of global actor 'MainActor'
+79 |         let gear = app.buttons["nav.settings.gear"]
+   |                        `- warning: main actor-isolated property 'buttons' can not be referenced from a nonisolated context
+80 |         XCTAssertTrue(gear.waitForExistence(timeout: 30), "the toolbar gear is on the front page")
+81 |         gear.tap()
+
+/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCUIAutomation.framework/Headers/XCUIElementTypeQueryProvider.h:22:46: note: property declared here
+ 20 | @property (readonly, copy) XCUIElementQuery *alerts;
+ 21 | @property (readonly, copy) XCUIElementQuery *dialogs;
+ 22 | @property (readonly, copy) XCUIElementQuery *buttons;
+    |                                              `- note: property declared here
+ 23 | @property (readonly, copy) XCUIElementQuery *radioButtons;
+ 24 | @property (readonly, copy) XCUIElementQuery *radioGroups;
+
+/tmp/hid-run/UITests/HidUITests.swift:80:28: warning: call to main actor-isolated instance method 'waitForExistence(timeout:)' in a synchronous nonisolated context [#ActorIsolatedCall]
+78 |     private func openSettings(_ app: XCUIApplication) {
+79 |         let gear = app.buttons["nav.settings.gear"]
+80 |         XCTAssertTrue(gear.waitForExistence(timeout: 30), "the toolbar gear is on the front page")
+   |                            `- warning: call to main actor-isolated instance method 'waitForExistence(timeout:)' in a synchronous nonisolated context [#ActorIsolatedCall]
+81 |         gear.tap()
+82 |         XCTAssertTrue(app.navigationBars["Settings"].waitForExistence(timeout: 10))
+
+/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCUIAutomation.framework/Headers/XCUIElement.h:57:1: note: calls to instance method 'waitForExistence(timeout:)' from outside of its actor context are implicitly asynchronous
+ 55 | 
+ 56 | /*! Waits the specified amount of time for the element's exist property to be true and returns false if the timeout expires without the element coming into existence. */
+ 57 | - (BOOL)waitForExistenceWithTimeout:(NSTimeInterval)timeout XCUI_WARN_UNUSED;
+    | `- note: calls to instance method 'waitForExistence(timeout:)' from outside of its actor context are implicitly asynchronous
+ 58 | 
+ 59 | /*! Waits the specified amount of time for the element's exist property to be false and returns false if the timeout expires without the element disappearing. */
+
+/tmp/hid-run/UITests/HidUITests.swift:81:14: warning: call to main actor-isolated instance method 'tap()' in a synchronous nonisolated context [#ActorIsolatedCall]
+76 |     // MARK: - helpers
+77 | 
+78 |     private func openSettings(_ app: XCUIApplication) {
+   |                  `- note: add '@MainActor' to make instance method 'openSettings' part of global actor 'MainActor'
+79 |         let gear = app.buttons["nav.settings.gear"]
+80 |         XCTAssertTrue(gear.waitForExistence(timeout: 30), "the toolbar gear is on the front page")
+81 |         gear.tap()
+   |              `- warning: call to main actor-isolated instance method 'tap()' in a synchronous nonisolated context [#ActorIsolatedCall]
+82 |         XCTAssertTrue(app.navigationBars["Settings"].waitForExistence(timeout: 10))
+83 |     }
+
+/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCUIAutomation.framework/Headers/XCUIElement.h:139:1: note: calls to instance method 'tap()' from outside of its actor context are implicitly asynchronous
+137 |  * Sends a tap event to a hittable point computed for the element.
+138 |  */
+139 | - (void)tap API_UNAVAILABLE(tvos);
+    | `- note: calls to instance method 'tap()' from outside of its actor context are implicitly asynchronous
+140 | 
+141 | /*!
+
+/tmp/hid-run/UITests/HidUITests.swift:82:54: warning: call to main actor-isolated instance method 'waitForExistence(timeout:)' in a synchronous nonisolated context [#ActorIsolatedCall]
+80 |         XCTAssertTrue(gear.waitForExistence(timeout: 30), "the toolbar gear is on the front page")
+81 |         gear.tap()
+82 |         XCTAssertTrue(app.navigationBars["Settings"].waitForExistence(timeout: 10))
+   |                                                      `- warning: call to main actor-isolated instance method 'waitForExistence(timeout:)' in a synchronous nonisolated context [#ActorIsolatedCall]
+83 |     }
+84 | }
+
+/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCUIAutomation.framework/Headers/XCUIElement.h:57:1: note: calls to instance method 'waitForExistence(timeout:)' from outside of its actor context are implicitly asynchronous
+ 55 | 
+ 56 | /*! Waits the specified amount of time for the element's exist property to be true and returns false if the timeout expires without the element coming into existence. */
+ 57 | - (BOOL)waitForExistenceWithTimeout:(NSTimeInterval)timeout XCUI_WARN_UNUSED;
+    | `- note: calls to instance method 'waitForExistence(timeout:)' from outside of its actor context are implicitly asynchronous
+ 58 | 
+ 59 | /*! Waits the specified amount of time for the element's exist property to be false and returns false if the timeout expires without the element disappearing. */
+
+/tmp/hid-run/UITests/HidUITests.swift:82:41: warning: main actor-isolated subscript 'subscript(_:)' can not be referenced from a nonisolated autoclosure
+80 |         XCTAssertTrue(gear.waitForExistence(timeout: 30), "the toolbar gear is on the front page")
+81 |         gear.tap()
+82 |         XCTAssertTrue(app.navigationBars["Settings"].waitForExistence(timeout: 10))
+   |                                         `- warning: main actor-isolated subscript 'subscript(_:)' can not be referenced from a nonisolated autoclosure
+83 |     }
+84 | }
+
+/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCUIAutomation.framework/Headers/XCUIElementQuery.h:46:1: note: subscript declared here
+44 | 
+45 | /*! Keyed subscripting is implemented as a shortcut for matching an identifier only. For example, app.descendants["Foo"] -> XCUIElement. */
+46 | - (XCUIElement *)objectForKeyedSubscript:(NSString *)key;
+   | `- note: subscript declared here
+47 | 
+48 | /*! Immediately evaluates the query and returns an array of elements bound to the resulting accessibility elements. */
+
+/tmp/hid-run/UITests/HidUITests.swift:82:27: warning: main actor-isolated property 'navigationBars' can not be referenced from a nonisolated autoclosure
+80 |         XCTAssertTrue(gear.waitForExistence(timeout: 30), "the toolbar gear is on the front page")
+81 |         gear.tap()
+82 |         XCTAssertTrue(app.navigationBars["Settings"].waitForExistence(timeout: 10))
+   |                           `- warning: main actor-isolated property 'navigationBars' can not be referenced from a nonisolated autoclosure
+83 |     }
+84 | }
+
+/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCUIAutomation.framework/Headers/XCUIElementTypeQueryProvider.h:34:46: note: property declared here
+ 32 | @property (readonly, copy) XCUIElementQuery *keyboards;
+ 33 | @property (readonly, copy) XCUIElementQuery *keys;
+ 34 | @property (readonly, copy) XCUIElementQuery *navigationBars;
+    |                                              `- note: property declared here
+ 35 | @property (readonly, copy) XCUIElementQuery *tabBars;
+ 36 | @property (readonly, copy) XCUIElementQuery *tabGroups;
+
+SwiftCompile normal arm64 /tmp/hid-run/UITests/HidUITests.swift (in target 'HidUITests' from project 'Hid')
+    cd /tmp/hid-run
+    builtin-SwiftPerFileCompile HidUITests.swift
+
+
+[#ActorIsolatedCall]: <https://docs.swift.org/compiler/documentation/diagnostics/actor-isolated-call>
+SwiftDriverJobDiscovery normal arm64 Emitting module for HidUITests (in target 'HidUITests' from project 'Hid')
+
+SwiftDriver\ Compilation\ Requirements HidUITests normal arm64 com.apple.xcode.tools.swift.compiler (in target 'HidUITests' from project 'Hid')
+    cd /tmp/hid-run
+    builtin-Swift-Compilation-Requirements -- /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name HidUITests -Onone @/Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Intermediates.noindex/Hid.build/Debug-iphonesimulator/HidUITests.build/Objects-normal/arm64/HidUITests.SwiftFileList -DDEBUG -module-alias Testing\=_Testing_Unavailable -plugin-path /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk -target arm64-apple-ios17.0-simulator -g -module-cache-path /Users/user/Library/Developer/Xcode/DerivedData/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 6 -I /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Products/Debug-iphonesimulator -Isystem /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib -F /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Products/Debug-iphonesimulator -F /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -F /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/Developer/Library/Frameworks -parse-as-library -c -j10 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/user/Library/Developer/Xcode/DerivedData/SDKStatCaches.noindex/iphonesimulator27.2-24B8118-cc78df9d8a9de6526dea716b1c70fd8e.sdkstatcache -output-file-map /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Intermediates.noindex/Hid.build/Debug-iphonesimulator/HidUITests.build/Objects-normal/arm64/HidUITests-OutputFileMap.json -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/user/Library/Developer/Xcode/DerivedData/ModuleCache.noindex -sdk-module-cache-path /Users/user/Library/Developer/Xcode/DerivedData/SDKExplicitPrecompiledModules -emit-dependencies -emit-module -emit-module-path /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Intermediates.noindex/Hid.build/Debug-iphonesimulator/HidUITests.build/Objects-normal/arm64/HidUITests.swiftmodule -serialize-diagnostics -dependency-scan-serialize-diagnostics-path /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Intermediates.noindex/Hid.build/Debug-iphonesimulator/HidUITests.build/Objects-normal/arm64/HidUITests-dependency-scan.dia -validate-clang-modules-once -clang-build-session-file /Users/user/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/Session.modulevalidation -Xcc -fmodules-prune-interval\=86400 -Xcc -fmodules-prune-after\=345600 -emit-const-values -const-gather-protocols-list /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Intermediates.noindex/Hid.build/Debug-iphonesimulator/HidUITests.build/Objects-normal/arm64/HidUITests_const_extract_protocols.json -Xcc -iquote -Xcc /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Intermediates.noindex/Hid.build/Debug-iphonesimulator/HidUITests.build/HidUITests-generated-files.hmap -Xcc -I/Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Intermediates.noindex/Hid.build/Debug-iphonesimulator/HidUITests.build/HidUITests-own-target-headers.hmap -Xcc -I/Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Intermediates.noindex/Hid.build/Debug-iphonesimulator/HidUITests.build/HidUITests-all-non-framework-target-headers.hmap -Xcc -ivfsoverlay -Xcc /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Intermediates.noindex/Hid.build/Debug-iphonesimulator/Hid-f68dbab3a987b62dfc436142c75e488d-VFS-iphonesimulator/all-product-headers.yaml -Xcc -iquote -Xcc /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Intermediates.noindex/Hid.build/Debug-iphonesimulator/HidUITests.build/HidUITests-project-headers.hmap -Xcc -I/Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Products/Debug-iphonesimulator/include -Xcc -I/Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Intermediates.noindex/Hid.build/Debug-iphonesimulator/HidUITests.build/DerivedSources-normal/arm64 -Xcc -I/Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Intermediates.noindex/Hid.build/Debug-iphonesimulator/HidUITests.build/DerivedSources/arm64 -Xcc -I/Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Intermediates.noindex/Hid.build/Debug-iphonesimulator/HidUITests.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Intermediates.noindex/Hid.build/Debug-iphonesimulator/HidUITests.build/Objects-normal/arm64/HidUITests-Swift.h -working-directory /tmp/hid-run -experimental-emit-module-separately -disable-cmo
+
+SwiftMergeGeneratedHeaders /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Intermediates.noindex/Hid.build/Debug-iphonesimulator/HidUITests.build/DerivedSources/HidUITests-Swift.h /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Intermediates.noindex/Hid.build/Debug-iphonesimulator/HidUITests.build/Objects-normal/arm64/HidUITests-Swift.h (in target 'HidUITests' from project 'Hid')
+    cd /tmp/hid-run
+    builtin-swiftHeaderTool -arch arm64 /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Intermediates.noindex/Hid.build/Debug-iphonesimulator/HidUITests.build/Objects-normal/arm64/HidUITests-Swift.h -o /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Intermediates.noindex/Hid.build/Debug-iphonesimulator/HidUITests.build/DerivedSources/HidUITests-Swift.h
+
+Copy /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Products/Debug-iphonesimulator/HidUITests.swiftmodule/arm64-apple-ios-simulator.swiftdoc /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Intermediates.noindex/Hid.build/Debug-iphonesimulator/HidUITests.build/Objects-normal/arm64/HidUITests.swiftdoc (in target 'HidUITests' from project 'Hid')
+    cd /tmp/hid-run
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Intermediates.noindex/Hid.build/Debug-iphonesimulator/HidUITests.build/Objects-normal/arm64/HidUITests.swiftdoc /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Products/Debug-iphonesimulator/HidUITests.swiftmodule/arm64-apple-ios-simulator.swiftdoc
+
+Copy /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Products/Debug-iphonesimulator/HidUITests.swiftmodule/arm64-apple-ios-simulator.swiftmodule /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Intermediates.noindex/Hid.build/Debug-iphonesimulator/HidUITests.build/Objects-normal/arm64/HidUITests.swiftmodule (in target 'HidUITests' from project 'Hid')
+    cd /tmp/hid-run
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Intermediates.noindex/Hid.build/Debug-iphonesimulator/HidUITests.build/Objects-normal/arm64/HidUITests.swiftmodule /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Products/Debug-iphonesimulator/HidUITests.swiftmodule/arm64-apple-ios-simulator.swiftmodule
+
+Copy /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Products/Debug-iphonesimulator/HidUITests.swiftmodule/arm64-apple-ios-simulator.abi.json /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Intermediates.noindex/Hid.build/Debug-iphonesimulator/HidUITests.build/Objects-normal/arm64/HidUITests.abi.json (in target 'HidUITests' from project 'Hid')
+    cd /tmp/hid-run
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Intermediates.noindex/Hid.build/Debug-iphonesimulator/HidUITests.build/Objects-normal/arm64/HidUITests.abi.json /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Products/Debug-iphonesimulator/HidUITests.swiftmodule/arm64-apple-ios-simulator.abi.json
+
+Copy /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Products/Debug-iphonesimulator/HidUITests.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Intermediates.noindex/Hid.build/Debug-iphonesimulator/HidUITests.build/Objects-normal/arm64/HidUITests.swiftsourceinfo (in target 'HidUITests' from project 'Hid')
+    cd /tmp/hid-run
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Intermediates.noindex/Hid.build/Debug-iphonesimulator/HidUITests.build/Objects-normal/arm64/HidUITests.swiftsourceinfo /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Products/Debug-iphonesimulator/HidUITests.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo
+
+SwiftDriverJobDiscovery normal arm64 Compiling HidUITests.swift (in target 'HidUITests' from project 'Hid')
+
+SwiftDriver\ Compilation HidUITests normal arm64 com.apple.xcode.tools.swift.compiler (in target 'HidUITests' from project 'Hid')
+    cd /tmp/hid-run
+    builtin-Swift-Compilation -- /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name HidUITests -Onone @/Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Intermediates.noindex/Hid.build/Debug-iphonesimulator/HidUITests.build/Objects-normal/arm64/HidUITests.SwiftFileList -DDEBUG -module-alias Testing\=_Testing_Unavailable -plugin-path /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk -target arm64-apple-ios17.0-simulator -g -module-cache-path /Users/user/Library/Developer/Xcode/DerivedData/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 6 -I /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Products/Debug-iphonesimulator -Isystem /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib -F /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Products/Debug-iphonesimulator -F /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -F /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/Developer/Library/Frameworks -parse-as-library -c -j10 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/user/Library/Developer/Xcode/DerivedData/SDKStatCaches.noindex/iphonesimulator27.2-24B8118-cc78df9d8a9de6526dea716b1c70fd8e.sdkstatcache -output-file-map /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Intermediates.noindex/Hid.build/Debug-iphonesimulator/HidUITests.build/Objects-normal/arm64/HidUITests-OutputFileMap.json -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/user/Library/Developer/Xcode/DerivedData/ModuleCache.noindex -sdk-module-cache-path /Users/user/Library/Developer/Xcode/DerivedData/SDKExplicitPrecompiledModules -emit-dependencies -emit-module -emit-module-path /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Intermediates.noindex/Hid.build/Debug-iphonesimulator/HidUITests.build/Objects-normal/arm64/HidUITests.swiftmodule -serialize-diagnostics -dependency-scan-serialize-diagnostics-path /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Intermediates.noindex/Hid.build/Debug-iphonesimulator/HidUITests.build/Objects-normal/arm64/HidUITests-dependency-scan.dia -validate-clang-modules-once -clang-build-session-file /Users/user/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/Session.modulevalidation -Xcc -fmodules-prune-interval\=86400 -Xcc -fmodules-prune-after\=345600 -emit-const-values -const-gather-protocols-list /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Intermediates.noindex/Hid.build/Debug-iphonesimulator/HidUITests.build/Objects-normal/arm64/HidUITests_const_extract_protocols.json -Xcc -iquote -Xcc /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Intermediates.noindex/Hid.build/Debug-iphonesimulator/HidUITests.build/HidUITests-generated-files.hmap -Xcc -I/Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Intermediates.noindex/Hid.build/Debug-iphonesimulator/HidUITests.build/HidUITests-own-target-headers.hmap -Xcc -I/Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Intermediates.noindex/Hid.build/Debug-iphonesimulator/HidUITests.build/HidUITests-all-non-framework-target-headers.hmap -Xcc -ivfsoverlay -Xcc /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Intermediates.noindex/Hid.build/Debug-iphonesimulator/Hid-f68dbab3a987b62dfc436142c75e488d-VFS-iphonesimulator/all-product-headers.yaml -Xcc -iquote -Xcc /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Intermediates.noindex/Hid.build/Debug-iphonesimulator/HidUITests.build/HidUITests-project-headers.hmap -Xcc -I/Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Products/Debug-iphonesimulator/include -Xcc -I/Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Intermediates.noindex/Hid.build/Debug-iphonesimulator/HidUITests.build/DerivedSources-normal/arm64 -Xcc -I/Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Intermediates.noindex/Hid.build/Debug-iphonesimulator/HidUITests.build/DerivedSources/arm64 -Xcc -I/Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Intermediates.noindex/Hid.build/Debug-iphonesimulator/HidUITests.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Intermediates.noindex/Hid.build/Debug-iphonesimulator/HidUITests.build/Objects-normal/arm64/HidUITests-Swift.h -working-directory /tmp/hid-run -experimental-emit-module-separately -disable-cmo
+
+Ld /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Products/Debug-iphonesimulator/HidUITests-Runner.app/PlugIns/HidUITests.xctest/HidUITests normal (in target 'HidUITests' from project 'Hid')
+    cd /tmp/hid-run
+    /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-ios17.0-simulator -bundle -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk -O0 -Xlinker -no_warn_duplicate_libraries -L/Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator -L/Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Products/Debug-iphonesimulator -L/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib -F/Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator -F/Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Products/Debug-iphonesimulator -iframework /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -iframework /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/Developer/Library/Frameworks -filelist /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Intermediates.noindex/Hid.build/Debug-iphonesimulator/HidUITests.build/Objects-normal/arm64/HidUITests.LinkFileList -Xlinker -rpath -Xlinker /usr/lib/swift -Xlinker -rpath -Xlinker @loader_path/Frameworks -Xlinker -rpath -Xlinker @executable_path/Frameworks -Xlinker -dead_strip -Xlinker -object_path_lto -Xlinker /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Intermediates.noindex/Hid.build/Debug-iphonesimulator/HidUITests.build/Objects-normal/arm64/HidUITests_lto.o -rdynamic -Xlinker -no_deduplicate -Xlinker -objc_abi_version -Xlinker 2 -Xlinker -dependency_info -Xlinker /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Intermediates.noindex/Hid.build/Debug-iphonesimulator/HidUITests.build/Objects-normal/arm64/HidUITests_dependency_info.dat -fobjc-link-runtime -L/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphonesimulator -L/usr/lib/swift -Xlinker -add_ast_path -Xlinker /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Intermediates.noindex/Hid.build/Debug-iphonesimulator/HidUITests.build/Objects-normal/arm64/HidUITests.swiftmodule -Xlinker -needed_framework -Xlinker XCTest -framework XCTest -Xlinker -needed-lXCTestSwiftSupport -lXCTestSwiftSupport -o /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Products/Debug-iphonesimulator/HidUITests-Runner.app/PlugIns/HidUITests.xctest/HidUITests
+
+ExtractAppIntentsMetadata (in target 'HidUITests' from project 'Hid')
+    cd /tmp/hid-run
+    /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsmetadataprocessor --toolchain-dir /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --module-name HidUITests --sdk-root /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk --xcode-version 27B52 --platform-family iOS --deployment-target 17.0 --bundle-identifier com.hid.translator.HidUITests --output /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Products/Debug-iphonesimulator/HidUITests-Runner.app/PlugIns/HidUITests.xctest --target-triple arm64-apple-ios17.0-simulator --binary-file /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Products/Debug-iphonesimulator/HidUITests-Runner.app/PlugIns/HidUITests.xctest/HidUITests --dependency-file /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Intermediates.noindex/Hid.build/Debug-iphonesimulator/HidUITests.build/Objects-normal/arm64/HidUITests_dependency_info.dat --stringsdata-file /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Intermediates.noindex/Hid.build/Debug-iphonesimulator/HidUITests.build/Objects-normal/arm64/ExtractedAppShortcutsMetadata.stringsdata --source-file-list /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Intermediates.noindex/Hid.build/Debug-iphonesimulator/HidUITests.build/Objects-normal/arm64/HidUITests.SwiftFileList --metadata-file-list /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Intermediates.noindex/Hid.build/Debug-iphonesimulator/HidUITests.build/HidUITests.DependencyMetadataFileList --static-metadata-file-list /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Intermediates.noindex/Hid.build/Debug-iphonesimulator/HidUITests.build/HidUITests.DependencyStaticMetadataFileList --swift-const-vals-list /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Intermediates.noindex/Hid.build/Debug-iphonesimulator/HidUITests.build/Objects-normal/arm64/HidUITests.SwiftConstValuesFileList --compile-time-extraction --deployment-aware-processing --no-app-shortcuts-localization
+2026-11-26 14:36:33.338 appintentsmetadataprocessor[25591:4117640] Starting App Intents metadata extraction
+2026-11-26 14:36:33.339 appintentsmetadataprocessor[25591:4117640] warning: Metadata extraction skipped, no AppIntents.framework dependency found
+
+CopySwiftLibs /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Products/Debug-iphonesimulator/HidUITests-Runner.app/PlugIns/HidUITests.xctest (in target 'HidUITests' from project 'Hid')
+    cd /tmp/hid-run
+    builtin-swiftStdLibTool --copy --verbose --scan-executable /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Products/Debug-iphonesimulator/HidUITests-Runner.app/PlugIns/HidUITests.xctest/HidUITests --scan-folder /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Products/Debug-iphonesimulator/HidUITests-Runner.app/PlugIns/HidUITests.xctest/Frameworks --scan-folder /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Products/Debug-iphonesimulator/HidUITests-Runner.app/PlugIns/HidUITests.xctest/PlugIns --scan-folder /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Products/Debug-iphonesimulator/HidUITests-Runner.app/PlugIns/HidUITests.xctest/SystemExtensions --scan-folder /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Products/Debug-iphonesimulator/HidUITests-Runner.app/PlugIns/HidUITests.xctest/Extensions --platform iphonesimulator --toolchain /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --destination /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Products/Debug-iphonesimulator/HidUITests-Runner.app/PlugIns/HidUITests.xctest/Frameworks --strip-bitcode --scan-executable /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libXCTestSwiftSupport.dylib --strip-bitcode-tool /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/bitcode_strip --emit-dependency-info /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Intermediates.noindex/Hid.build/Debug-iphonesimulator/HidUITests.build/SwiftStdLibToolInputDependencies.dep --filter-for-swift-os
+Ignoring --strip-bitcode because --sign was not passed
+
+AppIntentsSSUTraining (in target 'HidUITests' from project 'Hid')
+    cd /tmp/hid-run
+    /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsnltrainingprocessor --infoplist-path /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Products/Debug-iphonesimulator/HidUITests-Runner.app/PlugIns/HidUITests.xctest/Info.plist --temp-dir-path /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Intermediates.noindex/Hid.build/Debug-iphonesimulator/HidUITests.build/ssu --bundle-id com.hid.translator.HidUITests --product-path /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Products/Debug-iphonesimulator/HidUITests-Runner.app/PlugIns/HidUITests.xctest --extracted-metadata-path /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Products/Debug-iphonesimulator/HidUITests-Runner.app/PlugIns/HidUITests.xctest/Metadata.appintents --metadata-file-list /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Intermediates.noindex/Hid.build/Debug-iphonesimulator/HidUITests.build/HidUITests.DependencyMetadataFileList --source-file /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Products/Debug-iphonesimulator/HidUITests-Runner.app/PlugIns/HidUITests.xctest/Info.plist --archive-ssu-assets
+2026-11-26 14:36:33.369 appintentsnltrainingprocessor[25592:4117641] Parsing options for appintentsnltrainingprocessor
+2026-11-26 14:36:33.370 appintentsnltrainingprocessor[25592:4117641] Starting AppIntents SSU YAML Generation
+2026-11-26 14:36:33.370 appintentsnltrainingprocessor[25592:4117641] No AppShortcuts found - Skipping.
+
+CopyAndPreserveArchs /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Products/Debug-iphonesimulator/HidUITests-Runner.app/HidUITests-Runner (in target 'HidUITests' from project 'Hid')
+    cd /tmp/hid-run
+    /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/lipo /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Xcode/Agents/XCTRunner.app/XCTRunner -output /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Products/Debug-iphonesimulator/HidUITests-Runner.app/HidUITests-Runner -extract arm64
+
+Copy /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Products/Debug-iphonesimulator/HidUITests-Runner.app/PkgInfo /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Xcode/Agents/XCTRunner.app/PkgInfo (in target 'HidUITests' from project 'Hid')
+    cd /tmp/hid-run
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Xcode/Agents/XCTRunner.app/PkgInfo /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Products/Debug-iphonesimulator/HidUITests-Runner.app
+
+MkDir /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Products/Debug-iphonesimulator/HidUITests-Runner.app (in target 'HidUITests' from project 'Hid')
+    cd /tmp/hid-run
+    /bin/mkdir -p /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Products/Debug-iphonesimulator/HidUITests-Runner.app
+
+CopyPlistFile /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Products/Debug-iphonesimulator/HidUITests-Runner.app/Info.plist /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Xcode/Agents/XCTRunner.app/Info.plist (in target 'HidUITests' from project 'Hid')
+    cd /tmp/hid-run
+    builtin-copyPlist --validate --convert xml1 --macro-expansion WRAPPEDPRODUCTNAME HidUITests-Runner --macro-expansion WRAPPEDPRODUCTBUNDLEIDENTIFIER com.hid.translator.HidUITests.xctrunner --macro-expansion TESTPRODUCTNAME HidUITests --macro-expansion TESTPRODUCTBUNDLEIDENTIFIER com.hid.translator.HidUITests --copy-value UIDeviceFamily /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Products/Debug-iphonesimulator/HidUITests-Runner.app/PlugIns/HidUITests.xctest/Info.plist --outdir /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Products/Debug-iphonesimulator/HidUITests-Runner.app -- /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Xcode/Agents/XCTRunner.app/Info.plist
+
+RegisterExecutionPolicyException /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Products/Debug-iphonesimulator/HidUITests-Runner.app/PlugIns/HidUITests.xctest (in target 'HidUITests' from project 'Hid')
+    cd /tmp/hid-run
+    builtin-RegisterExecutionPolicyException /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Products/Debug-iphonesimulator/HidUITests-Runner.app/PlugIns/HidUITests.xctest
+
+Touch /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Products/Debug-iphonesimulator/HidUITests-Runner.app/PlugIns/HidUITests.xctest (in target 'HidUITests' from project 'Hid')
+    cd /tmp/hid-run
+    /usr/bin/touch -c /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Products/Debug-iphonesimulator/HidUITests-Runner.app/PlugIns/HidUITests.xctest
+
+PruneExplicitPrecompiledModules /Users/user/Library/Developer/Xcode/DerivedData/SDKExplicitPrecompiledModules
+
+PruneExplicitPrecompiledModules /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Intermediates.noindex/ExplicitPrecompiledModules
+
+PruneExplicitPrecompiledModules /Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules
+
+2026-11-26 14:37:06.207379+0100 HidUITests-Runner[25852:4120662] [Default] Running tests...
+objc[25852]: Class UIAccessibilityLoaderWebShared is implemented in both /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebCore.axbundle/WebCore (0x10a6f8310) and /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebKit.axbundle/WebKit (0x10a794398). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'All tests' started at 2026-11-26 14:37:12.579.
+Test Suite 'HidUITests.xctest' started at 2026-11-26 14:37:12.580.
+Test Suite 'HidUITests' started at 2026-11-26 14:37:12.580.
+Test Case '-[HidUITests.HidUITests testTheAutoplaySwitchSurvivesAColdRelaunch]' started.
+    t =     0.00s Start Test at 2026-11-26 14:37:12.582
+    t =     0.41s Set Up
+    t =     0.42s Open com.hid.translator.Hid
+    t =     0.42s     Launch com.hid.translator.Hid
+2026-11-26 14:37:13.524 xcodebuild[25548:4117230] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-11-26 14:37:13.525 xcodebuild[25548:4117230] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     2.18s         Setting up automation session
+    t =     4.02s         Wait for com.hid.translator.Hid to idle
+    t =     5.98s Waiting 30.0s for "nav.settings.gear" Button to exist
+    t =     7.01s     Checking `Expect predicate `existsNoRetry == 1` for object "nav.settings.gear" Button`
+    t =     7.01s         Checking existence of `"nav.settings.gear" Button`
+    t =     7.11s Tap "nav.settings.gear" Button
+    t =     7.11s     Wait for com.hid.translator.Hid to idle
+    t =     7.11s     Find the "nav.settings.gear" Button
+    t =     7.15s     Check for interrupting elements affecting "nav.settings.gear" Button
+    t =     7.19s     Synthesize event
+    t =     7.60s     Wait for com.hid.translator.Hid to idle
+    t =     8.70s Waiting 10.0s for "Settings" NavigationBar to exist
+    t =     9.73s     Checking `Expect predicate `existsNoRetry == 1` for object "Settings" NavigationBar`
+    t =     9.74s         Checking existence of `"Settings" NavigationBar`
+    t =     9.82s Waiting 10.0s for "settings.autoplay" Switch to exist
+    t =    10.85s     Checking `Expect predicate `existsNoRetry == 1` for object "settings.autoplay" Switch`
+    t =    10.85s         Checking existence of `"settings.autoplay" Switch`
+    t =    10.91s Find the "settings.autoplay" Switch
+    t =    10.94s Tap "settings.autoplay" Switch
+    t =    10.94s     Wait for com.hid.translator.Hid to idle
+    t =    10.94s     Find the "settings.autoplay" Switch
+    t =    10.97s     Check for interrupting elements affecting "settings.autoplay" Switch
+    t =    11.00s     Synthesize event
+    t =    11.31s     Wait for com.hid.translator.Hid to idle
+    t =    12.60s Find the "settings.autoplay" Switch
+    t =    12.64s Tap "settings.autoplay" Switch
+    t =    12.64s     Wait for com.hid.translator.Hid to idle
+    t =    12.64s     Find the "settings.autoplay" Switch
+    t =    12.67s     Check for interrupting elements affecting "settings.autoplay" Switch
+    t =    12.70s     Synthesize event
+    t =    12.99s     Wait for com.hid.translator.Hid to idle
+    t =    14.31s Find the "settings.autoplay" Switch
+    t =    14.35s Terminate com.hid.translator.Hid:25918
+    t =    15.40s Open com.hid.translator.Hid
+    t =    15.41s     Launch com.hid.translator.Hid
+2026-11-26 14:37:27.989 xcodebuild[25548:4117230] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-11-26 14:37:27.989 xcodebuild[25548:4117230] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =    15.62s         Setting up automation session
+    t =    16.41s         Wait for com.hid.translator.Hid to idle
+    t =    17.94s Waiting 30.0s for "nav.settings.gear" Button to exist
+    t =    18.97s     Checking `Expect predicate `existsNoRetry == 1` for object "nav.settings.gear" Button`
+    t =    18.97s         Checking existence of `"nav.settings.gear" Button`
+    t =    19.05s Tap "nav.settings.gear" Button
+    t =    19.05s     Wait for com.hid.translator.Hid to idle
+    t =    19.05s     Find the "nav.settings.gear" Button
+    t =    19.07s     Check for interrupting elements affecting "nav.settings.gear" Button
+    t =    19.10s     Synthesize event
+    t =    19.39s     Wait for com.hid.translator.Hid to idle
+    t =    20.37s Waiting 10.0s for "Settings" NavigationBar to exist
+    t =    21.40s     Checking `Expect predicate `existsNoRetry == 1` for object "Settings" NavigationBar`
+    t =    21.40s         Checking existence of `"Settings" NavigationBar`
+    t =    21.48s Waiting 10.0s for "settings.autoplay" Switch to exist
+    t =    22.51s     Checking `Expect predicate `existsNoRetry == 1` for object "settings.autoplay" Switch`
+    t =    22.51s         Checking existence of `"settings.autoplay" Switch`
+    t =    22.55s Find the "settings.autoplay" Switch
+    t =    22.58s Tear Down
+Test Case '-[HidUITests.HidUITests testTheAutoplaySwitchSurvivesAColdRelaunch]' passed (22.902 seconds).
+Test Case '-[HidUITests.HidUITests testTheFrontPageOpenSettingsButtonOpensTheAppSettingsScreen]' started.
+    t =     0.00s Start Test at 2026-11-26 14:37:35.484
+    t =     0.03s Set Up
+    t =     0.03s Open com.hid.translator.Hid
+    t =     0.03s     Launch com.hid.translator.Hid
+    t =     0.03s         Terminate com.hid.translator.Hid:26002
+2026-11-26 14:37:36.568 xcodebuild[25548:4117230] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-11-26 14:37:36.569 xcodebuild[25548:4117230] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     1.30s         Setting up automation session
+    t =     1.94s         Wait for com.hid.translator.Hid to idle
+    t =     3.23s Waiting 30.0s for "Open Settings" Button to exist
+    t =     4.26s     Checking `Expect predicate `existsNoRetry == 1` for object "Open Settings" Button`
+    t =     4.26s         Checking existence of `"Open Settings" Button`
+    t =     4.34s Tap "Open Settings" Button
+    t =     4.34s     Wait for com.hid.translator.Hid to idle
+    t =     4.34s     Find the "Open Settings" Button
+    t =     4.36s     Check for interrupting elements affecting "Open Settings" Button
+    t =     4.38s     Synthesize event
+    t =     4.67s     Wait for com.hid.translator.Hid to idle
+    t =     5.57s Waiting 10.0s for "Settings" NavigationBar to exist
+    t =     6.60s     Checking `Expect predicate `existsNoRetry == 1` for object "Settings" NavigationBar`
+    t =     6.60s         Checking existence of `"Settings" NavigationBar`
+    t =     6.67s Tap Button (First Match)
+    t =     6.67s     Wait for com.hid.translator.Hid to idle
+    t =     6.67s     Find the Button (First Match)
+    t =     6.69s     Check for interrupting elements affecting "BackButton" Button
+    t =     6.71s     Synthesize event
+    t =     7.00s     Wait for com.hid.translator.Hid to idle
+    t =     7.81s Waiting 10.0s for "Open Settings" Button to exist
+    t =     8.84s     Checking `Expect predicate `existsNoRetry == 1` for object "Open Settings" Button`
+    t =     8.84s         Checking existence of `"Open Settings" Button`
+    t =     8.87s Tap "Open Settings" Button
+    t =     8.87s     Wait for com.hid.translator.Hid to idle
+    t =     8.88s     Find the "Open Settings" Button
+    t =     8.90s     Check for interrupting elements affecting "Open Settings" Button
+    t =     8.92s     Synthesize event
+    t =     9.20s     Wait for com.hid.translator.Hid to idle
+    t =     9.96s Waiting 10.0s for "Settings" NavigationBar to exist
+    t =    10.99s     Checking `Expect predicate `existsNoRetry == 1` for object "Settings" NavigationBar`
+    t =    10.99s         Checking existence of `"Settings" NavigationBar`
+    t =    11.05s Tear Down
+Test Case '-[HidUITests.HidUITests testTheFrontPageOpenSettingsButtonOpensTheAppSettingsScreen]' passed (11.301 seconds).
+Test Suite 'HidUITests' passed at 2026-11-26 14:37:46.785.
+	 Executed 2 tests, with 0 failures (0 unexpected) in 34.203 (34.205) seconds
+Test Suite 'HidUITests.xctest' passed at 2026-11-26 14:37:46.787.
+	 Executed 2 tests, with 0 failures (0 unexpected) in 34.203 (34.207) seconds
+Test Suite 'All tests' passed at 2026-11-26 14:37:46.788.
+	 Executed 2 tests, with 0 failures (0 unexpected) in 34.203 (34.209) seconds
+2026-11-26 14:37:47.149 xcodebuild[25548:4117230] [MT] IDETestOperationsObserverDebug: 73.758 elapsed -- Testing started completed.
+2026-11-26 14:37:47.149 xcodebuild[25548:4117230] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-11-26 14:37:47.149 xcodebuild[25548:4117230] [MT] IDETestOperationsObserverDebug: 73.758 sec, +73.758 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/user/Library/Developer/Xcode/DerivedData/Hid-eyigxiuxckoiqcglzdaqisumuiga/Logs/Test/Test-Hid-2026.11.26_14-36-30-+0100.xcresult
+
+** TEST SUCCEEDED **
+
+Testing started

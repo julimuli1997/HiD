@@ -27,6 +27,9 @@ from __future__ import annotations
 
 import pathlib
 import re
+import shutil
+import sys
+import tempfile
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 APP = ROOT / "Sources" / "HidApp"
@@ -203,6 +206,441 @@ def bearer_auth_checks() -> list[str]:
     return problems
 
 
+def _balanced_block(text: str, marker: str) -> str | None:
+    """The `{ ... }` body that follows `marker`, brace-matched."""
+    index = text.find(marker)
+    if index < 0:
+        return None
+    start = text.find("{", index)
+    if start < 0:
+        return None
+    depth = 0
+    for position in range(start, len(text)):
+        if text[position] == "{":
+            depth += 1
+        elif text[position] == "}":
+            depth -= 1
+            if depth == 0:
+                return text[start:position + 1]
+    return None
+
+
+def microphone_row_checks(app: pathlib.Path | None = None) -> list[str]:
+    """The SET-1 `Microphone access` row must route by permission state.
+
+    Owner device report on 1.1 (3): the row opened the app's iOS Settings page for **every**
+    non-`granted` state. For `.undetermined` that page has no Microphone entry at all — iOS only
+    lists a permission the app has already requested — so the route was a dead end and the
+    microphone could not be enabled. Base §10's "opens iOS Settings when the status is Off" was
+    written for a permission iOS already knows about; `undetermined` is "never asked", not "Off".
+
+    Rules below are structural, not message-matching: the row is a named view, the policy is
+    consulted inside it, every one of the four states has its own arm, and the one
+    `openIOSSettings()` call sits inside the `.openSystemSettings` arm only.
+    """
+    app = app or APP
+    path = app / "SettingsView.swift"
+    if not path.is_file():
+        return ["SettingsView.swift is missing — the SET-1 microphone row cannot be checked"]
+    text = _code_only(path)
+    problems: list[str] = []
+
+    row = _balanced_block(text, "private var micAccessRow")
+    if row is None:
+        return ["SettingsView.swift: no `micAccessRow` — the Microphone access row is not a named, "
+                "state-routed view"]
+
+    if "MicrophoneRowPolicy.action(for:" not in row:
+        problems.append("SettingsView.swift: `micAccessRow` does not consult MicrophoneRowPolicy — "
+                        "the row cannot tell `undetermined` (never asked) from `denied` (Off)")
+
+    arms = {
+        ".requestPermission": "presentRationale",
+        ".openSystemSettings": "openIOSSettings()",
+        ".explainRestriction": "restricted",
+        ".statusOnly": "status",
+    }
+    for state_case in arms:
+        if f"case {state_case}" not in row:
+            problems.append(f"SettingsView.swift: `micAccessRow` has no `{state_case}` arm — that "
+                            f"permission state has no defined action")
+
+    if "case .requestPermission" in row and "presentMicrophoneRationale" not in row \
+            and "showMicRationale = true" not in row:
+        problems.append("SettingsView.swift: the `.requestPermission` arm presents no rationale — "
+                        "nothing can raise the system prompt")
+
+    calls = [match.start() for match in re.finditer(r"openIOSSettings\(\)", row)]
+    if len(calls) != 1:
+        problems.append(f"SettingsView.swift: `micAccessRow` calls openIOSSettings() {len(calls)}× "
+                        "— exactly one call, inside the `.openSystemSettings` arm, is allowed")
+    elif "case .openSystemSettings" in row:
+        denied_at = row.index("case .openSystemSettings")
+        later_arms = [row.index(f"case {name}") for name in (".requestPermission", ".explainRestriction",
+                                                             ".statusOnly") if f"case {name}" in row]
+        arm_end = min([offset for offset in later_arms if offset > denied_at], default=len(row))
+        if not denied_at < calls[0] < arm_end:
+            problems.append("SettingsView.swift: openIOSSettings() is reachable outside the "
+                            "`.openSystemSettings` arm — a never-requested permission would be sent "
+                            "to a Settings page that has no microphone toggle")
+
+    if "micAccessRow" not in text.split("settingsSectionMicrophone")[0].rsplit("Section", 1)[-1]:
+        problems.append("SettingsView.swift: the Microphone access section no longer renders "
+                        "`micAccessRow`")
+
+    if ".sheet(isPresented: $showMicRationale)" not in text:
+        problems.append("SettingsView.swift: no rationale sheet is bound to the row — `P1` can only "
+                        "be reached from the dock, which `B01` disables on a fresh install")
+    elif "RationaleSheet(model: model)" not in text:
+        problems.append("SettingsView.swift: the row's sheet does not present RationaleSheet")
+
+    restricted = _balanced_block(text, "private var restrictedExplanation")
+    if restricted is None:
+        problems.append("SettingsView.swift: no `restrictedExplanation` — `restricted` has no safe "
+                        "explanation surface")
+    else:
+        for key in ("bannerMicRestrictedTitle", "bannerMicRestrictedBody", ".micRestricted"):
+            if key not in restricted:
+                problems.append(f"SettingsView.swift: `restrictedExplanation` does not reuse the "
+                                f"approved `{key}` row")
+        if "requestSystemPermissionNow" in restricted or "requestPermission" in restricted:
+            problems.append("SettingsView.swift: the restricted explanation asks for the "
+                            "microphone — a device policy cannot be overridden and iOS will not prompt")
+        if "openIOSSettings" in restricted:
+            problems.append("SettingsView.swift: the restricted explanation opens iOS Settings, "
+                            "which cannot grant a device policy")
+
+    return problems
+
+
+def _enum_cases(path: pathlib.Path, enum_name: str) -> list[str]:
+    """The `case` names declared directly in one enum body."""
+    block = _balanced_block(_code_only(path), f"enum {enum_name}")
+    if block is None:
+        return []
+    return re.findall(r"\bcase\s+([A-Za-z_][A-Za-z0-9_]*)", block)
+
+
+def banner_dispatch_checks(app: pathlib.Path | None = None,
+                           core: pathlib.Path | None = None) -> list[str]:
+    """Every banner action must have a destination the app actually executes.
+
+    Owner device report on 1.1 (3): the front page's `Open Settings` did nothing. The reason was in
+    this layer — `BannerView.perform` switched over `CopyKey` and handled six keys with a silent
+    `default: break`, while `B01`/`B02`/`B05c` ship `action.openAppSettings`. A second, quieter
+    defect sat next to it: `action.openSettings` ("Open iOS Settings") was routed to the *in-app*
+    screen, because the two keys shared one arm.
+
+    The mapping now lives in `HidCore.BannerActionDispatch`, where unit tests cover every banner and
+    every action key. These rules keep the app layer from re-introducing a table of its own: it must
+    route through that table, its switch must be exhaustive, and it must not have a `default`.
+    """
+    app = app or APP
+    core = core or CORE
+    problems: list[str] = []
+
+    dispatch = core / "BannerDispatch.swift"
+    dock = app / "DockView.swift"
+    if not dispatch.is_file():
+        problems.append("HidCore/BannerDispatch.swift is missing — banner actions have no tested "
+                        "destination table")
+        return problems
+    if not dock.is_file():
+        return ["DockView.swift is missing — the banner slot cannot be checked"]
+
+    text = _code_only(dock)
+
+    if "BannerActionDispatch.intent(forBanner:" not in text:
+        problems.append("DockView.swift: the banner action is not routed through "
+                        "BannerActionDispatch — the app would use an untested mapping")
+
+    if re.search(r"switch\s+key\s*\{", text):
+        problems.append("DockView.swift: a `switch key { … }` over CopyKey is back — that is the "
+                        "shape whose silent `default: break` made B01's Open Settings do nothing")
+
+    execute = _balanced_block(text, "private func execute(")
+    if execute is None:
+        problems.append("DockView.swift: no `execute(_ intent: BannerIntent)` — there is no "
+                        "exhaustive switch over the intent vocabulary")
+    else:
+        if re.search(r"\bdefault\s*:", execute):
+            problems.append("DockView.swift: the intent switch has a `default:` — an unhandled "
+                            "destination must fail to compile, not silently do nothing")
+        for name in _enum_cases(dispatch, "BannerIntent"):
+            if f"case .{name}" not in execute:
+                problems.append(f"DockView.swift: the intent switch has no `case .{name}` arm — that "
+                                f"destination is unreachable from a banner")
+
+    if "model.openIOSSettings()" not in text:
+        problems.append("DockView.swift: nothing opens iOS Settings — `Open iOS Settings` would "
+                        "land in the app instead of the page that can toggle the permission")
+
+    return problems
+
+
+def settings_persistence_checks(app: pathlib.Path | None = None,
+                                core: pathlib.Path | None = None) -> list[str]:
+    """The launch must read the durable settings, the switch must write them, and no view may.
+
+    Owner device report on 1.1 (3): settings do not survive close/reopen. `HidApp` builds a fresh
+    `AppModel`, `AppModel.init` builds a fresh `AppState`, and the shipped `start()` only re-read the
+    microphone, the Keychain item and the local capability — nothing durable carried `autoplay`.
+    """
+    app = app or APP
+    core = core or CORE
+    problems: list[str] = []
+
+    model_path = app / "AppModel.swift"
+    machine_path = core / "ConversationMachine.swift"
+    store_path = app / "SettingsStore.swift"
+    for path in (model_path, machine_path, store_path):
+        if not path.is_file():
+            problems.append(f"{path.name} is missing — durable settings cannot be checked")
+    if problems:
+        return problems
+
+    model = _code_only(model_path)
+    machine = _code_only(machine_path)
+
+    start = _balanced_block(model, "func start()")
+    if start is None or "restoreDurableSettings()" not in start:
+        problems.append("AppModel.swift: `start()` does not restore durable settings — a relaunch "
+                        "still builds a fresh AppState and the owner's preferences vanish")
+
+    restore = _balanced_block(model, "private func restoreDurableSettings()")
+    if restore is None or "SettingsPersistence.restore(into: &state, from: settings)" not in restore:
+        problems.append("AppModel.swift: no launch read of the injected store — the restore must go "
+                        "through `settings`, not through a second store instance")
+
+    if "case .persistSettings" not in model:
+        problems.append("AppModel.swift: `.persistSettings` is not performed — the reducer asks for "
+                        "a durable write that nothing executes")
+    elif "SettingsPersistence.persist(state, to: settings)" not in model:
+        problems.append("AppModel.swift: `.persistSettings` does not write the injected store")
+
+    if "return [.persistSettings]" not in machine:
+        problems.append("ConversationMachine.swift: `.setAutoplay` does not emit `.persistSettings` "
+                        "— the switch would still live only in memory")
+
+    store = _code_only(store_path)
+    if "DurableSettingsStore" not in store:
+        problems.append("SettingsStore.swift: no DurableSettingsStore implementation")
+    if "UserDefaults" in store:
+        problems.append("SettingsStore.swift: durable settings must not use UserDefaults — that is "
+                        "the keyspace the credential path is forbidden to touch")
+
+    for path in sorted(app.glob("*View.swift")):
+        text = _code_only(path)
+        if "SettingsPersistence" in text:
+            problems.append(f"{path.name}: a view touches SettingsPersistence — only AppModel may "
+                            f"read or write the durable file")
+
+    return problems
+
+
+def local_provider_checks(app: pathlib.Path | None = None,
+                          core: pathlib.Path | None = None) -> list[str]:
+    """There is no cloud TTS path any more, and the shipped deck may not name a third party.
+
+    Owner decision "no cloud TTS" (ADR-003 §11.1) and audit `t_73f156fd` QCD-104/QCD-105: the
+    broker answers `422 tts.voice_unavailable` on `/v1/synthesize`, so a client-side synthesis
+    call or a cloud-play control is dead UI that can only fail, and copy that names Azure
+    describes a service the deployed stack does not have.
+    """
+    app = app or APP
+    core = core or CORE
+    problems: list[str] = []
+
+    playback_path = app / "Playback.swift"
+    broker_path = app / "BrokerSession.swift"
+    surfaces_path = core / "Surfaces.swift"
+    actions_path = core / "Actions.swift"
+    deck_path = core / "CopyDeckTable.swift"
+    for path in (playback_path, broker_path, surfaces_path, actions_path, deck_path):
+        if not path.is_file():
+            problems.append(f"{path.name} is missing — the local-provider rules cannot be checked")
+    if problems:
+        return problems
+
+    playback = _code_only(playback_path)
+    if ".synthesize(" in playback:
+        problems.append("Playback.swift: a synthesis call is back — `/v1/synthesize` is 422 "
+                        "tts.voice_unavailable, so playback must never ask a server for audio")
+    for required in ("noVoiceForLocale", "exactVoice(for:"):
+        if required not in playback:
+            problems.append(f"Playback.swift: `{required}` is gone — a missing exact voice has to be "
+                            f"reported (F2), never substituted")
+
+    broker = _code_only(broker_path)
+    for banned in ("func synthesize", "synthesizeURL"):
+        if banned in broker:
+            problems.append(f"BrokerSession.swift: `{banned}` is back — the client must not even be "
+                            f"able to address the closed synthesis endpoint")
+
+    surfaces = _code_only(surfaces_path)
+    if "cloudPlayEligible" in surfaces:
+        problems.append("Surfaces.swift: `cloudPlayEligible` is back — there is no cloud-play control "
+                        "in the local pipeline")
+
+    actions = _code_only(actions_path)
+    for banned in ("cloudPlayTapped", "requestCloudSpeech"):
+        if banned in actions:
+            problems.append(f"Actions.swift: `{banned}` is back — no action may request cloud audio")
+
+    deck = deck_path.read_text()
+    for banned in ("Azure", "Microsoft"):
+        if banned in deck:
+            problems.append(f"CopyDeckTable.swift: the deck still names a provider ({banned}) that is "
+                            f"not in the deployed stack")
+
+    return problems
+
+
+def _scratch_trees() -> tuple[pathlib.Path, pathlib.Path]:
+    """A throwaway (app, core) pair holding the real files, for negative controls."""
+    root = pathlib.Path(tempfile.mkdtemp(prefix="hid-rules-"))
+    app = root / "app"
+    core = root / "core"
+    app.mkdir()
+    core.mkdir()
+    for path in APP.glob("*.swift"):
+        shutil.copy(path, app / path.name)
+    for name in ("BannerDispatch.swift", "ConversationMachine.swift", "Preferences.swift",
+                 "Surfaces.swift", "Actions.swift", "CopyDeckTable.swift"):
+        shutil.copy(CORE / name, core / name)
+    return app, core
+
+
+def _self_test(app: pathlib.Path) -> int:
+    """Prove every microphone-row rule can actually fire (negative controls)."""
+    source = (app / "SettingsView.swift").read_text()
+    controls = {
+        "drop the policy call": source.replace("MicrophoneRowPolicy.action(for:", "MicrophonePolicy.action(for:"),
+        "drop the requestPermission arm": source.replace("case .requestPermission:", "case .ignoredOne:"),
+        "drop the explainRestriction arm": source.replace("case .explainRestriction:", "case .ignoredTwo:"),
+        "second openIOSSettings outside the denied arm": source.replace(
+            "case .statusOnly:", "case .statusOnly:\n        openIOSSettings()\n        return statusRow"),
+        "section stops rendering the row": source.replace("micAccessRow\n", "legacyMicRow\n", 1),
+        "rationale sheet unbound": source.replace(".sheet(isPresented: $showMicRationale)", ".sheet(isPresented: $showNothing)"),
+        "restricted explanation prompts": source.replace(
+            "bannerMicRestrictedBody", "bannerMicRestrictedBody\n            requestSystemPermissionNow()"),
+    }
+    failures = 0
+    baseline = microphone_row_checks(app)
+    print(f"control positive (unmutated): {len(baseline)} problem(s) — expected 0")
+    failures += 1 if baseline else 0
+    tmp = pathlib.Path(tempfile.mkdtemp(prefix="hid-micrule-"))
+    for name, mutated in controls.items():
+        (tmp / "SettingsView.swift").write_text(mutated)
+        found = microphone_row_checks(tmp)
+        print(f"control {name!r}: {len(found)} problem(s) — {'FIRED' if found else 'DID NOT FIRE'}")
+        failures += 0 if found else 1
+
+    # --- banner dispatch: five controls ---
+    dock_ok, core_ok = _scratch_trees()
+    baseline = banner_dispatch_checks(dock_ok, core_ok)
+    print(f"control positive (banner dispatch, unmutated): {len(baseline)} problem(s) — expected 0")
+    failures += 1 if baseline else 0
+    dock = (dock_ok / "DockView.swift").read_text()
+    banner_controls = {
+        "dispatch table bypassed":
+            dock.replace("BannerActionDispatch.intent(forBanner:", "legacyIntent(forBanner:"),
+        "silent default instead of an arm":
+            dock.replace("        case .none:\n            break", "        default:\n            break"),
+        "one intent arm dropped":
+            dock.replace("        case .reviewConsent:\n            model.openConsentSheet()\n", ""),
+        "iOS Settings routed into the app":
+            dock.replace("model.openIOSSettings()", "model.openAppSettings()"),
+        "CopyKey switch comes back":
+            dock.replace("    private func execute(_ intent: BannerIntent) {",
+                         "    private func legacy(_ key: CopyKey) {\n"
+                         "        switch key {\n        default: break\n        }\n    }\n\n"
+                         "    private func execute(_ intent: BannerIntent) {"),
+    }
+    for name, mutated in banner_controls.items():
+        scratch_app, scratch_core = _scratch_trees()
+        (scratch_app / "DockView.swift").write_text(mutated)
+        found = banner_dispatch_checks(scratch_app, scratch_core)
+        print(f"control {name!r}: {len(found)} problem(s) — {'FIRED' if found else 'DID NOT FIRE'}")
+        failures += 0 if found else 1
+
+    # --- durable settings: five controls ---
+    settings_ok, core_settings = _scratch_trees()
+    baseline = settings_persistence_checks(settings_ok, core_settings)
+    print(f"control positive (durable settings, unmutated): {len(baseline)} problem(s) — expected 0")
+    failures += 1 if baseline else 0
+    model = (settings_ok / "AppModel.swift").read_text()
+    machine = (core_settings / "ConversationMachine.swift").read_text()
+    view = (settings_ok / "SettingsView.swift").read_text()
+    settings_controls = {
+        "launch stops restoring": (
+            "AppModel.swift", model.replace("        restoreDurableSettings()\n", "")),
+        "restore builds its own store": (
+            "AppModel.swift",
+            model.replace("SettingsPersistence.restore(into: &state, from: settings)",
+                          "SettingsPersistence.restore(into: &state, "
+                          "from: FileDurableSettingsStore())")),
+        "the write is dropped": (
+            "AppModel.swift",
+            model.replace("let saved = SettingsPersistence.persist(state, to: settings)",
+                          "let saved = true")),
+        "the reducer stops asking": (
+            "ConversationMachine.swift",
+            machine.replace("            return [.persistSettings]\n", "            return []\n")),
+        "a view writes settings": (
+            "SettingsView.swift",
+            view + "\nfunc _leak() { _ = SettingsPersistence.persist(AppState(), "
+                   "to: FileDurableSettingsStore()) }\n"),
+    }
+    for name, (filename, mutated) in settings_controls.items():
+        scratch_app, scratch_core = _scratch_trees()
+        target = (scratch_app / filename)
+        if not target.exists():
+            target = scratch_core / filename
+        target.write_text(mutated)
+        found = settings_persistence_checks(scratch_app, scratch_core)
+        print(f"control {name!r}: {len(found)} problem(s) — {'FIRED' if found else 'DID NOT FIRE'}")
+        failures += 0 if found else 1
+
+    # --- local provider (no cloud TTS, no third-party copy): four controls ---
+    lp_ok_app, lp_ok_core = _scratch_trees()
+    baseline = local_provider_checks(lp_ok_app, lp_ok_core)
+    print(f"control positive (local provider, unmutated): {len(baseline)} problem(s) — expected 0")
+    failures += 1 if baseline else 0
+    playback_src = (lp_ok_app / "Playback.swift").read_text()
+    surfaces_src = (lp_ok_core / "Surfaces.swift").read_text()
+    deck_src = (lp_ok_core / "CopyDeckTable.swift").read_text()
+    local_controls = {
+        "broker synthesis call returns": (
+            "app", "Playback.swift",
+            playback_src.replace("func play() async throws {",
+                                 "func _legacy() async throws { _ = try await broker.synthesize(text: \"x\", locale: \"de-DE\") }\n\n"
+                                 "    func play() async throws {")),
+        "the client can address the closed endpoint": (
+            "app", "BrokerSession.swift",
+            (lp_ok_app / "BrokerSession.swift").read_text()
+            + "\n// regression control\nfunc _unused(_ c: BrokerConfiguration) -> URL { c.synthesizeURL }\n"),
+        "cloud play eligibility returns": (
+            "core", "Surfaces.swift",
+            surfaces_src.replace("    public var retryEnabled: Bool {",
+                                 "    public func cloudPlayEligible(voice: LocalVoice) -> Bool { true }\n\n"
+                                 "    public var retryEnabled: Bool {")),
+        "the deck names a provider again": (
+            "core", "CopyDeckTable.swift",
+            deck_src.replace('"privacy.data.retention":',
+                             '"privacy.legacy.processor": "Microsoft Azure Speech",\n        "privacy.data.retention":')),
+    }
+    for name, (side, filename, mutated) in local_controls.items():
+        scratch_app, scratch_core = _scratch_trees()
+        target = (scratch_app if side == "app" else scratch_core) / filename
+        target.write_text(mutated)
+        found = local_provider_checks(scratch_app, scratch_core)
+        print(f"control {name!r}: {len(found)} problem(s) — {'FIRED' if found else 'DID NOT FIRE'}")
+        failures += 0 if found else 1
+
+    return 1 if failures else 0
+
+
 def main() -> int:
     problems: list[str] = []
 
@@ -230,6 +668,10 @@ def main() -> int:
                 problems.append(f"{path.name}: CopyKey .{key} does not exist")
 
     problems.extend(bearer_auth_checks())
+    problems.extend(microphone_row_checks())
+    problems.extend(banner_dispatch_checks())
+    problems.extend(settings_persistence_checks())
+    problems.extend(local_provider_checks())
 
     print(f"AppModel members: {len(app_model)} · Theme members: {len(theme)} · CopyKey cases: {len(copy_keys)}")
     if problems:
@@ -241,4 +683,6 @@ def main() -> int:
 
 
 if __name__ == "__main__":
+    if "--self-test" in sys.argv:
+        raise SystemExit(_self_test(APP))
     raise SystemExit(main())

@@ -1,7 +1,7 @@
 import HidCore
 import SwiftUI
 
-/// §5.1–§5.3 Conversation screen: pair chip, trash, gear, turn list, dock.
+/// §5.1–§5.3 Conversation screen: pair chip, trash, gear, one banner, the turn list, the dock.
 struct ConversationView: View {
     @Bindable var model: AppModel
     @Environment(\.colorScheme) private var scheme
@@ -9,25 +9,22 @@ struct ConversationView: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var showLanguages = false
     @State private var showSettings = false
+    @State private var settingsFocus: SettingsEntry = .service
     @State private var showClearConfirmation = false
-    @State private var showTyped = false
 
     private var state: AppState { model.state }
 
     var body: some View {
         NavigationStack {
             VStack(spacing: 0) {
-                if let banner = state.bannerSelection(model.machinePolicy).banner {
-                    BannerView(banner: banner, model: model) {
-                        model.send(.reachabilityChanged(.online))
-                    }
-                    .padding(.horizontal, Theme.pageMargin)
-                    .padding(.top, 8)
+                if let banner = state.conversationBanner {
+                    BannerView(banner: banner, model: model)
+                        .padding(.horizontal, Theme.pageMargin)
+                        .padding(.top, 8)
                 }
 
                 turnList
-
-                DockView(model: model, showTyped: $showTyped)
+                DockView(model: model)
             }
             .background(Theme.appBackground(scheme).ignoresSafeArea())
             .navigationBarTitleDisplayMode(.inline)
@@ -37,14 +34,14 @@ struct ConversationView: View {
                         showLanguages = true
                     } label: {
                         HStack(spacing: 4) {
-                            Text("Magyar ⇄ Deutsch").font(.system(size: 14, weight: .semibold))
+                            Text(model.copy(.pairChip)).font(.system(size: 14, weight: .semibold))
                             Image(systemName: "chevron.down").font(.system(size: 11, weight: .semibold))
                         }
                         .padding(.horizontal, 12)
                         .frame(height: 32)
                         .background(Theme.card(scheme), in: Capsule())
                     }
-                    .accessibilityLabel("Languages, Hungarian and German, button")
+                    .accessibilityLabel(model.copy(.navLanguages))
                 }
                 ToolbarItem(placement: .topBarTrailing) {
                     if !state.turns.isEmpty {
@@ -53,32 +50,44 @@ struct ConversationView: View {
                         } label: {
                             Image(systemName: "trash").frame(width: 44, height: 44)
                         }
-                        .accessibilityLabel("Clear conversation")
+                        .accessibilityLabel(model.copy(.navClear))
                     }
                 }
                 ToolbarItem(placement: .topBarTrailing) {
                     Button {
+                        settingsFocus = .service
                         showSettings = true
                     } label: {
                         Image(systemName: "gearshape").frame(width: 44, height: 44)
                     }
-                    .accessibilityLabel("Settings")
+                    .accessibilityLabel(model.copy(.navSettings))
+                    // Stable handle for the UI tests; the label above stays what VoiceOver reads.
+                    .accessibilityIdentifier("nav.settings.gear")
                 }
             }
-            .sheet(isPresented: $showLanguages) {
-                LanguageSheetView(model: model)
-            }
-            .sheet(isPresented: $showTyped) {
-                TypedFallbackView(model: model)
-            }
+            .sheet(isPresented: $showLanguages) { LanguageSheetView(model: model) }
+            .sheet(isPresented: $model.isConsentSheetPresented) { ConsentSheet(model: model) }
             .navigationDestination(isPresented: $showSettings) {
-                SettingsView(model: model)
+                SettingsView(model: model, focus: settingsFocus)
             }
-            .alert("Clear this conversation?", isPresented: $showClearConfirmation) {
-                Button(model.copy(.cardCancel), role: .cancel) {}
-                Button("Clear", role: .destructive) { model.send(.clearConfirmed) }
+            // `B01`/`B02`/`B05c` push `SET-1` by setting `settingsRequest`. `.task(id:)` is used
+            // rather than `.onChange` because it also runs on appear: a request that arrives while
+            // the screen is being built is honoured instead of dropped, and the observable state
+            // mutation (`clearSettingsRequest`) happens outside SwiftUI's update transaction.
+            .task(id: model.settingsRequest) {
+                guard let request = model.settingsRequest else { return }
+                settingsFocus = request
+                showSettings = true
+                model.clearSettingsRequest()
+            }
+            .alert(model.copy(.alertClearTitle), isPresented: $showClearConfirmation) {
+                Button(model.copy(.alertClearCancel), role: .cancel) {}
+                Button(model.copy(.alertClearConfirm), role: .destructive) { model.send(.clearConfirmed) }
             } message: {
-                Text(model.copy(.clearConfirmationBody))
+                VStack {
+                    Text(model.paired(.clearConfirmation, .hungarian))
+                    Text(model.paired(.clearConfirmation, .german))
+                }
             }
         }
     }
@@ -112,7 +121,7 @@ struct ConversationView: View {
     }
 }
 
-/// §5.1 empty state. No Start button, no permission prompt, no sample conversation.
+/// §5.1 empty state: the two instructions both speakers can read, no Start button.
 struct EmptyConversationView: View {
     @Bindable var model: AppModel
     @Environment(\.colorScheme) private var scheme
@@ -125,28 +134,26 @@ struct EmptyConversationView: View {
                     .foregroundStyle(Theme.inkTertiary(scheme))
                 LetterDisc(letter: "B", role: .speakerB, size: 26)
             }
-            Text("Magyar ⇄ Deutsch")
+            Text(model.copy(.emptyTitle))
                 .font(.system(size: 26, weight: .bold))
                 .tracking(-0.8)
                 .foregroundStyle(Theme.inkPrimary(scheme))
 
             VStack(alignment: .leading, spacing: 12) {
-                PairedRow(
-                    language: .hungarian,
-                    text: "Érintse meg a saját nyelvét, beszéljen, majd érintse meg a Stop gombot."
-                )
-                PairedRow(
-                    language: .german,
-                    text: "Tippen Sie auf Ihre Sprache, sprechen Sie, dann auf Stop."
-                )
+                PairedLine(language: .hungarian, text: model.paired(.emptyRow, .hungarian))
+                PairedLine(language: .german, text: model.paired(.emptyRow, .german))
             }
             .padding(14)
             .background(Theme.card(scheme), in: RoundedRectangle(cornerRadius: 20, style: .continuous))
 
-            Text("A beszélgetés nem kerül mentésre · Das Gespräch wird nicht gespeichert")
-                .font(.system(size: 11.5))
-                .foregroundStyle(Theme.inkTertiary(scheme))
-                .multilineTextAlignment(.center)
+            HStack(spacing: 6) {
+                Text(model.paired(.emptyCaption, .hungarian))
+                Text("·")
+                Text(model.paired(.emptyCaption, .german))
+            }
+            .font(.system(size: 11.5))
+            .foregroundStyle(Theme.inkTertiary(scheme))
+            .multilineTextAlignment(.center)
         }
         .padding(.horizontal, 28)
         .padding(.bottom, 40)
@@ -154,7 +161,8 @@ struct EmptyConversationView: View {
     }
 }
 
-/// §6.1 turn card.
+/// §6.1 turn card, plus the delta's `F1-cancelled`, `F2`, `F3`/`B06a`, `F6`, `F7`, `F8`, `T02a`
+/// and `T02b` renderings.
 struct TurnCardView: View {
     let turn: Turn
     @Bindable var model: AppModel
@@ -162,14 +170,13 @@ struct TurnCardView: View {
     @Environment(\.dynamicTypeSize) private var typeSize
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
-    private var role: Theme.Role {
-        turn.direction.speaker == .a ? .speakerA : .speakerB
-    }
+    private var role: Theme.Role { turn.direction.speaker == .a ? .speakerA : .speakerB }
+    private var voice: LocalVoice { model.localVoice(for: turn.direction.target) }
 
     var body: some View {
         HStack(alignment: .top, spacing: 0) {
             Rectangle()
-                .fill(Theme.paint(role, scheme).fill)
+                .fill(accent)
                 .frame(width: 4)
 
             VStack(alignment: .leading, spacing: 9) {
@@ -181,11 +188,9 @@ struct TurnCardView: View {
                 if let target = turn.targetText {
                     targetPanel(target)
                 }
-                if let footer = footerText {
-                    Text(footer)
-                        .font(.system(size: 12.5))
-                        .foregroundStyle(Theme.inkSecondary(scheme))
-                }
+                statusLine
+                sentStateLine
+                audioLine
                 actions
             }
             .padding(.top, 12)
@@ -202,6 +207,12 @@ struct TurnCardView: View {
                 )
         )
         .accessibilityElement(children: .contain)
+        .id(turn.id)
+    }
+
+    /// `F8` is neutral: no danger ink, no glyph. Everything else keeps its accent rail.
+    private var accent: Color {
+        turn.phase == .consentOff ? Theme.separator(scheme) : Theme.paint(role, scheme).fill
     }
 
     private var header: some View {
@@ -235,15 +246,15 @@ struct TurnCardView: View {
                     PartialCaret(role: role, reduceMotion: reduceMotion)
                 }
             }
+        } else if turn.silenceHintVisible {
+            Text(model.copy(.cardListeningPrompt))
+                .font(.system(size: 17))
+                .foregroundStyle(Theme.inkTertiary(scheme))
         } else if turn.phase.isCapturing {
             // §Delta 1: a partial-free ASR stage answers only after Stop, so the text line is
             // empty while the person speaks. Show the listening state instead of a blank card,
             // and say plainly when the transcript arrives. No placeholder words, ever.
-            Text(turn.silenceHintVisible ? model.copy(.cardListeningPrompt) : model.listeningHint())
-                .font(.system(size: 17))
-                .foregroundStyle(Theme.inkTertiary(scheme))
-        } else if turn.silenceHintVisible {
-            Text(model.copy(.cardListeningPrompt))
+            Text(model.listeningHint())
                 .font(.system(size: 17))
                 .foregroundStyle(Theme.inkTertiary(scheme))
         }
@@ -257,7 +268,7 @@ struct TurnCardView: View {
                     .tracking(0.55)
                     .foregroundStyle(Theme.inkTertiary(scheme))
                 Spacer()
-                ReplayControl(turn: turn, model: model)
+                playControl
             }
             .frame(height: 38)
 
@@ -276,38 +287,123 @@ struct TurnCardView: View {
         .accessibilityLabel(turn.direction.targetPanelAccessibilityLabel)
     }
 
-    private var footerText: String? {
+    /// `T01` when an exact voice exists, `T02b` otherwise (§7.2). There is no cloud control any
+    /// more: the local pipeline has no broker TTS, so a missing voice offers text plus local
+    /// instructions and never a network round trip (`QCD-105`). The play control keeps its 44 pt
+    /// hit rect in every case.
+    @ViewBuilder
+    private var playControl: some View {
+        Button {
+            if voice == .exact { model.play(turnID: turn.id) }
+        } label: {
+            Image(systemName: turn.audio == .playing ? "pause.fill" : (voice == .exact ? "play.fill" : "speaker.slash"))
+                .font(.system(size: 14, weight: .semibold))
+                .foregroundStyle(canPlay ? Theme.paint(role, scheme).fill : Theme.inkSecondary(scheme))
+                .frame(width: 38, height: 38)
+                .background(Theme.card(scheme), in: Circle())
+                .overlay(Circle().strokeBorder(Theme.borderControl(scheme), lineWidth: 1))
+                .contentShape(Circle().inset(by: -3))
+        }
+        .disabled(!canPlay)
+        .frame(width: 44, height: 44)
+        .accessibilityLabel(voice == .exact
+                            ? turn.direction.playAccessibilityLabel
+                            : model.copy(.a11yHintSpokenContent))
+        .accessibilityValue(accessibilityValue())
+        .accessibilityHint(voice == .exact ? "" : model.copy(.a11yHintSpokenContent))
+    }
+
+    private var canPlay: Bool {
+        voice == .exact && (turn.audio != .unavailable || turn.phase == .done)
+    }
+
+    private func accessibilityValue() -> String {
+        switch turn.audio {
+        case .playing: return "Playing"
+        case .preparing: return "Preparing"
+        default: break
+        }
+        if voice == .exact { return "" }
+        return "Unavailable"
+    }
+
+    /// The one footer line: `F1-failed`, `F1-cancelled`, `F2`, `F3`, `F6`, `F7`, `F8`.
+    @ViewBuilder
+    private var statusLine: some View {
+        if let line = statusText {
+            Text(line)
+                .font(.system(size: 12.5))
+                .foregroundStyle(turn.phase == .failed || turn.phase == .rejected ? Theme.paint(.danger, scheme).fill
+                                 : Theme.inkSecondary(scheme))
+                .fixedSize(horizontal: false, vertical: true)
+        }
+    }
+
+    private var statusText: String? {
         switch turn.phase {
         case .failed:
             guard let failure = turn.failure else { return nil }
-            if failure == .cancelledByUser {
-                return model.copyEntry(.cardCancelledByUser).text
-            }
-            return model.copy(failure.titleKey) + " · " + model.copy(failure.footerKey ?? .errorServiceUnavailable)
+            if failure == .cancelledByUser { return model.copy(.cardCancelled) }
+            let title = model.copy(failure.titleKey)
+            let reason = turn.reasonKey.map(model.copy) ?? model.copy(failure.footerKey ?? .errorServiceUnavailable)
+            return "\(title) · \(reason)"
+        case .rejected:
+            // `F7` keeps the card and says nothing was heard; `F6` names the recording.
+            if let reason = turn.reasonKey { return model.copy(reason) }
+            return model.copy(.cardFailed)
+        case .incomplete:
+            if let reason = turn.reasonKey { return model.copy(reason) }
+            return turn.footer.map(model.copy)
         case .audioUnavailable:
             // §Delta 3: with no broker TTS a missing exact voice is a local, fixable condition —
             // the same complete result, plus the one place a voice can be added.
-            if turn.audioUnavailableCause == .noLocalVoice {
-                return model.noVoiceHint(for: turn)
-            }
+            if turn.audioUnavailableCause == .noLocalVoice { return model.noVoiceHint(for: turn) }
             return model.copy(.cardAudioUnavailable)
-        case .incomplete:
-            return turn.footer.map(model.copy)
+        case .consentOff:
+            return model.copy(.errorConsentOff)
         default:
             if turn.stoppedAtCeiling { return model.copy(.cardStoppedAtOneMinute) }
             return turn.footer.map(model.copy)
         }
     }
 
+    /// The one line that says what already left the device (`B06a`/`B06b`). Static text, 12 pt
+    /// secondary, never a control.
+    @ViewBuilder
+    private var sentStateLine: some View {
+        if let sent = turn.sentState, turn.phase == .failed || turn.phase == .incomplete {
+            Text(model.copy(sent == .textSent ? .cardSentStateTextSent : .cardSentStateSpeechSent))
+                .font(.system(size: Theme.size(.cardSecondary, typeSize)))
+                .foregroundStyle(Theme.inkSecondary(scheme))
+                .lineSpacing(Theme.lineSpacing(typeSize))
+                .fixedSize(horizontal: false, vertical: true)
+        }
+    }
+
+    /// `T02a`'s explanatory audio line. Text only, never a control (`§7.2`).
+    @ViewBuilder
+    private var audioLine: some View {
+        if turn.phase == .done && voice == .missing {
+            Text(model.copy(.cardNoVoice).replacingOccurrences(of: "%@", with: turn.direction.target.englishName))
+                .font(.system(size: Theme.size(.cardSecondary, typeSize)))
+                .foregroundStyle(Theme.inkSecondary(scheme))
+                .lineSpacing(Theme.lineSpacing(typeSize))
+                .fixedSize(horizontal: false, vertical: true)
+        }
+    }
+
     @ViewBuilder
     private var actions: some View {
-        if turn.phase == .failed || turn.phase == .rejected {
+        if turn.phase == .failed || turn.phase == .rejected || turn.phase == .consentOff {
             HStack(spacing: 8) {
                 Button(model.copy(.cardRetry)) { model.send(.retryTranslation(turn.id)) }
                     .buttonStyle(.borderedProminent)
                     .controlSize(.regular)
-                Button(model.copy(.cardCancel)) {}
-                    .buttonStyle(.bordered)
+                    .frame(minHeight: 44)
+                    .disabled(!model.state.retryEnabled && turn.phase != .consentOff)
+                    .accessibilityValue(model.state.retryEnabled || turn.phase == .consentOff
+                                        ? "" : model.talkButtonValue)
+                    .accessibilityHint(turn.phase == .consentOff ? model.copy(.a11yHintRetryConsentOff) : "")
                 Spacer()
             }
             .font(.system(size: 13, weight: .semibold))
@@ -316,49 +412,9 @@ struct TurnCardView: View {
                 Spacer()
                 Button(model.copy(.cardCancel)) { model.send(.cancelTranslation(turn.id)) }
                     .buttonStyle(.bordered)
-                    // §12.7: 34 pt visual + ≥10 pt slop keeps the target ≥44 pt (gap N3/P6).
                     .controlSize(.regular)
-                    .contentShape(Rectangle())
+                    .frame(minHeight: 44)
             }
-        }
-    }
-}
-
-/// §6.4 replay control.
-struct ReplayControl: View {
-    let turn: Turn
-    @Bindable var model: AppModel
-    @Environment(\.colorScheme) private var scheme
-
-    private var isPlaying: Bool { turn.audio == .playing }
-
-    var body: some View {
-        Button {
-            isPlaying ? model.send(.pauseTapped) : model.send(.playTapped(turn.id))
-        } label: {
-            Image(systemName: glyph)
-                .font(.system(size: 14, weight: .semibold))
-                .foregroundStyle(turn.audio == .unavailable
-                                 ? Theme.inkSecondary(scheme)
-                                 : Theme.paint(turn.direction.speaker == .a ? .speakerA : .speakerB, scheme).fill)
-                .frame(width: 38, height: 38)
-                .background(Theme.card(scheme), in: Circle())
-                .overlay(Circle().strokeBorder(Theme.borderControl(scheme), lineWidth: 1))
-                // 38 pt visual + 3 pt slop = 44 pt hit area (§6.4).
-                .contentShape(Circle().inset(by: -3))
-        }
-        .disabled(turn.audio == .unavailable)
-        .frame(width: 44, height: 44)
-        .accessibilityLabel(turn.direction.playAccessibilityLabel)
-        .accessibilityValue(isPlaying ? "Playing" : "")
-    }
-
-    private var glyph: String {
-        switch turn.audio {
-        case .playing: "pause.fill"
-        case .preparing: "ellipsis"
-        case .unavailable: "speaker.slash"
-        case .ready, .none: "play.fill"
         }
     }
 }
@@ -409,13 +465,11 @@ struct TranslatingChip: View {
             }
             .padding(.horizontal, 9)
             .padding(.vertical, 5)
-            .overlay(
-                Capsule().strokeBorder(Theme.separator(scheme), lineWidth: 1)
-            )
+            .overlay(Capsule().strokeBorder(Theme.separator(scheme), lineWidth: 1))
             .accessibilityElement(children: .combine)
 
             if slow {
-                // §4.4: no ETA, no percentage — and the copy says so explicitly.
+                // base §4.4: no ETA, no percentage — and the copy says so explicitly.
                 Text(model.copy(.cardSlowBody))
                     .font(.system(size: 12.5))
                     .foregroundStyle(Theme.inkSecondary(scheme))
@@ -423,31 +477,4 @@ struct TranslatingChip: View {
             }
         }
     }
-}
-
-struct PairedRow: View {
-    let language: Language
-    let text: String
-    @Environment(\.colorScheme) private var scheme
-
-    var body: some View {
-        HStack(alignment: .firstTextBaseline, spacing: 12) {
-            Text(language.endonym)
-                .font(.system(size: 13, weight: .semibold))
-                .frame(width: 64, alignment: .leading)
-                .foregroundStyle(Theme.inkSecondary(scheme))
-            PronouncedText(
-                text: text,
-                language: language.locale,
-                fontSize: 14,
-                weight: .regular,
-                color: Theme.inkPrimary(scheme)
-            )
-        }
-    }
-}
-
-extension AppModel {
-    /// The gap policy the machine was built with (B1–B6 provisional answers).
-    var machinePolicy: SpecGapPolicy { policy }
 }

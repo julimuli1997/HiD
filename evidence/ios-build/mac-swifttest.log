@@ -7,31 +7,55 @@ Building for debugging...
 [47 / 98]
 [48 / 98]
 [52 / 98]
-[55 / 98]
+[54 / 98]
+[57 / 98]
 [60 / 98]
-[61 / 98]
 [62 / 98]
 [63 / 98]
 [74 / 98] HidCore
-[82 / 98] HidCore
+[75 / 98] HidCore
+[84 / 98] HidCore
 [88 / 99] HidCoreTests-product
-[103 / 143]
-[106 / 143]
-[110 / 143]
-[112 / 143]
+[99 / 143]
+[105 / 143]
+[109 / 143]
+[111 / 143]
 [114 / 143]
+[115 / 143]
+[116 / 143]
 [117 / 143]
 [120 / 143]
 [121 / 143]
 [132 / 143] HidCoreTests-product
 [133 / 143] HidCoreTests-product
+[137 / 143] HidCoreTests-product
 [139 / 143] HidCoreTests-product
-Build complete! (11,11 Sek.)
-Test Suite 'All tests' started at 2026-11-24 23:01:24.355.
-Test Suite 'HidCoreTests.xctest' started at 2026-11-24 23:01:24.357.
-Test Suite 'BrokerAuthTests' started at 2026-11-24 23:01:24.357.
+[142 / 143] HidCoreTests-product
+Build complete! (14,30 Sek.)
+Test Suite 'All tests' started at 2026-11-26 14:36:29.287.
+Test Suite 'HidCoreTests.xctest' started at 2026-11-26 14:36:29.288.
+Test Suite 'BannerDispatchTests' started at 2026-11-26 14:36:29.288.
+Test Case '-[HidCoreTests.BannerDispatchTests testEveryActionAnyBannerCanShowHasAnIntent]' started.
+Test Case '-[HidCoreTests.BannerDispatchTests testEveryActionAnyBannerCanShowHasAnIntent]' passed (0.001 seconds).
+Test Case '-[HidCoreTests.BannerDispatchTests testEveryDeckActionKeyThatIsNotASheetButtonIsRouted]' started.
+Test Case '-[HidCoreTests.BannerDispatchTests testEveryDeckActionKeyThatIsNotASheetButtonIsRouted]' passed (0.000 seconds).
+Test Case '-[HidCoreTests.BannerDispatchTests testOpenIOSSettingsOpensIOSSettingsAndOpenSettingsOpensTheApp]' started.
+Test Case '-[HidCoreTests.BannerDispatchTests testOpenIOSSettingsOpensIOSSettingsAndOpenSettingsOpensTheApp]' passed (0.000 seconds).
+Test Case '-[HidCoreTests.BannerDispatchTests testTheBannerActionVocabularyIsClosed]' started.
+Test Case '-[HidCoreTests.BannerDispatchTests testTheBannerActionVocabularyIsClosed]' passed (0.000 seconds).
+Test Case '-[HidCoreTests.BannerDispatchTests testTheBannersThatRenderNoActionRouteNowhere]' started.
+Test Case '-[HidCoreTests.BannerDispatchTests testTheBannersThatRenderNoActionRouteNowhere]' passed (0.000 seconds).
+Test Case '-[HidCoreTests.BannerDispatchTests testTheFrontPageOpenSettingsButtonHasADestination]' started.
+Test Case '-[HidCoreTests.BannerDispatchTests testTheFrontPageOpenSettingsButtonHasADestination]' passed (0.000 seconds).
+Test Case '-[HidCoreTests.BannerDispatchTests testTheIntentVocabularyIsClosed]' started.
+Test Case '-[HidCoreTests.BannerDispatchTests testTheIntentVocabularyIsClosed]' passed (0.000 seconds).
+Test Case '-[HidCoreTests.BannerDispatchTests testTheOtherBannerActionsKeepTheirMeaning]' started.
+Test Case '-[HidCoreTests.BannerDispatchTests testTheOtherBannerActionsKeepTheirMeaning]' passed (0.000 seconds).
+Test Suite 'BannerDispatchTests' passed at 2026-11-26 14:36:29.290.
+	 Executed 8 tests, with 0 failures (0 unexpected) in 0.002 (0.002) seconds
+Test Suite 'BrokerAuthTests' started at 2026-11-26 14:36:29.290.
 Test Case '-[HidCoreTests.BrokerAuthTests testAbsentTokenFailsClosed]' started.
-Test Case '-[HidCoreTests.BrokerAuthTests testAbsentTokenFailsClosed]' passed (0.001 seconds).
+Test Case '-[HidCoreTests.BrokerAuthTests testAbsentTokenFailsClosed]' passed (0.000 seconds).
 Test Case '-[HidCoreTests.BrokerAuthTests testAcceptsAHttpsOrigin]' started.
 Test Case '-[HidCoreTests.BrokerAuthTests testAcceptsAHttpsOrigin]' passed (0.000 seconds).
 Test Case '-[HidCoreTests.BrokerAuthTests testAcceptsOpaqueTokenShapes]' started.
@@ -64,9 +88,58 @@ Test Case '-[HidCoreTests.BrokerAuthTests testStoreFailureIsReportedNotSwallowed
 Test Case '-[HidCoreTests.BrokerAuthTests testStoreFailureIsReportedNotSwallowed]' passed (0.000 seconds).
 Test Case '-[HidCoreTests.BrokerAuthTests testTrimsSurroundingWhitespaceOnly]' started.
 Test Case '-[HidCoreTests.BrokerAuthTests testTrimsSurroundingWhitespaceOnly]' passed (0.000 seconds).
-Test Suite 'BrokerAuthTests' passed at 2026-11-24 23:01:24.360.
-	 Executed 17 tests, with 0 failures (0 unexpected) in 0.003 (0.003) seconds
-Test Suite 'ContractConformanceTests' started at 2026-11-24 23:01:24.360.
+Test Suite 'BrokerAuthTests' passed at 2026-11-26 14:36:29.293.
+	 Executed 17 tests, with 0 failures (0 unexpected) in 0.002 (0.002) seconds
+Test Suite 'BrokerCredentialItemTests' started at 2026-11-26 14:36:29.293.
+Test Case '-[HidCoreTests.BrokerCredentialItemTests testADuplicateAddCannotDestroyTheStoredCredential]' started.
+Test Case '-[HidCoreTests.BrokerCredentialItemTests testADuplicateAddCannotDestroyTheStoredCredential]' passed (0.000 seconds).
+Test Case '-[HidCoreTests.BrokerCredentialItemTests testAFailedAddLeavesTheStoredCredentialByteIdentical]' started.
+Test Case '-[HidCoreTests.BrokerCredentialItemTests testAFailedAddLeavesTheStoredCredentialByteIdentical]' passed (0.000 seconds).
+Test Case '-[HidCoreTests.BrokerCredentialItemTests testAFailedSaveReportsStorageFailureAndKeepsTheStoredCredential]' started.
+Test Case '-[HidCoreTests.BrokerCredentialItemTests testAFailedSaveReportsStorageFailureAndKeepsTheStoredCredential]' passed (0.000 seconds).
+Test Case '-[HidCoreTests.BrokerCredentialItemTests testAFailedUpdateLeavesTheStoredCredentialByteIdentical]' started.
+Test Case '-[HidCoreTests.BrokerCredentialItemTests testAFailedUpdateLeavesTheStoredCredentialByteIdentical]' passed (0.000 seconds).
+Test Case '-[HidCoreTests.BrokerCredentialItemTests testAnAbsentItemIsNilAndClearingTwiceIsNotAFault]' started.
+Test Case '-[HidCoreTests.BrokerCredentialItemTests testAnAbsentItemIsNilAndClearingTwiceIsNotAFault]' passed (0.000 seconds).
+Test Case '-[HidCoreTests.BrokerCredentialItemTests testAnUnreadableStoreSurfacesAsAnUnavailableStatus]' started.
+Test Case '-[HidCoreTests.BrokerCredentialItemTests testAnUnreadableStoreSurfacesAsAnUnavailableStatus]' passed (0.000 seconds).
+Test Case '-[HidCoreTests.BrokerCredentialItemTests testASaveIsOneMutatingOperationAndNeverDeletes]' started.
+Test Case '-[HidCoreTests.BrokerCredentialItemTests testASaveIsOneMutatingOperationAndNeverDeletes]' passed (0.000 seconds).
+Test Case '-[HidCoreTests.BrokerCredentialItemTests testThePayloadIsTheVersionedOriginAndToken]' started.
+Test Case '-[HidCoreTests.BrokerCredentialItemTests testThePayloadIsTheVersionedOriginAndToken]' passed (0.000 seconds).
+Test Suite 'BrokerCredentialItemTests' passed at 2026-11-26 14:36:29.294.
+	 Executed 8 tests, with 0 failures (0 unexpected) in 0.001 (0.001) seconds
+Test Suite 'BrokerRestartTests' started at 2026-11-26 14:36:29.294.
+Test Case '-[HidCoreTests.BrokerRestartTests testAFailedReplacementLeavesThePreviousItemAfterARestart]' started.
+Test Case '-[HidCoreTests.BrokerRestartTests testAFailedReplacementLeavesThePreviousItemAfterARestart]' passed (0.000 seconds).
+Test Case '-[HidCoreTests.BrokerRestartTests testAnEmptyTokenFieldReplacesOnlyTheAddressAndKeepsTheStoredToken]' started.
+Test Case '-[HidCoreTests.BrokerRestartTests testAnEmptyTokenFieldReplacesOnlyTheAddressAndKeepsTheStoredToken]' passed (0.000 seconds).
+Test Case '-[HidCoreTests.BrokerRestartTests testASavedItemIsFoundByAFreshServiceInstance]' started.
+Test Case '-[HidCoreTests.BrokerRestartTests testASavedItemIsFoundByAFreshServiceInstance]' passed (0.000 seconds).
+Test Case '-[HidCoreTests.BrokerRestartTests testTheReadStateDistinguishesAbsentFromPresentFromUnreadable]' started.
+Test Case '-[HidCoreTests.BrokerRestartTests testTheReadStateDistinguishesAbsentFromPresentFromUnreadable]' passed (0.000 seconds).
+Test Case '-[HidCoreTests.BrokerRestartTests testTheStoredTokenIsNeverPrintable]' started.
+Test Case '-[HidCoreTests.BrokerRestartTests testTheStoredTokenIsNeverPrintable]' passed (0.000 seconds).
+Test Suite 'BrokerRestartTests' passed at 2026-11-26 14:36:29.294.
+	 Executed 5 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds
+Test Suite 'CaptionBudgetTests' started at 2026-11-26 14:36:29.294.
+Test Case '-[HidCoreTests.CaptionBudgetTests testFiveFragmentsFitEverySizeClassBudget]' started.
+Test Case '-[HidCoreTests.CaptionBudgetTests testFiveFragmentsFitEverySizeClassBudget]' passed (0.000 seconds).
+Test Case '-[HidCoreTests.CaptionBudgetTests testTheCountedFormAppearsWhenTheMeasuredTextExceedsTheBudget]' started.
+Test Case '-[HidCoreTests.CaptionBudgetTests testTheCountedFormAppearsWhenTheMeasuredTextExceedsTheBudget]' passed (0.000 seconds).
+Test Case '-[HidCoreTests.CaptionBudgetTests testTheFourFragmentExampleFromTheDeltaRendersJoined]' started.
+Test Case '-[HidCoreTests.CaptionBudgetTests testTheFourFragmentExampleFromTheDeltaRendersJoined]' passed (0.000 seconds).
+Test Case '-[HidCoreTests.CaptionBudgetTests testTheLongestClosedVocabularyFitsEveryBudget]' started.
+Test Case '-[HidCoreTests.CaptionBudgetTests testTheLongestClosedVocabularyFitsEveryBudget]' passed (0.000 seconds).
+Test Case '-[HidCoreTests.CaptionBudgetTests testTheMetricModelReproducesTheCoreTextMeasurements]' started.
+Test Case '-[HidCoreTests.CaptionBudgetTests testTheMetricModelReproducesTheCoreTextMeasurements]' passed (0.000 seconds).
+Test Case '-[HidCoreTests.CaptionBudgetTests testTheSizeClassTableNeverShrinksTheType]' started.
+Test Case '-[HidCoreTests.CaptionBudgetTests testTheSizeClassTableNeverShrinksTheType]' passed (0.000 seconds).
+Test Case '-[HidCoreTests.CaptionBudgetTests testThreeShortFragmentsAtBaseRenderAllThree]' started.
+Test Case '-[HidCoreTests.CaptionBudgetTests testThreeShortFragmentsAtBaseRenderAllThree]' passed (0.000 seconds).
+Test Suite 'CaptionBudgetTests' passed at 2026-11-26 14:36:29.295.
+	 Executed 7 tests, with 0 failures (0 unexpected) in 0.001 (0.001) seconds
+Test Suite 'ContractConformanceTests' started at 2026-11-26 14:36:29.295.
 Test Case '-[HidCoreTests.ContractConformanceTests testDirectionCoversEveryWireValue]' started.
 Test Case '-[HidCoreTests.ContractConformanceTests testDirectionCoversEveryWireValue]' passed (0.000 seconds).
 Test Case '-[HidCoreTests.ContractConformanceTests testEveryCodeHasARecoveryAndNoneIsUndefined]' started.
@@ -83,36 +156,44 @@ Test Case '-[HidCoreTests.ContractConformanceTests testTransportLimitsMatchTheWi
 Test Case '-[HidCoreTests.ContractConformanceTests testTransportLimitsMatchTheWireContract]' passed (0.000 seconds).
 Test Case '-[HidCoreTests.ContractConformanceTests testWireEnumsMatchTheSchema]' started.
 Test Case '-[HidCoreTests.ContractConformanceTests testWireEnumsMatchTheSchema]' passed (0.000 seconds).
-Test Suite 'ContractConformanceTests' passed at 2026-11-24 23:01:24.362.
-	 Executed 8 tests, with 0 failures (0 unexpected) in 0.001 (0.002) seconds
-Test Suite 'CopyDeckTests' started at 2026-11-24 23:01:24.362.
-Test Case '-[HidCoreTests.CopyDeckTests testClearConfirmationBodyIsBilingual]' started.
-Test Case '-[HidCoreTests.CopyDeckTests testClearConfirmationBodyIsBilingual]' passed (0.000 seconds).
+Test Suite 'ContractConformanceTests' passed at 2026-11-26 14:36:29.297.
+	 Executed 8 tests, with 0 failures (0 unexpected) in 0.002 (0.002) seconds
+Test Suite 'CopyDeckTests' started at 2026-11-26 14:36:29.297.
+Test Case '-[HidCoreTests.CopyDeckTests testBilingualSurfacesAreTwoElementsNotOneString]' started.
+Test Case '-[HidCoreTests.CopyDeckTests testBilingualSurfacesAreTwoElementsNotOneString]' passed (0.000 seconds).
 Test Case '-[HidCoreTests.CopyDeckTests testDiagnosticEventHasNoFreeFormContentField]' started.
 Test Case '-[HidCoreTests.CopyDeckTests testDiagnosticEventHasNoFreeFormContentField]' passed (0.000 seconds).
 Test Case '-[HidCoreTests.CopyDeckTests testDiagnosticRenderingDropsUnsafeValues]' started.
 Test Case '-[HidCoreTests.CopyDeckTests testDiagnosticRenderingDropsUnsafeValues]' passed (0.000 seconds).
 Test Case '-[HidCoreTests.CopyDeckTests testDiagnosticsNeverCarryContent]' started.
 Test Case '-[HidCoreTests.CopyDeckTests testDiagnosticsNeverCarryContent]' passed (0.000 seconds).
-Test Case '-[HidCoreTests.CopyDeckTests testDockAndStatusStringsMatchTheSpec]' started.
-Test Case '-[HidCoreTests.CopyDeckTests testDockAndStatusStringsMatchTheSpec]' passed (0.000 seconds).
 Test Case '-[HidCoreTests.CopyDeckTests testEndonymsNeverTranslate]' started.
 Test Case '-[HidCoreTests.CopyDeckTests testEndonymsNeverTranslate]' passed (0.000 seconds).
 Test Case '-[HidCoreTests.CopyDeckTests testEveryGapIsDocumentedInSpecGapsMarkdown]' started.
 Test Case '-[HidCoreTests.CopyDeckTests testEveryGapIsDocumentedInSpecGapsMarkdown]' passed (0.001 seconds).
-Test Case '-[HidCoreTests.CopyDeckTests testEverySpecDefinedKeyResolvesInAllThreeChromeLanguages]' started.
-Test Case '-[HidCoreTests.CopyDeckTests testEverySpecDefinedKeyResolvesInAllThreeChromeLanguages]' passed (0.000 seconds).
-Test Case '-[HidCoreTests.CopyDeckTests testGapKeysAreMarkedProvisionalAndNeverClaimedAsSpecCopy]' started.
-Test Case '-[HidCoreTests.CopyDeckTests testGapKeysAreMarkedProvisionalAndNeverClaimedAsSpecCopy]' passed (0.000 seconds).
-Test Case '-[HidCoreTests.CopyDeckTests testNoCopyImpliesDetectionOrAnEstimate]' started.
-Test Case '-[HidCoreTests.CopyDeckTests testNoCopyImpliesDetectionOrAnEstimate]' passed (0.001 seconds).
-Test Case '-[HidCoreTests.CopyDeckTests testOfflineClaimsAreQualified]' started.
-Test Case '-[HidCoreTests.CopyDeckTests testOfflineClaimsAreQualified]' passed (0.000 seconds).
-Test Case '-[HidCoreTests.CopyDeckTests testReasonStringsAreExactlyTheThreePlusOne]' started.
-Test Case '-[HidCoreTests.CopyDeckTests testReasonStringsAreExactlyTheThreePlusOne]' passed (0.000 seconds).
-Test Suite 'CopyDeckTests' passed at 2026-11-24 23:01:24.365.
-	 Executed 12 tests, with 0 failures (0 unexpected) in 0.003 (0.003) seconds
-Test Suite 'DirectionTests' started at 2026-11-24 23:01:24.365.
+Test Case '-[HidCoreTests.CopyDeckTests testEveryKeyResolvesAndNoneFallsBackToItsOwnName]' started.
+Test Case '-[HidCoreTests.CopyDeckTests testEveryKeyResolvesAndNoneFallsBackToItsOwnName]' passed (0.000 seconds).
+Test Case '-[HidCoreTests.CopyDeckTests testEveryPairedSetResolvesInHungarianThenGerman]' started.
+Test Case '-[HidCoreTests.CopyDeckTests testEveryPairedSetResolvesInHungarianThenGerman]' passed (0.000 seconds).
+Test Case '-[HidCoreTests.CopyDeckTests testNoConsentOrEngineVocabularyShips]' started.
+Test Case '-[HidCoreTests.CopyDeckTests testNoConsentOrEngineVocabularyShips]' passed (0.003 seconds).
+Test Case '-[HidCoreTests.CopyDeckTests testNoStringMakesADetectionOrEstimateClaim]' started.
+Test Case '-[HidCoreTests.CopyDeckTests testNoStringMakesADetectionOrEstimateClaim]' passed (0.003 seconds).
+Test Case '-[HidCoreTests.CopyDeckTests testOnlyTheBackgroundRetentionGapIsStillOpen]' started.
+Test Case '-[HidCoreTests.CopyDeckTests testOnlyTheBackgroundRetentionGapIsStillOpen]' passed (0.000 seconds).
+Test Case '-[HidCoreTests.CopyDeckTests testPercentSignsExistOnlyInTheDocumentedTemplates]' started.
+Test Case '-[HidCoreTests.CopyDeckTests testPercentSignsExistOnlyInTheDocumentedTemplates]' passed (0.000 seconds).
+Test Case '-[HidCoreTests.CopyDeckTests testSupersededBaseRowsAreGoneAndTheThreeApostropheEditsLanded]' started.
+Test Case '-[HidCoreTests.CopyDeckTests testSupersededBaseRowsAreGoneAndTheThreeApostropheEditsLanded]' passed (0.000 seconds).
+Test Case '-[HidCoreTests.CopyDeckTests testTheDeltaStringsThatCarryPolicyAreByteExact]' started.
+Test Case '-[HidCoreTests.CopyDeckTests testTheDeltaStringsThatCarryPolicyAreByteExact]' passed (0.000 seconds).
+Test Case '-[HidCoreTests.CopyDeckTests testTranslationFailedIsOnlyAFailureTitle]' started.
+Test Case '-[HidCoreTests.CopyDeckTests testTranslationFailedIsOnlyAFailureTitle]' passed (0.000 seconds).
+Test Case '-[HidCoreTests.CopyDeckTests testVerifiedAndErrorAppearOnlyWhereTheDeckSanctionsThem]' started.
+Test Case '-[HidCoreTests.CopyDeckTests testVerifiedAndErrorAppearOnlyWhereTheDeckSanctionsThem]' passed (0.000 seconds).
+Test Suite 'CopyDeckTests' passed at 2026-11-26 14:36:29.306.
+	 Executed 16 tests, with 0 failures (0 unexpected) in 0.009 (0.009) seconds
+Test Suite 'DirectionTests' started at 2026-11-26 14:36:29.306.
 Test Case '-[HidCoreTests.DirectionTests testDirectionIsDerivedFromSpeakerOnly]' started.
 Test Case '-[HidCoreTests.DirectionTests testDirectionIsDerivedFromSpeakerOnly]' passed (0.000 seconds).
 Test Case '-[HidCoreTests.DirectionTests testDirectionLineAndAccessibilitySentence]' started.
@@ -125,9 +206,9 @@ Test Case '-[HidCoreTests.DirectionTests testTargetLanguageStringsFollowTheTarge
 Test Case '-[HidCoreTests.DirectionTests testTargetLanguageStringsFollowTheTargetNotTheUI]' passed (0.000 seconds).
 Test Case '-[HidCoreTests.DirectionTests testWireCodeRoundTrip]' started.
 Test Case '-[HidCoreTests.DirectionTests testWireCodeRoundTrip]' passed (0.000 seconds).
-Test Suite 'DirectionTests' passed at 2026-11-24 23:01:24.365.
-	 Executed 6 tests, with 0 failures (0 unexpected) in 0.000 (0.000) seconds
-Test Suite 'FencingAndPlaybackTests' started at 2026-11-24 23:01:24.365.
+Test Suite 'DirectionTests' passed at 2026-11-26 14:36:29.307.
+	 Executed 6 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds
+Test Suite 'FencingAndPlaybackTests' started at 2026-11-26 14:36:29.307.
 Test Case '-[HidCoreTests.FencingAndPlaybackTests testBackgroundingEndsTheTurnAsIncompleteWithoutTranslating]' started.
 Test Case '-[HidCoreTests.FencingAndPlaybackTests testBackgroundingEndsTheTurnAsIncompleteWithoutTranslating]' passed (0.000 seconds).
 Test Case '-[HidCoreTests.FencingAndPlaybackTests testClearRemovesEveryTurnAndStopsPlayback]' started.
@@ -160,9 +241,55 @@ Test Case '-[HidCoreTests.FencingAndPlaybackTests testTalkTapWithinThePlaybackGu
 Test Case '-[HidCoreTests.FencingAndPlaybackTests testTalkTapWithinThePlaybackGuardIsRejected]' passed (0.000 seconds).
 Test Case '-[HidCoreTests.FencingAndPlaybackTests testUserCancelEndsTheWaitWithoutBlamingTheService]' started.
 Test Case '-[HidCoreTests.FencingAndPlaybackTests testUserCancelEndsTheWaitWithoutBlamingTheService]' passed (0.000 seconds).
-Test Suite 'FencingAndPlaybackTests' passed at 2026-11-24 23:01:24.367.
-	 Executed 16 tests, with 0 failures (0 unexpected) in 0.001 (0.002) seconds
-Test Suite 'TimingAndPermissionTests' started at 2026-11-24 23:01:24.367.
+Test Suite 'FencingAndPlaybackTests' passed at 2026-11-26 14:36:29.309.
+	 Executed 16 tests, with 0 failures (0 unexpected) in 0.002 (0.002) seconds
+Test Suite 'MicrophoneFirstRunTests' started at 2026-11-26 14:36:29.309.
+Test Case '-[HidCoreTests.MicrophoneFirstRunTests testAGrantFromTheSettingsRowStartsNothingAtAll]' started.
+Test Case '-[HidCoreTests.MicrophoneFirstRunTests testAGrantFromTheSettingsRowStartsNothingAtAll]' passed (0.000 seconds).
+Test Case '-[HidCoreTests.MicrophoneFirstRunTests testAllowingAfterTheRationaleWithNoConfigCapturesNothingAndIsNotConsent]' started.
+Test Case '-[HidCoreTests.MicrophoneFirstRunTests testAllowingAfterTheRationaleWithNoConfigCapturesNothingAndIsNotConsent]' passed (0.000 seconds).
+Test Case '-[HidCoreTests.MicrophoneFirstRunTests testDeniedPermissionRoutesToIOSSettings]' started.
+Test Case '-[HidCoreTests.MicrophoneFirstRunTests testDeniedPermissionRoutesToIOSSettings]' passed (0.000 seconds).
+Test Case '-[HidCoreTests.MicrophoneFirstRunTests testEveryPermissionStateHasExactlyOneRowAction]' started.
+Test Case '-[HidCoreTests.MicrophoneFirstRunTests testEveryPermissionStateHasExactlyOneRowAction]' passed (0.000 seconds).
+Test Case '-[HidCoreTests.MicrophoneFirstRunTests testFirstRunTapPresentsTheRationaleBeforeTheConfigGate]' started.
+Test Case '-[HidCoreTests.MicrophoneFirstRunTests testFirstRunTapPresentsTheRationaleBeforeTheConfigGate]' passed (0.000 seconds).
+Test Case '-[HidCoreTests.MicrophoneFirstRunTests testGrantedPermissionIsAStatusRowAndNeverRePrompts]' started.
+Test Case '-[HidCoreTests.MicrophoneFirstRunTests testGrantedPermissionIsAStatusRowAndNeverRePrompts]' passed (0.000 seconds).
+Test Case '-[HidCoreTests.MicrophoneFirstRunTests testRationaleDismissedFromTheRowChangesNothingButAnnouncesOnce]' started.
+Test Case '-[HidCoreTests.MicrophoneFirstRunTests testRationaleDismissedFromTheRowChangesNothingButAnnouncesOnce]' passed (0.000 seconds).
+Test Case '-[HidCoreTests.MicrophoneFirstRunTests testRestrictedExplanationUsesOnlyApprovedDeckRows]' started.
+Test Case '-[HidCoreTests.MicrophoneFirstRunTests testRestrictedExplanationUsesOnlyApprovedDeckRows]' passed (0.000 seconds).
+Test Case '-[HidCoreTests.MicrophoneFirstRunTests testRestrictedPermissionIsExplainedWithoutSettingsOrPrompt]' started.
+Test Case '-[HidCoreTests.MicrophoneFirstRunTests testRestrictedPermissionIsExplainedWithoutSettingsOrPrompt]' passed (0.000 seconds).
+Test Case '-[HidCoreTests.MicrophoneFirstRunTests testTheConfigBannerDisablesTheDockSoTheSettingsRowIsTheFirstRunRoute]' started.
+Test Case '-[HidCoreTests.MicrophoneFirstRunTests testTheConfigBannerDisablesTheDockSoTheSettingsRowIsTheFirstRunRoute]' passed (0.000 seconds).
+Test Case '-[HidCoreTests.MicrophoneFirstRunTests testUnrequestedPermissionRoutesToTheRationaleNotToIOSSettings]' started.
+Test Case '-[HidCoreTests.MicrophoneFirstRunTests testUnrequestedPermissionRoutesToTheRationaleNotToIOSSettings]' passed (0.000 seconds).
+Test Suite 'MicrophoneFirstRunTests' passed at 2026-11-26 14:36:29.310.
+	 Executed 11 tests, with 0 failures (0 unexpected) in 0.001 (0.001) seconds
+Test Suite 'SettingsPersistenceTests' started at 2026-11-26 14:36:29.310.
+Test Case '-[HidCoreTests.SettingsPersistenceTests testAFailedWriteKeepsThePreviousPreference]' started.
+Test Case '-[HidCoreTests.SettingsPersistenceTests testAFailedWriteKeepsThePreviousPreference]' passed (0.000 seconds).
+Test Case '-[HidCoreTests.SettingsPersistenceTests testAnEmptyStoreIsReportedAsAbsentAndLeavesTheDefaults]' started.
+Test Case '-[HidCoreTests.SettingsPersistenceTests testAnEmptyStoreIsReportedAsAbsentAndLeavesTheDefaults]' passed (0.000 seconds).
+Test Case '-[HidCoreTests.SettingsPersistenceTests testATamperedOrForeignPayloadCannotRestoreConsentOrContent]' started.
+Test Case '-[HidCoreTests.SettingsPersistenceTests testATamperedOrForeignPayloadCannotRestoreConsentOrContent]' passed (0.000 seconds).
+Test Case '-[HidCoreTests.SettingsPersistenceTests testOnlyThePersistedPreferenceIsRestoredAndTheRestOfTheStateIsAFreshDefault]' started.
+Test Case '-[HidCoreTests.SettingsPersistenceTests testOnlyThePersistedPreferenceIsRestoredAndTheRestOfTheStateIsAFreshDefault]' passed (0.000 seconds).
+Test Case '-[HidCoreTests.SettingsPersistenceTests testRestoredAutoplayStartsNothingAtLaunch]' started.
+Test Case '-[HidCoreTests.SettingsPersistenceTests testRestoredAutoplayStartsNothingAtLaunch]' passed (0.000 seconds).
+Test Case '-[HidCoreTests.SettingsPersistenceTests testTheAutoplayPreferenceSurvivesProcessDeath]' started.
+Test Case '-[HidCoreTests.SettingsPersistenceTests testTheAutoplayPreferenceSurvivesProcessDeath]' passed (0.000 seconds).
+Test Case '-[HidCoreTests.SettingsPersistenceTests testThePersistedPayloadCarriesNoConversationContentAndNoConsent]' started.
+Test Case '-[HidCoreTests.SettingsPersistenceTests testThePersistedPayloadCarriesNoConversationContentAndNoConsent]' passed (0.000 seconds).
+Test Case '-[HidCoreTests.SettingsPersistenceTests testTheReducerAsksForThePreferenceToBeMadeDurable]' started.
+Test Case '-[HidCoreTests.SettingsPersistenceTests testTheReducerAsksForThePreferenceToBeMadeDurable]' passed (0.000 seconds).
+Test Case '-[HidCoreTests.SettingsPersistenceTests testUnreadableBytesChangeNothing]' started.
+Test Case '-[HidCoreTests.SettingsPersistenceTests testUnreadableBytesChangeNothing]' passed (0.000 seconds).
+Test Suite 'SettingsPersistenceTests' passed at 2026-11-26 14:36:29.311.
+	 Executed 9 tests, with 0 failures (0 unexpected) in 0.001 (0.001) seconds
+Test Suite 'TimingAndPermissionTests' started at 2026-11-26 14:36:29.311.
 Test Case '-[HidCoreTests.TimingAndPermissionTests testDeniedPermissionNeverCapturesAndKeepsTheDockDisabled]' started.
 Test Case '-[HidCoreTests.TimingAndPermissionTests testDeniedPermissionNeverCapturesAndKeepsTheDockDisabled]' passed (0.000 seconds).
 Test Case '-[HidCoreTests.TimingAndPermissionTests testDismissingTheRationaleStartsNothingAndAsksAgainNextTime]' started.
@@ -175,8 +302,8 @@ Test Case '-[HidCoreTests.TimingAndPermissionTests testGrantingPermissionStartsT
 Test Case '-[HidCoreTests.TimingAndPermissionTests testGrantingPermissionStartsTheTurnTheUserAskedFor]' passed (0.000 seconds).
 Test Case '-[HidCoreTests.TimingAndPermissionTests testOfflineWithoutPacksDisablesSpeechAndOffersNoTypedEntry]' started.
 Test Case '-[HidCoreTests.TimingAndPermissionTests testOfflineWithoutPacksDisablesSpeechAndOffersNoTypedEntry]' passed (0.000 seconds).
-Test Case '-[HidCoreTests.TimingAndPermissionTests testOfflineWithPacksUpgradesTheBannerToTheTypedVariant]' started.
-Test Case '-[HidCoreTests.TimingAndPermissionTests testOfflineWithPacksUpgradesTheBannerToTheTypedVariant]' passed (0.000 seconds).
+Test Case '-[HidCoreTests.TimingAndPermissionTests testOfflineWithPacksIsStillJustOfflineBecauseLocalMTIsUnbuilt]' started.
+Test Case '-[HidCoreTests.TimingAndPermissionTests testOfflineWithPacksIsStillJustOfflineBecauseLocalMTIsUnbuilt]' passed (0.000 seconds).
 Test Case '-[HidCoreTests.TimingAndPermissionTests testPairUnavailableDisablesTheDockAndPreservesPriorTurns]' started.
 Test Case '-[HidCoreTests.TimingAndPermissionTests testPairUnavailableDisablesTheDockAndPreservesPriorTurns]' passed (0.000 seconds).
 Test Case '-[HidCoreTests.TimingAndPermissionTests testRevokingTheMicrophoneMidTurnEndsItWithoutCrashing]' started.
@@ -193,11 +320,11 @@ Test Case '-[HidCoreTests.TimingAndPermissionTests testSlowChipAtFourSecondsAndC
 Test Case '-[HidCoreTests.TimingAndPermissionTests testSlowChipAtFourSecondsAndCancelAtTwelveSeconds]' passed (0.000 seconds).
 Test Case '-[HidCoreTests.TimingAndPermissionTests testStopAfterTheSilenceHintFollowsTheGapPolicy]' started.
 Test Case '-[HidCoreTests.TimingAndPermissionTests testStopAfterTheSilenceHintFollowsTheGapPolicy]' passed (0.000 seconds).
-Test Case '-[HidCoreTests.TimingAndPermissionTests testTwoSimultaneousConditionsUseTheProvisionalOrderAndReportTheGap]' started.
-Test Case '-[HidCoreTests.TimingAndPermissionTests testTwoSimultaneousConditionsUseTheProvisionalOrderAndReportTheGap]' passed (0.000 seconds).
-Test Suite 'TimingAndPermissionTests' passed at 2026-11-24 23:01:24.368.
-	 Executed 16 tests, with 0 failures (0 unexpected) in 0.001 (0.001) seconds
-Test Suite 'TurnLifecycleTests' started at 2026-11-24 23:01:24.368.
+Test Case '-[HidCoreTests.TimingAndPermissionTests testTwoSimultaneousConditionsRenderTheHighestRankAndSayWhyInTheCaption]' started.
+Test Case '-[HidCoreTests.TimingAndPermissionTests testTwoSimultaneousConditionsRenderTheHighestRankAndSayWhyInTheCaption]' passed (0.000 seconds).
+Test Suite 'TimingAndPermissionTests' passed at 2026-11-26 14:36:29.313.
+	 Executed 16 tests, with 0 failures (0 unexpected) in 0.001 (0.002) seconds
+Test Suite 'TurnLifecycleTests' started at 2026-11-26 14:36:29.313.
 Test Case '-[HidCoreTests.TurnLifecycleTests testAutoplayEnabledPreparesSpeechForTheTargetLocale]' started.
 Test Case '-[HidCoreTests.TurnLifecycleTests testAutoplayEnabledPreparesSpeechForTheTargetLocale]' passed (0.000 seconds).
 Test Case '-[HidCoreTests.TurnLifecycleTests testCommittedFinalIsTranslatedExactlyOnceOnTheClientRoute]' started.
@@ -220,9 +347,66 @@ Test Case '-[HidCoreTests.TurnLifecycleTests testTranslationSuccessRendersTarget
 Test Case '-[HidCoreTests.TurnLifecycleTests testTranslationSuccessRendersTargetAndDoesNotAutoplay]' passed (0.000 seconds).
 Test Case '-[HidCoreTests.TurnLifecycleTests testTurnsAreOrderedByCaptureStartNotByCompletion]' started.
 Test Case '-[HidCoreTests.TurnLifecycleTests testTurnsAreOrderedByCaptureStartNotByCompletion]' passed (0.000 seconds).
-Test Suite 'TurnLifecycleTests' passed at 2026-11-24 23:01:24.369.
+Test Suite 'TurnLifecycleTests' passed at 2026-11-26 14:36:29.314.
 	 Executed 11 tests, with 0 failures (0 unexpected) in 0.001 (0.001) seconds
-Test Suite 'VADGateTests' started at 2026-11-24 23:01:24.369.
+Test Suite 'V1_2SurfaceTests' started at 2026-11-26 14:36:29.314.
+Test Case '-[HidCoreTests.V1_2SurfaceTests testAddressRules]' started.
+Test Case '-[HidCoreTests.V1_2SurfaceTests testAddressRules]' passed (0.000 seconds).
+Test Case '-[HidCoreTests.V1_2SurfaceTests testBrokerFragmentNeverRendersWhileOffline]' started.
+Test Case '-[HidCoreTests.V1_2SurfaceTests testBrokerFragmentNeverRendersWhileOffline]' passed (0.000 seconds).
+Test Case '-[HidCoreTests.V1_2SurfaceTests testC0BlocksAtStepFourWithNoCaptureAndNoSocket]' started.
+Test Case '-[HidCoreTests.V1_2SurfaceTests testC0BlocksAtStepFourWithNoCaptureAndNoSocket]' passed (0.000 seconds).
+Test Case '-[HidCoreTests.V1_2SurfaceTests testC3BlocksAndKeepsTheToken]' started.
+Test Case '-[HidCoreTests.V1_2SurfaceTests testC3BlocksAndKeepsTheToken]' passed (0.000 seconds).
+Test Case '-[HidCoreTests.V1_2SurfaceTests testCaptionBudgetIsALineBudgetAndTheTypeNeverShrinks]' started.
+Test Case '-[HidCoreTests.V1_2SurfaceTests testCaptionBudgetIsALineBudgetAndTheTypeNeverShrinks]' passed (0.000 seconds).
+Test Case '-[HidCoreTests.V1_2SurfaceTests testCaptionOverflowCountsOnlyWhatIsHiddenNeverTheTotal]' started.
+Test Case '-[HidCoreTests.V1_2SurfaceTests testCaptionOverflowCountsOnlyWhatIsHiddenNeverTheTotal]' passed (0.000 seconds).
+Test Case '-[HidCoreTests.V1_2SurfaceTests testClearDropsConsentButLeavesTheCredentialAlone]' started.
+Test Case '-[HidCoreTests.V1_2SurfaceTests testClearDropsConsentButLeavesTheCredentialAlone]' passed (0.000 seconds).
+Test Case '-[HidCoreTests.V1_2SurfaceTests testCloudPlayNeedsAllFiveTermsAndNeverAutoplays]' started.
+Test Case '-[HidCoreTests.V1_2SurfaceTests testCloudPlayNeedsAllFiveTermsAndNeverAutoplays]' passed (0.000 seconds).
+Test Case '-[HidCoreTests.V1_2SurfaceTests testConsentNotAskedPresentsTheSheetAndStartsNothing]' started.
+Test Case '-[HidCoreTests.V1_2SurfaceTests testConsentNotAskedPresentsTheSheetAndStartsNothing]' passed (0.000 seconds).
+Test Case '-[HidCoreTests.V1_2SurfaceTests testCredentialCodeMapsThroughTheBrokerOutcomeTable]' started.
+Test Case '-[HidCoreTests.V1_2SurfaceTests testCredentialCodeMapsThroughTheBrokerOutcomeTable]' passed (0.000 seconds).
+Test Case '-[HidCoreTests.V1_2SurfaceTests testDeclinedAndRevokedBothBlockAndShowDifferentBanners]' started.
+Test Case '-[HidCoreTests.V1_2SurfaceTests testDeclinedAndRevokedBothBlockAndShowDifferentBanners]' passed (0.000 seconds).
+Test Case '-[HidCoreTests.V1_2SurfaceTests testEmptyTokenWithNothingStoredIsAnError]' started.
+Test Case '-[HidCoreTests.V1_2SurfaceTests testEmptyTokenWithNothingStoredIsAnError]' passed (0.000 seconds).
+Test Case '-[HidCoreTests.V1_2SurfaceTests testFiveBlockersProduceFiveFragmentsInRankOrder]' started.
+Test Case '-[HidCoreTests.V1_2SurfaceTests testFiveBlockersProduceFiveFragmentsInRankOrder]' passed (0.000 seconds).
+Test Case '-[HidCoreTests.V1_2SurfaceTests testGrantingConsentStartsNothing]' started.
+Test Case '-[HidCoreTests.V1_2SurfaceTests testGrantingConsentStartsNothing]' passed (0.000 seconds).
+Test Case '-[HidCoreTests.V1_2SurfaceTests testLossWhileListeningFreezesTheWordsAndOffersANewTurn]' started.
+Test Case '-[HidCoreTests.V1_2SurfaceTests testLossWhileListeningFreezesTheWordsAndOffersANewTurn]' passed (0.000 seconds).
+Test Case '-[HidCoreTests.V1_2SurfaceTests testLossWhileTranslatingKeepsTheSentStateByStage]' started.
+Test Case '-[HidCoreTests.V1_2SurfaceTests testLossWhileTranslatingKeepsTheSentStateByStage]' passed (0.000 seconds).
+Test Case '-[HidCoreTests.V1_2SurfaceTests testOfflineBlocksButServiceNotEnabledDoesNot]' started.
+Test Case '-[HidCoreTests.V1_2SurfaceTests testOfflineBlocksButServiceNotEnabledDoesNot]' passed (0.000 seconds).
+Test Case '-[HidCoreTests.V1_2SurfaceTests testOneAtomicSaveReplaceAndClear]' started.
+Test Case '-[HidCoreTests.V1_2SurfaceTests testOneAtomicSaveReplaceAndClear]' passed (0.000 seconds).
+Test Case '-[HidCoreTests.V1_2SurfaceTests testOnlyACredentialCodeProducesRejectionAndOnlyAnExchangeProducesVerification]' started.
+Test Case '-[HidCoreTests.V1_2SurfaceTests testOnlyACredentialCodeProducesRejectionAndOnlyAnExchangeProducesVerification]' passed (0.000 seconds).
+Test Case '-[HidCoreTests.V1_2SurfaceTests testReconnectAnnouncesOnceAndResendsNothing]' started.
+Test Case '-[HidCoreTests.V1_2SurfaceTests testReconnectAnnouncesOnceAndResendsNothing]' passed (0.000 seconds).
+Test Case '-[HidCoreTests.V1_2SurfaceTests testRetryIsEnabledOnlyWhileEveryGateIsOpen]' started.
+Test Case '-[HidCoreTests.V1_2SurfaceTests testRetryIsEnabledOnlyWhileEveryGateIsOpen]' passed (0.000 seconds).
+Test Case '-[HidCoreTests.V1_2SurfaceTests testRetryWhileBlockedSendsNothing]' started.
+Test Case '-[HidCoreTests.V1_2SurfaceTests testRetryWhileBlockedSendsNothing]' passed (0.000 seconds).
+Test Case '-[HidCoreTests.V1_2SurfaceTests testRevocationMidTurnTurnsTheCardNeutralAndAnnouncesOnce]' started.
+Test Case '-[HidCoreTests.V1_2SurfaceTests testRevocationMidTurnTurnsTheCardNeutralAndAnnouncesOnce]' passed (0.000 seconds).
+Test Case '-[HidCoreTests.V1_2SurfaceTests testRevocationWhileIdleUsesTheShortAnnouncement]' started.
+Test Case '-[HidCoreTests.V1_2SurfaceTests testRevocationWhileIdleUsesTheShortAnnouncement]' passed (0.000 seconds).
+Test Case '-[HidCoreTests.V1_2SurfaceTests testTheSecondRevocationKeyIsNeverRendered]' started.
+Test Case '-[HidCoreTests.V1_2SurfaceTests testTheSecondRevocationKeyIsNeverRendered]' passed (0.000 seconds).
+Test Case '-[HidCoreTests.V1_2SurfaceTests testTheStoreExposesNoReadbackPathForTheSecret]' started.
+Test Case '-[HidCoreTests.V1_2SurfaceTests testTheStoreExposesNoReadbackPathForTheSecret]' passed (0.000 seconds).
+Test Case '-[HidCoreTests.V1_2SurfaceTests testUnreachableBrokerBlocksWithATransportBanner]' started.
+Test Case '-[HidCoreTests.V1_2SurfaceTests testUnreachableBrokerBlocksWithATransportBanner]' passed (0.000 seconds).
+Test Suite 'V1_2SurfaceTests' passed at 2026-11-26 14:36:29.316.
+	 Executed 27 tests, with 0 failures (0 unexpected) in 0.002 (0.003) seconds
+Test Suite 'VADGateTests' started at 2026-11-26 14:36:29.316.
 Test Case '-[HidCoreTests.VADGateTests testFrameGeometry]' started.
 Test Case '-[HidCoreTests.VADGateTests testFrameGeometry]' passed (0.000 seconds).
 Test Case '-[HidCoreTests.VADGateTests testGateReportsBytesForTheCap]' started.
@@ -230,7 +414,7 @@ Test Case '-[HidCoreTests.VADGateTests testGateReportsBytesForTheCap]' passed (0
 Test Case '-[HidCoreTests.VADGateTests testNoSpeechTimeoutDiscardsWithoutSending]' started.
 Test Case '-[HidCoreTests.VADGateTests testNoSpeechTimeoutDiscardsWithoutSending]' passed (0.000 seconds).
 Test Case '-[HidCoreTests.VADGateTests testPCMCapStopsCaptureAtOneThousandFrames]' started.
-Test Case '-[HidCoreTests.VADGateTests testPCMCapStopsCaptureAtOneThousandFrames]' passed (0.000 seconds).
+Test Case '-[HidCoreTests.VADGateTests testPCMCapStopsCaptureAtOneThousandFrames]' passed (0.001 seconds).
 Test Case '-[HidCoreTests.VADGateTests testPreRollNeverExceedsTwoHundredMilliseconds]' started.
 Test Case '-[HidCoreTests.VADGateTests testPreRollNeverExceedsTwoHundredMilliseconds]' passed (0.000 seconds).
 Test Case '-[HidCoreTests.VADGateTests testShortGapMidSentenceDoesNotEndTheTurn]' started.
@@ -241,9 +425,9 @@ Test Case '-[HidCoreTests.VADGateTests testTrailingSilenceEndsTheTurn]' started.
 Test Case '-[HidCoreTests.VADGateTests testTrailingSilenceEndsTheTurn]' passed (0.000 seconds).
 Test Case '-[HidCoreTests.VADGateTests testTwoVoicedFramesOfFiveKeepTheGateClosed]' started.
 Test Case '-[HidCoreTests.VADGateTests testTwoVoicedFramesOfFiveKeepTheGateClosed]' passed (0.000 seconds).
-Test Suite 'VADGateTests' passed at 2026-11-24 23:01:24.371.
-	 Executed 9 tests, with 0 failures (0 unexpected) in 0.001 (0.001) seconds
-Test Suite 'WireCodecTests' started at 2026-11-24 23:01:24.371.
+Test Suite 'VADGateTests' passed at 2026-11-26 14:36:29.318.
+	 Executed 9 tests, with 0 failures (0 unexpected) in 0.001 (0.002) seconds
+Test Suite 'WireCodecTests' started at 2026-11-26 14:36:29.318.
 Test Case '-[HidCoreTests.WireCodecTests testClientSequenceIsStrictlyIncreasingPerConnection]' started.
 Test Case '-[HidCoreTests.WireCodecTests testClientSequenceIsStrictlyIncreasingPerConnection]' passed (0.000 seconds).
 Test Case '-[HidCoreTests.WireCodecTests testDecodesErrorWithAndWithoutTurnID]' started.
@@ -272,12 +456,12 @@ Test Case '-[HidCoreTests.WireCodecTests testRejectsWrongVersionAndMissingFields
 Test Case '-[HidCoreTests.WireCodecTests testRejectsWrongVersionAndMissingFields]' passed (0.000 seconds).
 Test Case '-[HidCoreTests.WireCodecTests testStartFrameHasExactlyTheSchemaFields]' started.
 Test Case '-[HidCoreTests.WireCodecTests testStartFrameHasExactlyTheSchemaFields]' passed (0.000 seconds).
-Test Suite 'WireCodecTests' passed at 2026-11-24 23:01:24.372.
+Test Suite 'WireCodecTests' passed at 2026-11-26 14:36:29.319.
 	 Executed 14 tests, with 0 failures (0 unexpected) in 0.001 (0.001) seconds
-Test Suite 'HidCoreTests.xctest' passed at 2026-11-24 23:01:24.372.
-	 Executed 109 tests, with 0 failures (0 unexpected) in 0.013 (0.015) seconds
-Test Suite 'All tests' passed at 2026-11-24 23:01:24.372.
-	 Executed 109 tests, with 0 failures (0 unexpected) in 0.013 (0.017) seconds
+Test Suite 'HidCoreTests.xctest' passed at 2026-11-26 14:36:29.319.
+	 Executed 188 tests, with 0 failures (0 unexpected) in 0.027 (0.031) seconds
+Test Suite 'All tests' passed at 2026-11-26 14:36:29.319.
+	 Executed 188 tests, with 0 failures (0 unexpected) in 0.027 (0.032) seconds
 ◇ Test run started.
 ↳ Testing Library Version: 2403
 ↳ Target Platform: arm64e-apple-macos14.0

@@ -1,0 +1,36 @@
+run_started_utc=2026-11-26T13:35:44Z
+run_finished_utc=2026-11-26T13:38:05Z
+tree=/tmp/hid-run
+tree_digest=2bcbd4db4c9812bb49fd3ec1ecdacd4d1525b7c8a83290fb2cb00dc86e0ae60e
+product_pins=MARKETING_VERSION: 1.1 CURRENT_PROJECT_VERSION: 5
+xcodegen_exit=0
+sim_exit=0
+device_unsigned_exit=0
+swift_test_exit=0
+ui_test_exit=0
+signed_build=not_attempted_by_this_run (needs the GUI login session; docs/EVIDENCE.md 13.5)
+install=not_attempted_by_this_run
+launch=not_attempted_by_this_run
+--- results
+sim: ** BUILD SUCCEEDED **
+device: ** BUILD SUCCEEDED **
+swift_test_total: Executed 188 tests, with 0 failures (0 unexpected) in 0.027 (0.032) seconds
+ui_test: Executed 2 tests, with 0 failures (0 unexpected) in 34.203 (34.209) seconds
+ui_test_cases: 2 passed, 0 failed
+--- product
+CFBundleIdentifier=com.hid.translator.Hid
+CFBundleShortVersionString=1.1
+CFBundleVersion=5
+NSMicrophoneUsageDescription=Híd uses the microphone only while you hold a turn.
+BrokerBaseURL=https://speech-broker.not-provisioned.invalid
+--- host
+host=macOS 27.2.1 (26B131)
+xcode=Xcode 27.2 Build version 27B52
+swift=swift-driver version: 1.168.6 Apple Swift version 6.4.2 (swiftlang-6.4.2.1.9 clang-2100.4.1.1) Target: arm64-apple-macosx27.2.0
+--- digests of the logs this run wrote (SUMMARY.log cannot hash itself)
+2b471f9ea692cbfbfc663e27b991eb36ff2ff55f135195450b973d6071732a08  environment.log
+31b061596764cf28af01a5710c06cb170c36992edb5bf4e3323ef717f2336259  xcodegen.log
+b66514313ef9381d109e3bd5fb81ed70fb7d4e30db8abd510350114982d080fc  sim.log
+785c21f3b11e63d30d6dcf1c6fed2319692a88ff8db0b47146affe264ae0b2dd  device-unsigned.log
+bf6154cd368fb7a71eeb2571711e882051ce79f652afc99063d9727d17297b6b  mac-swifttest.log
+2549e802d2be2fa7c9f1f62381bd529088d3876cd9bc5ca1de5555b83bdc9cba  evidence/tdd/13-ui-settings-GREEN.log

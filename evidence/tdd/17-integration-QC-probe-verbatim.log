@@ -1,0 +1,18 @@
+Building for debugging...
+[Computing dependencies]
+Build complete! (0.87 secs)
+Test Suite 'Selected tests' started at 2026-11-26 15:47:00.126
+Test Suite 'QCLocalPartialFreeTests' started at 2026-11-26 15:47:00.127
+Test Case 'QCLocalPartialFreeTests.testQCLongPartialFreeTurnSurvivesStop' started at 2026-11-26 15:47:00.127
+Test Case 'QCLocalPartialFreeTests.testQCLongPartialFreeTurnSurvivesStop' passed (0.001 seconds)
+Test Case 'QCLocalPartialFreeTests.testQCPartialFreeFinalIsStillTranslated' started at 2026-11-26 15:47:00.129
+/home/user/.hermes/profiles/dev-jobs/cache/scratch/t_6e84d048/work/hid-translator/Tests/HidCoreTests/QCLocalPartialFreeTests.swift:57: error: QCLocalPartialFreeTests.testQCPartialFreeFinalIsStillTranslated : XCTAssertEqual failed: ("0") is not equal to ("1") - the committed final must be translated exactly once
+Test Case 'QCLocalPartialFreeTests.testQCPartialFreeFinalIsStillTranslated' failed (0.0 seconds)
+Test Case 'QCLocalPartialFreeTests.testQCShortPartialFreeTurnIsNotDiscarded' started at 2026-11-26 15:47:00.129
+Test Case 'QCLocalPartialFreeTests.testQCShortPartialFreeTurnIsNotDiscarded' passed (0.0 seconds)
+Test Suite 'QCLocalPartialFreeTests' failed at 2026-11-26 15:47:00.129
+	 Executed 3 tests, with 1 failure (0 unexpected) in 0.002 (0.002) seconds
+Test Suite 'Selected tests' failed at 2026-11-26 15:47:00.129
+	 Executed 3 tests, with 1 failure (0 unexpected) in 0.002 (0.002) seconds
+Note: Some test targets reported failures:
+  - HidCoreTests (XCTest)

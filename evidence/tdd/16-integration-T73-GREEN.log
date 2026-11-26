@@ -1,0 +1,20 @@
+[Computing dependencies]
+[Pre-planning 1 / 124]
+[Planning deferred tasks]
+[4 / 14] HidCoreTests-product
+[7 / 17] HidCoreTests-product
+[7 / 18] HidCoreTests-product
+[15 / 18] HidCoreTests-product
+[19 / 21] HidCoreTests-test-runner
+[23 / 23] HidCoreTests-test-runner
+Build complete! (3.62 secs)
+Test Suite 'Selected tests' started at 2026-11-26 15:46:57.897
+Test Suite 'T73ReleaseProof' started at 2026-11-26 15:46:57.899
+Test Case 'T73ReleaseProof.testPartialFreeTurnStillProducesATranslation' started at 2026-11-26 15:46:57.899
+Test Case 'T73ReleaseProof.testPartialFreeTurnStillProducesATranslation' passed (0.002 seconds)
+Test Case 'T73ReleaseProof.testWithOnePartialTheSameTurnCompletes' started at 2026-11-26 15:46:57.901
+Test Case 'T73ReleaseProof.testWithOnePartialTheSameTurnCompletes' passed (0.101 seconds)
+Test Suite 'T73ReleaseProof' passed at 2026-11-26 15:46:58.001
+	 Executed 2 tests, with 0 failures (0 unexpected) in 0.102 (0.102) seconds
+Test Suite 'Selected tests' passed at 2026-11-26 15:46:58.001
+	 Executed 2 tests, with 0 failures (0 unexpected) in 0.102 (0.102) seconds

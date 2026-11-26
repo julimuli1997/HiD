@@ -1,7 +1,124 @@
-acac41430620a1f7e9792a9df148ae3093b408436dc52a24cb5bb03052cb8dc7  contracts/speech-v1.client-adapter.md
+# Híd — upstream provenance for the vendored files
+#
+# Section A is LIVE: the digests of the eleven vendored files as they are in THIS tree.
+#   verify with:  sha256sum -c docs/upstream/SHA256SUMS.txt
+# Section B is HISTORY: the import-time record and every intentional divergence, kept so the
+# provenance stays auditable instead of being silently re-pinned. Lines starting with '#' are
+# comments and are ignored by sha256sum, so they cannot fail the check above.
+#
+# --- A. live digests (this tree, candidate 1.1 (6)) ------------------------------
+8252b745b4791c727f357984f13eb3b529124ebfdc5311880c2bedf85acbd7b0  contracts/speech-v1.client-adapter.md
 88a1a40371f6c9c0ba0eff0ad19dd0513dee2b519d089299c5f072f7f1bcf173  contracts/speech-v1.errors.json
 1e10383673f6929be940cee9498ae2733197164087564d857304504d7fbcc302  contracts/speech-v1.events.json
-634d5d455e9051fb403c47ba0a2aca27036cc46af84ccfea20dd4da38d0f654f  contracts/speech-v1.openapi.yaml
-7deac0f93690c7e5dbd916cf6f5b11fa60e93b58cf431fa7ee6d5a8b77bc9c12  docs/adr/0001-speech-translation.md
-e5430ff3644519cec191c4c0d7220557a10ae1957732a5f09f8dc68c3857ce09  docs/translation-ux-spec.md
+c50d84dc46c2967aa4f17daa3f183e83ca71d5951dd199fe0e74d40d7056ecd8  contracts/speech-v1.openapi.yaml
+e18ba6584f9a64c12e09da99cea7292ad5373cd2c9cd18d151c1a53d7b5e6e4b  docs/adr/0001-speech-translation.md
+5791b2dfd0ef9f35963ff9cb32ddec6eb43954892e2346d8336d1c4ab1552db4  docs/adr/0002-home-hosting.md
+c237ae5838c737a05d3a7aad44346a0d68cec7e7a2fd2be52c4836befc57cc18  docs/adr/0003-free-self-hosted-local-pipeline.md
+aaaafd37b2ae642e28c6719c6fdc0e13461cbb183503aecd78907c851857bb37  docs/translation-ux-spec.md
+7c5c602d8d6cf6593d7f72ca55cdc19762068d1356ed3758bdd4f35f7cbc54dc  docs/specs/HID-UX-BROKER-CONSENT-DELTA-v1.2.md
+2b4340b176baba3c50f149c6d5a2342c2d36faa3e7fe5c0032dbd9b33194b274  docs/specs/HID-UX-LOCAL-PROVIDER-DELTA-v1.3.md
 4dcee457015646fa63ec40f765d1b75629501095ba0febdb23bd66f391710414  docs/upstream/translation-ux-qc.md
+#
+# --- B. import-time record and intentional divergence ---------------------------
+#
+# B.1 Import-time record of the upstream set (as imported from the pipeline bundle
+#     `t_cec4ab1b`, recorded in the canonical repository's initial import `7558024` and
+#     byte-identical in the `t_5711d156` staging tree). Four of the seven original files are
+#     still byte-identical to it, so their live digests above are also their import-time
+#     digests.
+#        7deac0f93690c7e5dbd916cf6f5b11fa60e93b58cf431fa7ee6d5a8b77bc9c12  docs/adr/0001-speech-translation.md
+#        cacac41430620a1f7e9792a9df148ae3093b408436dc52a24cb5bb03052cb8dc7  contracts/speech-v1.client-adapter.md
+#
+# B.2 Intentional divergence in this tree, labelled rather than re-pinned:
+#
+#     docs/adr/0001-speech-translation.md
+#       import-time       7deac0f93690c7e5dbd916cf6f5b11fa60e93b58cf431fa7ee6d5a8b77bc9c12
+#       as shipped in     4b262eeb2d474f43c5332a3d79b9a4a0fc69878dea3c87242624fea7b9bb0ee9
+#       t_db8c3f05
+#       delivered         e18ba6584f9a64c12e09da99cea7292ad5373cd2c9cd18d151c1a53d7b5e6e4b
+#       reason     ADR-001 v2.0 (2026-11-24, personal-sideload profile) and the 2026-11-26
+#                  hosting reconciliation with ADR-002. The ADR is the document this
+#                  repository revises on purpose; it is not an upstream corruption, and every
+#                  revision is recorded in `CHANGELOG.md`.
+#
+#     contracts/speech-v1.client-adapter.md
+#       import-time       cacac41430620a1f7e9792a9df148ae3093b408436dc52a24cb5bb03052cb8dc7
+#       live (here)       cacac41430620a1f7e9792a9df148ae3093b408436dc52a24cb5bb03052cb8dc7
+#       reason     this candidate's copy is **byte-identical to the import-time record**, so the
+#                  contract is not an intentional divergence in this tree. Reported, not repaired:
+#                  the documentation-only base package (`t_db8c3f05` + the 2026-11-26 patch) ships
+#                  `fa6049ce7e17e449052b6277b0741061fc9c44beb04ba19fda28f915c476cf9a` for the same
+#                  path, so the two packages disagree about that file. Which one the canonical
+#                  repository should keep is a broker-contract decision (`t_00587293` /
+#                  `t_d2985b9b`), not something an app-packaging lane may re-pin silently. The
+#                  generated Swift contract sources were re-checked against **this** tree by
+#                  `tools/generate_contracts.py --check` (EVIDENCE §10).
+#
+# B.3 Lineage. The canonical GitHub lineage (`github.com/julimuli1997/HiD`) keeps its own copy
+#     of this file, and its ADR has since been revised again for the hosting decision. The
+#     provenance finding F1 of QC `t_ef222305` is resolved **for this delivered tree only**; a
+#     package-local patch cannot repair the record on the live repository.
+#
+# B.4 Candidate 1.1 (3): three vendored changes, each an approved artifact rather than a local
+#     edit, and each pinned above instead of being carried as a silent divergence:
+#
+#     docs/translation-ux-spec.md
+#       v1.0 as staged     e5430ff3644519cec191c4c0d7220557a10ae1957732a5f09f8dc68c3857ce09
+#       v1.1.1 shipped     aaaafd37b2ae642e28c6719c6fdc0e13461cbb183503aecd78907c851857bb37
+#       source     board task t_f0dd2d47, attachment 173 — the base the v1.2 delta is written
+#                  against. The v1.0 copy could not serve as that base: it has no §17.5/§17.6/
+#                  §17.7 and no `F1-cancelled`/`F7`, so the delta's clauses had nothing to attach
+#                  to.
+#
+#     docs/specs/HID-UX-BROKER-CONSENT-DELTA-v1.2.md   (new)
+#       digest     7c5c602d8d6cf6593d7f72ca55cdc19762068d1356ed3758bdd4f35f7cbc54dc
+#       source     board task t_53913c23, attachment 272; SPEC_READY by independent QC
+#                  t_8c395a8d. Vendored byte-identical, no local edit.
+#
+#     docs/adr/0002-home-hosting.md                     (new)
+#       digest     5e0975e1e43e6e5470a5676f11b978185a33ac65dec7686ae8d330dc59758cd7
+#       source     board task t_5ebc2ad3, canonical docs commit 9918505d; the deployment runbook
+#                  and inventory were vendored alongside it. Byte-identical, no local edit.
+#
+# B.5 Candidate 1.1 (6) — six labelled changes, none of them a silent re-pin:
+#
+#     contracts/speech-v1.client-adapter.md
+#       import-time        cacac41430620a1f7e9792a9df148ae3093b408436dc52a24cb5bb03052cb8dc7
+#       as delivered      8252b745b4791c727f357984f13eb3b529124ebfdc5311880c2bedf85acbd7b0
+#       reason     §4 rule 4, the modes table, TV-14 and TV-15 described a cloud-TTS fallback that
+#                  the deployment does not have (`tts: none`, `/v1/synthesize` = 422). Edited to
+#                  the shipped behaviour: local voice or text + local instructions. Wire schema,
+#                  error registry and event names unchanged; the generator only reads the two JSON
+#                  files, so `generate_contracts.py --check` still passes.
+#
+#     contracts/speech-v1.openapi.yaml
+#       previous          634d5d455e9051fb403c47ba0a2aca27036cc46af84ccfea20dd4da38d0f654f
+#       as delivered      c50d84dc46c2967aa4f17daa3f183e83ca71d5951dd199fe0e74d40d7056ecd8
+#       reason     a deployment note at the top of `info.description` points at ADR-002/ADR-003 and
+#                  the local stack; the cloud-era narrative is retained below it as contract
+#                  history rather than deleted from a vendored file.
+#
+#     docs/adr/0002-home-hosting.md
+#       previous          5e0975e1e43e6e5470a5676f11b978185a33ac65dec7686ae8d330dc59758cd7
+#       as delivered      5791b2dfd0ef9f35963ff9cb32ddec6eb43954892e2346d8336d1c4ab1552db4
+#       reason     the amended ADR-002 (providers withdrawn by ADR-003), taken from canonical
+#                  `main` at `c558446`. It supersedes the copy vendored with 1.1 (3) — later, not
+#                  divergent.
+#
+#     docs/adr/0003-free-self-hosted-local-pipeline.md   (new)
+#       digest     c237ae5838c737a05d3a7aad44346a0d68cec7e7a2fd2be52c4836befc57cc18
+#       reason     canonical `main` `c558446`; the ADR that withdraws ADR-001 §3. The 1.1 (5)
+#                  archive shipped only ADR 0001/0002, which is audit finding I5 / QCD-104.
+#
+#     docs/specs/HID-UX-LOCAL-PROVIDER-DELTA-v1.3.md     (new)
+#       digest     2b4340b176baba3c50f149c6d5a2342c2d36faa3e7fe5c0032dbd9b33194b274
+#       reason     written for this candidate (no upstream artifact exists): the copy decision
+#                  behind QCD-105. Drops the four `T02a` cloud-play rows and re-words the five
+#                  strings that named Azure. Applied by `tools/generate_copy_deck.py`; a design
+#                  review of the consent vocabulary itself is explicitly left open (§11.5).
+#
+#     docs/upstream/translation-ux-qc.md
+#       digest     4dcee457015646fa63ec40f765d1b75629501095ba0febdb23bd66f391710414
+#       reason     unchanged from 1.1 (3); listed here because the live set grew from nine files
+#                  to eleven and this row must not silently disappear from the check.
+

@@ -1,0 +1,79 @@
+== environment
+host=Linux 7.0.0-34-generic x86_64
+python3=Python 3.14.4
+swift=Swift version 6.4.3 (swift-6.4.3-RELEASE) Target: x86_64-unknown-linux-gnu 
+
+== 1. contract generator
+generated contract sources are up to date
+contracts_check_exit=0
+
+== 2. copy-deck generator
+copy deck up to date (243 English, 17 paired)
+copy_deck_check_exit=0
+
+== 3. app-layer static check
+AppModel members: 90 · Theme members: 52 · CopyKey cases: 228
+no dangling member names and no bearer-auth regression found (static grep, not a compiler)
+static_check_exit=0
+
+== 4. swift test
+	 Executed 14 tests, with 0 failures (0 unexpected) in 0.006 (0.006) seconds
+	 Executed 214 tests, with 0 failures (0 unexpected) in 0.428 (0.428) seconds
+	 Executed 214 tests, with 0 failures (0 unexpected) in 0.428 (0.428) seconds
+swift_test_pipe_status=0
+
+== 5. upstream pins
+contracts/speech-v1.client-adapter.md: OK
+contracts/speech-v1.errors.json: OK
+contracts/speech-v1.events.json: OK
+contracts/speech-v1.openapi.yaml: OK
+docs/adr/0001-speech-translation.md: OK
+docs/adr/0002-home-hosting.md: OK
+docs/adr/0003-free-self-hosted-local-pipeline.md: OK
+docs/translation-ux-spec.md: OK
+docs/specs/HID-UX-BROKER-CONSENT-DELTA-v1.2.md: OK
+docs/specs/HID-UX-LOCAL-PROVIDER-DELTA-v1.3.md: OK
+docs/upstream/translation-ux-qc.md: OK
+upstream_check_exit=0
+
+== 6. manifest
+manifest_check_exit=0
+manifest_rows=154
+manifest_ok=154
+manifest_not_ok=0
+SELF_ENTRY=absent
+tree_files=155
+
+== 7. the strings that must not ship, and the one that must
+attest_client_hits=0
+session_endpoint_code_hits=0
+userdefaults_code_hits=0
+mic_plist_exact=1
+mic_deck_row_exact=1
+storage_body_in_deck=0
+combined_caption_in_deck=0
+tsnet_literals=0
+ats_arbitrary_loads_key=1
+entitlement_keys=0
+version_pin= MARKETING_VERSION: "1.1"  CURRENT_PROJECT_VERSION: "6" 
+
+== 8. the two device-bug fixes are still structural, not prose
+banner_dispatch_table=1
+banner_dispatch_defaults=0
+banner_intent_cases=8
+durable_settings_allowed_keys=allowedKeys: Set<String> = ["autoplay", "version"]
+launch_restores_settings=2
+broker_read_state=1
+ui_test_target=1
+ui_test_cases=2
+
+== 9. the local-provider decision: no cloud TTS, no third-party name, honest nothing-heard
+playback_synthesize_hits=0
+broker_synthesize_hits=0
+cloud_play_hits=0
+deck_provider_hits=0
+captured_voiced_wiring=1
+stop_discard_uses_time_only=1
+nothing_heard_action=1
+pcm_empty_is_no_speech=1
+pcm_empty_is_nothing_heard=1

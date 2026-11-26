@@ -1,0 +1,111 @@
+# GREEN — the same tests against the fixed logic.
+# host=Linux 7.0.0-34-generic x86_64  swift=Swift version 6.4.3 (swift-6.4.3-RELEASE)
+
+Building for debugging...
+[Computing dependencies]
+[1 / 4] HidCore
+[4 / 7] HidCore
+[4 / 8] HidCore
+[10 / 10] HidCore-product
+[11 / 16] HidCoreTests-product
+[15 / 22] HidCoreTests-test-runner
+[17 / 20] HidCoreTests-test-runner
+[20 / 20] HidCoreTests-test-runner
+Build complete! (3.08 secs)
+Test Suite 'Selected tests' started at 2026-11-26 12:42:56.397
+Test Suite 'BrokerCredentialItemTests' started at 2026-11-26 12:42:56.398
+Test Case 'BrokerCredentialItemTests.testADuplicateAddCannotDestroyTheStoredCredential' started at 2026-11-26 12:42:56.398
+Test Case 'BrokerCredentialItemTests.testADuplicateAddCannotDestroyTheStoredCredential' passed (0.001 seconds)
+Test Case 'BrokerCredentialItemTests.testAFailedAddLeavesTheStoredCredentialByteIdentical' started at 2026-11-26 12:42:56.400
+Test Case 'BrokerCredentialItemTests.testAFailedAddLeavesTheStoredCredentialByteIdentical' passed (0.0 seconds)
+Test Case 'BrokerCredentialItemTests.testAFailedSaveReportsStorageFailureAndKeepsTheStoredCredential' started at 2026-11-26 12:42:56.400
+Test Case 'BrokerCredentialItemTests.testAFailedSaveReportsStorageFailureAndKeepsTheStoredCredential' passed (0.0 seconds)
+Test Case 'BrokerCredentialItemTests.testAFailedUpdateLeavesTheStoredCredentialByteIdentical' started at 2026-11-26 12:42:56.401
+Test Case 'BrokerCredentialItemTests.testAFailedUpdateLeavesTheStoredCredentialByteIdentical' passed (0.0 seconds)
+Test Case 'BrokerCredentialItemTests.testASaveIsOneMutatingOperationAndNeverDeletes' started at 2026-11-26 12:42:56.401
+Test Case 'BrokerCredentialItemTests.testASaveIsOneMutatingOperationAndNeverDeletes' passed (0.0 seconds)
+Test Case 'BrokerCredentialItemTests.testAnAbsentItemIsNilAndClearingTwiceIsNotAFault' started at 2026-11-26 12:42:56.401
+Test Case 'BrokerCredentialItemTests.testAnAbsentItemIsNilAndClearingTwiceIsNotAFault' passed (0.0 seconds)
+Test Case 'BrokerCredentialItemTests.testAnUnreadableStoreSurfacesAsAnUnavailableStatus' started at 2026-11-26 12:42:56.401
+Test Case 'BrokerCredentialItemTests.testAnUnreadableStoreSurfacesAsAnUnavailableStatus' passed (0.0 seconds)
+Test Case 'BrokerCredentialItemTests.testThePayloadIsTheVersionedOriginAndToken' started at 2026-11-26 12:42:56.401
+Test Case 'BrokerCredentialItemTests.testThePayloadIsTheVersionedOriginAndToken' passed (0.101 seconds)
+Test Suite 'BrokerCredentialItemTests' passed at 2026-11-26 12:42:56.502
+	 Executed 8 tests, with 0 failures (0 unexpected) in 0.104 (0.104) seconds
+Test Suite 'CaptionBudgetTests' started at 2026-11-26 12:42:56.502
+Test Case 'CaptionBudgetTests.testFiveFragmentsFitEverySizeClassBudget' started at 2026-11-26 12:42:56.502
+Test Case 'CaptionBudgetTests.testFiveFragmentsFitEverySizeClassBudget' passed (0.002 seconds)
+Test Case 'CaptionBudgetTests.testTheCountedFormAppearsWhenTheMeasuredTextExceedsTheBudget' started at 2026-11-26 12:42:56.505
+Test Case 'CaptionBudgetTests.testTheCountedFormAppearsWhenTheMeasuredTextExceedsTheBudget' passed (0.001 seconds)
+Test Case 'CaptionBudgetTests.testTheFourFragmentExampleFromTheDeltaRendersJoined' started at 2026-11-26 12:42:56.506
+Test Case 'CaptionBudgetTests.testTheFourFragmentExampleFromTheDeltaRendersJoined' passed (0.001 seconds)
+Test Case 'CaptionBudgetTests.testTheLongestClosedVocabularyFitsEveryBudget' started at 2026-11-26 12:42:56.506
+Test Case 'CaptionBudgetTests.testTheLongestClosedVocabularyFitsEveryBudget' passed (0.001 seconds)
+Test Case 'CaptionBudgetTests.testTheMetricModelReproducesTheCoreTextMeasurements' started at 2026-11-26 12:42:56.508
+Test Case 'CaptionBudgetTests.testTheMetricModelReproducesTheCoreTextMeasurements' passed (0.001 seconds)
+Test Case 'CaptionBudgetTests.testTheSizeClassTableNeverShrinksTheType' started at 2026-11-26 12:42:56.509
+Test Case 'CaptionBudgetTests.testTheSizeClassTableNeverShrinksTheType' passed (0.0 seconds)
+Test Case 'CaptionBudgetTests.testThreeShortFragmentsAtBaseRenderAllThree' started at 2026-11-26 12:42:56.509
+Test Case 'CaptionBudgetTests.testThreeShortFragmentsAtBaseRenderAllThree' passed (0.001 seconds)
+Test Suite 'CaptionBudgetTests' passed at 2026-11-26 12:42:56.510
+	 Executed 7 tests, with 0 failures (0 unexpected) in 0.007 (0.007) seconds
+Test Suite 'V1_2SurfaceTests' started at 2026-11-26 12:42:56.510
+Test Case 'V1_2SurfaceTests.testAddressRules' started at 2026-11-26 12:42:56.510
+Test Case 'V1_2SurfaceTests.testAddressRules' passed (0.001 seconds)
+Test Case 'V1_2SurfaceTests.testBrokerFragmentNeverRendersWhileOffline' started at 2026-11-26 12:42:56.511
+Test Case 'V1_2SurfaceTests.testBrokerFragmentNeverRendersWhileOffline' passed (0.001 seconds)
+Test Case 'V1_2SurfaceTests.testC0BlocksAtStepFourWithNoCaptureAndNoSocket' started at 2026-11-26 12:42:56.511
+Test Case 'V1_2SurfaceTests.testC0BlocksAtStepFourWithNoCaptureAndNoSocket' passed (0.001 seconds)
+Test Case 'V1_2SurfaceTests.testC3BlocksAndKeepsTheToken' started at 2026-11-26 12:42:56.512
+Test Case 'V1_2SurfaceTests.testC3BlocksAndKeepsTheToken' passed (0.0 seconds)
+Test Case 'V1_2SurfaceTests.testCaptionBudgetIsALineBudgetAndTheTypeNeverShrinks' started at 2026-11-26 12:42:56.512
+Test Case 'V1_2SurfaceTests.testCaptionBudgetIsALineBudgetAndTheTypeNeverShrinks' passed (0.001 seconds)
+Test Case 'V1_2SurfaceTests.testCaptionOverflowCountsOnlyWhatIsHiddenNeverTheTotal' started at 2026-11-26 12:42:56.513
+Test Case 'V1_2SurfaceTests.testCaptionOverflowCountsOnlyWhatIsHiddenNeverTheTotal' passed (0.001 seconds)
+Test Case 'V1_2SurfaceTests.testClearDropsConsentButLeavesTheCredentialAlone' started at 2026-11-26 12:42:56.514
+Test Case 'V1_2SurfaceTests.testClearDropsConsentButLeavesTheCredentialAlone' passed (0.001 seconds)
+Test Case 'V1_2SurfaceTests.testCloudPlayNeedsAllFiveTermsAndNeverAutoplays' started at 2026-11-26 12:42:56.515
+Test Case 'V1_2SurfaceTests.testCloudPlayNeedsAllFiveTermsAndNeverAutoplays' passed (0.001 seconds)
+Test Case 'V1_2SurfaceTests.testConsentNotAskedPresentsTheSheetAndStartsNothing' started at 2026-11-26 12:42:56.516
+Test Case 'V1_2SurfaceTests.testConsentNotAskedPresentsTheSheetAndStartsNothing' passed (0.0 seconds)
+Test Case 'V1_2SurfaceTests.testCredentialCodeMapsThroughTheBrokerOutcomeTable' started at 2026-11-26 12:42:56.516
+Test Case 'V1_2SurfaceTests.testCredentialCodeMapsThroughTheBrokerOutcomeTable' passed (0.0 seconds)
+Test Case 'V1_2SurfaceTests.testDeclinedAndRevokedBothBlockAndShowDifferentBanners' started at 2026-11-26 12:42:56.517
+Test Case 'V1_2SurfaceTests.testDeclinedAndRevokedBothBlockAndShowDifferentBanners' passed (0.001 seconds)
+Test Case 'V1_2SurfaceTests.testEmptyTokenWithNothingStoredIsAnError' started at 2026-11-26 12:42:56.518
+Test Case 'V1_2SurfaceTests.testEmptyTokenWithNothingStoredIsAnError' passed (0.0 seconds)
+Test Case 'V1_2SurfaceTests.testFiveBlockersProduceFiveFragmentsInRankOrder' started at 2026-11-26 12:42:56.518
+Test Case 'V1_2SurfaceTests.testFiveBlockersProduceFiveFragmentsInRankOrder' passed (0.0 seconds)
+Test Case 'V1_2SurfaceTests.testGrantingConsentStartsNothing' started at 2026-11-26 12:42:56.519
+Test Case 'V1_2SurfaceTests.testGrantingConsentStartsNothing' passed (0.0 seconds)
+Test Case 'V1_2SurfaceTests.testLossWhileListeningFreezesTheWordsAndOffersANewTurn' started at 2026-11-26 12:42:56.519
+Test Case 'V1_2SurfaceTests.testLossWhileListeningFreezesTheWordsAndOffersANewTurn' passed (0.001 seconds)
+Test Case 'V1_2SurfaceTests.testLossWhileTranslatingKeepsTheSentStateByStage' started at 2026-11-26 12:42:56.520
+Test Case 'V1_2SurfaceTests.testLossWhileTranslatingKeepsTheSentStateByStage' passed (0.0 seconds)
+Test Case 'V1_2SurfaceTests.testOfflineBlocksButServiceNotEnabledDoesNot' started at 2026-11-26 12:42:56.520
+Test Case 'V1_2SurfaceTests.testOfflineBlocksButServiceNotEnabledDoesNot' passed (0.0 seconds)
+Test Case 'V1_2SurfaceTests.testOneAtomicSaveReplaceAndClear' started at 2026-11-26 12:42:56.520
+Test Case 'V1_2SurfaceTests.testOneAtomicSaveReplaceAndClear' passed (0.001 seconds)
+Test Case 'V1_2SurfaceTests.testOnlyACredentialCodeProducesRejectionAndOnlyAnExchangeProducesVerification' started at 2026-11-26 12:42:56.521
+Test Case 'V1_2SurfaceTests.testOnlyACredentialCodeProducesRejectionAndOnlyAnExchangeProducesVerification' passed (0.0 seconds)
+Test Case 'V1_2SurfaceTests.testReconnectAnnouncesOnceAndResendsNothing' started at 2026-11-26 12:42:56.522
+Test Case 'V1_2SurfaceTests.testReconnectAnnouncesOnceAndResendsNothing' passed (0.0 seconds)
+Test Case 'V1_2SurfaceTests.testRetryIsEnabledOnlyWhileEveryGateIsOpen' started at 2026-11-26 12:42:56.522
+Test Case 'V1_2SurfaceTests.testRetryIsEnabledOnlyWhileEveryGateIsOpen' passed (0.001 seconds)
+Test Case 'V1_2SurfaceTests.testRetryWhileBlockedSendsNothing' started at 2026-11-26 12:42:56.523
+Test Case 'V1_2SurfaceTests.testRetryWhileBlockedSendsNothing' passed (0.001 seconds)
+Test Case 'V1_2SurfaceTests.testRevocationMidTurnTurnsTheCardNeutralAndAnnouncesOnce' started at 2026-11-26 12:42:56.523
+Test Case 'V1_2SurfaceTests.testRevocationMidTurnTurnsTheCardNeutralAndAnnouncesOnce' passed (0.001 seconds)
+Test Case 'V1_2SurfaceTests.testRevocationWhileIdleUsesTheShortAnnouncement' started at 2026-11-26 12:42:56.524
+Test Case 'V1_2SurfaceTests.testRevocationWhileIdleUsesTheShortAnnouncement' passed (0.0 seconds)
+Test Case 'V1_2SurfaceTests.testTheSecondRevocationKeyIsNeverRendered' started at 2026-11-26 12:42:56.524
+Test Case 'V1_2SurfaceTests.testTheSecondRevocationKeyIsNeverRendered' passed (0.0 seconds)
+Test Case 'V1_2SurfaceTests.testTheStoreExposesNoReadbackPathForTheSecret' started at 2026-11-26 12:42:56.525
+Test Case 'V1_2SurfaceTests.testTheStoreExposesNoReadbackPathForTheSecret' passed (0.001 seconds)
+Test Case 'V1_2SurfaceTests.testUnreachableBrokerBlocksWithATransportBanner' started at 2026-11-26 12:42:56.525
+Test Case 'V1_2SurfaceTests.testUnreachableBrokerBlocksWithATransportBanner' passed (0.0 seconds)
+Test Suite 'V1_2SurfaceTests' passed at 2026-11-26 12:42:56.526
+	 Executed 27 tests, with 0 failures (0 unexpected) in 0.015 (0.015) seconds
+Test Suite 'Selected tests' passed at 2026-11-26 12:42:56.526
+	 Executed 42 tests, with 0 failures (0 unexpected) in 0.126 (0.126) seconds
+swift_test_exit=0

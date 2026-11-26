@@ -28,8 +28,8 @@ final class FencingAndPlaybackTests: XCTestCase {
         )
         XCTAssertEqual(try XCTUnwrap(turn.failure).titleKey, .cardNotTranslated)
         XCTAssertTrue(effects.contains(.cancelTranslation(turnID: id)))
-        XCTAssertEqual(effects.gaps, [.b1CancelledTranslationCopy], "the missing copy is reported, not invented")
-        XCTAssertTrue(h.state.specGapTrail.contains(.b1CancelledTranslationCopy))
+        XCTAssertEqual(turn.footer, .cardCancelled, "F1-cancelled carries the approved B1 string")
+        XCTAssertTrue(effects.gaps.isEmpty, "B1 is closed by base v1.1.1 §17.2, not a gap")
     }
 
     func testLateResultForACancelledTurnCannotChangeIt() throws {
@@ -113,7 +113,7 @@ final class FencingAndPlaybackTests: XCTestCase {
         XCTAssertNil(h.state.activeTurnID)
         XCTAssertEqual(h.state.playback, .playing(id))
         XCTAssertFalse(h.state.talkButtonsVisible, "D6: the talk buttons are absent during playback")
-        XCTAssertEqual(h.state.dock, .playing(id))
+        XCTAssertEqual(h.state.dockMode, .playing(id))
         XCTAssertTrue(effects.contains(.startPlayback(turnID: id, locale: "de-DE")))
         XCTAssertEqual(try XCTUnwrap(h.state.turn(id)).audio, .playing)
     }
@@ -158,7 +158,7 @@ final class FencingAndPlaybackTests: XCTestCase {
         h.send(.playbackFinished(turnID: id))
 
         XCTAssertEqual(h.state.playback, .idle)
-        XCTAssertEqual(h.state.dock, .idle)
+        XCTAssertEqual(h.state.dockMode, .idle)
         XCTAssertEqual(try XCTUnwrap(h.state.turn(id)).audio, .ready, "the turn stays replayable")
         XCTAssertNotNil(h.state.lastPlaybackEndedAt)
     }
@@ -257,14 +257,15 @@ final class FencingAndPlaybackTests: XCTestCase {
         let h = Harness()
         _ = try h.completeTurn(.a, source: "Jó napot!", target: "Guten Tag!")
         h.send(.reachabilityChanged(.offline))
-        XCTAssertEqual(h.state.dock, .disabled(.offline))
+        XCTAssertEqual(h.state.dockMode, .disabled)
+        XCTAssertEqual(h.state.dockCaption().fragments, [.offline])
         h.state.mic = .granted
         XCTAssertEqual(h.send(.tapTalk(.b)), [], "offline without packs never captures")
 
         let effects = h.send(.reachabilityChanged(.online))
 
         XCTAssertEqual(h.state.network, .online)
-        XCTAssertEqual(h.state.dock, .idle)
+        XCTAssertEqual(h.state.dockMode, .idle)
         XCTAssertEqual(h.state.turns.count, 1, "prior turns survive the outage")
         XCTAssertTrue(effects.contains { if case .diagnostic = $0 { return true } else { return false } })
     }

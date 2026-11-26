@@ -1,5 +1,6 @@
 import Foundation
 import HidCore
+import Network
 
 /// One authenticated broker session: **static bearer token → one WSS conversation socket +
 /// the two REST endpoints**. Nothing conversational is persisted anywhere.
@@ -16,11 +17,15 @@ actor BrokerSession {
     /// Delivered on the app's main actor by `AppModel`; installed once via
     /// `setEventHandler(_:)` before any turn can start.
     private(set) var onEvent: (@Sendable (ServerEvent) async -> Void)?
+    /// What the broker's side looks like, delivered as a content-free verdict (`C3` / `B05b` /
+    /// `B05c`). Never carries a token, an origin or a payload.
+    private(set) var onOutcome: (@Sendable (BrokerOutcome) async -> Void)?
 
     /// The `Info.plist` default. It ends in `.invalid` on purpose, so an unconfigured build
     /// cannot reach anything; the owner-entered origin in Settings overrides it.
     private let defaultConfiguration: BrokerConfiguration
-    /// Non-secret configuration (scheme + host) from `UserDefaults`.
+    /// Non-secret configuration (scheme + host + optional path) from the **same** atomic item the
+    /// token lives in (`KeychainBrokerOriginStore`); there is no second store.
     private let origins: any BrokerOriginStore
     private let tokens: any BrokerTokenStore
     private let redirectGuard: BrokerRedirectGuard
@@ -33,11 +38,14 @@ actor BrokerSession {
     /// further cloud attempt until the token is re-provisioned explicitly in Settings; a
     /// rejected token is never retried on its own.
     private var authRejected = false
+    /// Set once the current attempt has already produced an outcome, so one failure is reported
+    /// once (no repeated announcements on retries inside the same attempt).
+    private var attemptEmitted = false
 
     init(
         configuration: BrokerConfiguration = .fromBundle(),
         tokens: any BrokerTokenStore = KeychainBrokerTokenStore(),
-        origins: any BrokerOriginStore = UserDefaultsBrokerOriginStore()
+        origins: any BrokerOriginStore = KeychainBrokerOriginStore()
     ) {
         self.defaultConfiguration = configuration
         self.tokens = tokens
@@ -69,6 +77,20 @@ actor BrokerSession {
     /// receive loop (`handle(text:)` awaits the sink *outside* the property's storage).
     func setEventHandler(_ handler: (@Sendable (ServerEvent) async -> Void)?) {
         onEvent = handler
+    }
+
+    /// Installs the single outcome sink. Same rule as the event sink: actor state is replaced from
+    /// inside the actor only.
+    func setOutcomeHandler(_ handler: (@Sendable (BrokerOutcome) async -> Void)?) {
+        onOutcome = handler
+    }
+
+    /// Clears the session latch after the owner replaced the credential. The latch exists so a
+    /// refused token is never retried on its own; a deliberate re-provision is the only thing that
+    /// clears it (and it claims nothing about whether the new token works).
+    func resetAuthLatch() {
+        authRejected = false
+        attemptEmitted = false
     }
 
     /// The one and only credential path. Throws instead of degrading: an absent token is a
@@ -240,86 +262,117 @@ actor BrokerSession {
                 if ErrorRegistry.entry(for: wireCode).stage == "auth" {
                     authRejected = true
                 }
+                attemptEmitted = true
+                if let outcome = BrokerOutcome.forCode(wireCode), Self.isSurfaceOutcome(outcome) {
+                    awaitEmit(outcome)
+                }
                 throw BrokerError.remote(wireCode)
             }
             if http.statusCode == 401 || http.statusCode == 403 {
                 authRejected = true
+                attemptEmitted = true
+                awaitEmit(.credentialRejected)
                 throw BrokerError.remote(.authUnauthorized)
             }
+            // An ingress 5xx is a transport result (`B05b`), not a credential verdict (`§6.1`).
+            attemptEmitted = true
+            awaitEmit(.transportUnreachable)
             throw BrokerError.httpStatus(http.statusCode)
         }
     }
 
-    // MARK: token provisioning (the write-only surface Settings uses)
-
-    /// Stores a newly entered token. The value goes straight into the Keychain and is never
-    /// read back, echoed, compared for display or logged; only the shape verdict is returned.
-    func provisionToken(_ raw: String) -> TokenProvisioningResult {
-        switch BrokerTokenRules.parse(raw) {
-        case .failure(let reason):
-            return .rejected(reason)
-        case .success(let token):
-            do {
-                try tokens.write(token)
-                authRejected = false
-                return .saved
-            } catch {
-                return .storageUnavailable
-            }
+    /// Only the persistent verdicts are surfaced; everything else is turn-local.
+    private static func isSurfaceOutcome(_ outcome: BrokerOutcome) -> Bool {
+        switch outcome {
+        case .credentialRejected, .serviceNotEnabled, .providerAuthFailed, .transportUnreachable: true
+        case .turnLocal, .voiceUnavailable, .nothingHeard, .pairUnavailable: false
         }
     }
 
-    func forgetToken() {
-        try? tokens.clear()
-        authRejected = false
+    /// Hands the verdict to the app's main actor without blocking the caller.
+    private func awaitEmit(_ outcome: BrokerOutcome) {
+        guard let onOutcome else { return }
+        Task { await onOutcome(outcome) }
     }
+
+    // MARK: transport attempt (`B05b`'s `Try again`, §2.6)
+
+    /// One TCP + TLS attempt to the saved host and port, cancelled the instant the secure
+    /// connection is `.ready`, 5 s timeout. **No application bytes, no HTTP request, no bearer.**
+    ///
+    /// Its only effect is `reachable` or `unreachable`: it never sets `C`, never renders `Verified`
+    /// and never sends content. `Check connection` does not exist (§2.6).
+    func probeTransport(timeoutMS: Int = 5_000) async -> Bool {
+        guard let origin = origins.read(), let host = origin.host else { return false }
+        let port = NWEndpoint.Port(rawValue: UInt16(origin.port ?? 443)) ?? 443
+        let probe = TransportProbe()
+        return await withCheckedContinuation { continuation in
+            probe.install(continuation)
+            let connection = NWConnection(host: NWEndpoint.Host(host), port: port, using: .tls)
+            probe.attach(connection)
+            connection.stateUpdateHandler = { state in
+                switch state {
+                case .ready: probe.finish(true)
+                case .failed, .cancelled: probe.finish(false)
+                default: break
+                }
+            }
+            connection.start(queue: probe.queue)
+            probe.queue.asyncAfter(deadline: .now() + .milliseconds(timeoutMS)) { probe.finish(false) }
+        }
+    }
+
+    // MARK: read-only configuration views
 
     /// Never returns the value — only whether a usable token exists.
     func tokenIsProvisioned() -> Bool {
         StaticBrokerTokenProvider(store: tokens).isProvisioned()
     }
 
-    // MARK: origin provisioning (non-secret, but still owner-entered on the device)
-
-    /// Stores the origin the owner typed in Settings. HTTPS only, bare origin, no credentials
-    /// in the URL (see `BrokerOriginRules`). Saving configuration never starts capture, a
-    /// stream or playback — it only drops a socket that pointed at the previous origin.
-    func provisionOrigin(_ raw: String) -> BrokerOriginProvisioningResult {
-        switch BrokerOriginRules.parse(raw) {
-        case .failure(let reason):
-            return .rejected(reason)
-        case .success(let url):
-            origins.write(url)
-            authRejected = false
-            disconnect()
-            return .saved
-        }
-    }
-
-    func forgetOrigin() {
-        origins.clear()
-        disconnect()
-    }
-
     /// The origin in force for display, or `nil` while the fail-closed bundle placeholder is
-    /// used. Scheme + host + port only; the app never shows a path or a credential here.
+    /// used. The UI shows the address again on re-entry (§2.2); it never shows the token.
     func configuredOrigin() -> String? {
         origins.read()?.absoluteString
     }
 }
 
-/// Outcome of an origin attempt. Content-free.
-enum BrokerOriginProvisioningResult: Equatable, Sendable {
-    case saved
-    case rejected(BrokerOriginValidation)
-}
+// MARK: - transport probe state
 
-/// Outcome of a provisioning attempt. Content-free by construction: the token value has no
-/// place in this type.
-enum TokenProvisioningResult: Equatable, Sendable {
-    case saved
-    case rejected(BrokerTokenValidation)
-    case storageUnavailable
+/// One-shot state for `probeTransport`. A class with a lock is the smallest correct shape here: the
+/// continuation must be resumed exactly once from whichever of three queues wins, and Swift 6 will
+/// not let a local function be captured by the `@Sendable` handlers.
+private final class TransportProbe: @unchecked Sendable {
+    let queue = DispatchQueue(label: "hid.transport-probe")
+    private let lock = NSLock()
+    private var continuation: CheckedContinuation<Bool, Never>?
+    private var connection: NWConnection?
+    private var finished = false
+
+    func install(_ continuation: CheckedContinuation<Bool, Never>) {
+        lock.lock()
+        self.continuation = continuation
+        lock.unlock()
+    }
+
+    func attach(_ connection: NWConnection) {
+        lock.lock()
+        self.connection = connection
+        lock.unlock()
+    }
+
+    func finish(_ reachable: Bool) {
+        lock.lock()
+        guard !finished, let continuation else {
+            lock.unlock()
+            return
+        }
+        finished = true
+        let connection = self.connection
+        self.continuation = nil
+        lock.unlock()
+        connection?.cancel()
+        continuation.resume(returning: reachable)
+    }
 }
 
 // MARK: - redirect guard
@@ -360,7 +413,7 @@ struct BrokerConfiguration: Sendable {
     var translateURL: URL { baseURL.appendingPathComponent("v1/translate") }
     // No `synthesizeURL`: `/v1/synthesize` is closed in the local pipeline
     // (`422 tts.voice_unavailable`), and playback never calls a server
-    // (`SPEECH-V1-LOCAL-DELTA` §4).
+    // (`SPEECH-V1-LOCAL-DELTA` §4, ADR-003 §11.1(4)).
 
     static func fromBundle() -> BrokerConfiguration {
         let raw = Bundle.main.object(forInfoDictionaryKey: "BrokerBaseURL") as? String

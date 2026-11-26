@@ -15,10 +15,13 @@ settings:
     ENABLE_USER_SCRIPT_SANDBOXING: YES
     SWIFT_TREAT_WARNINGS_AS_ERRORS: NO
     # ADR §10 build pins.
-    # 1.1 (2) distinguishes this bearer-auth staging build from the earlier 1.0 (1)
-    # candidates on an installed device. Bump both when the tree changes materially.
+    # 1.1 (5) is the settings-persistence + banner-dispatch fix on top of the 1.1 (4) first-run
+    # microphone fix: the autoplay preference is now durable (a small JSON file, not the Keychain),
+    # the broker item is re-read on foreground and a failed read no longer renders as `Not set up`,
+    # and every banner action key has a tested destination in HidCore (B01's Open Settings used to
+    # fall into a silent `default`). Bump both when the tree changes materially.
     MARKETING_VERSION: "1.1"
-    CURRENT_PROJECT_VERSION: "2"
+    CURRENT_PROJECT_VERSION: "6"
     TARGETED_DEVICE_FAMILY: "1"          # iPhone only (spec §13.3)
     SUPPORTS_MACCATALYST: NO
     SUPPORTS_MAC_DESIGNED_FOR_IPHONE: NO   # iPad/desktop not supported in v1
@@ -56,15 +59,40 @@ targets:
         TARGETED_DEVICE_FAMILY: "1"
         SWIFT_EMIT_LOC_STRINGS: YES
     scheme:
-      testTargets: []
+      testTargets:
+        - HidUITests
       gatherCoverageData: false
+
+  # The two owner-reported device bugs were SwiftUI-layer defects that `swift test` cannot reach.
+  # This target runs the real app in a simulator: one test taps the front-page `Open Settings`, the
+  # other flips the autoplay switch and cold-relaunches the process.
+  HidUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    deploymentTarget: "17.0"
+    sources:
+      - path: UITests
+    dependencies:
+      - target: Hid
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.hid.translator.HidUITests
+        TEST_TARGET_NAME: Hid
+        GENERATE_INFOPLIST_FILE: YES
+        SWIFT_VERSION: "6.0"
 
 schemes:
   Hid:
     build:
       targets:
         Hid: all
+        HidUITests: [test]
     run:
       config: Debug
+    test:
+      config: Debug
+      gatherCoverageData: false
+      targets:
+        - HidUITests
     archive:
       config: Release

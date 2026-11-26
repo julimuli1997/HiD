@@ -1,0 +1,48 @@
+== GREEN — first-run microphone permission, candidate 1.1 (4), 2026-11-26
+   Every block below is the output of the command above it, on this tree (Swift 6.4.3, x86_64 Linux,
+   Ubuntu 26.04.1). The macOS run of the same suite is `evidence/ios-build/mac-swifttest.log`.
+
+$ swift test --filter MicrophoneFirstRunTests
+Test Case 'MicrophoneFirstRunTests.testAGrantFromTheSettingsRowStartsNothingAtAll' passed (0.003 seconds)
+Test Case 'MicrophoneFirstRunTests.testAllowingAfterTheRationaleWithNoConfigCapturesNothingAndIsNotConsent' passed (0.0 seconds)
+Test Case 'MicrophoneFirstRunTests.testDeniedPermissionRoutesToIOSSettings' passed (0.0 seconds)
+Test Case 'MicrophoneFirstRunTests.testEveryPermissionStateHasExactlyOneRowAction' passed (0.0 seconds)
+Test Case 'MicrophoneFirstRunTests.testFirstRunTapPresentsTheRationaleBeforeTheConfigGate' passed (0.0 seconds)
+Test Case 'MicrophoneFirstRunTests.testGrantedPermissionIsAStatusRowAndNeverRePrompts' passed (0.0 seconds)
+Test Case 'MicrophoneFirstRunTests.testRationaleDismissedFromTheRowChangesNothingButAnnouncesOnce' passed (0.0 seconds)
+Test Case 'MicrophoneFirstRunTests.testRestrictedExplanationUsesOnlyApprovedDeckRows' passed (0.0 seconds)
+Test Case 'MicrophoneFirstRunTests.testRestrictedPermissionIsExplainedWithoutSettingsOrPrompt' passed (0.0 seconds)
+Test Case 'MicrophoneFirstRunTests.testTheConfigBannerDisablesTheDockSoTheSettingsRowIsTheFirstRunRoute' passed (0.001 seconds)
+Test Case 'MicrophoneFirstRunTests.testUnrequestedPermissionRoutesToTheRationaleNotToIOSSettings' passed (0.0 seconds)
+	 Executed 11 tests, with 0 failures (0 unexpected) in 0.005 (0.005) seconds
+
+$ swift test
+	 Executed 166 tests, with 0 failures (0 unexpected) in 0.386 (0.386) seconds
+
+$ python3 tools/check_app_static.py
+AppModel members: 85 · Theme members: 52 · CopyKey cases: 232
+no dangling member names and no bearer-auth regression found (static grep, not a compiler)
+static_check_exit=0
+
+$ python3 tools/check_app_static.py --self-test
+control positive (unmutated): 0 problem(s) — expected 0
+control 'drop the policy call': 1 problem(s) — FIRED
+control 'drop the requestPermission arm': 1 problem(s) — FIRED
+control 'drop the explainRestriction arm': 1 problem(s) — FIRED
+control 'second openIOSSettings outside the denied arm': 1 problem(s) — FIRED
+control 'section stops rendering the row': 1 problem(s) — FIRED
+control 'rationale sheet unbound': 1 problem(s) — FIRED
+control 'restricted explanation prompts': 1 problem(s) — FIRED
+self_test_exit=0
+
+== What the seven negative controls are for
+   The structural rule is only worth shipping if it can fail. Each control mutates a copy of
+   `Sources/HidApp/SettingsView.swift` in a temporary directory and asserts that the rule fires:
+   removing the policy call, removing either of two arms, adding a second `openIOSSettings()` that
+   is reachable from a state other than `denied`, dropping the row out of the section, unbinding the
+   rationale sheet, and making the restricted explanation ask for the microphone. All seven fire and
+   the unmutated file stays clean.
+
+== Not claimed
+   Unit tests plus a static rule. Nothing here shows the native prompt, a TCC grant, or what iOS
+   Settings renders; those need the device and are recorded (or not) in the handoff, never here.

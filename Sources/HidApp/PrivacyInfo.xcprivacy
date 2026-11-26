@@ -3,8 +3,12 @@
 <plist version="1.0">
 <dict>
 	<!-- Privacy manifest (Apple required-reason API declaration).
-	     Híd collects and tracks nothing: no analytics, no ads, no network identifiers,
-	     no conversation content at rest (spec §2.1 D7, ADR §8). -->
+	     Híd collects and tracks nothing: no analytics, no ads, no network identifiers, no
+	     conversation content at rest (spec §2.1 D7, ADR §8).
+	     As of 1.1 (3) the app touches **no** required-reason API: the broker address and token
+	     are one Keychain item (delta §2.3), so the `UserDefaults` declaration is gone with the
+	     `UserDefaults` store. 1.1 (4) does not change that inventory: the microphone permission
+	     is a TCC grant, not a required-reason API, and the SET-1 row now asks for it in-app. -->
 	<key>NSPrivacyTracking</key>
 	<false/>
 	<key>NSPrivacyTrackingDomains</key>
@@ -12,19 +16,6 @@
 	<key>NSPrivacyCollectedDataTypes</key>
 	<array/>
 	<key>NSPrivacyAccessedAPITypes</key>
-	<array>
-		<dict>
-			<!-- The broker origin the owner enters in Settings (non-secret configuration:
-			     scheme + host only). The bearer token is NOT here — it lives in the
-			     device-only Keychain (BrokerTokenKeychain.swift). -->
-			<key>NSPrivacyAccessedAPIType</key>
-			<string>NSPrivacyAccessedAPICategoryUserDefaults</string>
-			<key>NSPrivacyAccessedAPITypeReasons</key>
-			<array>
-				<!-- CA92.1: read/write of UserDefaults by the app itself. -->
-				<string>CA92.1</string>
-			</array>
-		</dict>
-	</array>
+	<array/>
 </dict>
 </plist>

@@ -1,0 +1,18 @@
+== identity
+run_started_utc=2026-11-26T13:35:44Z
+tree=/tmp/hid-run
+tree_digest=2bcbd4db4c9812bb49fd3ec1ecdacd4d1525b7c8a83290fb2cb00dc86e0ae60e
+tree_digest_definition=find . -type f (excluding .build/ and the generated Hid.xcodeproj/) | LC_ALL=C sort | xargs shasum -a 256 | shasum -a 256
+--- environment
+ProductName:		macOS
+ProductVersion:		27.2.1
+BuildVersion:		26B131
+Xcode 27.2
+Build version 27B52
+Version: Version: 2.46.0
+swift-driver version: 1.168.6 Apple Swift version 6.4.2 (swiftlang-6.4.2.1.9 clang-2100.4.1.1)
+Target: arm64-apple-macosx27.2.0
+--- product pins
+ MARKETING_VERSION: "1.1"  CURRENT_PROJECT_VERSION: "5" 
+ui_test_target=1
+mic_usage_string_hits=1

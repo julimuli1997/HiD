@@ -15,7 +15,7 @@ iPhone 13, Xcode 26.2, Swift 6 language mode. Foreground only. One actor owns tu
 
 | Mode | ASR | MT | TTS | Content egress |
 |---|---|---|---|---|
-| **Cloud** (default, consent required) | Azure Speech realtime via `WSS /v1/conversation` | Azure Translator via the broker | local Apple voice, Azure fallback via `POST /v1/synthesize` | VAD-released PCM, final source text, final translated text (fallback only) |
+| **Cloud** (default, consent required) | broker-side recogniser via `WSS /v1/conversation` — with the free self-hosted deployment the broker runs it **locally** (`providers.asr = local:faster-whisper/base-int8`, `providerMode: local`) | broker-side translator (same deployment: `local:opus-mt/hu-de+de-hu-int8`) | **local Apple voice only** — there is no cloud voice (`providers.tts = none`, `POST /v1/synthesize` → `422 tts.voice_unavailable`) | VAD-released PCM, final source text |
 | **Local** (no consent / offline) | bundled whisper.cpp `ggml-base-q5_1.bin`, explicit `hu`/`de`, final-only | Google ML Kit (`GoogleMLKit/Translate 8.0.0`), explicit `hu`/`de`, installed packs | local Apple voice only | **none** (only ML Kit pack downloads, and only on explicit user request) |
 
 Mode switching never happens silently mid-turn. A turn that starts in Cloud cannot become
@@ -100,9 +100,11 @@ the owner replaces it.
    on an explicit Play/Replay tap. With autoplay enabled, the first audible output is the
    latency metric target.
 4. TTS order: (a) installed `AVSpeechSynthesisVoice` whose language **exactly** matches the
-   target locale (`de-DE` / `hu-HU`); (b) broker `POST /v1/synthesize` with the final
-   translated text; (c) translated text with a manual Retry. Never substitute a
-   wrong-language voice, never fall back to `en-*`.
+   target locale (`de-DE` / `hu-HU`); (b) the translated text, plus the one local Settings path
+   that adds a voice. **There is no (c):** `POST /v1/synthesize` is closed in the self-hosted
+   deployment (`422 tts.voice_unavailable`), so a missing voice is a text-only result with local
+   instructions. Never substitute a wrong-language voice, never fall back to `en-*`, never ask a
+   server for audio.
 5. Playback and capture are mutually exclusive: disarm the mic (and stop the WS audio) before
    playback, re-arm no earlier than 250 ms after output completes. No automatic resume after
    an interruption (call, background, route change) — cancel the turn instead.
@@ -163,8 +165,8 @@ Concrete, assertable behaviours. `[B]` = broker-verifiable (already covered by
 | TV-11 `[A]` | Direction lock | user switches direction mid-turn | `cancel(reason="direction_change")` then a new `start` with a new `turnId`; no mixed-language output |
 | TV-12 `[A]` | Playback guard | playback just finished | Start accepted only after ≥250 ms; mic disarmed during playback |
 | TV-13 `[A]` | Autoplay off | `mt.final` arrives | text rendered, no audio until an explicit tap |
-| TV-14 `[A]` | Exact-locale voice | target `de-DE`, installed `de-AT` only | **no** playback with the wrong voice → broker fallback or text-only |
-| TV-15 `[A]` | Fallback synthesis | no local voice | `POST /v1/synthesize` with the final translated text only |
+| TV-14 `[A]` | Exact-locale voice | target `de-DE`, installed `de-AT` only | **no** playback with the wrong voice → text-only with the local-voice instructions (there is no broker fallback) |
+| TV-15 `[A]` | Fallback synthesis | no local voice | **retired** for the self-hosted deployment: `POST /v1/synthesize` is `422 tts.voice_unavailable`, so the card shows the translation as text plus `Settings → Accessibility → Spoken Content → Voices`. No cloud voice may be asked for. |
 | TV-16 `[A]` | Cloud dies mid-turn | socket drops after 1 s of audio | turn finished locally from the in-RAM buffer; no re-upload |
 | TV-17 `[A]` | Local mode egress | Local mode turn | zero HTTP/WSS requests with content (pack download only on request) |
 | TV-18 `[A]` | Missing whisper model | Local mode | typed/source text offered, no silent cloud call |

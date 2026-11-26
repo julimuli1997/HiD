@@ -7,8 +7,9 @@ import XCTest
 /// `Turn.hasContent` used to mean "the server has produced text". Local full-turn ASR produces
 /// text only *after* `end`, so the shipped machine showed the 3 s silence hint over live
 /// speech, then discarded the turn as "nothing heard" and dropped the real `asr.final` as
-/// stale. Client-owned truth — the frames the client's own VAD gate released for upload —
-/// fixes that without inventing any text and without a protocol change.
+/// stale (audit `t_73f156fd` QCD-101, QC `t_f09d4914`). Client-owned truth — the frames the
+/// client's own VAD gate released for upload — fixes that without inventing any text and
+/// without a protocol change; the *verdict* on a silent turn stays with the broker.
 final class PartialFreeCaptureTests: XCTestCase {
 
     /// The ≥3-frame / 60 ms rule is the *gate's* debounce; the machine must not hold a second,
@@ -53,7 +54,6 @@ final class PartialFreeCaptureTests: XCTestCase {
 
         XCTAssertTrue(stop.contains(.sendEnd(turnID: id, reason: .stop)),
                       "Stop must end the turn instead of cancelling it")
-        XCTAssertEqual(stop.gaps, [], "B6 \"nothing heard\" is never reached for a voiced turn")
         turn = try XCTUnwrap(h.state.turn(id))
         XCTAssertEqual(turn.phase, .translating, "the turn goes to S4 with an empty source line")
 
@@ -68,6 +68,25 @@ final class PartialFreeCaptureTests: XCTestCase {
         turn = try XCTUnwrap(h.state.turn(id))
         XCTAssertEqual(turn.phase, .done)
         XCTAssertEqual(turn.targetText, "Guten Tag, wie komme ich zum Hauptbahnhof?")
+    }
+
+    /// The shape the QC probe used without any frame report at all (`QCLocalPartialFreeTests`):
+    /// 1.9 s, no partials — Stop must finalize and the final must still translate.
+    func testAShortTurnWithoutPartialsOrFramesIsStillFinalized() throws {
+        let h = Harness()
+        let id = try h.startTurn(.a)
+        h.advance(1_900)
+
+        let stop = h.send(.stopTapped)
+        XCTAssertTrue(stop.contains(.sendEnd(turnID: id, reason: .stop)))
+        XCTAssertFalse(stop.contains { if case .sendCancel = $0 { return true } else { return false } },
+                       "audio the user spoke must not be cancelled for having no text yet")
+        XCTAssertEqual(try XCTUnwrap(h.state.turn(id)).phase, .translating)
+
+        let final = h.send(.asrFinal(turnID: id, text: "Ich möchte kein Kaffee, danke."))
+        XCTAssertEqual(final.filter(\.isTranslationRequest).count, 0,
+                       "the broker-stream route translates inside the stream")
+        XCTAssertEqual(try XCTUnwrap(h.state.turn(id)).sourceText, "Ich möchte kein Kaffee, danke.")
     }
 
     /// The ceiling path decides `end` vs `cancel` on the same truth.
@@ -152,6 +171,33 @@ final class PartialFreeCaptureTests: XCTestCase {
         let second = try h.startTurn(.b)
         XCTAssertEqual(try XCTUnwrap(h.state.turn(second)).capturedVoicedFrames, 0)
         XCTAssertFalse(try XCTUnwrap(h.state.turn(second)).hasContent)
+    }
+
+    /// The broker's verdict, not the client's empty buffer, decides `F7`.
+    func testTheServerSaysNothingHeardAfterAPartialFreeStop() throws {
+        let h = Harness()
+        let id = try h.startTurn(.a)
+        h.advance(3_500)
+        h.send(.stopTapped)
+
+        h.send(.nothingHeard(turnID: id))
+
+        let turn = try XCTUnwrap(h.state.turn(id))
+        XCTAssertEqual(turn.phase, .rejected)
+        XCTAssertEqual(turn.reasonKey, .cardNothingHeard)
+        XCTAssertNil(turn.submittedSourceText, "nothing was translated")
+    }
+
+    /// A turn that streamed nothing at all is **silence**, not a protocol error: the client's own
+    /// gate suppresses silence by design, so the broker's `pcm.empty` and its `asr.no_speech` must
+    /// both land on `F7`/`nothingHeard` — never on `F6`/"couldn't process" and never as a
+    /// `clientBug` code. Both client-side mappings are asserted here.
+    func testASilentTurnIsNothingHeardAndNotAProtocolError() {
+        XCTAssertEqual(BrokerOutcome.forCode(.pcmEmpty), .nothingHeard,
+                       "zero accepted PCM is what a client-side VAD gate produces for silence")
+        XCTAssertEqual(BrokerOutcome.forCode(.asrNoSpeech), .nothingHeard)
+        XCTAssertEqual(RecoveryMap.recovery(for: .pcmEmpty), .noSpeech)
+        XCTAssertEqual(RecoveryMap.recovery(for: .asrNoSpeech), .noSpeech)
     }
 }
 

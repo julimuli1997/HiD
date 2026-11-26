@@ -1,10 +1,120 @@
 import HidCore
 import SwiftUI
+#if canImport(UIKit)
+import UIKit
+#endif
 
-/// §6.3 Dock modes: idle / capturing / playing / disabled.
+/// The banner slot: **one** banner, the highest-ranked true condition, replace-never-stack
+/// (delta §1.5). Its copy, action and hint all come from the deck; nothing here invents a string.
+struct BannerView: View {
+    let banner: ConversationBanner
+    @Bindable var model: AppModel
+    @Environment(\.colorScheme) private var scheme
+    @Environment(\.dynamicTypeSize) private var typeSize
+
+    var body: some View {
+        HStack(alignment: .top, spacing: 10) {
+            Rectangle()
+                .fill(paint.fill)
+                .frame(width: 4)
+
+            VStack(alignment: .leading, spacing: 7) {
+                Text(model.copy(banner.titleKey))
+                    .font(.system(size: Theme.size(.bannerTitle, typeSize), weight: .semibold))
+                    .foregroundStyle(Theme.inkPrimary(scheme))
+                    .fixedSize(horizontal: false, vertical: true)
+                    .accessibilityAddTraits(.isHeader)
+
+                if let bodyKey = banner.bodyKey {
+                    Text(model.copy(bodyKey))
+                        .font(.system(size: Theme.size(.bannerBody, typeSize)))
+                        .foregroundStyle(Theme.inkSecondary(scheme))
+                        .lineSpacing(Theme.lineSpacing(typeSize))
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+
+                if let set = banner.pairedSet {
+                    VStack(alignment: .leading, spacing: 6) {
+                        PairedLine(language: .hungarian, text: model.paired(set, .hungarian))
+                        PairedLine(language: .german, text: model.paired(set, .german))
+                    }
+                    .padding(.top, 2)
+                }
+
+                HStack(spacing: 10) {
+                    if let actionKey = banner.actionKey {
+                        Button(model.copy(actionKey)) { perform(actionKey) }
+                            .buttonStyle(.borderedProminent)
+                            .controlSize(.regular)
+                            .frame(minHeight: 34)
+                            .accessibilityHint(banner.actionHintKey.map(model.copy) ?? "")
+                    }
+                    if let secondary = banner.secondaryActionKey {
+                        Button(model.copy(secondary)) { perform(secondary) }
+                            .buttonStyle(.bordered)
+                            .controlSize(.regular)
+                            .frame(minHeight: 34)
+                    }
+                }
+                .font(.system(size: 13, weight: .semibold))
+                .padding(.top, 2)
+            }
+            Spacer(minLength: 0)
+        }
+        .padding(EdgeInsets(top: 12, leading: 10, bottom: 12, trailing: 12))
+        .background(paint.tint, in: RoundedRectangle(cornerRadius: Theme.bannerRadius, style: .continuous))
+        .accessibilityElement(children: .contain)
+    }
+
+    /// Every action is a navigation or a read-only re-check. None of them starts a turn, sends
+    /// content, or claims a connection (`§5.5`).
+    ///
+    /// This used to be a `switch` over `CopyKey` with a silent `default: break`, which is how
+    /// `B01`'s `action.openAppSettings` came to do nothing at all on the owner's phone. The
+    /// mapping now lives in `HidCore.BannerActionDispatch` (tested over every banner and every
+    /// action key), and this switch is exhaustive over its result, so there is no default left to
+    /// fall into.
+    private func perform(_ key: CopyKey) {
+        execute(BannerActionDispatch.intent(forBanner: banner, actionKey: key))
+    }
+
+    private func execute(_ intent: BannerIntent) {
+        switch intent {
+        case .openAppSettings:
+            model.openAppSettings()
+        case .openIOSSettings:
+            model.openIOSSettings()
+        case .checkPairAgain:
+            model.refreshPairSignal()
+        case .retryTransport:
+            model.tryTransportAgain()
+        case .recheckReachability:
+            model.recheckReachability()
+        case .reviewConsent:
+            model.openConsentSheet()
+        case .dismissRationale:
+            model.send(.rationaleDismissed)
+        case .none:
+            break
+        }
+    }
+
+    private var paint: Theme.Paint {
+        switch banner {
+        case .pairUnavailable, .micDenied, .micRestricted, .credentialRejected:
+            Theme.paint(.danger, scheme)
+        case .configMissing, .consentDeclined, .consentRevoked, .offline, .brokerUnreachable, .serviceUnavailable:
+            Theme.paint(.warn, scheme)
+        case .micGranted:
+            Theme.paint(.ok, scheme)
+        }
+    }
+}
+
+/// §6.3 dock: idle / capturing / playing / disabled, plus the caption that names **every** true
+/// blocker while it is disabled (delta §1.6).
 struct DockView: View {
     @Bindable var model: AppModel
-    @Binding var showTyped: Bool
     @Environment(\.colorScheme) private var scheme
     @Environment(\.dynamicTypeSize) private var typeSize
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
@@ -14,81 +124,80 @@ struct DockView: View {
 
     var body: some View {
         VStack(spacing: 8) {
-            switch state.dock {
+            switch state.dockMode {
             case .capturing(let id):
-                if let turn = state.turn(id) {
-                    CaptureCard(turn: turn, model: model)
-                }
+                if let turn = state.turn(id) { CaptureCard(turn: turn, model: model) }
             case .playing(let id):
-                if let turn = state.turn(id) {
-                    PlaybackCard(turn: turn, model: model)
-                }
-            case .disabled(let reason):
-                disabledDock(reason)
+                if let turn = state.turn(id) { PlaybackCard(turn: turn, model: model) }
+            case .disabled:
+                talkRow(disabled: true)
+                caption
             case .idle:
-                idleDock
+                talkRow(disabled: false)
             }
         }
         .padding(.horizontal, Theme.pageMargin)
         .padding(.top, 8)
-        .padding(.bottom, 34)
+        .padding(.bottom, 30)
         .background(Theme.appBackground(scheme))
-        .animation(Theme.dockMorphAnimation(reduceMotion: reduceMotion), value: state.dock)
-        .sheet(isPresented: showRationaleBinding) {
-            RationaleSheet(model: model)
+        .animation(Theme.dockMorphAnimation(reduceMotion: reduceMotion), value: state.dockMode)
+        .sheet(isPresented: $showRationale) { RationaleSheet(model: model) }
+    }
+
+    /// The caption is part of the dock's accessibility summary, never a separate focus stop and
+    /// never a live region (§1.6).
+    @ViewBuilder
+    private var caption: some View {
+        let caption = state.dockCaption(sizeClass: sizeClass)
+        if !caption.isEmpty {
+            Text(caption.text)
+                .font(.system(size: captionSize, weight: .regular))
+                .foregroundStyle(Theme.inkSecondary(scheme))
+                .multilineTextAlignment(.center)
+                .fixedSize(horizontal: false, vertical: true)
+                .accessibilityLabel(caption.summary)
+                .accessibilityHidden(false)
         }
     }
 
-    private var showRationaleBinding: Binding<Bool> {
-        Binding(
-            get: { model.state.pendingSpeaker != nil },
-            set: { if !$0 { model.send(.rationaleDismissed) } }
-        )
+    private var sizeClass: CaptionSizeClass {
+        switch typeSize {
+        case .accessibility1, .accessibility2: .ax1Ax2
+        case .accessibility3, .accessibility4: .ax3Ax4
+        case .accessibility5: .ax5
+        default: .base
+        }
     }
 
-    private var idleDock: some View {
-        VStack(spacing: 8) {
+    /// The caption never shrinks its type; it grows lines and then counts the overflow. The size is
+    /// the size class's own `captionPointSize`, which is also the size the line budget is measured
+    /// at — one table, not two.
+    private var captionSize: CGFloat { CGFloat(sizeClass.captionPointSize) }
+
+    private func talkRow(disabled: Bool) -> some View {
+        Group {
             if typeSize.isAccessibilitySize {
-                // §12.4: at AX3+ the two talk buttons stack full width.
                 VStack(spacing: 10) {
-                    TalkButton(speaker: .a, model: model, fullWidth: true)
-                    TalkButton(speaker: .b, model: model, fullWidth: true)
+                    TalkButton(speaker: .a, model: model, fullWidth: true, disabled: disabled, showRationale: $showRationale)
+                    TalkButton(speaker: .b, model: model, fullWidth: true, disabled: disabled, showRationale: $showRationale)
                 }
             } else {
                 HStack(spacing: 10) {
-                    TalkButton(speaker: .a, model: model, fullWidth: false)
-                    TalkButton(speaker: .b, model: model, fullWidth: false)
+                    TalkButton(speaker: .a, model: model, fullWidth: false, disabled: disabled, showRationale: $showRationale)
+                    TalkButton(speaker: .b, model: model, fullWidth: false, disabled: disabled, showRationale: $showRationale)
                 }
             }
-
-            if state.typedEntryAvailable {
-                // §8.2: the typed affordance appears only when offline *and* both packs exist.
-                Button {
-                    showTyped = true
-                } label: {
-                    Text(model.copy(.dockTypeInstead))
-                        .font(.system(size: 14, weight: .semibold))
-                        .frame(maxWidth: .infinity, minHeight: 44)
-                }
-                .buttonStyle(.bordered)
-            }
-        }
-    }
-
-    private func disabledDock(_ reason: DockDisabledReason) -> some View {
-        HStack(spacing: 10) {
-            TalkButton(speaker: .a, model: model, fullWidth: false, disabled: true)
-            TalkButton(speaker: .b, model: model, fullWidth: false, disabled: true)
         }
     }
 }
 
-/// §6.2 talk button: 173 × 64, disc + endonym + direction subline.
+/// §6.2 talk button. Its value while disabled is the full, uncollapsed fragment list.
 struct TalkButton: View {
     let speaker: Speaker
     @Bindable var model: AppModel
     let fullWidth: Bool
-    var disabled: Bool = false
+    var disabled: Bool
+    @Binding var showRationale: Bool
     @Environment(\.colorScheme) private var scheme
     @Environment(\.dynamicTypeSize) private var typeSize
 
@@ -97,7 +206,9 @@ struct TalkButton: View {
 
     var body: some View {
         Button {
+            // The rationale is presented from state (`pendingSpeaker`), not from this tap.
             model.send(.tapTalk(speaker))
+            if model.state.pendingSpeaker != nil { showRationale = true }
         } label: {
             HStack(spacing: 9) {
                 LetterDisc(letter: speaker.letter, role: role, size: 26)
@@ -106,7 +217,6 @@ struct TalkButton: View {
                         .font(.system(size: typeSize.isAccessibilitySize ? 22 : 16.5, weight: .semibold))
                         .foregroundStyle(Theme.inkPrimary(scheme))
                     if !fullWidth || !typeSize.isAccessibilitySize {
-                        // §12.4: ViewThatFits drops the subline before anything wraps.
                         ViewThatFits(in: .horizontal) {
                             Text("→ \(speaker.language.other.endonym)")
                                 .font(.system(size: 12.5))
@@ -125,18 +235,17 @@ struct TalkButton: View {
             .background(Theme.card(scheme), in: RoundedRectangle(cornerRadius: Theme.talkButtonRadius, style: .continuous))
             .overlay(
                 RoundedRectangle(cornerRadius: Theme.talkButtonRadius, style: .continuous)
-                    .strokeBorder(
-                        enabled ? Theme.separator(scheme) : Theme.borderControl(scheme),
-                        lineWidth: 1
-                    )
+                    .strokeBorder(enabled ? Theme.separator(scheme) : Theme.borderControl(scheme), lineWidth: 1)
             )
         }
         .disabled(!enabled)
         .accessibilityLabel("\(speaker.language.endonym), speak \(speaker.language.englishName)")
+        // Disabled keeps its 44 pt hit rect and reads every true blocker, uncollapsed.
+        .accessibilityValue(enabled ? "" : model.talkButtonValue)
     }
 }
 
-/// §6.3 capture card: disc · name · Listening · elapsed, level meter, Stop 104 × 48.
+/// §6.3 capture card: disc · name · Listening · Stop.
 struct CaptureCard: View {
     let turn: Turn
     @Bindable var model: AppModel
@@ -167,7 +276,7 @@ struct CaptureCard: View {
                         .background(Theme.paint(role, scheme).fill, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
                         .foregroundStyle(Theme.paint(role, scheme).ink)
                 }
-                .accessibilityLabel("Stop")
+                .accessibilityLabel(model.copy(.dockStop))
             }
         }
         .padding(EdgeInsets(top: 10, leading: 14, bottom: 12, trailing: 12))
@@ -184,7 +293,6 @@ struct PlaybackCard: View {
     let turn: Turn
     @Bindable var model: AppModel
     @Environment(\.colorScheme) private var scheme
-    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     private var role: Theme.Role { turn.direction.speaker == .a ? .speakerB : .speakerA }
 
@@ -201,7 +309,7 @@ struct PlaybackCard: View {
                 .foregroundStyle(Theme.inkSecondary(scheme))
             }
             Spacer()
-            Button(model.copy(.dockStop)) { model.send(.pauseTapped) }
+            Button(model.copy(.dockStop)) { model.pausePlayback() }
                 .frame(width: 96, height: 44)
                 .buttonStyle(.bordered)
         }
@@ -231,7 +339,7 @@ struct LevelMeter: View {
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
-        .accessibilityHidden(true)   // §12.2: the meter is never announced
+        .accessibilityHidden(true)
     }
 
     private func height(_ index: Int) -> CGFloat {
@@ -241,139 +349,4 @@ struct LevelMeter: View {
     }
 
     private func opacity(_ index: Int) -> Double { reduceMotion ? 0.5 : 0.9 }
-}
-
-/// §6.6 banner — one at a time, never modal, never covering the turns it explains.
-struct BannerView: View {
-    let banner: Banner
-    @Bindable var model: AppModel
-    let retry: () -> Void
-    @Environment(\.colorScheme) private var scheme
-
-    var body: some View {
-        HStack(alignment: .top, spacing: 10) {
-            Rectangle()
-                .fill(tint)
-                .frame(width: 4)
-            VStack(alignment: .leading, spacing: 6) {
-                HStack(spacing: 6) {
-                    Image(systemName: glyph).font(.system(size: 15))
-                    Text(title(model.state.uiLanguage))
-                        .font(.system(size: 14, weight: .semibold))
-                }
-                Text(pairedBody)
-                    .font(.system(size: 12))
-                    .fixedSize(horizontal: false, vertical: true)
-                if showsAction {
-                    HStack(spacing: 10) {
-                        Button(actionLabel) { handleAction() }
-                            .buttonStyle(.borderedProminent)
-                        if !isRestricted {
-                            Button(model.copy(.cardCancel)) {}
-                                .buttonStyle(.bordered)
-                        }
-                    }
-                    .font(.system(size: 13, weight: .semibold))
-                    .padding(.top, 2)
-                }
-            }
-            Spacer(minLength: 0)
-        }
-        .padding(EdgeInsets(top: 12, leading: 10, bottom: 12, trailing: 12))
-        .background(fill, in: RoundedRectangle(cornerRadius: Theme.bannerRadius, style: .continuous))
-        .accessibilityElement(children: .contain)
-    }
-
-    private var isRestricted: Bool { banner == .micRestricted }
-
-    private var showsAction: Bool {
-        switch banner {
-        case .micDenied, .micRestricted, .offlineNoPacks, .offlineTyped, .pairUnavailable: true
-        case .micReady: false
-        }
-    }
-
-    private var actionLabel: String {
-        switch banner {
-        case .micDenied: "Open iOS Settings"
-        case .micRestricted: ""
-        case .offlineNoPacks: "Try again"
-        case .offlineTyped: model.copy(.dockTypeInstead)
-        case .pairUnavailable: "Check again"
-        case .micReady: ""
-        }
-    }
-
-    private func handleAction() {
-        switch banner {
-        case .micDenied:
-            if let url = URL(string: UIApplication.openSettingsURLString) {
-                UIApplication.shared.open(url)
-            }
-        case .micRestricted:
-            break
-        case .offlineNoPacks, .offlineTyped, .pairUnavailable:
-            retry()
-        case .micReady:
-            break
-        }
-    }
-
-    private func title(_ language: UILanguage) -> String {
-        switch banner {
-        case .micDenied: "Microphone access is off"
-        case .micRestricted: "Microphone access is restricted"
-        case .offlineNoPacks: "You're offline"
-        case .offlineTyped: "You're offline — typed translation still works"
-        case .pairUnavailable: "Hungarian ↔ German isn't available right now"
-        case .micReady: "Microphone is ready"
-        }
-    }
-
-    /// §17.3: action-required surfaces print Hungarian then German (D10).
-    private var pairedBody: String {
-        switch banner {
-        case .micDenied:
-            "A mikrofonhasználat ki van kapcsolva. Kapcsolja be a Beállításokban.\n"
-                + "Der Mikrofonzugriff ist aus. Aktivieren Sie ihn in den Einstellungen."
-        case .micRestricted:
-            "A mikrofonhasználat korlátozva van ezen az eszközön.\n"
-                + "Der Mikrofonzugriff ist auf diesem Gerät eingeschränkt."
-        case .offlineNoPacks:
-            "Nincs internetkapcsolat. A fordításhoz kapcsolat kell.\n"
-                + "Keine Internetverbindung. Zum Übersetzen wird eine Verbindung benötigt."
-        case .offlineTyped:
-            "Hungarian ↔ German runs on this device. Speech does not: it needs a connection."
-        case .pairUnavailable:
-            "A magyar–német fordítás most nem érhető el. Próbálja újra később.\n"
-                + "Ungarisch–Deutsch ist gerade nicht verfügbar. Versuchen Sie es später erneut."
-        case .micReady:
-            ""
-        }
-    }
-
-    private var glyph: String {
-        switch banner {
-        case .micDenied, .micRestricted: "mic.slash"
-        case .offlineNoPacks, .offlineTyped: "wifi.slash"
-        case .pairUnavailable: "exclamationmark.triangle"
-        case .micReady: "checkmark.circle"
-        }
-    }
-
-    private var tint: Color {
-        switch banner {
-        case .micDenied, .micRestricted, .pairUnavailable: Theme.paint(.danger, scheme).fill
-        case .offlineNoPacks, .offlineTyped: Theme.paint(.warn, scheme).fill
-        case .micReady: Theme.paint(.ok, scheme).fill
-        }
-    }
-
-    private var fill: Color {
-        switch banner {
-        case .micDenied, .micRestricted, .pairUnavailable: Theme.paint(.danger, scheme).tint
-        case .offlineNoPacks, .offlineTyped: Theme.paint(.warn, scheme).tint
-        case .micReady: Theme.paint(.ok, scheme).tint
-        }
-    }
 }

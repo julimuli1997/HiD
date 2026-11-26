@@ -35,10 +35,13 @@
 	</array>
 	<key>UIUserInterfaceStyle</key>
 	<string>Automatic</string>
-	<!-- Spec §7.2: the purpose string must name the use. This is the same sentence the
-	     privacy screen shows (§11.2), so UI and prompt cannot disagree. -->
+	<!-- Spec §7.2 / delta §4.1 and §10.2: the purpose string names **microphone use only**.
+	     It must not claim what happens to the audio after capture — that disclosure lives on the
+	     consent sheet and in Privacy, which are separate surfaces. This is the deck row
+	     `infoPlist.micUsage`; the base wording with "Your speech is processed to translate it."
+	     is superseded and must not ship (§10.1, tombstoned in §10.8). -->
 	<key>NSMicrophoneUsageDescription</key>
-	<string>Híd uses the microphone only while you hold a turn. Your speech is processed to translate it.</string>
+	<string>Híd uses the microphone only while you hold a turn.</string>
 	<key>ITSAppUsesNonExemptEncryption</key>
 	<false/>
 	<!-- Cloud mode target. Must be replaced with the provisioned broker URL (ADR §11):

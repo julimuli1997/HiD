@@ -25,7 +25,7 @@ A green `/v1/healthz` answers the first. Only a real turn answers the second.
 | Broker origin for the app | `https://your-host.tailnet.ts.net` (no trailing slash, no path) |
 | Bind | `127.0.0.1:8090` — loopback only |
 | Unit | `hid-broker.service` (systemd **user** unit, `enabled`, `Linger=yes`) |
-| Code | `~/Documents/GitHub/HiD`, branch `main`, deployed revision pinned to `e278667` (see §1 of the inventory) |
+| Code | `~/Documents/GitHub/HiD`, branch `main`, deployed revision pinned to `28bc68f` at audit time |
 | Interpreter | `~/Documents/GitHub/HiD/broker/.venv/bin/python` (3.12.16) |
 | Mode | `BROKER_MODE=personal` |
 | Config | `~/.config/hid-broker/env` (0600) — token **digest**, provider keys |
@@ -112,14 +112,11 @@ curl -s -o /dev/null -w '%{http_code}\n' -X POST http://127.0.0.1:8090/v1/sessio
 # 5. No schema surface is published.
 curl -s -o /dev/null -w '%{http_code}\n' http://127.0.0.1:8090/openapi.json   # -> 404
 
-# 6. End-to-end over the published origin (TLS + WSS, the app's real path).
+# 6. End-to-end: TLS-less loopback variant of the app's real sequence.
 ~/Documents/GitHub/HiD/broker/.venv/bin/python \
   ~/Documents/GitHub/HiD/broker/deploy/ws_probe.py \
-  --origin https://your-host.tailnet.ts.net \
+  --origin http://127.0.0.1:8090 \
   --token-file ~/.config/hid-broker/broker-token.txt
-
-# The same probe on loopback isolates the broker from serve/TLS when something
-# above it is suspect: --origin http://127.0.0.1:8090
 ```
 
 Expected tail of the probe:
@@ -135,14 +132,6 @@ RESULT PASS
 
 `RESULT PASS` here means: transport, credential and turn machine work. It does **not** mean
 translation works.
-
-```bash
-# 7. The same matrix as a table, including the closed surfaces and the 404s.
-~/Documents/GitHub/HiD/broker/.venv/bin/python \
-  ~/Documents/GitHub/HiD/broker/deploy/acceptance_probe.py \
-  --origin https://your-host.tailnet.ts.net
-#   -> nine "ok" rows, then RESULT PASS
-```
 
 ## 4. Lifecycle
 
@@ -202,36 +191,41 @@ Then `rm ~/.config/hid-broker/broker-token.txt` when you no longer need to re-en
 Rotation is also the **revocation** mechanism: the env file holds exactly one digest, so
 rotating disconnects every existing client on its next request.
 
-## 6. Provider credentials — **owner action required (host side is ready)**
+## 6. Provider credentials — **owner action required, currently blocked by one code defect**
 
 Current state: `AZURE_SPEECH_KEY` and `AZURE_TRANSLATOR_KEY` are present in the env file and
-**empty**. The host is ready and the wiring that reads them is fixed (§6.1); translation itself
-still depends on the owner creating the two resources (§6.2).
+**empty**. The host is ready; translation is not.
 
-### 6.1 Provider keys are read from the env file — fixed in `e278667`
+### 6.1 Known defect: `personal` mode never reads provider keys from the environment
 
-History, because it changes what a successor should expect: until `e278667` the resolver
-defaulted to an empty mapping (`SecretResolver(settings)` + `self._env = env or {}`), so in
-`personal` mode — which refuses a Key Vault URI — the owner's keys were invisible and `/v1/healthz`
-would have reported `unconfigured` forever. Fixed by defaulting the resolver to the process
-environment, still behind `BROKER_ALLOW_ENV_SECRETS=1`, never in fixture mode.
+**Verified 2026-11-26** with a dummy-key probe (no real credential involved):
 
-Proof on the deployed service (2026-11-26 11:17 UTC, **dummy values only**, no real credential and
-no outbound provider call — the adapters are constructed, not exercised):
-
-| Step | Result |
+| Probe | Result |
 |---|---|
-| env file with dummy keys (`probe_provider_keys.py --set`), service restarted | `/v1/healthz` → `providers={"asr":"azure","mt":"azure","tts":"azure"}` |
-| env file restored to empty keys (sha256 equal to the pre-probe backup), service restarted | `/v1/healthz` → `providers={"asr":"unconfigured","mt":"unconfigured","tts":"unconfigured"}` |
-| health body and journal after both steps | provider **names** only; no key value, no token (`grep` for the token and for the probe text → 0) |
-| test suite at `e278667` | `183 passed, 2 skipped` — includes keys-present / keys-absent / double-opt-in / one-key-only |
+| `SecretResolver(settings)` — how `create_app()` builds it | `speech=None translator=None` |
+| `SecretResolver(settings, env=os.environ)` | `speech=set translator=set` |
+| `create_app()` then `GET /v1/healthz` with both dummy keys set | `providers={'asr': 'unconfigured', 'mt': 'unconfigured', 'tts': 'unconfigured'}` |
 
-The env file is back to its pre-probe content (`sha256 d082dfed…`, mode 600, `grep -c '\*\*\*'` → 0).
-Nothing about this fix relaxes auth: it only lets an already-authorized request reach a provider
-that the owner has configured.
+Cause: `app/main.py:64` calls `SecretResolver(settings)` and `app/secrets.py:42` defaults
+`self._env` to `{}`, so `_get()` never consults the process environment. In `personal` mode
+`key_vault_uri` is forced to `None` (config refuses otherwise), so there is no other source.
+**Consequence: filling in the keys below and restarting would leave the broker reporting
+`unconfigured` and every turn failing with `503 cloud.not_configured`.**
 
-Do **not** work around a future regression by hard-coding keys, by re-enabling
-`AZURE_KEY_VAULT_URI` in `personal` mode, or by accepting a fixture provider.
+Fix (owned by the implementation lane `t_94c39bb7`, to be written test-first): pass the
+environment through — `SecretResolver(settings, env=dict(os.environ))` — with a regression test
+that sets a dummy `AZURE_TRANSLATOR_KEY` and asserts `/v1/healthz` reports `mt="azure"`, plus a
+negative test that an unset key still reports `unconfigured`. Do **not** work around it by
+hard-coding keys, by re-enabling `AZURE_KEY_VAULT_URI` in `personal` mode, or by accepting a
+fixture provider.
+
+Verify the fix before provisioning real keys:
+
+```bash
+# after the fix + restart, with dummy keys still in place:
+curl -s http://127.0.0.1:8090/v1/healthz | jq '.providers'
+#   -> {"asr":"azure","mt":"azure","tts":"azure"}   then remove the dummy keys
+```
 
 ### 6.2 Provisioning the real keys — **owner action**
 
@@ -273,41 +267,16 @@ unset TOK
 Use only non-personal test phrases. Nothing conversational is persisted by the broker
 (ADR-001 §8), but the provider side is a third party.
 
-## 7. Tailnet publication — **done** (`tailscale serve`, tailnet only)
+## 7. Tailnet publication — **owner action (one command), not yet done**
 
-Published 2026-11-26 11:14 UTC by `broker/deploy/enable-tailnet.sh`, i.e.
-`tailscale serve --bg --https=443 http://127.0.0.1:8090`:
+Observed state 2026-11-26: `tailscale serve status` → `No serve config`, nothing listening on
+`:443`, and `https://your-host.tailnet.ts.net/v1/healthz` refuses connections
+(`curl` exit 7). The documented origin is therefore **not currently reachable**.
 
-```
-$ tailscale serve status
-https://your-host.tailnet.ts.net (tailnet only)
-|-- / proxy http://127.0.0.1:8090
-$ ss -lntp | grep ':443'
-LISTEN 100.64.0.10%tailscale0:443
-LISTEN [2001:db8::10]%tailscale0:443
-$ tailscale funnel status            -> same line, marked "(tailnet only)" (nothing public)
-$ curl -s -o /dev/null -w '%{http_code}' https://your-host.tailnet.ts.net/v1/healthz -> 200
-```
-
-`:443` is bound to the tailnet interfaces only — there is no `0.0.0.0:443` listener and no
-plaintext ingress. The first HTTPS request after enabling timed out while the certificate was
-issued and answered `200` on the retry; that delay is normal and is not a fault.
-
-`ws_probe.py` against that origin returns `RESULT PASS` (health `200`, `401 auth.unauthorized`
-without a token, `401 auth.token_invalid` with a wrong one, `ready`, then
-`cloud.not_configured` — §3 step 6).
-
-To re-publish after a `tailscale serve reset`, or on a new host, the command is the same:
+The usual blocker is already cleared:
 
 ```bash
-~/Documents/GitHub/HiD/broker/deploy/enable-tailnet.sh
-tailscale serve status
-```
-
-Prerequisite, once per host:
-
-```bash
-tailscale debug prefs | grep -i operator     # -> "OperatorUser": "user"   (already true here)
+tailscale debug prefs | grep -i operator     # -> "OperatorUser": "user"
 ```
 
 If that line is absent, the one-time grant needs `sudo`:
@@ -316,8 +285,21 @@ If that line is absent, the one-time grant needs `sudo`:
 sudo tailscale set --operator=$USER
 ```
 
+Then publish and probe:
+
+```bash
+~/Documents/GitHub/HiD/broker/deploy/enable-tailnet.sh
+```
+
 The script runs `tailscale serve --bg --https=443 http://127.0.0.1:8090`, prints the origin for
-the app's Settings, and then runs `ws_probe.py` against it.
+the app's Settings, and then runs `ws_probe.py` against it. Confirm the publication took effect
+rather than trusting its shape:
+
+```bash
+tailscale serve status        # must now be non-empty and name the ts.net origin
+curl -s -o /dev/null -w '%{http_code}\n' https://your-host.tailnet.ts.net/v1/healthz
+#   -> 200      (before publication this call refuses: curl exit 7)
+```
 
 Two usual refusals: the operator grant above, or HTTPS certificates disabled for the tailnet
 (`login.tailscale.com/admin/dns` → *HTTPS Certificates* → enable). The first request after
@@ -391,8 +373,7 @@ the venv does not need rebuilding unless `requirements.txt` changed.
 After changing **anything** in `broker/services/speech-broker/app/`, the unit, or the env file:
 
 1. `~/Documents/GitHub/HiD/broker/.venv/bin/python -m pytest -q` in `broker/` — the suite is
-   the contract guard (183 passed / 2 skipped at `e278667`; the two skips are the Table Storage
-   cases, which need `azure-data-tables` from `requirements-cloud.txt`).
+   the contract guard (174 passed / 2 skipped at `28bc68f`).
 2. Restart the unit and repeat §3 steps 1–2 and 6.
 3. If providers are configured, repeat the §6 `POST /v1/translate` proof.
 4. Update the pin in [`DEPLOYMENT-INVENTORY.md`](DEPLOYMENT-INVENTORY.md) and record the new

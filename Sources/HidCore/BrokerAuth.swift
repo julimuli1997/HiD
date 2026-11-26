@@ -171,10 +171,13 @@ public enum BrokerOriginRules {
     }
 }
 
-/// Where the owner-entered origin lives. Not a secret, so the app keeps it in `UserDefaults`;
-/// the bearer token never goes here (it is Keychain-only).
+/// Where the owner-entered origin lives at runtime. Since v1.2 it is **the same atomic Keychain
+/// item** as the token (`hu.hid.broker` / `default`, delta §2.3): the app's implementation reads
+/// the origin out of that item, and the protocol exists only so `BrokerSession` can be tested
+/// without a Keychain. There is no `UserDefaults` copy, and the token never travels alone.
 public protocol BrokerOriginStore: Sendable {
     func read() -> URL?
+    /// Kept for the protocol's shape; the app's implementation refuses a token-less write.
     func write(_ url: URL)
     func clear()
 }

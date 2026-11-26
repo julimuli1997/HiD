@@ -14,6 +14,15 @@ final class Harness {
         self.machine = ConversationMachine(env: env)
         self.clock = start
         state.now = start
+        // The default harness state is a **provisioned, consented, online iPhone with an exact
+        // -locale voice** — the state the v1.2 chain lets through to capture. A test that is about
+        // an axis resets that axis explicitly (`state.consent = .notAsked`, `state.brokerConfig =
+        // .rejected`, …) so the arrangement it depends on is visible in the test, not inherited.
+        state.brokerConfig = .saved
+        state.broker = .reachable
+        state.consent = .granted
+        state.localVoice = .exact
+        state.network = .online
     }
 
     @discardableResult
@@ -31,13 +40,27 @@ final class Harness {
 
     var turnIDs: [TurnID] { state.turns.map(\.id) }
 
-    /// Start a turn with the microphone already granted. Throws instead of crashing so a
-    /// missing behaviour produces a readable assertion failure per test.
+    /// Start a turn with every gate open. The chain (delta §1.3) needs more than the microphone
+    /// grant: a saved broker item, this conversation's consent, a reachable broker and a network
+    /// path. Throws instead of crashing so a missing behaviour produces a readable failure.
     @discardableResult
     func startTurn(_ speaker: Speaker) throws -> TurnID {
         state.mic = .granted
+        state.brokerConfig = .saved
+        state.broker = .reachable
+        state.consent = .granted
+        state.network = .online
         send(.tapTalk(speaker))
         return try XCTUnwrap(state.activeTurnID, "talk tap did not open a turn")
+    }
+
+    /// Open every gate without starting anything — for tests that drive `tapTalk` themselves.
+    func openGates(mic: MicPermission = .granted) {
+        state.mic = mic
+        state.brokerConfig = .saved
+        state.broker = .reachable
+        state.consent = .granted
+        state.network = .online
     }
 
     /// Bring a turn to a completed translation through the normal path.

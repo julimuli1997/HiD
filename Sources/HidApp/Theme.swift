@@ -104,6 +104,77 @@ enum Theme {
     static func targetRevealAnimation(reduceMotion: Bool) -> Animation? {
         reduceMotion ? .linear(duration: 0.12) : .spring(response: 0.35, dampingFraction: 0.90)
     }
+
+    // MARK: delta §9.4 — the type ramp of the new surfaces
+
+    /// The three columns the delta pins, plus the platform ramp between them. Sizes are **point
+    /// sizes, not scaled metrics**: the design pins base / AX3 / AX5 and says "never a smaller type
+    /// size", so the app interpolates nothing and substitutes nothing.
+    enum TypeRole {
+        case bannerTitle
+        case bannerBody
+        case paired
+        case caption
+        case cardSecondary
+        case settingsSubline
+        case pill
+        case field
+        case screenTitle
+        case consentTitle
+        case inlineError
+    }
+
+    enum TypeStep: Equatable {
+        case base, ax1Ax2, ax3Ax4, ax5
+    }
+
+    static func step(_ size: DynamicTypeSize) -> TypeStep {
+        switch size {
+        case .accessibility1, .accessibility2: .ax1Ax2
+        case .accessibility3, .accessibility4: .ax3Ax4
+        case .accessibility5: .ax5
+        default: .base
+        }
+    }
+
+    /// delta §9.4, row by row. Base / AX1–AX2 / AX3–AX4 / AX5.
+    static func size(_ role: TypeRole, _ size: DynamicTypeSize) -> CGFloat {
+        let step = step(size)
+        switch role {
+        case .bannerTitle:
+            return step == .base ? 14 : (step == .ax1Ax2 ? 14 : (step == .ax3Ax4 ? 16 : 21))
+        case .bannerBody:
+            return step == .base ? 12.5 : (step == .ax1Ax2 ? 13 : (step == .ax3Ax4 ? 14.5 : 19))
+        case .paired:
+            return step == .base ? 13 : (step == .ax1Ax2 ? 14 : (step == .ax3Ax4 ? 16 : 21))
+        case .caption:
+            switch step {
+            case .base: return 11.5
+            case .ax1Ax2: return 12.5
+            case .ax3Ax4: return 14.5
+            case .ax5: return 17
+            }
+        case .cardSecondary:
+            return step == .base ? 12 : (step == .ax1Ax2 ? 12.5 : (step == .ax3Ax4 ? 13.5 : 17))
+        case .settingsSubline:
+            return step == .base ? 11.5 : (step == .ax1Ax2 ? 12.5 : (step == .ax3Ax4 ? 13.5 : 17))
+        case .pill:
+            return step == .base ? 12 : (step == .ax1Ax2 ? 13 : (step == .ax3Ax4 ? 14 : 17))
+        case .field:
+            return step == .base ? 17 : (step == .ax1Ax2 ? 18 : (step == .ax3Ax4 ? 20 : 24))
+        case .consentTitle:
+            return step == .base ? 23 : (step == .ax1Ax2 ? 24 : (step == .ax3Ax4 ? 26 : 31))
+        case .screenTitle:
+            return step == .base ? 23 : (step == .ax1Ax2 ? 24 : (step == .ax3Ax4 ? 26 : 31))
+        case .inlineError:
+            return step == .base ? 12.5 : (step == .ax1Ax2 ? 13 : (step == .ax3Ax4 ? 14.5 : 19))
+        }
+    }
+
+    /// Line spacing that keeps a wrapped body legible at accessibility sizes without shrinking it.
+    static func lineSpacing(_ size: DynamicTypeSize) -> CGFloat {
+        step(size) == .base ? 2 : 4
+    }
 }
 
 extension Color {

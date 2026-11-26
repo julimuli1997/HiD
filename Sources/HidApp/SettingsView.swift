@@ -1,229 +1,351 @@
-import Foundation
 import HidCore
 import SwiftUI
 
-/// §10 Settings. Pushed screen; returning preserves the conversation.
+/// Where an `Open Settings` action lands (`§5.2`, `R3`): the Translation service section, or — for
+/// `B05c` — the `Private broker` row, read-only.
+enum SettingsEntry: Hashable {
+    case service
+    case broker
+}
+
+/// `SET-1`: nine rows in the approved order (delta §2.1), each one read-only status or a push.
 struct SettingsView: View {
     @Bindable var model: AppModel
+    let focus: SettingsEntry
     @Environment(\.colorScheme) private var scheme
+    @Environment(\.dynamicTypeSize) private var typeSize
     @State private var showPrivacy = false
     @State private var showClearConfirmation = false
-    @State private var showLanguages = false
-    /// Write-only: the token draft is cleared the moment it is saved and never re-populated
-    /// from the Keychain.
-    @State private var tokenDraft = ""
-    /// The origin is not a secret, so it is pre-filled for editing.
-    @State private var originDraft = ""
+    @State private var showBrokerSetup = false
+    @State private var showMicRationale = false
+    @State private var showRestrictedExplanation = false
+    @State private var showConsentOffAlert = false
+    @State private var didFocus = false
 
     private var state: AppState { model.state }
 
     var body: some View {
-        List {
-            Section {
-                row("Languages") {
-                    Text("Magyar ⇄ Deutsch").font(.system(size: 13, weight: .semibold))
-                } subline: {
-                    Text("Fixed pair in this version — no other languages.")
-                }
-                .onTapGesture { showLanguages = true }
-
-                row("App language") {
-                    Picker("", selection: Binding(
-                        get: { state.uiLanguage },
-                        set: { model.send(.setUILanguage($0)) }
-                    )) {
-                        Text("English").tag(UILanguage.english)
-                        Text("Magyar").tag(UILanguage.hungarian)
-                        Text("Deutsch").tag(UILanguage.german)
+        ScrollViewReader { proxy in
+            List {
+                Section {
+                    row(model.copy(.settingsLanguagesLabel)) {
+                        Text(model.copy(.pairChip)).font(.system(size: 13, weight: .semibold))
+                    } subline: {
+                        Text(model.copy(.settingsLanguagesSubline))
                     }
-                    .labelsHidden()
-                } subline: {
-                    // B3: §17 only localises part of the chrome; the rest falls back to
-                    // English. Documented in SPEC-GAPS rather than invented.
-                    Text("Changes menus only. Never what you speak or hear.")
+                } header: {
+                    Text(model.copy(.settingsSectionConversation))
                 }
-            } header: {
-                Text("Conversation")
-            }
 
-            Section {
-                row("Play translations automatically") {
-                    Toggle("", isOn: Binding(
-                        get: { state.autoplay },
-                        set: { model.send(.setAutoplay($0)) }
-                    ))
-                    .labelsHidden()
-                } subline: {
-                    Text("Off by default. When off, tap ▶ on any turn.")
-                }
-            } header: {
-                Text("Audio")
-            }
-
-            Section {
-                row("Microphone access") {
-                    Text(state.mic == .granted ? "Allowed" : "Off")
-                        .font(.system(size: 13, weight: .semibold))
-                } subline: {
-                    Text(state.mic == .granted
-                         ? "Only while you hold a turn."
-                         : "Off — speech is unavailable.")
-                }
-            } header: {
-                Text("Microphone")
-            }
-
-            Section {
-                row("On-device Hungarian ↔ German") {
-                    Text(state.offlinePairAvailable ? "Installed" : "Not installed")
-                        .font(.system(size: 13, weight: .semibold))
-                } subline: {
-                    Text("Typed translation only. Speech always needs a connection.")
-                }
-            } header: {
-                Text("Offline")
-            }
-
-            Section {
-                Button {
-                    showPrivacy = true
-                } label: {
-                    HStack {
-                        Text("What happens to your audio and text")
-                        Spacer()
-                        Image(systemName: "chevron.right")
-                            .font(.system(size: 12, weight: .semibold))
-                            .foregroundStyle(Theme.inkTertiary(scheme))
+                Section {
+                    row(model.copy(.settingsAutoplayLabel)) {
+                        Toggle("", isOn: Binding(
+                            get: { state.autoplay },
+                            set: { model.send(.setAutoplay($0)) }
+                        ))
+                        .labelsHidden()
+                        // A stable handle for the relaunch UI test; it does not change the label.
+                        .accessibilityIdentifier("settings.autoplay")
+                    } subline: {
+                        Text(model.copy(.settingsAutoplaySubline))
                     }
+                } header: {
+                    Text(model.copy(.settingsSectionAudio))
                 }
 
-                Button(role: .destructive) {
-                    showClearConfirmation = true
-                } label: {
-                    HStack {
-                        Text("Clear conversation")
-                        Spacer()
-                        Text("Clear").font(.system(size: 13, weight: .semibold))
+                Section {
+                    micAccessRow
+                } header: {
+                    Text(model.copy(.settingsSectionMicrophone))
+                }
+
+                Section {
+                    // Row 4 — `Private broker`. Two lines when `broker ≠ unknown`, and the pill
+                    // never changes with it (§2.5).
+                    Button {
+                        showBrokerSetup = true
+                    } label: {
+                        VStack(alignment: .leading, spacing: 3) {
+                            HStack(alignment: .firstTextBaseline) {
+                                VStack(alignment: .leading, spacing: 2) {
+                                    Text(model.copy(.settingsServiceBrokerLabel))
+                                        .font(.system(size: 15.5))
+                                    Text(brokerSubline)
+                                        .font(.system(size: 11.5))
+                                        .foregroundStyle(state.brokerConfig == .rejected
+                                                         ? Theme.paint(.danger, scheme).fill
+                                                         : Theme.inkSecondary(scheme))
+                                    if let detail = brokerDetail {
+                                        Text(detail)
+                                            .font(.system(size: 11.5))
+                                            .foregroundStyle(Theme.inkSecondary(scheme))
+                                    }
+                                }
+                                Spacer()
+                                pill(state.brokerConfig.showsSetUpPill
+                                     ? model.copy(.settingsServiceBrokerPillSetUp)
+                                     : model.copy(.settingsServiceBrokerPillNotSetUp),
+                                     ok: state.brokerConfig.showsSetUpPill)
+                                Image(systemName: "chevron.right")
+                                    .font(.system(size: 12, weight: .semibold))
+                                    .foregroundStyle(Theme.inkTertiary(scheme))
+                            }
+                        }
+                        .frame(minHeight: 52)
+                        .contentShape(Rectangle())
                     }
-                }
-            } header: {
-                Text("Privacy")
-            } footer: {
-                Text("For everyday conversation. Not for medical, legal or emergency use.")
-            }
+                    .buttonStyle(.plain)
+                    .id(SettingsEntry.broker)
+                    .accessibilityElement(children: .combine)
 
-            Section {
-                row("Broker address") {
-                    Text(model.brokerOrigin == nil ? "Not set" : "Set")
-                        .font(.system(size: 13, weight: .semibold))
-                } subline: {
-                    Text(model.brokerOrigin ?? "Cloud translation is off until an https address is saved.")
-                }
-
-                TextField("https://…", text: $originDraft)
-                    .textInputAutocapitalization(.never)
-                    .autocorrectionDisabled()
-                    .keyboardType(.URL)
-                    .font(.system(size: 15))
-                    .accessibilityLabel("Broker address")
-                    .onSubmit { saveOrigin() }
-
-                HStack {
-                    Button("Save address") { saveOrigin() }
-                        .disabled(originDraft.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
-                    Spacer()
-                    if model.brokerOrigin != nil {
-                        Button("Remove", role: .destructive) {
-                            model.clearBrokerOrigin()
-                            originDraft = ""
+                    // Row 5 — `Cloud translation`: two-state pill, four states on Privacy.
+                    Button {
+                        showPrivacy = true
+                    } label: {
+                        row(model.copy(.settingsServiceConsentLabel)) {
+                            HStack(spacing: 6) {
+                                pill(state.consent.showsOnPill
+                                     ? model.copy(.settingsServiceConsentPillOn)
+                                     : model.copy(.settingsServiceConsentPillOff),
+                                     ok: state.consent.showsOnPill)
+                                Image(systemName: "chevron.right")
+                                    .font(.system(size: 12, weight: .semibold))
+                                    .foregroundStyle(Theme.inkTertiary(scheme))
+                            }
+                        } subline: {
+                            Text(state.consent == .granted
+                                 ? model.copy(.settingsServiceConsentSublineOn)
+                                 : model.copy(.settingsServiceConsentSublineOff))
                         }
                     }
+                    .buttonStyle(.plain)
+                    .id(SettingsEntry.service)
+                } header: {
+                    Text(model.copy(.settingsSectionService))
                 }
 
-                row("Broker token") {
-                    Text(model.brokerTokenProvisioned ? "Saved" : "Not set")
-                        .font(.system(size: 13, weight: .semibold))
-                } subline: {
-                    Text(model.brokerTokenProvisioned
-                         ? "Stored in this iPhone's Keychain. It is never shown again."
-                         : "Cloud translation stays off until a token is saved.")
+                Section {
+                    // `L01`: a status row, never a control. One element, no button trait.
+                    VStack(alignment: .leading, spacing: 3) {
+                        HStack {
+                            Text(model.copy(.settingsPacksLabel)).font(.system(size: 15.5))
+                            Spacer()
+                            Text(model.copy(.settingsOfflinePillNotAvailable))
+                                .font(.system(size: 12, weight: .semibold))
+                                .foregroundStyle(Theme.inkSecondary(scheme))
+                        }
+                        Text(model.copy(.settingsOfflineSublineNotAvailable))
+                            .font(.system(size: 11.5))
+                            .foregroundStyle(Theme.inkSecondary(scheme))
+                    }
+                    .frame(minHeight: 52)
+                    .accessibilityElement(children: .combine)
+                    .accessibilityLabel("\(model.copy(.settingsPacksLabel)), "
+                                        + "\(model.copy(.settingsOfflinePillNotAvailable)), "
+                                        + "\(model.copy(.settingsOfflineSublineNotAvailable))")
+                } header: {
+                    Text(model.copy(.settingsSectionOffline))
                 }
 
-                SecureField("Paste token", text: $tokenDraft)
-                    .textInputAutocapitalization(.never)
-                    .autocorrectionDisabled()
-                    .font(.system(size: 15))
-                    .accessibilityLabel("Broker token")
-                    .onSubmit { save() }
+                Section {
+                    Button {
+                        showPrivacy = true
+                    } label: {
+                        row(model.copy(.settingsPrivacyLabel)) {
+                            Image(systemName: "chevron.right")
+                                .font(.system(size: 12, weight: .semibold))
+                                .foregroundStyle(Theme.inkTertiary(scheme))
+                        } subline: { Text("") }
+                    }
+                    .buttonStyle(.plain)
 
-                HStack {
-                    Button("Save") { save() }
-                        .disabled(tokenDraft.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
-                    Spacer()
-                    if model.brokerTokenProvisioned {
-                        Button("Remove", role: .destructive) {
-                            model.clearBrokerToken()
-                            tokenDraft = ""
+                    Button(role: .destructive) {
+                        showClearConfirmation = true
+                    } label: {
+                        row(model.copy(.settingsClearLabel)) {
+                            Text(model.copy(.settingsClearAction))
+                                .font(.system(size: 13, weight: .semibold))
+                        } subline: {
+                            Text(model.copy(.settingsClearSubline))
                         }
                     }
+                    .buttonStyle(.plain)
+                } header: {
+                    Text(model.copy(.settingsSectionPrivacy))
+                } footer: {
+                    Text(model.copy(.settingsFooter))
                 }
 
-                if let message = model.brokerConfigurationMessage {
-                    Text(message)
-                        .font(.system(size: 11.5))
-                        .foregroundStyle(Theme.inkSecondary(scheme))
+                Section {
+                    row(model.copy(.settingsVersionLabel)) {
+                        Text(Self.versionLine).font(.system(size: 13))
+                    } subline: { Text("") }
+                } header: {
+                    Text(model.copy(.settingsSectionAbout))
                 }
-            } header: {
-                Text("Cloud")
-            } footer: {
-                Text("Personal build: the address and the token are entered here, on this iPhone. The token is the only credential the app has; it lives in the iOS Keychain and is never written to the repository, the app bundle or any log.")
             }
-
-            Section {
-                row("Version") {
-                    Text("Híd \(Self.versionLine) · iPhone").font(.system(size: 13))
-                } subline: {
-                    Text("")
+            .navigationTitle(model.copy(.settingsTitle))
+            .navigationBarTitleDisplayMode(.inline)
+            .navigationDestination(isPresented: $showPrivacy) { PrivacyView(model: model) }
+            .navigationDestination(isPresented: $showBrokerSetup) { BrokerSetupView(model: model) }
+            // `P1` is presented from here as well as from the dock. On a fresh install the dock is
+            // disabled by `B01` (rank 3), so this row is the only surface that can reach the
+            // microphone prompt at all.
+            .sheet(isPresented: $showMicRationale) { RationaleSheet(model: model) }
+            .sheet(isPresented: $showRestrictedExplanation) {
+                restrictedExplanation
+                    .presentationDetents([.medium])
+                    .presentationDragIndicator(.visible)
+            }
+            .alert(model.copy(.alertClearTitle), isPresented: $showClearConfirmation) {
+                Button(model.copy(.alertClearCancel), role: .cancel) {}
+                Button(model.copy(.alertClearConfirm), role: .destructive) { model.send(.clearConfirmed) }
+            } message: {
+                VStack {
+                    Text(model.paired(.clearConfirmation, .hungarian))
+                    Text(model.paired(.clearConfirmation, .german))
                 }
-            } header: {
-                Text("About")
+            }
+            .onAppear {
+                guard !didFocus else { return }
+                didFocus = true
+                proxy.scrollTo(focus == .broker ? SettingsEntry.broker : SettingsEntry.service, anchor: .center)
             }
         }
-        .navigationTitle("Settings")
-        .navigationBarTitleDisplayMode(.inline)
-        .navigationDestination(isPresented: $showPrivacy) { PrivacyView(model: model) }
-        .sheet(isPresented: $showLanguages) { LanguageSheetView(model: model) }
-        .alert("Clear this conversation?", isPresented: $showClearConfirmation) {
-            Button(model.copy(.cardCancel), role: .cancel) {}
-            Button("Clear", role: .destructive) { model.send(.clearConfirmed) }
-        } message: {
-            Text(model.copy(.clearConfirmationBody))
+    }
+
+    /// `C0` / `C1` / `C2` / `C3` — one line, and the word carries the state (§2.5).
+    private var brokerSubline: String {
+        switch state.brokerConfig {
+        case .notSetUp: return model.copy(.settingsServiceBrokerSublineNotSetUp)
+        case .saved: return model.copy(.settingsServiceBrokerSublineSaved)
+        case .verified(let at):
+            return String(format: model.copy(.settingsServiceBrokerSublineVerified),
+                          at.formatted(date: .omitted, time: .shortened))
+        case .rejected: return model.copy(.settingsServiceBrokerSublineRejected)
         }
-        .onAppear {
-            if originDraft.isEmpty { originDraft = model.brokerOrigin ?? "" }
+    }
+
+    /// The second line, present only when `broker ≠ unknown` (§2.5).
+    private var brokerDetail: String? {
+        switch state.broker {
+        case .unknown, .reachable: return nil
+        case .unreachable: return model.copy(.settingsServiceBrokerSublineNotReachable)
+        case .serviceNotEnabled: return model.copy(.settingsServiceBrokerDetailCloudDisabled)
+        case .providerAuthFailed: return model.copy(.settingsServiceBrokerDetailProviderAuth)
         }
     }
 
-    /// The draft is handed over and cleared immediately: the value never stays in view state,
-    /// and a rejected token has to be pasted again rather than kept around on screen.
-    private func save() {
-        let candidate = tokenDraft
-        tokenDraft = ""
-        model.saveBrokerToken(candidate)
+    private func openIOSSettings() {
+        model.openIOSSettings()
     }
 
-    /// The origin is not a secret, so it stays in the field for editing.
-    private func saveOrigin() {
-        model.saveBrokerOrigin(originDraft)
+    // MARK: microphone row (base §10, delta §4)
+
+    /// The one `Microphone access` row, routed by `MicrophoneRowPolicy`.
+    ///
+    /// The shipped 1.1 (3) row called `openIOSSettings()` for **every** non-`granted` state. For
+    /// `.undetermined` — a permission the app has never asked for — iOS lists no Microphone entry
+    /// on the app's Settings page, so the tap led nowhere and the microphone could not be turned
+    /// on. `undetermined` is not "Off"; it is "never asked", and only the app can ask.
+    ///
+    /// A grant that arrives from here starts nothing: the row presents `P1` **without** setting
+    /// `pendingSpeaker`, so `Allow` updates the `mic` axis and re-enters no chain step — no
+    /// capture, no socket, no consent (delta §3.8, §4.2).
+    @ViewBuilder
+    private var micAccessRow: some View {
+        switch MicrophoneRowPolicy.action(for: state.mic) {
+        case .statusOnly:
+            // A status, not a control: nothing is wrong and nothing is asked.
+            micRowLabel
+        case .requestPermission:
+            Button { presentMicrophoneRationale() } label: { micRowLabel }
+                .buttonStyle(.plain)
+                .accessibilityHint(model.copy(.micRationaleTitle))
+        case .openSystemSettings:
+            Button { openIOSSettings() } label: { micRowLabel }
+                .buttonStyle(.plain)
+        case .explainRestriction:
+            Button { presentRestrictedExplanation() } label: { micRowLabel }
+                .buttonStyle(.plain)
+        }
     }
 
-    /// ADR §10 pins the version in `project.yml`; read it back from the built bundle so this
-    /// row can never drift from the product again.
+    private var micRowLabel: some View {
+        row(model.copy(.settingsMicLabel)) {
+            pill(state.mic == .granted
+                 ? model.copy(.settingsMicPillAllowed)
+                 : model.copy(.settingsMicPillOff),
+                 ok: state.mic == .granted)
+        } subline: {
+            Text(state.mic == .granted
+                 ? model.copy(.settingsMicSublineAllowed)
+                 : model.copy(.settingsMicSublineOff))
+        }
+    }
+
+    /// `P1`, with no `pendingSpeaker`: the sheet's `Continue` raises the prompt, and the grant it
+    /// produces is an axis update only (see `microphoneRowChecks` and `MicrophoneFirstRunTests`).
+    private func presentMicrophoneRationale() {
+        showMicRationale = true
+    }
+
+    private func presentRestrictedExplanation() {
+        showRestrictedExplanation = true
+    }
+
+    /// `restricted` has no action row anywhere (base §7.3): a device policy cannot be granted in
+    /// iOS Settings and iOS will not prompt. The explanation reuses the approved `E1` rows — no
+    /// new copy, no prompt, no Settings hop — and offers only a dismissal.
+    private var restrictedExplanation: some View {
+        VStack(spacing: 16) {
+            Image(systemName: "mic.slash")
+                .font(.system(size: 22, weight: .semibold))
+                .frame(width: 52, height: 52)
+                .background(Theme.panel(scheme), in: Circle())
+                .padding(.top, 24)
+
+            Text(model.copy(.bannerMicRestrictedTitle))
+                .font(.system(size: 23, weight: .bold))
+                .multilineTextAlignment(.center)
+                .accessibilityAddTraits(.isHeader)
+
+            Text(model.copy(.bannerMicRestrictedBody))
+                .font(.system(size: 14))
+                .multilineTextAlignment(.center)
+                .foregroundStyle(Theme.inkSecondary(scheme))
+
+            PairedBlock(model: model, set: .micRestricted)
+
+            Spacer(minLength: 0)
+
+            Button(model.copy(.sheetPairDone)) {
+                showRestrictedExplanation = false
+            }
+            .frame(maxWidth: .infinity, minHeight: 50)
+            .buttonStyle(.borderedProminent)
+            .font(.system(size: 16, weight: .semibold))
+        }
+        .padding(.horizontal, Theme.pageMargin)
+        .padding(.bottom, 24)
+    }
+
+    /// ADR §10 pins the version in `project.yml`; read it back from the bundle so the row cannot
+    /// drift from the product.
     private static var versionLine: String {
         let info = Bundle.main.infoDictionary
         let short = info?["CFBundleShortVersionString"] as? String ?? "?"
         let build = info?["CFBundleVersion"] as? String ?? "?"
-        return "\(short) (\(build))"
+        return "Híd \(short) (\(build)) · iPhone"
+    }
+
+    private func pill(_ text: String, ok: Bool) -> some View {
+        Text(text)
+            .font(.system(size: Theme.size(.pill, typeSize), weight: .semibold))
+            .foregroundStyle(ok ? Theme.paint(.ok, scheme).fill : Theme.inkSecondary(scheme))
+            .padding(.horizontal, 9)
+            .padding(.vertical, 3)
+            .overlay(Capsule().strokeBorder(Theme.borderControl(scheme), lineWidth: 1))
     }
 
     private func row<Content: View, Subline: View>(
@@ -235,7 +357,8 @@ struct SettingsView: View {
             VStack(alignment: .leading, spacing: 2) {
                 Text(label).font(.system(size: 15.5))
                 subline()
-                    .font(.system(size: 11.5))
+                    .font(.system(size: Theme.size(.settingsSubline, typeSize)))
+                    .lineSpacing(Theme.lineSpacing(typeSize))
                     .foregroundStyle(Theme.inkSecondary(scheme))
             }
             Spacer()
@@ -246,39 +369,309 @@ struct SettingsView: View {
     }
 }
 
-/// §11.1 Privacy. Four short blocks; §11.2 the data-handling sentence is generated.
+/// `C-ENTRY`: the pushed screen that holds the one atomic item (`§2.2`–§2.7).
+///
+/// Write-only by construction: the token field starts empty every time, is cleared on submit and on
+/// leaving the screen, and is never re-populated. The **address** is shown again — it is not a secret.
+struct BrokerSetupView: View {
+    @Bindable var model: AppModel
+    @Environment(\.colorScheme) private var scheme
+    @Environment(\.scenePhase) private var scenePhase
+    @Environment(\.dynamicTypeSize) private var typeSize
+    @State private var address: String = ""
+    @State private var token: String = ""
+    @State private var addressError: CopyKey?
+    @State private var tokenError: CopyKey?
+    @State private var storageError = false
+    @State private var showClearAlert = false
+    @State private var showCover = false
+    @FocusState private var focus: Field?
+
+    private enum Field: Hashable { case address, token }
+
+    private var state: AppState { model.state }
+    private var hasStoredItem: Bool { model.hasStoredBrokerItem }
+    private var canClear: Bool {
+        switch state.brokerConfig {
+        case .saved, .verified, .rejected: true
+        case .notSetUp: false
+        }
+    }
+
+    var body: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: 18) {
+                Text(model.copy(.brokerSetupTitle))
+                    .font(.system(size: Theme.size(.screenTitle, typeSize), weight: .bold))
+                    .accessibilityAddTraits(.isHeader)
+
+                VStack(alignment: .leading, spacing: 6) {
+                    Text(model.copy(.brokerSetupFieldAddress))
+                        .font(.system(size: Theme.size(.settingsSubline, typeSize), weight: .semibold))
+                        .foregroundStyle(Theme.inkSecondary(scheme))
+                    TextField("https://", text: $address)
+                        .keyboardType(.URL)
+                        .textInputAutocapitalization(.never)
+                        .autocorrectionDisabled()
+                        .focused($focus, equals: .address)
+                        .font(.system(size: Theme.size(.field, typeSize)))
+                        .frame(minHeight: 44)
+                        .padding(.horizontal, 10)
+                        .background(Theme.panel(scheme), in: RoundedRectangle(cornerRadius: 10, style: .continuous))
+                        .overlay(RoundedRectangle(cornerRadius: 10, style: .continuous)
+                            .strokeBorder(Theme.borderControl(scheme), lineWidth: 1))
+                    if let error = addressError {
+                        Text(model.copy(error))
+                            .font(.system(size: Theme.size(.inlineError, typeSize)))
+                            .foregroundStyle(Theme.paint(.danger, scheme).fill)
+                    }
+                }
+
+                VStack(alignment: .leading, spacing: 6) {
+                    Text(model.copy(.brokerSetupFieldToken))
+                        .font(.system(size: Theme.size(.settingsSubline, typeSize), weight: .semibold))
+                        .foregroundStyle(Theme.inkSecondary(scheme))
+                    // Single line, no reveal control, no counter, no `textContentType`.
+                    SecureField(hasStoredItem
+                                ? model.copy(.brokerSetupTokenPlaceholderSaved)
+                                : model.copy(.brokerSetupTokenPlaceholderEmpty),
+                                text: $token)
+                        .focused($focus, equals: .token)
+                        .font(.system(size: Theme.size(.field, typeSize)))
+                        .frame(minHeight: 44)
+                        .padding(.horizontal, 10)
+                        .background(Theme.panel(scheme), in: RoundedRectangle(cornerRadius: 10, style: .continuous))
+                        .overlay(RoundedRectangle(cornerRadius: 10, style: .continuous)
+                            .strokeBorder(Theme.borderControl(scheme), lineWidth: 1))
+                        .privacySensitive()
+                        .accessibilityLabel(model.copy(.a11yTokenLabel))
+                        .accessibilityValue(token.isEmpty
+                                            ? model.copy(.a11yTokenValueEmpty)
+                                            : model.copy(.a11yTokenValueEntered))
+                    if let error = tokenError {
+                        Text(model.copy(error))
+                            .font(.system(size: Theme.size(.inlineError, typeSize)))
+                            .foregroundStyle(Theme.paint(.danger, scheme).fill)
+                    }
+                    if storageError {
+                        Text(model.copy(.brokerSetupErrorStorage))
+                            .font(.system(size: Theme.size(.inlineError, typeSize)))
+                            .foregroundStyle(Theme.paint(.danger, scheme).fill)
+                    }
+                }
+
+                Text(model.copy(.brokerSetupFooter))
+                    .font(.system(size: Theme.size(.settingsSubline, typeSize)))
+                    .foregroundStyle(Theme.inkSecondary(scheme))
+                    .lineSpacing(Theme.lineSpacing(typeSize))
+                    .fixedSize(horizontal: false, vertical: true)
+
+                VStack(spacing: 10) {
+                    Button {
+                        save()
+                    } label: {
+                        Text(primaryLabel)
+                            .font(.system(size: 16, weight: .semibold))
+                            .frame(maxWidth: .infinity, minHeight: 50)
+                    }
+                    .buttonStyle(.borderedProminent)
+                    .disabled(address.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
+
+                    if canClear {
+                        Button(role: .destructive) {
+                            showClearAlert = true
+                        } label: {
+                            Text(model.copy(.brokerSetupClear))
+                                .font(.system(size: 16, weight: .semibold))
+                                .frame(maxWidth: .infinity, minHeight: 44)
+                        }
+                        .buttonStyle(.borderless)
+                    }
+                }
+                .padding(.top, 4)
+            }
+            .padding(16)
+            .frame(maxWidth: 358)
+            .frame(maxWidth: .infinity)
+        }
+        .navigationTitle(model.copy(.brokerSetupTitle))
+        .navigationBarTitleDisplayMode(.inline)
+        // The whole screen is privacy-sensitive, and an opaque cover attaches whenever the scene is
+        // not active — screenshotting and the app switcher show the cover, never the field (§2.7).
+        .privacySensitive()
+        .overlay {
+            if showCover {
+                Rectangle()
+                    .fill(Theme.appBackground(scheme))
+                    .ignoresSafeArea()
+                    .overlay(Text("Híd").font(.system(size: 20, weight: .bold))
+                        .foregroundStyle(Theme.inkTertiary(scheme)))
+            }
+        }
+        .onAppear {
+            address = model.storedAddress
+            focus = .address
+        }
+        .onChange(of: scenePhase) { _, phase in
+            if phase != .active {
+                // `T46`: the token draft is gone from memory, the keyboard closes, the cover shows.
+                token = ""
+                showCover = true
+                focus = nil
+            } else {
+                showCover = false
+            }
+        }
+        .alert(model.copy(.alertBrokerClearTitle), isPresented: $showClearAlert) {
+            Button(model.copy(.alertBrokerClearCancel), role: .cancel) {}
+            Button(model.copy(.alertBrokerClearConfirm), role: .destructive) {
+                model.clearBroker()
+                address = ""
+                token = ""
+            }
+        } message: {
+            Text(model.copy(.alertBrokerClearBody))
+        }
+    }
+
+    /// `Save` until a character is typed with a token stored; then `Replace token` (`T42`).
+    private var primaryLabel: String {
+        hasStoredItem && !token.isEmpty
+            ? model.copy(.brokerSetupReplace)
+            : model.copy(.brokerSetupSave)
+    }
+
+    private func save() {
+        addressError = nil
+        tokenError = nil
+        storageError = false
+        let outcome = model.saveBroker(address: address, token: token)
+        switch outcome {
+        case .saved:
+            // The draft is cleared the instant it is written; nothing re-displays it.
+            token = ""
+            address = model.storedAddress
+        case .rejectedAddress:
+            addressError = .brokerSetupErrorAddress
+            focus = .address
+        case .rejectedToken:
+            tokenError = .brokerSetupErrorTokenEmpty
+            focus = .token
+        case .storageFailed:
+            storageError = true
+        }
+    }
+}
+
+/// `PRIV-1`: the consent block, the disclosure, retention and the two storage sentences.
 struct PrivacyView: View {
     @Bindable var model: AppModel
     @Environment(\.colorScheme) private var scheme
+    @State private var showConsentOffAlert = false
 
-    /// §11.2 rule 2: no claim the contract cannot prove. Until the processing contract is
-    /// confirmed the shorter sentence ships, never a vaguer-but-stronger one.
-    private let dataHandling = "Your speech is processed to translate it."
+    private var state: AppState { model.state }
 
     var body: some View {
         List {
-            block("Microphone",
-                  "Híd asks for the microphone the first time you tap a language, and records only "
-                  + "while one turn is running. There is no always-listening mode and no wake word.")
-            block("Audio and text", dataHandling)
-            block("Storage",
-                  "Turns live in memory while the app is open. Nothing is written to storage, backed "
-                  + "up or added to a history. Closing the app or tapping Clear removes them.")
-            block("Not for emergencies",
-                  "Machine translation can be wrong. Do not use Híd for medical, legal or emergency "
-                  + "conversations.")
+            Section {
+                // Status line → the same rows the sheet shows → exactly one action (§3.5).
+                Text(statusLine)
+                    .font(.system(size: 13, weight: .semibold))
+                    .foregroundStyle(Theme.inkPrimary(scheme))
+                    .accessibilityIdentifier("privacy.consent.status")
+
+                ForEach(Array(model.consentSheetRows.enumerated()), id: \.offset) { _, row in
+                    VStack(alignment: .leading, spacing: 6) {
+                        PairedLine(language: .hungarian, text: row.hu)
+                        PairedLine(language: .german, text: row.de)
+                    }
+                    .padding(.vertical, 2)
+                }
+
+                if state.consent == .granted {
+                    Button(role: .destructive) {
+                        showConsentOffAlert = true
+                    } label: {
+                        Text(model.copy(.privacyConsentTurnOff))
+                            .font(.system(size: 15.5, weight: .semibold))
+                            .frame(minHeight: 44)
+                    }
+                } else {
+                    Button {
+                        model.openConsentSheet()
+                    } label: {
+                        Text(model.copy(.privacyConsentTurnOn))
+                            .font(.system(size: 15.5, weight: .semibold))
+                            .frame(minHeight: 44)
+                    }
+                }
+            } header: {
+                Text(model.copy(.settingsServiceConsentLabel))
+            }
+
+            Section {
+                Text(model.copy(.privacyMicBody))
+                    .font(.system(size: 13))
+                    .foregroundStyle(Theme.inkSecondary(scheme))
+            } header: {
+                Text(model.copy(.privacyMicTitle))
+            }
+
+            Section {
+                Text(model.copy(.privacyDataBody))
+                    .font(.system(size: 13))
+                    .foregroundStyle(Theme.inkSecondary(scheme))
+                Text(model.copy(.privacyDataRetention))
+                    .font(.system(size: 13))
+                    .foregroundStyle(Theme.inkSecondary(scheme))
+            } header: {
+                Text(model.copy(.privacyDataTitle))
+            }
+
+            Section {
+                Text(model.copy(.privacyStorageTurns))
+                    .font(.system(size: 13))
+                    .foregroundStyle(Theme.inkSecondary(scheme))
+                Text(model.copy(.privacyStorageToken))
+                    .font(.system(size: 13))
+                    .foregroundStyle(Theme.inkSecondary(scheme))
+            } header: {
+                Text(model.copy(.privacyStorageTitle))
+            }
+
+            Section {
+                Text(model.copy(.privacyAudioBody))
+                    .font(.system(size: 13))
+                    .foregroundStyle(Theme.inkSecondary(scheme))
+            } header: {
+                Text(model.copy(.privacyAudioTitle))
+            }
+
+            Section {
+                Text(model.copy(.privacyEmergencyBody))
+                    .font(.system(size: 13))
+                    .foregroundStyle(Theme.inkSecondary(scheme))
+            } header: {
+                Text(model.copy(.privacyEmergencyTitle))
+            }
         }
-        .navigationTitle("What happens to your audio and text")
+        .navigationTitle(model.copy(.privacyTitle))
         .navigationBarTitleDisplayMode(.inline)
+        // Revocation: system alert, destructive action last, and the app **stays here** (§3.6).
+        .alert(model.copy(.alertConsentOffTitle), isPresented: $showConsentOffAlert) {
+            Button(model.copy(.alertConsentOffCancel), role: .cancel) {}
+            Button(model.copy(.alertConsentOffConfirm), role: .destructive) { model.revokeConsent() }
+        } message: {
+            Text(model.copy(.alertConsentOffBody))
+        }
     }
 
-    private func block(_ title: String, _ body: String) -> some View {
-        VStack(alignment: .leading, spacing: 6) {
-            Text(title).font(.system(size: 15.5, weight: .semibold))
-            Text(body)
-                .font(.system(size: 13))
-                .foregroundStyle(Theme.inkSecondary(scheme))
+    private var statusLine: String {
+        switch state.consent {
+        case .notAsked, .sheetOpen: model.copy(.privacyConsentStatusNotAsked)
+        case .granted: model.copy(.privacyConsentStatusOn)
+        case .declined: model.copy(.privacyConsentStatusDeclined)
+        case .revoked: model.copy(.privacyConsentStatusRevoked)
         }
-        .padding(.vertical, 6)
     }
 }

@@ -18,7 +18,6 @@
       "pcmCapBytes": 640000,
       "pcmCapSeconds": 20,
       "asrFinalDeadlineMs": 1500,
-      "asrFinalDeadlineMsLocal": 3000,
       "startDeadlineMs": 2000,
       "mtDeadlineMs": 1000,
       "mtTransientRetryBackoffMs": 200,
@@ -85,9 +84,9 @@
         "targetLocale": {"$ref": "#/$defs/locale"},
         "frameBytes": {"const": 640},
         "pcmCapBytes": {"const": 640000},
-        "asrFinalDeadlineMs": {"enum": [1500, 3000], "description": "End-of-turn ASR deadline the broker enforces. 1500 ms for the cloud/fixture path; 3000 ms when the local (on-host) recogniser is deployed. Clients must not enforce it themselves."},
+        "asrFinalDeadlineMs": {"const": 1500},
         "mtDeadlineMs": {"const": 1000},
-        "providerMode": {"type": "string", "enum": ["cloud", "fixture", "local"]}
+        "providerMode": {"type": "string", "enum": ["cloud", "fixture"]}
       }
     },
     "serverAsrPartial": {

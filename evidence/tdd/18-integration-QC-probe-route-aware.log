@@ -1,0 +1,18 @@
+[17 / 20] HidCoreTests-product
+[21 / 23] HidCoreTests-test-runner
+[25 / 25] HidCoreTests-test-runner
+Build complete! (5.28 secs)
+Test Suite 'Selected tests' started at 2026-11-26 15:47:26.765
+Test Suite 'QCLocalPartialFreeRouteAwareTests' started at 2026-11-26 15:47:26.768
+Test Case 'QCLocalPartialFreeRouteAwareTests.testLongPartialFreeTurnSurvivesStop' started at 2026-11-26 15:47:26.768
+Test Case 'QCLocalPartialFreeRouteAwareTests.testLongPartialFreeTurnSurvivesStop' passed (0.002 seconds)
+Test Case 'QCLocalPartialFreeRouteAwareTests.testPartialFreeFinalIsStillTranslated' started at 2026-11-26 15:47:26.770
+Test Case 'QCLocalPartialFreeRouteAwareTests.testPartialFreeFinalIsStillTranslated' passed (0.001 seconds)
+Test Case 'QCLocalPartialFreeRouteAwareTests.testPartialFreeFinalIsTranslatedOnTheClientRoute' started at 2026-11-26 15:47:26.770
+Test Case 'QCLocalPartialFreeRouteAwareTests.testPartialFreeFinalIsTranslatedOnTheClientRoute' passed (0.002 seconds)
+Test Case 'QCLocalPartialFreeRouteAwareTests.testShortPartialFreeTurnIsNotDiscarded' started at 2026-11-26 15:47:26.772
+Test Case 'QCLocalPartialFreeRouteAwareTests.testShortPartialFreeTurnIsNotDiscarded' passed (0.0 seconds)
+Test Suite 'QCLocalPartialFreeRouteAwareTests' passed at 2026-11-26 15:47:26.772
+	 Executed 4 tests, with 0 failures (0 unexpected) in 0.005 (0.005) seconds
+Test Suite 'Selected tests' passed at 2026-11-26 15:47:26.772
+	 Executed 4 tests, with 0 failures (0 unexpected) in 0.005 (0.005) seconds

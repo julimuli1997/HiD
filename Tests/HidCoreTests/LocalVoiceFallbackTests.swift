@@ -4,7 +4,7 @@ import XCTest
 /// Delta 3 of `docs/SPEECH-V1-LOCAL-DELTA.md`: there is no broker TTS any more
 /// (`/v1/synthesize` answers `422 tts.voice_unavailable`), so a missing exact-locale voice must
 /// end as **text plus local instructions** — never as a failed turn, never as a cloud voice,
-/// never as a wrong-language voice.
+/// never as a wrong-language voice (audit `t_73f156fd` QCD-105).
 final class LocalVoiceFallbackTests: XCTestCase {
 
     private static let repoRoot = URL(fileURLWithPath: #filePath)
@@ -13,7 +13,12 @@ final class LocalVoiceFallbackTests: XCTestCase {
         .deletingLastPathComponent()   // repo root
 
     private func source(_ relative: String) throws -> String {
-        try String(contentsOf: Self.repoRoot.appendingPathComponent(relative), encoding: .utf8)
+        let text = try String(contentsOf: Self.repoRoot.appendingPathComponent(relative), encoding: .utf8)
+        // Comments discuss the things that must not ship; only code counts.
+        return text
+            .split(separator: "\n", omittingEmptySubsequences: false)
+            .filter { !$0.trimmingCharacters(in: .whitespaces).hasPrefix("//") }
+            .joined(separator: "\n")
     }
 
     // MARK: the turn stays a complete result
@@ -32,7 +37,6 @@ final class LocalVoiceFallbackTests: XCTestCase {
         XCTAssertEqual(turn.audioUnavailableCause, .noLocalVoice)
         XCTAssertNil(turn.footer, "the card carries the local-voice instruction, not 'Audio unavailable'")
         XCTAssertEqual(h.state.playback, .idle)
-        XCTAssertEqual(effects.gaps, [], "no new spec gap and no new error code for a missing voice")
         XCTAssertTrue(
             effects.contains {
                 if case .diagnostic(let event) = $0 {
@@ -110,16 +114,30 @@ final class LocalVoiceFallbackTests: XCTestCase {
     func testThePlaybackPathHasNoBrokerSynthesisFallback() throws {
         let playback = try source("Sources/HidApp/Playback.swift")
         XCTAssertFalse(playback.contains("broker.synthesize"), "the local pipeline has no broker TTS")
+        XCTAssertFalse(playback.contains("synthesize("), "playback must not call any synthesis endpoint")
         XCTAssertFalse(playback.contains("fallbackAudio"), "no second audio source may exist")
+        XCTAssertFalse(playback.contains("prepareCloud"), "no cloud preparation path may exist")
         XCTAssertTrue(playback.contains("noVoiceForLocale"), "a missing exact voice is reported, not substituted")
         XCTAssertTrue(playback.contains("exactVoice(for:"), "TV-14: near-miss locales stay refused")
 
         let broker = try source("Sources/HidApp/BrokerSession.swift")
         XCTAssertFalse(broker.contains("func synthesize"), "/v1/synthesize is a 422 in the local pipeline")
+        XCTAssertFalse(broker.contains("synthesizeURL"), "the client must not even build the URL")
 
         let model = try source("Sources/HidApp/AppModel.swift")
         XCTAssertTrue(model.contains(".voiceUnavailable(turnID:"),
                       "the app routes a missing voice to its own action, not to a generic audio failure")
+    }
+
+    func testTheCoreHasNoCloudPlayPath() throws {
+        let surfaces = try source("Sources/HidCore/Surfaces.swift")
+        XCTAssertFalse(surfaces.contains("cloudPlayEligible"), "T02a is gone: no cloud play control")
+        let actions = try source("Sources/HidCore/Actions.swift")
+        XCTAssertFalse(actions.contains("requestCloudSpeech"), "no effect may ask for cloud audio")
+        XCTAssertFalse(actions.contains("cloudPlayTapped"), "no action may ask for cloud audio")
+        let machine = try source("Sources/HidCore/ConversationMachine.swift")
+        XCTAssertFalse(machine.contains("cloudPlaybackTurnID"), "no parallel cloud playback state")
+        XCTAssertTrue(machine.contains("private func voiceUnavailable"), "F2 keeps the local path")
     }
 
     func testTheCaptureLayerReportsOnlyFramesTheGateReleased() throws {

@@ -82,28 +82,49 @@ final class TimingAndPermissionTests: XCTestCase {
         XCTAssertTrue(h.state.retiredTurnIDs.contains(id))
     }
 
-    func testStopAfterTheSilenceHintFollowsTheGapPolicy() throws {
+    /// T10 / `F4` is the only local discard, and time alone decides it: with a partial-free ASR
+    /// stage every legitimate 1–3 s utterance also has no text yet (`QCD-101`).
+    func testStopAtOrAboveTheMinimumTurnLengthIsFinalizedNotDiscarded() throws {
+        let h = Harness()
+        let id = try h.startTurn(.a)
+        h.advance(1_900)                     // 1.9 s: no hint yet, still a real turn
+
+        let effects = h.send(.stopTapped)
+
+        let turn = try XCTUnwrap(h.state.turn(id), "a ≥300 ms turn is never discarded")
+        XCTAssertEqual(turn.phase, .translating, "Stop finalizes and waits for the broker's final")
+        XCTAssertNil(turn.reasonKey)
+        XCTAssertFalse(effects.contains { if case .sendCancel = $0 { return true } else { return false } },
+                       "the audio was streamed, so it must be ended, not cancelled")
+        XCTAssertTrue(effects.contains(.sendEnd(turnID: id, reason: .stop)))
+        XCTAssertTrue(effects.gaps.isEmpty, "no spec gap is reported for a plain Stop")
+    }
+
+    /// `F7`: the broker says nothing was said. The client keeps the card — unless the documented
+    /// `dropSilently` policy is configured, which is the only thing that removes it.
+    func testNothingHeardKeepsTheCardByDefault() throws {
         let h = Harness()
         let id = try h.startTurn(.a)
         h.advance(3_500)
+        h.send(.stopTapped)
 
-        let effects = h.send(.stopTapped)
+        h.send(.nothingHeard(turnID: id))
 
-        let turn = try XCTUnwrap(h.state.turn(id), "the provisional policy keeps the card")
-        XCTAssertEqual(turn.phase, .incomplete)
-        XCTAssertEqual(turn.footer, .cardNothingHeard)
-        XCTAssertEqual(effects.gaps, [.b6StopWithoutWords], "B6 is reported, not silently decided")
+        let turn = try XCTUnwrap(h.state.turn(id), "F7 keeps the card")
+        XCTAssertEqual(turn.phase, .rejected)
+        XCTAssertEqual(turn.reasonKey, .cardNothingHeard)
     }
 
-    func testDropSilentlyPolicyRemovesTheCardAndStillReportsTheGap() throws {
+    func testDropSilentlyPolicyRemovesTheCardOnTheServerVerdict() throws {
         let h = Harness(env: HidRuntimeEnvironment(policy: SpecGapPolicy(b6NoWordsStop: .dropSilently)))
         let id = try h.startTurn(.a)
         h.advance(3_500)
+        h.send(.stopTapped)
 
-        let effects = h.send(.stopTapped)
+        h.send(.nothingHeard(turnID: id))
 
-        XCTAssertNil(h.state.turn(id))
-        XCTAssertEqual(effects.gaps, [.b6StopWithoutWords])
+        XCTAssertNil(h.state.turn(id), "the alternative policy drops the card")
+        XCTAssertTrue(h.state.retiredTurnIDs.contains(id))
     }
 
     // MARK: §7 permission flow
@@ -153,7 +174,8 @@ final class TimingAndPermissionTests: XCTestCase {
 
         XCTAssertEqual(effects, [])
         XCTAssertTrue(h.state.turns.isEmpty)
-        XCTAssertEqual(h.state.dock, .disabled(.micDenied))
+        XCTAssertEqual(h.state.dockMode, .disabled)
+        XCTAssertEqual(h.state.dockCaption().fragments, [.micOff])
         XCTAssertFalse(h.state.talkButtonsEnabled)
     }
 
@@ -171,9 +193,11 @@ final class TimingAndPermissionTests: XCTestCase {
         XCTAssertFalse(effects.contains { $0.isTranslationRequest })
     }
 
-    // MARK: B2 banner precedence
+    // MARK: one banner slot, ranks 1-8 (delta §1.5)
 
-    func testTwoSimultaneousConditionsUseTheProvisionalOrderAndReportTheGap() {
+    /// D11 + delta §1.5: exactly one banner, the highest-ranked true condition, and **no** gap is
+    /// reported for precedence any more — the order is the design, not a provisional decision.
+    func testTwoSimultaneousConditionsRenderTheHighestRankAndSayWhyInTheCaption() {
         let h = Harness()
         h.state.network = .offline
         h.state.packs = .notInstalled
@@ -181,22 +205,23 @@ final class TimingAndPermissionTests: XCTestCase {
 
         let effects = h.send(.micPermissionChanged(.denied))
 
-        let selection = h.state.bannerSelection(h.machine.env.policy)
-        XCTAssertTrue(selection.competing, "three conditions are true at once")
-        XCTAssertEqual(selection.banner, .pairUnavailable, "provisional order: pair > mic > network")
-        XCTAssertTrue(effects.gaps.contains(.b2BannerPrecedence))
+        XCTAssertEqual(h.state.conversationBanner, .pairUnavailable, "rank 1 wins")
+        XCTAssertEqual(h.state.conversationBanner?.rank, 1)
+        XCTAssertEqual(h.state.dockFragments, [.pair, .micOff, .offline],
+                       "nothing is hidden: the caption names every true blocker")
+        XCTAssertFalse(effects.gaps.contains(.b2BannerPrecedence), "B2 is closed by D11")
     }
 
-    func testOfflineWithPacksUpgradesTheBannerToTheTypedVariant() throws {
+    /// `L01`: the typed fallback is not built, so offline-with-packs must behave exactly like
+    /// offline-without-packs. There is no `E2b` banner and no typed entry anywhere (delta §7.4).
+    func testOfflineWithPacksIsStillJustOfflineBecauseLocalMTIsUnbuilt() throws {
         let h = Harness()
         h.state.packs = .installed
         h.send(.reachabilityChanged(.offline))
 
-        let selection = h.state.bannerSelection(h.machine.env.policy)
-        XCTAssertEqual(selection.banner, .offlineTyped)
-        XCTAssertFalse(selection.competing, "one condition is not a precedence question")
-        XCTAssertTrue(h.state.typedEntryAvailable, "§8.2: both packs installed unlocks typed entry")
-        XCTAssertEqual(h.state.dock, .idle, "with packs the dock is not disabled for the typed path")
+        XCTAssertEqual(h.state.conversationBanner, .offline)
+        XCTAssertFalse(h.state.typedEntryAvailable, "L01: no typed entry in this build")
+        XCTAssertEqual(h.state.dockMode, .disabled)
     }
 
     func testOfflineWithoutPacksDisablesSpeechAndOffersNoTypedEntry() throws {
@@ -204,9 +229,10 @@ final class TimingAndPermissionTests: XCTestCase {
         h.state.packs = .notInstalled
         h.send(.reachabilityChanged(.offline))
 
-        XCTAssertEqual(h.state.dock, .disabled(.offline))
+        XCTAssertEqual(h.state.dockMode, .disabled)
+        XCTAssertEqual(h.state.dockCaption().fragments, [.offline])
         XCTAssertFalse(h.state.typedEntryAvailable)
-        XCTAssertEqual(h.state.bannerSelection(h.machine.env.policy).banner, .offlineNoPacks)
+        XCTAssertEqual(h.state.conversationBanner, .offline)
     }
 
     // MARK: pair availability (F5)
@@ -219,7 +245,8 @@ final class TimingAndPermissionTests: XCTestCase {
         h.state.mic = .granted
         let effects = h.send(.tapTalk(.b))
 
-        XCTAssertEqual(h.state.dock, .disabled(.pairUnavailable))
+        XCTAssertEqual(h.state.dockMode, .disabled)
+        XCTAssertEqual(h.state.dockCaption().fragments, [.pair])
         XCTAssertEqual(effects, [])
         XCTAssertEqual(h.state.turns.count, 1, "prior turns are untouched")
     }

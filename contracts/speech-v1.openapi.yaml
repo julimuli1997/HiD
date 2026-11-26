@@ -3,6 +3,16 @@ info:
   title: speech-v1 broker (Hungarian ↔ German speech pipeline)
   version: 1.0.0
   description: |
+    **Deployment note (2026-11-26):** this file is vendored from the broker and still carries the
+    cloud-era narrative below. The **deployed** personal broker runs the free self-hosted stack
+    instead — CPU `faster-whisper` ASR, a direct Apache-2.0 OPUS-MT pair, `providers.tts = "none"`,
+    `providerMode: "local"`, no provider key, no egress — and authenticates with a **static bearer
+    token** (no App Attest, no `/v1/session{,/challenge}`). Read
+    `docs/adr/0002-home-hosting.md`, `docs/adr/0003-free-self-hosted-local-pipeline.md` and
+    `docs/SPEECH-V1-LOCAL-DELTA.md` for the binding statement; the wire schema, the error registry
+    and the event names are unchanged. `/v1/synthesize` answers `422 tts.voice_unavailable` on
+    every call.
+
     Stateless broker for a single native iPhone conversation app. It accepts
     16 kHz mono PCM16 LE turn audio over `WSS /v1/conversation`, transcribes with
     Azure Speech realtime (`westeurope`), translates the single committed source
@@ -265,7 +275,7 @@ paths:
           - Client seq is strictly increasing per connection.
           - turnId is never reused within a connection.
           - Provider callbacks that arrive after cancel/end are dropped (fenced), never emitted.
-          - Deadlines - start ≤2000 ms, ASR final at end ≤1500 ms cloud/fixture and ≤3000 ms with the local on-host recogniser, MT ≤1000 ms (one 200 ms transient retry inside it). The broker advertises the value it enforces in `ready`.
+          - Deadlines - start ≤2000 ms, ASR final at end ≤1500 ms, MT ≤1000 ms (one 200 ms transient retry inside it).
         closeCodes:
           4400: Protocol violation
           4401: Unauthenticated
@@ -334,22 +344,10 @@ components:
         deadlinesMs:
           type: object
           properties:
-            asrFinal: {type: integer, enum: [1500, 3000]}
+            asrFinal: {type: integer, const: 1500}
             mt: {type: integer, const: 1000}
             ttsFirstFrame: {type: integer, const: 900}
             start: {type: integer, const: 2000}
-        local:
-          type: object
-          description: Present only when the free self-hosted stack is deployed (personal mode with a local model cache). Reports readiness of each engine; `providers` then names them (`local:...`) and `tts` is `none`.
-          properties:
-            asr: {type: object}
-            mt: {type: object}
-        legacy:
-          type: object
-          description: Legacy cloud provider keys found in the environment. They are ignored in a local deployment; only a count is reported, never a value.
-          properties:
-            providerKeysPresent: {type: integer}
-            used: {type: boolean}
         caps:
           type: object
           properties:

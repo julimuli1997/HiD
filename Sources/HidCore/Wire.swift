@@ -340,16 +340,21 @@ public enum RecoveryMap {
             .localModeForSession
 
         // --- client protocol bugs: abort the turn, never retry ---------------
-        case .pcmBadFrame, .pcmOverflow, .pcmEmpty,
+        case .pcmBadFrame, .pcmOverflow,
              .wsBadJson, .wsProtocolViolation, .wsBadSeq, .wsTurnRequired,
              .requestInvalid:
             .clientBug
+        // `pcm.empty` means the broker accepted **no** audio for the turn. That is not a client
+        // bug in the local pipeline: the client's own `VADGate` suppresses silence by design, so a
+        // silent turn legitimately uploads nothing and the broker answers `pcm.empty`. Treating it
+        // as "nothing was said" is the only mapping that does not turn a silence into a failure —
+        // `asr.no_speech` (the more common local answer) maps to the same client outcome.
+        case .pcmEmpty, .asrNoSpeech:
+            .noSpeech
         case .turnInProgress, .turnAlreadyFinished, .turnNotFound, .turnCancelled:
             .clientBug
 
         // --- ASR --------------------------------------------------------------
-        case .asrNoSpeech:
-            .noSpeech
         case .asrTimeout, .asrProviderUnavailable, .asrUnauthorized:
             .localDecode
         case .asrQuotaExceeded:

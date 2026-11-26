@@ -1,0 +1,24 @@
+Building for debugging...
+[Computing dependencies]
+Build complete! (0.94 secs)
+Test Suite 'Selected tests' started at 2026-11-26 15:46:45.193
+Test Suite 'QCLocalPartialFreeTests' started at 2026-11-26 15:46:45.195
+Test Case 'QCLocalPartialFreeTests.testQCLongPartialFreeTurnSurvivesStop' started at 2026-11-26 15:46:45.195
+/home/user/.hermes/profiles/dev-jobs/cache/scratch/t_6e84d048/ref/hid-translator/Tests/HidCoreTests/QCLocalPartialFreeTests.swift:30: error: QCLocalPartialFreeTests.testQCLongPartialFreeTurnSurvivesStop : XCTAssertEqual failed: ("rejected") is not equal to ("translating") - a turn whose audio was streamed must be finalized, not labelled 'Nothing heard'
+Test Case 'QCLocalPartialFreeTests.testQCLongPartialFreeTurnSurvivesStop' failed (0.003 seconds)
+Test Case 'QCLocalPartialFreeTests.testQCPartialFreeFinalIsStillTranslated' started at 2026-11-26 15:46:45.197
+/home/user/.hermes/profiles/dev-jobs/cache/scratch/t_6e84d048/ref/hid-translator/Tests/HidCoreTests/QCLocalPartialFreeTests.swift:57: error: QCLocalPartialFreeTests.testQCPartialFreeFinalIsStillTranslated : XCTAssertEqual failed: ("0") is not equal to ("1") - the committed final must be translated exactly once
+/home/user/.hermes/profiles/dev-jobs/cache/scratch/t_6e84d048/ref/hid-translator/Tests/HidCoreTests/QCLocalPartialFreeTests.swift:59: error: QCLocalPartialFreeTests.testQCPartialFreeFinalIsStillTranslated : XCTUnwrap failed: expected non-nil value of type "Turn" - 
+/home/user/.hermes/profiles/dev-jobs/cache/scratch/t_6e84d048/ref/hid-translator/Tests/HidCoreTests/QCLocalPartialFreeTests.swift:59: error: QCLocalPartialFreeTests.testQCPartialFreeFinalIsStillTranslated : XCTAssertEqual threw error "XCTestErrorWhileUnwrappingOptional()" - 
+Test Case 'QCLocalPartialFreeTests.testQCPartialFreeFinalIsStillTranslated' failed (0.001 seconds)
+Test Case 'QCLocalPartialFreeTests.testQCShortPartialFreeTurnIsNotDiscarded' started at 2026-11-26 15:46:45.198
+/home/user/.hermes/profiles/dev-jobs/cache/scratch/t_6e84d048/ref/hid-translator/Tests/HidCoreTests/QCLocalPartialFreeTests.swift:44: error: QCLocalPartialFreeTests.testQCShortPartialFreeTurnIsNotDiscarded : XCTAssertNotNil failed - a partial-free turn must not be discarded as 'no words'
+/home/user/.hermes/profiles/dev-jobs/cache/scratch/t_6e84d048/ref/hid-translator/Tests/HidCoreTests/QCLocalPartialFreeTests.swift:46: error: QCLocalPartialFreeTests.testQCShortPartialFreeTurnIsNotDiscarded : XCTUnwrap failed: expected non-nil value of type "Turn" - 
+/home/user/.hermes/profiles/dev-jobs/cache/scratch/t_6e84d048/ref/hid-translator/Tests/HidCoreTests/QCLocalPartialFreeTests.swift:46: error: QCLocalPartialFreeTests.testQCShortPartialFreeTurnIsNotDiscarded : XCTAssertEqual threw error "XCTestErrorWhileUnwrappingOptional()" - 
+Test Case 'QCLocalPartialFreeTests.testQCShortPartialFreeTurnIsNotDiscarded' failed (0.0 seconds)
+Test Suite 'QCLocalPartialFreeTests' failed at 2026-11-26 15:46:45.199
+	 Executed 3 tests, with 7 failures (2 unexpected) in 0.004 (0.004) seconds
+Test Suite 'Selected tests' failed at 2026-11-26 15:46:45.199
+	 Executed 3 tests, with 7 failures (2 unexpected) in 0.004 (0.004) seconds
+Note: Some test targets reported failures:
+  - HidCoreTests (XCTest)

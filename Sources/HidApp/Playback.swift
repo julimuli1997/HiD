@@ -5,11 +5,12 @@ import HidCore
 /// Playback: **the installed Apple voice, or text.** There is no broker TTS any more.
 ///
 /// With the local pipeline `/v1/synthesize` answers `422 tts.voice_unavailable`
-/// (`SPEECH-V1-LOCAL-DELTA` §4), so this type has exactly one audio source and two outcomes:
-/// speak with an exact-locale local voice, or throw `SpeechError.noVoiceForLocale` and let the
-/// app keep the translation on screen with the local-voice instructions. It never asks a server
-/// for audio, never substitutes a near-miss locale and never falls back to another language —
-/// `de-AT` is not `de-DE`, and an `en-*` voice is never used for Hungarian (ADR §3, TV-14).
+/// (`SPEECH-V1-LOCAL-DELTA` §4, ADR-003 §11.1(4)), so this type has exactly one audio source and
+/// two outcomes: speak with an exact-locale local voice, or throw `SpeechError.noVoiceForLocale`
+/// and let the app keep the translation on screen with the local-voice instructions. It never
+/// asks a server for audio, never substitutes a near-miss locale and never falls back to another
+/// language — `de-AT` is not `de-DE`, and an `en-*` voice is never used for Hungarian (ADR §3,
+/// TV-14).
 @MainActor
 final class SpeechPlayer: NSObject, SpeechPlaying, AVSpeechSynthesizerDelegate {
 
@@ -84,5 +85,4 @@ enum SpeechError: Error {
     case notPrepared
     /// No installed voice matches the target locale exactly — render the text instead.
     case noVoiceForLocale
-    case synthesisFailed
 }

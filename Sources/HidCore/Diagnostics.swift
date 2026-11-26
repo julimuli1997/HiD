@@ -15,12 +15,16 @@ public struct DiagnosticEvent: Sendable, Equatable, Codable {
         case turnCancel = "turn.cancel"
         case turnStaleDropped = "turn.stale_dropped"
         case asrPartial = "asr.partial"
+        /// Frames the client's own VAD gate released for upload — a count, never content.
+        /// Client-owned truth for a partial-free ASR stage (`SPEECH-V1-LOCAL-DELTA` §2).
         case captureVoiced = "capture.voiced"
         case asrFinal = "asr.final"
         case translationRequest = "mt.request"
         case translationFinal = "mt.final"
         case translationFailure = "mt.failure"
         case authToken = "auth.token"
+        /// Ordinary preferences made durable (load and write), plus the disposition. Never a value.
+        case settingsPersist = "settings.persist"
         case playbackStart = "tts.play.start"
         case playbackFinish = "tts.play.finish"
         case playbackUnavailable = "tts.play.unavailable"

@@ -18,7 +18,7 @@ final class TurnLifecycleTests: XCTestCase {
         XCTAssertEqual(turn.direction, Direction(speaker: .a))
         XCTAssertEqual(turn.direction.wireCode, "hu-de", "direction is fixed by the tapped button")
         XCTAssertEqual(h.state.activeTurnID, turn.id)
-        XCTAssertEqual(h.state.dock, .capturing(turn.id))
+        XCTAssertEqual(h.state.dockMode, .capturing(turn.id))
 
         XCTAssertTrue(effects.contains(.openCapture(turnID: turn.id, direction: turn.direction)))
         XCTAssertTrue(effects.contains(.sendStart(turnID: turn.id, direction: turn.direction)))
@@ -102,8 +102,10 @@ final class TurnLifecycleTests: XCTestCase {
     /// (D3, ADR §4 rule 3/4) — asserted on the client-route path where the app sends it.
     func testCommittedFinalIsTranslatedExactlyOnceOnTheClientRoute() throws {
         let h = Harness()
-        h.state.translationRoute = .client
         let id = try h.startTurn(.a)
+        // A speech turn starts on the broker-stream route; the client route is what `Retry` uses,
+        // so the test switches it after the turn exists (openTurn resets it).
+        h.state.translationRoute = .client
         h.send(.partial("Köszönöm"))
         h.send(.stopTapped)
 

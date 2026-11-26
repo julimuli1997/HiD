@@ -1,102 +1,163 @@
 import XCTest
 @testable import HidCore
 
-/// Spec §17 copy deck, §17.4 forbidden strings, and the B1–B6/G1/G2 registry.
+/// The closed copy deck: every key resolves, every paired set resolves twice, typography and
+/// forbidden-string scope are checked mechanically, and the deck's placeholder rows are an explicit
+/// whitelist instead of a blanket `%` ban (delta §10; implementer reading R6).
 final class CopyDeckTests: XCTestCase {
 
     private static let repoRoot = URL(fileURLWithPath: #filePath)
         .deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()
 
+    /// The only rows that may carry a positional placeholder. Base §17 already had four of these
+    /// (`card.noVoice`, `card.statusLine`, the two language-sheet rows); the delta adds five.
+    private static let placeholderKeys: Set<String> = [
+        "settings.service.broker.subline.verified",  // Verified %@.
+        "a11y.dock.summary.disabled",                // %@. Two talk buttons, disabled.
+        "a11y.value.unavailable.reason",             // Unavailable, %@
+        "dock.caption.overflow",                     // %1$@ + %2$d more
+        "card.noVoice",                              // No voice for %@ on this iPhone
+        "card.statusLine",                           // Not translated · %@
+        "sheet.pair.speakingNow",                    // Speaking now · %@
+        "sheet.pair.waitingFor",                     // Waiting for %@
+    ]
+
     // MARK: coverage
 
-    func testEverySpecDefinedKeyResolvesInAllThreeChromeLanguages() {
-        for key in CopyKey.allCases where key.isDefinedBySpec {
-            for language in UILanguage.allCases {
-                let entry = CopyDeck.resolve(key, language: language)
-                XCTAssertFalse(entry.text.isEmpty, "\(key.rawValue) missing in \(language.rawValue)")
-                XCTAssertFalse(entry.isProvisional, "\(key.rawValue) is spec copy, not provisional")
-            }
+    func testEveryKeyResolvesAndNoneFallsBackToItsOwnName() {
+        for key in CopyKey.allCases {
+            let entry = CopyDeck.resolve(key)
+            XCTAssertFalse(entry.text.isEmpty, "\(key.rawValue) resolved empty")
+            XCTAssertNotEqual(entry.text, key.rawValue, "\(key.rawValue) is missing from the table")
+            XCTAssertFalse(entry.isProvisional, "\(key.rawValue) must resolve from the deck")
         }
     }
 
-    func testGapKeysAreMarkedProvisionalAndNeverClaimedAsSpecCopy() {
-        let gapKeys: [CopyKey] = [.cardCancelledByUser, .cardNothingHeard]
-        for key in gapKeys {
-            XCTAssertFalse(key.isDefinedBySpec, "\(key.rawValue) has no approved spec string")
-            let entry = CopyDeck.resolve(key, language: .english)
-            XCTAssertTrue(entry.isProvisional, "\(key.rawValue) must be flagged as provisional")
-            XCTAssertNotNil(entry.gap, "\(key.rawValue) must name its gap")
+    func testEveryPairedSetResolvesInHungarianThenGerman() {
+        for set in PairedSet.allCases {
+            XCTAssertTrue(CopyDeck.hasPaired(set), "\(set.rawValue) is missing from the paired table")
+            let hu = CopyDeck.resolve(set, language: .hungarian)
+            let de = CopyDeck.resolve(set, language: .german)
+            XCTAssertFalse(hu.text.isEmpty, "\(set.rawValue).hu empty")
+            XCTAssertFalse(de.text.isEmpty, "\(set.rawValue).de empty")
+            XCTAssertEqual(hu.speechLocale, "hu-HU")
+            XCTAssertEqual(de.speechLocale, "de-DE")
+            XCTAssertNotEqual(hu.text, de.text, "\(set.rawValue) would render the same twice")
+            XCTAssertTrue(hu.isPairedElement && de.isPairedElement)
         }
     }
 
-    // MARK: exact strings from §17
-
-    func testDockAndStatusStringsMatchTheSpec() {
-        XCTAssertEqual(CopyDeck.resolve(.dockStop, language: .hungarian).text, "Stop")
-        XCTAssertEqual(CopyDeck.resolve(.dockListening, language: .hungarian).text, "Hallgatom")
-        XCTAssertEqual(CopyDeck.resolve(.dockListening, language: .german).text, "Ich höre zu")
-        XCTAssertEqual(CopyDeck.resolve(.cardTranslating, language: .hungarian).text, "Fordítás…")
-        XCTAssertEqual(CopyDeck.resolve(.cardTranslating, language: .german).text, "Wird übersetzt…")
-        XCTAssertEqual(CopyDeck.resolve(.cardStillTranslating, language: .german).text, "Wird noch übersetzt…")
+    /// Every deck row that carries a placeholder is one of the documented templates, and every
+    /// documented template carries one. That is the narrowed rule of R6: the strings are not
+    /// reworded to satisfy a test.
+    func testPercentSignsExistOnlyInTheDocumentedTemplates() {
+        let found = Set(CopyDeckTable.english.filter { $0.value.contains("%") }.keys)
+        XCTAssertEqual(found, Self.placeholderKeys)
     }
 
-    func testReasonStringsAreExactlyTheThreePlusOne() {
-        XCTAssertEqual(CopyDeck.resolve(.errorNoConnection, language: .english).text, "No connection")
-        XCTAssertEqual(CopyDeck.resolve(.errorNoConnection, language: .hungarian).text, "Nincs kapcsolat")
-        XCTAssertEqual(CopyDeck.resolve(.errorNoConnection, language: .german).text, "Keine Verbindung")
-        XCTAssertEqual(CopyDeck.resolve(.errorServiceUnavailable, language: .english).text, "Service unavailable")
-        XCTAssertEqual(CopyDeck.resolve(.errorTimeout, language: .hungarian).text, "A szolgáltatás túl sokáig tartott")
-        XCTAssertEqual(CopyDeck.resolve(.errorCouldNotProcess, language: .german).text, "Diese Aufnahme konnte nicht verarbeitet werden")
+    // MARK: exact strings from the normative documents
+
+    func testTheDeltaStringsThatCarryPolicyAreByteExact() {
+        XCTAssertEqual(CopyDeck.resolve(.infoPlistMicUsage).text,
+                       "Híd uses the microphone only while you hold a turn.")
+        XCTAssertEqual(CopyDeck.resolve(.privacyStorageTurns).text,
+                       "Turns stay in memory for this conversation only, and the app saves nothing. The broker keeps no copy.")
+        XCTAssertEqual(CopyDeck.resolve(.dockCaptionBrokerMissing).text, "Not set up")
+        XCTAssertEqual(CopyDeck.resolve(.dockCaptionServiceUnavailable).text, "Service unavailable")
+        XCTAssertEqual(CopyDeck.resolve(.settingsServiceBrokerSublineSaved).text, "Saved — not verified yet.")
+        XCTAssertEqual(CopyDeck.resolve(.settingsServiceBrokerSublineVerified).text, "Verified %@.")
+        XCTAssertEqual(CopyDeck.resolve(.bannerServiceUnavailableTitle).text, "The service isn’t available")
+        XCTAssertEqual(CopyDeck.resolve(.dockCaptionOverflow).text, "%1$@ + %2$d more")
     }
 
-    /// D9: the endonyms never translate, in any chrome language.
+    /// Base §17's three character-only edits (§10.1) plus the two superseded rows, which must not
+    /// exist in the table at all.
+    func testSupersededBaseRowsAreGoneAndTheThreeApostropheEditsLanded() {
+        XCTAssertNil(CopyDeckTable.english["privacy.storage.body"],
+                     "the superseded storage sentence must not ship")
+        XCTAssertNil(CopyDeckTable.english["dock.caption.combined"],
+                     "combined captions are replaced by the join rule")
+        XCTAssertEqual(CopyDeck.resolve(.bannerOfflineTitle).text, "You’re offline")
+        XCTAssertEqual(CopyDeck.resolve(.bannerPairTitle).text, "Hungarian ↔ German isn’t available right now")
+        XCTAssertEqual(CopyDeck.resolve(.bannerPairBody).text,
+                       "The translation service can’t handle this pair at the moment. Nothing was lost.")
+    }
+
+    func testBilingualSurfacesAreTwoElementsNotOneString() {
+        let hu = CopyDeck.resolve(.clearConfirmation, language: .hungarian)
+        let de = CopyDeck.resolve(.clearConfirmation, language: .german)
+        XCTAssertTrue(hu.text.hasPrefix("Minden beszélgetés törlődik"))
+        XCTAssertTrue(de.text.hasPrefix("Alle Übersetzungen werden"))
+        XCTAssertFalse(hu.text.contains(de.text), "the two halves must not be concatenated")
+    }
+
     func testEndonymsNeverTranslate() {
-        for language in UILanguage.allCases {
-            XCTAssertEqual(CopyDeck.resolve(.dockSpeakerA, language: language).text, "Magyar")
-            XCTAssertEqual(CopyDeck.resolve(.dockSpeakerB, language: language).text, "Deutsch")
-        }
         XCTAssertEqual(Language.hungarian.endonym, "Magyar")
         XCTAssertEqual(Language.german.endonym, "Deutsch")
+        XCTAssertEqual(CopyDeck.resolve(.pairChip).text, "Magyar ⇄ Deutsch")
     }
 
-    /// §11.4: the clear body is bilingual by design (HU then DE), not chrome-localised.
-    func testClearConfirmationBodyIsBilingual() {
-        let body = CopyDeck.resolve(.clearConfirmationBody, language: .english)
-        XCTAssertTrue(body.isBilingual)
-        XCTAssertTrue(body.text.contains("Minden beszélgetés törlődik erről a telefonról."))
-        XCTAssertTrue(body.text.contains("Alle Übersetzungen werden von diesem Telefon gelöscht."))
-    }
+    // MARK: forbidden strings (delta §10.7, scoped)
 
-    // MARK: §17.4 forbidden strings
-
-    func testNoCopyImpliesDetectionOrAnEstimate() {
+    func testNoStringMakesADetectionOrEstimateClaim() {
         let forbidden = [
             "detect", "Detect", "erkannt", "felismer", "auto-detect", "Auto-detect",
-            "recognised", "recognized", "%", "almost there", "about 3 seconds",
-            "never leaves your device", "works everywhere"
+            "recognised", "recognized", "almost there", "about 3 seconds",
+            "never leaves your device", "works everywhere",
         ]
-        for key in CopyKey.allCases {
-            for language in UILanguage.allCases {
-                let text = CopyDeck.resolve(key, language: language).text
-                for needle in forbidden {
-                    XCTAssertFalse(text.contains(needle),
-                                   "\(key.rawValue)/\(language.rawValue) contains forbidden \"\(needle)\": \(text)")
-                }
+        for (key, text) in CopyDeckTable.english {
+            let lowered = text.lowercased()
+            for needle in forbidden {
+                XCTAssertFalse(lowered.contains(needle.lowercased()),
+                               "\(key) contains a forbidden claim \"\(needle)\": \(text)")
             }
         }
     }
 
-    /// The one legitimate "offline" claim is qualified and gated on the capability flag.
-    func testOfflineClaimsAreQualified() {
-        let english = CopyKey.allCases
-            .map { CopyDeck.resolve($0, language: .english).text }
-            .joined(separator: " ")
-        if english.lowercased().contains("offline") {
-            XCTAssertTrue(english.contains("offline · text only") || english.contains("works offline")
-                          || english.contains("needs an internet connection")
-                          || english.contains("needs a connection"),
-                          "an offline claim must be qualified")
+    /// §10.7 scopes the ban to configuration/connection claims and titles, and sanctions exactly
+    /// four occurrences. A positive `Verified` outside them, or `Error` as a claim, is a defect.
+    func testVerifiedAndErrorAppearOnlyWhereTheDeckSanctionsThem() {
+        let sanctionedVerified: Set<String> = [
+            "settings.service.broker.subline.verified",
+            "settings.service.broker.subline.saved",
+            "a11y.announce.brokerSaved",
+            "a11y.announce.brokerRejected",
+        ]
+        for (key, text) in CopyDeckTable.english where text.contains("Verified") {
+            XCTAssertTrue(sanctionedVerified.contains(key), "positive Verified outside the four: \(key)")
         }
+        let errorTitles = CopyDeckTable.english.filter { $0.value == "Error" || $0.value == "Oops" }
+        XCTAssertTrue(errorTitles.isEmpty, "Error/Oops may never be a title")
+        let sanctionedError: Set<String> = ["settings.service.broker.detail.lastError"]
+        for (key, text) in CopyDeckTable.english where text.contains("Error") {
+            XCTAssertTrue(sanctionedError.contains(key), "Error as a claim outside the label: \(key)")
+        }
+    }
+
+    func testNoConsentOrEngineVocabularyShips() {
+        // `sheet.pair.onDevice` is a **retained but suppressed** base row (§10.1): it must never
+        // render under `L01`, which the UI enforces by not building the typed sheet at all. The ban
+        // applies to every other string.
+        let banned: Set<String> = [
+            "Disagree", "Review and agree", "Send speech to the service?",
+            "Anonymous", "End-to-end encrypted", "Connected", "Token valid",
+            "Works offline", "No connection needed", "HD voice", "Premium voice",
+            "Access token", "Retrying…", "Resuming", "Reconnecting", "Continue where you left off",
+        ]
+        for (key, text) in CopyDeckTable.english where key != "sheet.pair.onDevice" {
+            for needle in banned {
+                XCTAssertFalse(text.contains(needle), "\(key) contains banned copy \"\(needle)\": \(text)")
+            }
+        }
+        XCTAssertFalse(CopyDeckTable.english["dock.typeInstead", default: ""].isEmpty,
+                       "the suppressed row is retained in the deck, not deleted")
+    }
+
+    /// `Translation failed` may not describe something the user caused (base §17.7, delta §6.4).
+    /// The one other carrier is `B02`'s mid-turn announcement, which the deck issues on purpose.
+    func testTranslationFailedIsOnlyAFailureTitle() {
+        let carriers = CopyDeckTable.english.filter { $0.value.contains("Translation failed") }.keys
+        XCTAssertEqual(Set(carriers), ["card.failed", "a11y.announce.b02.midTurn"])
     }
 
     // MARK: spec-gap registry
@@ -110,6 +171,11 @@ final class CopyDeckTests: XCTestCase {
             XCTAssertTrue(markdown.contains(gap.upstreamCard),
                           "docs/SPEC-GAPS.md does not name the upstream owner of \(gap.rawValue)")
         }
+    }
+
+    func testOnlyTheBackgroundRetentionGapIsStillOpen() {
+        let open = SpecGapID.allCases.filter(\.isOpen)
+        XCTAssertEqual(open, [.g2BackgroundRetention])
     }
 
     // MARK: diagnostics

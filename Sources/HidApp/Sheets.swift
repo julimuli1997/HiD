@@ -1,111 +1,8 @@
 import HidCore
 import SwiftUI
 
-/// §5.4 language sheet. The one intentionally bilingual chrome label (§17).
-struct LanguageSheetView: View {
-    @Bindable var model: AppModel
-    @Environment(\.dismiss) private var dismiss
-    @Environment(\.colorScheme) private var scheme
-
-    private var state: AppState { model.state }
-    private var activeTurn: Turn? { state.activeTurn }
-
-    var body: some View {
-        VStack(alignment: .leading, spacing: 14) {
-            Text("Nyelvek · Sprachen")
-                .font(.system(size: 19, weight: .bold))
-                .padding(.top, 22)
-
-            Text(subtitle)
-                .font(.system(size: 13))
-                .foregroundStyle(Theme.inkSecondary(scheme))
-
-            VStack(spacing: 0) {
-                row(for: .a)
-                Divider()
-                row(for: .b)
-            }
-            .background(Theme.card(scheme), in: RoundedRectangle(cornerRadius: 16, style: .continuous))
-
-            Text("The pair is fixed. Changing the app's language never changes what you speak "
-                 + "or what the phone answers.")
-                .font(.system(size: 11.5))
-                .foregroundStyle(Theme.inkTertiary(scheme))
-
-            Spacer(minLength: 0)
-
-            Button(activeTurn == nil ? "Done" : "Close") { dismiss() }
-                .frame(maxWidth: .infinity, minHeight: 50)
-                .buttonStyle(.bordered)
-        }
-        .padding(.horizontal, Theme.pageMargin)
-        .presentationDetents([.medium])
-        .presentationDragIndicator(.visible)
-    }
-
-    private var subtitle: String {
-        if let activeTurn {
-            return "A turn is running. Finish it before switching. "
-                + "\(activeTurn.direction.speaker.letter) · \(activeTurn.direction.source.endonym)"
-        }
-        return "Only Hungarian and German are supported in this version. Tap your language to start speaking."
-    }
-
-    private func row(for speaker: Speaker) -> some View {
-        let direction = Direction(speaker: speaker)
-        let isActive = activeTurn?.direction.speaker == speaker
-        let isOther = activeTurn != nil && !isActive
-        let role: Theme.Role = speaker == .a ? .speakerA : .speakerB
-
-        return Button {
-            dismiss()
-            model.send(.tapTalk(speaker))
-        } label: {
-            HStack(spacing: 12) {
-                LetterDisc(letter: speaker.letter, role: role, size: 26)
-                VStack(alignment: .leading, spacing: 2) {
-                    Text(speaker.language.endonym)
-                        .font(.system(size: 17, weight: .semibold))
-                    Text(subline(for: speaker, active: isActive, other: isOther, direction: direction))
-                        .font(.system(size: 12.5))
-                        .foregroundStyle(Theme.inkSecondary(scheme))
-                }
-                Spacer()
-                if isActive {
-                    // N4: the subline names the *active* speaker, never a hard-coded "A".
-                    Text(model.copy(.dockStop))
-                        .font(.system(size: 13, weight: .semibold))
-                } else {
-                    Image(systemName: "chevron.right").font(.system(size: 12, weight: .semibold))
-                        .foregroundStyle(Theme.inkTertiary(scheme))
-                }
-            }
-            .padding(.horizontal, 14)
-            .frame(minHeight: 62)
-            .background(
-                isActive
-                    ? Theme.paint(role, scheme).tint
-                    : Color.clear
-            )
-        }
-        .disabled(isOther)
-        .opacity(isOther ? 0.55 : 1)
-    }
-
-    private func subline(for speaker: Speaker, active: Bool, other: Bool, direction: Direction) -> String {
-        if active { return "Speaking now · \(elapsedText())" }
-        if other { return "Waiting for \(activeTurn?.direction.speaker.letter ?? "")" }
-        return "→ \(direction.target.endonym)"
-    }
-
-    private func elapsedText() -> String {
-        guard let started = activeTurn?.startedAt else { return "0:00" }
-        let seconds = max(0, Int(Date().timeIntervalSince(started)))
-        return String(format: "%d:%02d", seconds / 60, seconds % 60)
-    }
-}
-
-/// §7.1 first-use rationale. Rationale first, system prompt second — never the reverse.
+/// The microphone rationale (`P1`). Microphone use only: no processing claim, not a consent
+/// surface, and `Not now` changes nothing at all (§4.1, §4.4).
 struct RationaleSheet: View {
     @Bindable var model: AppModel
     @Environment(\.dismiss) private var dismiss
@@ -119,125 +16,249 @@ struct RationaleSheet: View {
                 .background(Theme.panel(scheme), in: Circle())
                 .padding(.top, 24)
 
-            Text("Speak to translate")
+            Text(model.copy(.micRationaleTitle))
                 .font(.system(size: 23, weight: .bold))
+                .multilineTextAlignment(.center)
+                .accessibilityAddTraits(.isHeader)
 
-            VStack(alignment: .leading, spacing: 10) {
-                PairedRow(
-                    language: .hungarian,
-                    text: "A mikrofon csak akkor kapcsol be, amikor megérinti a saját nyelvét. "
-                        + "A felvételt a saját szervere dolgozza fel — külső fordítási "
-                        + "szolgáltatást nem használ."
-                )
-                PairedRow(
-                    language: .german,
-                    text: "Das Mikrofon wird nur aktiv, wenn Sie Ihre Sprache antippen. "
-                        + "Die Aufnahme wird auf Ihrem eigenen Server verarbeitet — ein externer "
-                        + "Übersetzungsdienst wird nicht verwendet."
-                )
-                Text("Your recording is processed on your own server — no external translation "
-                     + "service is involved.")
-                    .font(.system(size: 12))
-                    .foregroundStyle(Theme.inkSecondary(scheme))
-                    .padding(.top, 2)
-            }
-            .padding(14)
-            .background(Theme.card(scheme), in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+            PairedBlock(model: model, set: .micRationale)
 
             HStack(spacing: 6) {
                 Image(systemName: "lock").font(.system(size: 11))
-                Text("You can turn this off any time in iOS Settings.")
+                Text(model.copy(.micRationaleFine))
                     .font(.system(size: 11.5))
             }
             .foregroundStyle(Theme.inkTertiary(scheme))
 
             Spacer(minLength: 0)
 
-            // ADR §8 wants a "Don't send" (Local mode) choice here. The spec defines only
-            // Continue / Not now, so no invented third action ships — see SPEC-GAPS g1.
-            Button("Continue") {
-                model.send(.setConsent(.granted))
-                model.requestSystemPermissionNow()
-                dismiss()
-            }
-            .frame(maxWidth: .infinity, minHeight: 50)
-            .buttonStyle(.borderedProminent)
+            // §4.4: `Not now` dismisses and changes nothing — no prompt, no capture, no consent
+            // state, no banner. The next tap re-opens this sheet.
+            HStack(spacing: 10) {
+                Button(model.copy(.actionNotNow)) {
+                    dismiss()
+                    model.send(.rationaleDismissed)
+                }
+                .frame(maxWidth: .infinity, minHeight: 50)
+                .buttonStyle(.bordered)
 
-            Button("Not now") {
-                model.send(.rationaleDismissed)
-                dismiss()
+                Button(model.copy(.actionContinue)) {
+                    dismiss()
+                    model.requestSystemPermissionNow()
+                }
+                .frame(maxWidth: .infinity, minHeight: 50)
+                .buttonStyle(.borderedProminent)
             }
-            .frame(maxWidth: .infinity, minHeight: 50)
-            .buttonStyle(.bordered)
+            .font(.system(size: 16, weight: .semibold))
         }
         .padding(.horizontal, Theme.pageMargin)
-        .padding(.bottom, 22)
+        .padding(.bottom, 24)
         .presentationDetents([.medium])
+        .presentationDragIndicator(.visible)
     }
 }
 
-/// §8.3 typed fallback sheet (only reachable when `offlinePairAvailable`).
-struct TypedFallbackView: View {
+/// The cloud-consent sheet (`B03`, `CN1`). A decision, not a preference: no switch, no checkbox, no
+/// preselected value, no default, and the two actions are always visible (§3.2).
+struct ConsentSheet: View {
+    @Bindable var model: AppModel
+    @Environment(\.colorScheme) private var scheme
+    @Environment(\.dynamicTypeSize) private var typeSize
+    @AccessibilityFocusState private var focus: FocusTarget?
+
+    private enum FocusTarget: Hashable { case title }
+
+    var body: some View {
+        VStack(spacing: 14) {
+            Text(model.copy(.consentTitle))
+                .font(.system(size: Theme.size(.consentTitle, typeSize), weight: .bold))
+                .multilineTextAlignment(.center)
+                .padding(.top, 22)
+                .accessibilityAddTraits(.isHeader)
+                .accessibilityFocused($focus, equals: .title)
+
+            ScrollView {
+                VStack(alignment: .leading, spacing: 14) {
+                    Text(model.copy(.consentLead))
+                        .font(.system(size: Theme.size(.paired, typeSize)))
+                        .foregroundStyle(Theme.inkSecondary(scheme))
+                        .lineSpacing(Theme.lineSpacing(typeSize))
+                        .fixedSize(horizontal: false, vertical: true)
+
+                    ForEach(Array(model.consentSheetRows.enumerated()), id: \.offset) { _, row in
+                        VStack(alignment: .leading, spacing: 6) {
+                            PairedLine(language: .hungarian, text: row.hu)
+                            PairedLine(language: .german, text: row.de)
+                        }
+                        .padding(12)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .background(Theme.card(scheme), in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+                    }
+                }
+                .padding(.vertical, 4)
+            }
+            .frame(maxHeight: 340)
+
+            // Affirm and decline are the same size and neither is preselected or auto-focused.
+            VStack(spacing: 10) {
+                Button {
+                    model.grantConsent()
+                } label: {
+                    Text(model.copy(.consentAgree))
+                        .font(.system(size: 16, weight: .semibold))
+                        .frame(maxWidth: .infinity, minHeight: 50)
+                }
+                .buttonStyle(.borderedProminent)
+                .accessibilityHint(model.copy(.a11yHintConsentAgree))
+
+                Button {
+                    model.declineConsent()
+                } label: {
+                    Text(model.copy(.actionNotNow))
+                        .font(.system(size: 16, weight: .semibold))
+                        .frame(maxWidth: .infinity, minHeight: 50)
+                }
+                .buttonStyle(.bordered)
+                .accessibilityHint(model.copy(.a11yHintConsentNotNow))
+            }
+        }
+        .padding(.horizontal, Theme.pageMargin)
+        .padding(.bottom, 20)
+        .presentationDetents([.large])
+        .presentationDragIndicator(.visible)
+        // A scrim tap, a drag and escape are all `Not now` — never `agree` (§9.5).
+        .interactiveDismissDisabled(false)
+        .onDisappear {
+            if model.state.consent == .sheetOpen { model.declineConsent() }
+        }
+        .accessibilityElement(children: .contain)
+        .accessibilityAddTraits(.isModal)
+        .onAppear { focus = .title }
+    }
+}
+
+/// §5.4 language sheet. The pair is fixed; the endonyms never translate (D9).
+struct LanguageSheetView: View {
     @Bindable var model: AppModel
     @Environment(\.dismiss) private var dismiss
     @Environment(\.colorScheme) private var scheme
-    @State private var direction: Speaker = .a
-    @State private var result: String?
+
+    private var state: AppState { model.state }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 14) {
-            Text(model.copy(.dockTypeInstead))
+            Text(model.copy(.sheetPairTitle))
                 .font(.system(size: 19, weight: .bold))
                 .padding(.top, 22)
+                .accessibilityAddTraits(.isHeader)
 
-            Text(result == nil
-                 ? "On-device Hungarian ↔ German · works offline"
-                 : "Translated on this device")
-                .font(.system(size: 12.5))
+            Text(subtitle)
+                .font(.system(size: 13))
                 .foregroundStyle(Theme.inkSecondary(scheme))
 
-            Picker("Direction", selection: $direction) {
-                Text("A · Magyar → Deutsch").tag(Speaker.a)
-                Text("B · Deutsch → Magyar").tag(Speaker.b)
+            VStack(spacing: 0) {
+                row(for: .a)
+                Divider()
+                row(for: .b)
             }
-            .pickerStyle(.segmented)
+            .background(Theme.card(scheme), in: RoundedRectangle(cornerRadius: 16, style: .continuous))
 
-            TextEditor(text: $model.typedDraft)
-                .font(.system(size: 16))
-                .frame(minHeight: 86)
-                .padding(8)
-                .background(Theme.panel(scheme), in: RoundedRectangle(cornerRadius: Theme.panelRadius, style: .continuous))
-                .accessibilityLabel("Text to translate")
-
-            if let result {
-                VStack(alignment: .leading, spacing: 6) {
-                    Text(Direction(speaker: direction).targetLanguageTag)
-                        .font(.system(size: 10.5, weight: .bold))
-                        .tracking(0.55)
-                        .foregroundStyle(Theme.inkTertiary(scheme))
-                    PronouncedText(
-                        text: result,
-                        language: Direction(speaker: direction).targetLocale,
-                        fontSize: 20,
-                        weight: .semibold,
-                        color: Theme.inkPrimary(scheme)
-                    )
-                }
-                .padding(12)
-                .background(Theme.panel(scheme), in: RoundedRectangle(cornerRadius: Theme.panelRadius, style: .continuous))
-            }
+            Text(model.copy(.sheetPairFooter))
+                .font(.system(size: 11.5))
+                .foregroundStyle(Theme.inkTertiary(scheme))
 
             Spacer(minLength: 0)
 
-            Button("Translate") {
-                model.translateTyped(text: model.typedDraft, speaker: direction) { result = $0 }
-            }
-            .frame(maxWidth: .infinity, minHeight: 50)
-            .buttonStyle(.borderedProminent)
-            .disabled(model.typedDraft.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
+            Button(model.copy(.sheetPairDone)) { dismiss() }
+                .frame(maxWidth: .infinity, minHeight: 50)
+                .buttonStyle(.bordered)
         }
         .padding(.horizontal, Theme.pageMargin)
-        .padding(.bottom, 22)
-        .presentationDetents([.medium, .large])
+        .presentationDetents([.medium])
+        .presentationDragIndicator(.visible)
+    }
+
+    /// While a start-blocker is true the sheet says so instead of offering a tap that cannot start
+    /// (`sheet.pair.blocked`, `sheet.pair.unavailableRow`).
+    private var subtitle: String {
+        if state.dockDisabled { return model.copy(.sheetPairBlocked) }
+        if let active = state.activeTurn {
+            return model.copy(.sheetPairRunningSubtitle) + " " + active.direction.speaker.letter
+        }
+        return model.copy(.sheetPairSubtitle)
+    }
+
+    private func row(for speaker: Speaker) -> some View {
+        let language = speaker.language
+        let role: Theme.Role = speaker == .a ? .speakerA : .speakerB
+
+        return Button {
+            dismiss()
+            model.send(.tapTalk(speaker))
+        } label: {
+            HStack(spacing: 12) {
+                LetterDisc(letter: speaker.letter, role: role, size: 28)
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(language.endonym)
+                        .font(.system(size: 16, weight: .semibold))
+                        .foregroundStyle(Theme.inkPrimary(scheme))
+                    Text("→ \(language.other.endonym)")
+                        .font(.system(size: 12))
+                        .foregroundStyle(Theme.inkSecondary(scheme))
+                }
+                Spacer()
+                if state.dockDisabled {
+                    Text(model.copy(.sheetPairUnavailableRow))
+                        .font(.system(size: 12, weight: .semibold))
+                        .foregroundStyle(Theme.inkSecondary(scheme))
+                }
+            }
+            .padding(.horizontal, 14)
+            .frame(minHeight: 56)
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .disabled(state.dockDisabled)
+    }
+}
+
+/// One element of a paired block: its own label column and its own speech language (§10.3).
+struct PairedLine: View {
+    let language: Language
+    let text: String
+    @Environment(\.colorScheme) private var scheme
+    @Environment(\.dynamicTypeSize) private var typeSize
+
+    var body: some View {
+        HStack(alignment: .firstTextBaseline, spacing: 10) {
+            Text(language.endonym)
+                .font(.system(size: Theme.size(.settingsSubline, typeSize), weight: .semibold))
+                .frame(width: 64, alignment: .leading)
+                .foregroundStyle(Theme.inkSecondary(scheme))
+            PronouncedText(
+                text: text,
+                language: language.locale,
+                fontSize: Theme.size(.paired, typeSize),
+                weight: .regular,
+                color: Theme.inkPrimary(scheme)
+            )
+        }
+    }
+}
+
+/// A whole paired surface: Hungarian first, then German, as two separate elements.
+struct PairedBlock: View {
+    let model: AppModel
+    let set: PairedSet
+    @Environment(\.colorScheme) private var scheme
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            PairedLine(language: .hungarian, text: model.paired(set, .hungarian))
+            PairedLine(language: .german, text: model.paired(set, .german))
+        }
+        .padding(12)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(Theme.card(scheme), in: RoundedRectangle(cornerRadius: 16, style: .continuous))
     }
 }
