@@ -746,3 +746,104 @@ observed **on the physical device** — only that it is observed on the same sou
 that the signed build carrying it is installed. The independent gates (`t_f09d4914`, `t_7497c898`,
 `t_f40a78f6`, release `t_73f156fd`) still own their verdicts; a host or simulator result is not a phone
 result.
+
+## 14. Candidates **1.1 (7)** and **1.1 (8)** — the audio-route cancel and the realtime-tap trap, 2026-11-26
+
+Card `t_d11133e8`. Two defects lived in the same path; the first one hid the second.
+
+### 14.1 The defect, as the broker measured it
+
+`hid-broker` on `your-host`, 2026-11-26 20:45:56–58Z and 20:46:44–45Z, both directions:
+
+```
+ws.turn_started  direction=hu-de  turn=f7957bd1…
+turn.cancelled   outcome=cancelled  reason="route_change"  dropped=0
+```
+
+`dropped: 0` is the tell: no PCM frame had arrived, so the turn ended before audio started. No
+`asr.final` was ever produced, on 1.1 (5) or 1.1 (6). `Sources/HidApp/HidApp.swift` mapped **every**
+`AVAudioSession.routeChangeNotification` to `handleInterruption(.interruption)`, and
+`AudioCapture.start` calls `setCategory(.record, …)` + `setActive(true)` on every turn start — which
+post `.categoryChange` / `.routeConfigurationChange` themselves. The turn cancelled the microphone it
+had just opened. The state machine was correct; the subscription was not. (The Python QC probe
+completes rounds because it has no `AVAudioSession`.)
+
+### 14.2 What changed
+
+- **`e72a9e8`** — the rule moved into `HidCore` where it is testable on Linux:
+  `AudioRouteReason` + `AudioRoutePolicy.interruptsTurn(_:)` (only `.oldDeviceUnavailable` and
+  `.noSuitableRouteForCategory` end a capture), `Action.audioRouteChanged(_:)`, and an
+  `audio.route_ignored` diagnostic that carries the reason. `HidApp` passes the raw `userInfo`
+  reason; `AppModel` maps `AVAudioSession.RouteChangeReason` onto the core type, and an
+  unrecognised raw value becomes `.unknown` = inert. `interruptionNotification` behaviour is
+  unchanged; `CancelReason` is not widened; no wire event and no contract change.
+- **`26fb2b7`** — with the route fix in place a turn finally survived its microphone setup and then
+  trapped on the **first** buffer: `EXC_BREAKPOINT`/SIGTRAP, `_dispatch_assert_queue_fail` →
+  `swift_task_checkIsolatedSwift` → `closure #2 in AudioCapture.start`, on
+  `RealtimeMessenger.mServiceQueue` (reports `Hid-2026-11-26-220338.ips`, `-220417.ips`). The tap
+  block was a plain trailing closure inside the `@MainActor` class, so it inherited main-actor
+  isolation. The block is now an explicitly `@Sendable` value passed as `block:`, the converter and
+  target format live in `ConverterBox` (`@unchecked Sendable`, single tap-thread owner), and
+  `convert` became the file-scope `convertTapBuffer`.
+- **`98766ee`** bumps `CURRENT_PROJECT_VERSION` 6 → 7 (8 in `26fb2b7`) so `devicectl` can tell the
+  builds apart.
+
+### 14.3 RED → GREEN, reproduced independently
+
+| # | Instrument | Result |
+|---|---|---|
+| 1 | behavioural RED at `70b8a16`: a capturing turn driven through the shipping wiring (`.interrupted(.interruption)`, i.e. what `handleInterruption` sends) | **RED**: `activeTurnID` nil, phase `incomplete`, `cancel [.route_change]` — the card's test (a) fails for the measured reason, not merely because a symbol is missing |
+| 2 | tap guard RED: `70b8a16`'s `AudioCapture.swift` inside an otherwise `26fb2b7` tree → `check_app_static.py` | **RED, exit 1**, exactly four problems: not `@Sendable`, not passed as `block:`, trailing closure, `convertTapBuffer` not at file scope |
+| 3 | `swift test` at `26fb2b7` | **221 tests, 0 failures** (215 baseline + 6 `AudioRouteTests`) |
+| 4 | `swift test --filter AudioRoute` | **6/6** |
+| 5 | `python3 tools/check_app_static.py` | exit 0 on the fixed tree |
+| 6 | `python3 tools/check_app_static.py --self-test` | exit 0, **25/25 negative controls fire** (the 21 previous + the 4 realtime-tap rules, added here — they were the only rules in the file without a control). The four new controls require their *own* message, so another rule firing is not counted as a detection, and a mutation whose anchor text vanished fails loudly instead of passing vacuously |
+| 7 | `python3 tools/generate_contracts.py --check` | clean |
+
+**Why the tap trap has no Linux XCTest, and why the static guard is the accepted mechanism.**
+The trap is not a state-machine rule: it is an actor-isolation property that fires only when
+AVFoundation invokes the block on its own `RealtimeMessenger` queue, and `AVFAudio` does not exist on
+Linux. `Sources/HidApp` is not in `Package.swift`, so `xcodebuild` on macOS is the only compiler that
+sees that call site at all. A compile-time equivalent is conceivable — an Xcode-only test target whose
+nonisolated function assigns the tap block to a `@Sendable` function type, which would fail to compile
+if the block regained `@MainActor` isolation — but it needs a new `HidApp` test target plus a way to
+hand the block out, which is a separate design decision and is **not** claimed here. What is claimed:
+the four rules are proven by mutation, in `--self-test`, so the guard has been seen firing on exactly
+the pre-fix source.
+
+### 14.4 Artifact identity, install and the first device evidence
+
+App-scope digest (sha256 over the sorted `sha256  path` lines of `Sources/**`, `Package.swift`,
+`project.yml`): `70b8a16` `f0ef3cb9…` (39 files), `98766ee` `7361f9db…` (40), `26fb2b7` `dd317b22…` (40).
+The Mac build roots `/private/tmp/hid-1.1-7/src` and `/private/tmp/hid-1.1-8/src` reproduce
+`7361f9db…` and `dd317b22…` byte-for-byte, so the installed 1.1 (7) and the signed 1.1 (8) were built
+from those commits and not from a stale copy.
+
+- **1.1 (7)** — signed 21:01:58Z (`Apple Development: you@example.com`, team `MGUHXFAC67`,
+  CDHash `5f85e612…`), installed into container `A70FDC36`, **crashed twice** (21:03:38Z, 21:04:17Z)
+  with the frame list in §14.2. Its bundle carries the route fix and does **not** carry `ConverterBox`
+  / `convertTapBuffer`.
+- **1.1 (8)** — signed 21:08:34Z, CDHash `7bdac287…`, installed into container `5E928E7E`, launched
+  21:11:32Z (pid 4212) by `devicectl`, no crash report afterwards. Its bundle carries both fixes.
+
+**What the device actually proved.** In the 21:05–21:12Z window, `grep -c route_change` over the
+`hid-broker` journal is **0**. One turn on 1.1 (8) reached the recogniser — `frames: 19`,
+`samples: 6080`, `asr.local_decoded` 1395.6 ms — which means audio frames crossed the realtime tap
+without trapping. That turn ended `asr.no_speech` (the room was silent) and the others ended
+`pcm.empty`, so **no turn has reached `asr.final` + `mt.final` yet**. The headphone-pull cancel has not
+been exercised. Gate #7 stays open, and every ADR §6 latency number with it.
+
+### 14.5 Manifest drift (a finding, not corruption)
+
+`sha256sum -c MANIFEST.sha256` at `26fb2b7`: **139 OK / 15 FAILED**. The 15 rows are exactly what the
+three commits touched — six `Sources` files (including the generated registry),
+`ContractConformanceTests.swift`, the four vendored contracts, `docs/upstream/SHA256SUMS.txt`,
+`project.yml`, `tools/check_app_static.py`. The manifest was last regenerated at `70b8a16`, and no
+unexpected path is involved. It must be refreshed (`bash evidence/manifest.sh`, then the checks run)
+**before** any archive cut or QC digest comparison — until then the tree's own integrity check fails.
+
+### 14.6 What this section is not
+
+It is not a device-turn proof, not a release verdict, and not a latency measurement. It claims the two
+defects are gone from the code and that the installed build carries both fixes and reaches the
+recogniser; the completed turn, the headphone-pull cancel and every ADR §6 number remain open.

@@ -669,6 +669,59 @@ def _self_test(app: pathlib.Path) -> int:
         print(f"control {name!r}: {len(found)} problem(s) — {'FIRED' if found else 'DID NOT FIRE'}")
         failures += 0 if found else 1
 
+    # --- realtime-tap isolation (1.1 (7) SIGTRAP): four controls ---
+    # Every other rule in this file is proved by mutation, so these are too: a guard nobody has
+    # seen fire is decoration. Each control requires its *own* message, because a different rule
+    # firing (or a crash) is not a detection.
+    tap_source = (APP / "AudioCapture.swift").read_text()
+    tap_controls = [
+        (
+            "tap block loses its explicit @Sendable type",
+            tap_source.replace(
+                "let tapBlock: @Sendable (AVAudioPCMBuffer, AVAudioTime) -> Void = {",
+                "let tapBlock = {"),
+            "not given an explicitly @Sendable block",
+        ),
+        (
+            "tap block is not passed as `block:`",
+            tap_source.replace("block: tapBlock", "block: makeTapBlock()"),
+            "not passed as `block:`",
+        ),
+        (
+            "installTap takes a trailing closure",
+            tap_source.replace(
+                "input.installTap(onBus: 0, bufferSize: 1_600, format: inputFormat, block: tapBlock)",
+                "input.installTap(onBus: 0, bufferSize: 1_600, format: inputFormat) { buffer, _ in\n"
+                "            _ = buffer\n"
+                "        }"),
+            "trailing closure",
+        ),
+        (
+            "convertTapBuffer becomes a member of the @MainActor class",
+            tap_source.replace("\nfunc convertTapBuffer(", "\n    static func convertTapBuffer("),
+            "not at file scope",
+        ),
+    ]
+    baseline = audio_tap_checks(APP)
+    print(f"control positive (audio tap, unmutated): {len(baseline)} problem(s) — expected 0")
+    failures += 1 if baseline else 0
+    tap_tmp = pathlib.Path(tempfile.mkdtemp(prefix="hid-taprule-"))
+    for name, mutated, expected in tap_controls:
+        if mutated == tap_source:
+            # A mutation that does not change the source proves nothing: it would "fire" only by
+            # accident. Fail loudly instead of counting a vacuous control as passing.
+            print(f"control {name!r}: MUTATION WAS A NO-OP — the anchor text no longer exists")
+            failures += 1
+            continue
+        (tap_tmp / "AudioCapture.swift").write_text(mutated)
+        found = audio_tap_checks(tap_tmp)
+        hit = any(expected in problem for problem in found)
+        print(
+            f"control {name!r}: {len(found)} problem(s) — "
+            f"{'FIRED' if hit else 'DID NOT FIRE'}"
+        )
+        failures += 0 if hit else 1
+
     return 1 if failures else 0
 
 
