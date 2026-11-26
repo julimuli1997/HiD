@@ -36,4 +36,5 @@ addopts = "-ra --strict-markers"
 markers = [
   "contract: validates the wire contract against contracts/speech-v1.*",
   "fixture: deterministic fixture-backed behaviour (no cloud)",
+  "real: runs the real on-disk int8 models and synthetic audio (skipped without a cache)",
 ]

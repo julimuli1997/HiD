@@ -1,7 +1,9 @@
 # ADR-003 — Free self-hosted local pipeline: CPU Whisper + local HU↔DE MT, no cloud provider
 
-- **Status:** Accepted for the *stack*; **one owner decision open** (see §10). Measured, not assumed —
-  every number below comes from a run on `your-host` on 2026-11-26 and is reproducible from
+- **Status:** **Accepted and implemented** — the stack runs on `your-host` (provider mode
+  `personal`, engines in-process); see [`../LOCAL-STACK-EVIDENCE.md`](../LOCAL-STACK-EVIDENCE.md).
+  **One owner decision remains open** (§10, the hu→de tradeoff). Measured, not assumed — every
+  number below comes from a run on `your-host` on 2026-11-26 and is reproducible from
   [`../BENCHMARK-LOCAL-STACK.md`](../BENCHMARK-LOCAL-STACK.md) and
   [`../evidence/local-benchmark.json`](../evidence/local-benchmark.json).
 - **Date:** 2026-11-26
@@ -388,9 +390,28 @@ stack (it has not — `your-phone` was offline).
 - No human-speech accuracy: fixtures are synthetic (Piper), authorised, and generated for this
   benchmark. No owner audio was captured or used.
 - No 48-hour soak, no concurrent-user test, no reboot test, no thermal/throttling measurement.
-- No implementation: the broker still runs the Azure-provider code paths and still reports
-  `providers: unconfigured`. Wiring the engines is the implementation card (`t_8e2144ac`).
 - No claim that the numbers transfer to other hardware. They are this host's numbers.
+
+### 11.1 Implementation outcome (successor card `t_8e2144ac`)
+
+The engines are wired and deployed. The implementation confirmed the measurement and changed three
+operational details, all recorded in [`../LOCAL-STACK-EVIDENCE.md`](../LOCAL-STACK-EVIDENCE.md):
+
+1. **`CPUQuota=200%`, not the draft 150 %** — at 150 % a p95 decode (2.25 s) stretched to ≈3.0 s,
+   i.e. onto the end-of-turn deadline. 200 % of a 4-vCPU host keeps the measured latency.
+2. **No queued turn.** Concurrency is 1 and the second `start` is refused with the retryable
+   `limit.concurrency`. A 1-deep queue would delay `ready` while the client is already streaming
+   (it sends audio immediately after `start`), so its first frames would bounce with
+   `ws.turn_required`. Bounded refusal beats a late admission.
+3. **The legacy Azure keys are dead placeholders.** They were empty (`length=0`) on this host, are
+   no longer required, and the local path never reads them; `healthz.legacy` reports a count and
+   `used: false`. Nothing was deleted from the owner's env file.
+
+Live numbers reproduce §4/§5 within noise (hu→de 1.66–1.76 s end to end, de→hu 1.35–1.36 s, peak
+RSS 554 MiB, systemd peak 498 MiB). **§10's finding is unchanged and visible on the live service**:
+the 4.11 s Hungarian fixture still comes back with *"hogyan"* mangled, and a 2.04 s one degrades
+badly. The client lane (`t_2c30250d`) is the other half of this: without its `hasContent` change a
+partial-free recogniser is still invisible to the shipped app.
 
 ## 12. References
 

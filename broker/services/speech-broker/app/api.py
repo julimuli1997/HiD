@@ -122,7 +122,7 @@ async def healthz(request: Request) -> dict[str, Any]:
         attest = "not_used"
     else:
         attest = "provisioned" if (settings.app_attest and settings.app_attest.provisioned) else "gate"
-    return {
+    body: dict[str, Any] = {
         "status": "ok",
         "mode": settings.mode,
         "region": settings.region,
@@ -142,6 +142,26 @@ async def healthz(request: Request) -> dict[str, Any]:
         "caps": {"pcmBytes": 640000, "frameBytes": 640, "textChars": settings.limits.max_text_chars,
                  "ttsChars": settings.limits.max_tts_chars},
     }
+    if settings.local_enabled:
+        # Local readiness is part of the health contract: a cache that is present
+        # but unusable must be visible here, not only when a turn fails.
+        body["local"] = {
+            "asr": _local_detail(state.providers.asr, extra={"threads": settings.local_asr_threads}),
+            "mt": _local_detail(state.providers.mt,
+                                extra={"threads": settings.local_mt_threads,
+                                       "directions": ["hu-de", "de-hu"]}),
+        }
+        # Legacy cloud keys are inert in this deployment: reported as a count only,
+        # never echoed and never used.
+        body["legacy"] = {"providerKeysPresent": settings.legacy_provider_key_count,
+                          "used": False}
+    return body
+
+
+def _local_detail(provider: Any, *, extra: dict[str, Any]) -> dict[str, Any]:
+    return {"ready": bool(getattr(provider, "ready", False)),
+            "detail": str(getattr(provider, "detail", "unknown")),
+            **extra}
 
 
 @router.post("/v1/session/challenge")
@@ -235,6 +255,10 @@ async def synthesize(request: Request, body: SynthesizeRequest,
         raise BrokerError("tts.empty_text")
     if len(text) > state.settings.limits.max_tts_chars:
         raise BrokerError("tts.text_too_long")
+    if not state.providers.tts_enabled:
+        # No cloud voice in this deployment (ADR-003): the device speaks with its
+        # own Apple voice. Closed with the existing code the client already decodes.
+        raise BrokerError("tts.voice_unavailable", detail="local_no_tts")
     voice = VOICES.get(body.locale)
     if voice is None:
         raise BrokerError("tts.voice_unavailable")

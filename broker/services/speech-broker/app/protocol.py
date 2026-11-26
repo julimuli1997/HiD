@@ -96,8 +96,19 @@ def locales_for(direction: str) -> tuple[str, str]:
 # --------------------------------------------------------------------------- #
 # Server events
 # --------------------------------------------------------------------------- #
-def event_ready(*, turn_id: UUID, seq: int, direction: str, provider_mode: str) -> dict[str, Any]:
+def event_ready(*, turn_id: UUID, seq: int, direction: str, provider_mode: str,
+                asr_final_deadline_ms: int | None = None,
+                mt_deadline_ms: int | None = None) -> dict[str, Any]:
+    """``ready`` frame.
+
+    The two deadlines are the *enforced* ones: the turn machine passes its own
+    ``Budgets`` so the advertised number cannot drift from the enforced one (and
+    ``/v1/healthz.deadlinesMs`` reads the same object). The defaults exist only so
+    a builder call without a turn (contract tests, documentation) still produces a
+    schema-valid frame.
+    """
     source, target = locales_for(direction)
+    defaults = config.Budgets()
     return {
         "v": EVENT_VERSION,
         "type": "ready",
@@ -108,8 +119,10 @@ def event_ready(*, turn_id: UUID, seq: int, direction: str, provider_mode: str) 
         "targetLocale": target,
         "frameBytes": config.FRAME_BYTES,
         "pcmCapBytes": config.PCM_CAP_BYTES,
-        "asrFinalDeadlineMs": 1500,
-        "mtDeadlineMs": 1000,
+        "asrFinalDeadlineMs": (asr_final_deadline_ms if asr_final_deadline_ms is not None
+                               else int(defaults.asr_final_deadline_s * 1000)),
+        "mtDeadlineMs": (mt_deadline_ms if mt_deadline_ms is not None
+                         else int(defaults.mt_deadline_s * 1000)),
         "providerMode": provider_mode,
     }
 

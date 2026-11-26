@@ -101,6 +101,22 @@ def test_all_server_event_builders_validate():
         assert event["v"] == 1
 
 
+def test_local_ready_frame_is_schema_legal():
+    """The local deployment advertises its own (enforced) deadline and engine mode.
+
+    Both are *values* the shipped client already accepts (`providerMode` is a
+    plain optional string and neither deadline is enforced client-side), but the
+    contract must say so, or the next validator rejects a healthy frame.
+    """
+    turn = __import__("uuid").uuid4()
+    event = protocol.event_ready(turn_id=turn, seq=1, direction="hu-de",
+                                 provider_mode="local", asr_final_deadline_ms=3000,
+                                 mt_deadline_ms=1000)
+    _validate("serverReady", event)
+    Draft202012Validator(EVENTS_SCHEMA).validate(event)
+    assert event["asrFinalDeadlineMs"] == 3000
+
+
 def test_error_event_validates_for_every_code():
     turn = __import__("uuid").uuid4()
     for code in REGISTRY:
@@ -153,6 +169,10 @@ def test_transport_limits_match_the_adr_numbers():
         "pcmCapBytes": 640000,
         "pcmCapSeconds": 20,
         "asrFinalDeadlineMs": 1500,
+        # The local on-host recogniser needs the measured 3 s (ADR-003 §4); the
+        # value is deployment-derived and advertised in `ready`, never guessed by
+        # the client.
+        "asrFinalDeadlineMsLocal": 3000,
         "startDeadlineMs": 2000,
         "mtDeadlineMs": 1000,
         "mtTransientRetryBackoffMs": 200,

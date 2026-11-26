@@ -30,6 +30,9 @@ ALLOWED_FIELDS: Final[frozenset[str]] = frozenset({
     "dropped", "reason", "close_code", "conn", "route", "limit", "remaining",
     "chars", "voice", "http_status", "retry", "outcome", "build", "version",
     "asr_ms", "mt_ms", "first_frame_ms",
+    # Local-engine metadata (still content-free): worker-thread count and the number
+    # of PCM samples decoded in a turn.
+    "threads", "samples",
 })
 
 # Only scalar, content-free values are allowed through.

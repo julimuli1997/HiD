@@ -17,7 +17,7 @@ from pathlib import Path
 
 from ..config import REGION, Settings
 from ..errors import BrokerError
-from .base import ASRProvider, MTProvider, TTSProvider
+from .base import ASRProvider, MTProvider, TTSProvider, TTSResult
 from .fakes import build_fakes
 
 
@@ -42,6 +42,22 @@ class UnconfiguredTTS:
         raise BrokerError("cloud.not_configured", detail="tts")
 
 
+class NoTTS:
+    """No synthesis in this deployment: the owner's device speaks with its own voice.
+
+    The local stack has no cloud TTS by decision (ADR-003), so ``/v1/synthesize`` is
+    closed with the existing ``tts.voice_unavailable`` -- a code the shipped client
+    already decodes -- and the turn is *not* failed: the translated text is a
+    complete result (SPEECH-V1-LOCAL-DELTA §4).
+    """
+
+    name = "none"
+
+    async def synthesize(self, *, text: str, locale: str,
+                         first_frame_deadline_s: float) -> TTSResult:
+        raise BrokerError("tts.voice_unavailable", detail="local_no_tts")
+
+
 @dataclass(frozen=True, slots=True)
 class Providers:
     asr: ASRProvider
@@ -49,6 +65,11 @@ class Providers:
     tts: TTSProvider
     mode: str
     fixtures_dir: Path | None = None
+
+    @property
+    def tts_enabled(self) -> bool:
+        """False when synthesis is deliberately absent (``NoTTS``)."""
+        return self.tts.name != NoTTS.name
 
 
 def build_providers(settings: Settings, *, speech_key: str | None = None,
@@ -59,6 +80,22 @@ def build_providers(settings: Settings, *, speech_key: str | None = None,
         asr, mt, tts, _library = build_fakes(settings.fixtures_dir)
         return Providers(asr=asr, mt=mt, tts=tts, mode="fixture",
                          fixtures_dir=settings.fixtures_dir)
+
+    if settings.local_enabled:
+        # The free, self-hosted stack: both engines local, no synthesis, no keys.
+        # Provider keys are irrelevant here and are never read (only counted).
+        from .local_asr import LocalASR  # noqa: PLC0415 - lazy
+        from .local_mt import LocalMT  # noqa: PLC0415 - lazy
+
+        assert settings.local_asr_dir is not None and settings.local_mt_dir is not None
+        return Providers(
+            asr=LocalASR(settings.local_asr_dir, threads=settings.local_asr_threads),
+            mt=LocalMT(settings.local_mt_dir, threads=settings.local_mt_threads),
+            tts=NoTTS(),
+            mode="local",
+            fixtures_dir=None,
+        )
+
 
     from .azure_speech import AzureSpeechASR, AzureTTS  # noqa: PLC0415 - lazy
     from .azure_translator import AzureTranslator  # noqa: PLC0415 - lazy

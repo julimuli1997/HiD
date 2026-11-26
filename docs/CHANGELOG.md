@@ -7,6 +7,48 @@ document supersedes which.
 Format: newest first. Each entry names the files, the decision behind the change, and what it
 supersedes.
 
+## 2026-11-26 — Local ASR + MT implemented and deployed (`t_8e2144ac`)
+
+**What changed:** the broker runs the free self-hosted engines in-process on `your-host`. No cloud
+provider, no key, no egress. The client contract is unchanged except for values it already ignores.
+
+- **`app/providers/local_asr.py`** — faster-whisper `base` int8, `cpu_threads=2`, `beam_size=5`,
+  `vad_filter=False`, locale `initial_prompt`, decoding from a raw `float32` array (never PyAV).
+  One decode at a time; one segment per turn; **no `asr.partial`**; cancel discards the buffer *and*
+  the decode result; missing/incomplete/failed model is `asr.provider_unavailable`.
+- **`app/providers/local_mt.py`** — direct Apache-2.0 OPUS-MT pair in CT2 int8, both directions
+  resident; the source sentence is closed with `</s>` (the loop-degeneration defect) and
+  `decoder_start_token: <pad>` is validated at load; failures are `mt.provider_unavailable`.
+- **`app/config.py`** — `HID_ASR_MODEL`/`HID_MT_DIR` select the local stack in `personal` mode only;
+  a half-configured cache, a non-personal mode or an out-of-range thread count refuses to boot;
+  `asrFinalDeadlineMs` becomes 3000 **from one value** (advertised == enforced == `/v1/healthz`);
+  `max_concurrent_turns=1`; legacy cloud keys are counted, never read.
+- **`app/providers/registry.py`** — `NoTTS` (`providers.tts = "none"`) and `mode = "local"`;
+  `tts_enabled` so `/v1/synthesize` closes with the existing `422 tts.voice_unavailable`.
+- **`app/api.py`** — `healthz` gains `local` (readiness/detail/threads/directions) and `legacy`
+  (count + `used: false`); synthesize short-circuits before any provider call.
+- **`app/main.py`** — request bodies over 32 KiB (or chunked, i.e. unbounded) are refused with the
+  stable `422 request.invalid` **before** they are buffered, because the body is read before the
+  bearer is verified. Startup names the local stack and the ignored-key count.
+- **`app/obs.py`** — `threads` and `samples` joined the payload-free allowlist (they were being
+  dropped, which made healthy lines look like redactor bugs).
+- **contracts/** — `providerMode` gains `"local"`; `asrFinalDeadlineMs` becomes `enum [1500, 3000]`;
+  `transport.limits.asrFinalDeadlineMsLocal` documents the deployment value; the `asr.timeout`
+  message no longer hard-codes "1.5 s". **No new event type, no new error code.**
+- **`broker/deploy/hid-broker.service`** — local-engine env, `MemoryMax=1G`, `CPUQuota=200%`,
+  `TasksMax=64`, `Restart=always`, `UnsetEnvironment=SSH_AUTH_SOCK GPG_AGENT_INFO`,
+  `HF_HUB_OFFLINE=1`. **`broker/deploy/local_stack_probe.py`** — the live acceptance probe.
+- **`broker/tests/fixtures/local/`** — the three synthetic 16 kHz fixtures the real-model tests and
+  the live probe use, with their digests pinned.
+
+**Deployed state:** `asr: local:faster-whisper/base-int8`, `mt: local:opus-mt/hu-de+de-hu-int8`,
+`tts: none`, `asrFinal: 3000`. Live: hu→de 1.66–1.76 s, de→hu 1.35–1.36 s, peak 498 MiB (cap 1 GiB).
+Rollback is documented and the env file was not modified. Details, digests and limitations:
+[`LOCAL-STACK-EVIDENCE.md`](LOCAL-STACK-EVIDENCE.md).
+
+**Not closed by this entry:** ADR-003 §10 (the hu→de quality tradeoff is the owner's call), the
+client's partial-free-ASR change (`t_2c30250d`), any device evidence, and release QC.
+
 ## 2026-11-26 — Client works with a partial-free local ASR (`t_2c30250d`)
 
 **What changed:** the three client deltas `SPEECH-V1-LOCAL-DELTA.md` §2, §4 and §5 require before a

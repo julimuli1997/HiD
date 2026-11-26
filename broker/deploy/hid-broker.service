@@ -1,5 +1,6 @@
 [Unit]
-Description=Híd speech broker (personal mode, tailnet only)
+Description=Híd speech broker (personal mode, tailnet only, local engines)
+Documentation=file:///home/user/Documents/GitHub/HiD/broker/deploy/README.md
 After=network-online.target tailscaled.service
 Wants=network-online.target
 
@@ -9,11 +10,28 @@ WorkingDirectory=%h/Documents/GitHub/HiD/broker/services/speech-broker
 EnvironmentFile=%h/.config/hid-broker/env
 Environment=PYTHONUNBUFFERED=1
 Environment=PYTHONDONTWRITEBYTECODE=1
+
+# Local (free, self-hosted) engines: read-only model cache in the owner's home.
+# Percent specifiers keep this file installable as-is on another host of the same
+# shape; the deployment evidence records the resolved paths and digests.
+Environment=HID_ASR_MODEL=%h/.local/share/hid-models/whisper/base
+Environment=HID_MT_DIR=%h/.local/share/hid-models/mt
+Environment=HID_ASR_THREADS=2
+Environment=HID_MT_THREADS=2
+Environment=OMP_NUM_THREADS=2
+# No hub lookups at runtime: the cache is complete and offline is the contract.
+Environment=HF_HUB_OFFLINE=1
+Environment=TRANSFORMERS_OFFLINE=1
+
 ExecStart=%h/Documents/GitHub/HiD/broker/.venv/bin/python -m uvicorn app.main:create_app --factory --host 127.0.0.1 --port 8090 --no-access-log
-Restart=on-failure
+# `always`, not `on-failure`: this broker keeps no state, its socket is the owner's
+# only path to translation, and a graceful SIGTERM (operator restart, log rotation)
+# must also bring it straight back. `systemctl --user stop` still stops it.
+Restart=always
 RestartSec=3
 
-# The broker needs no privileges: no shell, no home write access, no shared /tmp.
+# The broker needs no privileges: no shell, no home write access (the model cache is
+# read-only), no shared /tmp, and no inherited agent sockets -- it signs nothing.
 NoNewPrivileges=yes
 PrivateTmp=yes
 ProtectSystem=strict
@@ -21,7 +39,16 @@ ProtectHome=read-only
 ProtectKernelTunables=yes
 ProtectControlGroups=yes
 RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
-MemoryMax=512M
+UnsetEnvironment=SSH_AUTH_SOCK GPG_AGENT_INFO
+
+# Measured on your-host (docs/LOCAL-STACK-EVIDENCE.md): 554 MiB peak resident for
+# ASR+MT together, ~2.1 s p50 per turn at cpu_threads=2. One turn at a time is
+# enforced in the app. The quota carries the two decode threads at full speed on a
+# 4-vCPU host and leaves the other half of the machine alone; 150 % would stretch a
+# p95 decode (2.25 s) past the 3 s end-of-turn deadline.
+MemoryMax=1G
+CPUQuota=200%
+TasksMax=64
 
 [Install]
 WantedBy=default.target

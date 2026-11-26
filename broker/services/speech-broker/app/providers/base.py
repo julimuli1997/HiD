@@ -56,24 +56,24 @@ class ASRSession(Protocol):
     async def cancel(self) -> None: ...
 
 
-class ASRProvider(Protocol):
-    name: str
+class _Named(Protocol):
+    # Read-only on purpose: a provider may compute its name from its model.
+    @property
+    def name(self) -> str: ...
 
+
+class ASRProvider(_Named, Protocol):
     async def open(self, *, source_locale: str,
                    on_partial: Callable[[str, int], None],
                    on_segment: Callable[[str], None]) -> ASRSession: ...
 
 
-class MTProvider(Protocol):
-    name: str
-
+class MTProvider(_Named, Protocol):
     async def translate(self, *, text: str, source_locale: str, target_locale: str,
                         deadline_s: float) -> MTResult: ...
 
 
-class TTSProvider(Protocol):
-    name: str
-
+class TTSProvider(_Named, Protocol):
     async def synthesize(self, *, text: str, locale: str,
                          first_frame_deadline_s: float) -> TTSResult: ...
 

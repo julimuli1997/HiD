@@ -86,7 +86,7 @@ _SPECS: tuple[tuple[str, str, int | None, int | None, bool, str], ...] = (
     ("turn.cancelled", "turn", None, None, True,
      "Turn cancelled; no final transcript or translation will be emitted for it."),
     ("asr.timeout", "asr", None, None, True,
-     "No ASR final within the 1.5 s end-of-turn deadline."),
+     "No ASR final within the end-of-turn deadline (1.5 s cloud/fixture, 3 s local)."),
     ("asr.no_speech", "asr", None, None, False,
      "No recognisable speech in the turn; nothing is translated."),
     ("asr.provider_unavailable", "asr", 503, None, True,

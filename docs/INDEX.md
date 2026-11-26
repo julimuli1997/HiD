@@ -27,9 +27,12 @@ one phone, two speakers, one explicit turn at a time.
 > fallback. [`adr/0003-free-self-hosted-local-pipeline.md`](adr/0003-free-self-hosted-local-pipeline.md)
 > supersedes ADR-001 §3 and the Azure provider gates, and **measures** what local CPU ASR + MT can
 > actually do on the owner's host rather than promising it. Headline finding: German→Hungarian is
-> usable at ~1.0–1.6 s per turn; **Hungarian→German is not usable at interactive latency** with any
-> model that fits. The stack is not wired yet — the broker still reports `providers: unconfigured`,
-> and the owner decision in ADR-003 §10 is still open.
+> usable at ~1.4 s per turn; **Hungarian→German is not usable at interactive latency** with any
+> model that fits. The stack **is now deployed and working on the host**
+> (`asr: local:faster-whisper/base-int8`, `mt: local:opus-mt/hu-de+de-hu-int8`, `tts: none`,
+> `deadlinesMs.asrFinal: 3000`) — live turns, digests, latency, memory and the honest limitations
+> are in [`LOCAL-STACK-EVIDENCE.md`](LOCAL-STACK-EVIDENCE.md). Still open: the owner decision in
+> ADR-003 §10, and the client's partial-free-ASR change (`t_2c30250d`).
 > Numbers and transcripts: [`BENCHMARK-LOCAL-STACK.md`](BENCHMARK-LOCAL-STACK.md).
 
 ## The documents that decide things

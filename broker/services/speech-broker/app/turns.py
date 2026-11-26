@@ -124,7 +124,9 @@ class Turn:
         self.state = ARMED
         await self._emit(lambda seq: event_ready(
             turn_id=self.turn_id, seq=seq, direction=self.direction,
-            provider_mode=self.providers.mode))
+            provider_mode=self.providers.mode,
+            asr_final_deadline_ms=int(self.budgets.asr_final_deadline_s * 1000),
+            mt_deadline_ms=int(self.budgets.mt_deadline_s * 1000)))
         epoch = self.epoch
         try:
             self._session = await asyncio.wait_for(

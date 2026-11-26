@@ -30,7 +30,7 @@
     "turn.already_finished": {"stage": "turn", "http": null, "wsClose": null, "retryable": false, "message": "Turn already produced its terminal result; duplicate end ignored."},
     "turn.not_found": {"stage": "turn", "http": null, "wsClose": null, "retryable": false, "message": "No turn with this turnId is open."},
     "turn.cancelled": {"stage": "turn", "http": null, "wsClose": null, "retryable": true, "message": "Turn cancelled; no final transcript or translation will be emitted for it."},
-    "asr.timeout": {"stage": "asr", "http": null, "wsClose": null, "retryable": true, "message": "No ASR final within the 1.5 s end-of-turn deadline."},
+    "asr.timeout": {"stage": "asr", "http": null, "wsClose": null, "retryable": true, "message": "No ASR final within the end-of-turn deadline (1.5 s cloud/fixture, 3 s local)."},
     "asr.no_speech": {"stage": "asr", "http": null, "wsClose": null, "retryable": false, "message": "No recognisable speech in the turn; nothing is translated."},
     "asr.provider_unavailable": {"stage": "asr", "http": 503, "wsClose": null, "retryable": true, "message": "Speech provider unreachable."},
     "asr.unauthorized": {"stage": "asr", "http": 502, "wsClose": null, "retryable": false, "message": "Speech provider rejected the broker credentials."},

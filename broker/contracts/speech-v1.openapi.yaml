@@ -265,7 +265,7 @@ paths:
           - Client seq is strictly increasing per connection.
           - turnId is never reused within a connection.
           - Provider callbacks that arrive after cancel/end are dropped (fenced), never emitted.
-          - Deadlines - start ≤2000 ms, ASR final at end ≤1500 ms, MT ≤1000 ms (one 200 ms transient retry inside it).
+          - Deadlines - start ≤2000 ms, ASR final at end ≤1500 ms cloud/fixture and ≤3000 ms with the local on-host recogniser, MT ≤1000 ms (one 200 ms transient retry inside it). The broker advertises the value it enforces in `ready`.
         closeCodes:
           4400: Protocol violation
           4401: Unauthenticated
@@ -334,10 +334,22 @@ components:
         deadlinesMs:
           type: object
           properties:
-            asrFinal: {type: integer, const: 1500}
+            asrFinal: {type: integer, enum: [1500, 3000]}
             mt: {type: integer, const: 1000}
             ttsFirstFrame: {type: integer, const: 900}
             start: {type: integer, const: 2000}
+        local:
+          type: object
+          description: Present only when the free self-hosted stack is deployed (personal mode with a local model cache). Reports readiness of each engine; `providers` then names them (`local:...`) and `tts` is `none`.
+          properties:
+            asr: {type: object}
+            mt: {type: object}
+        legacy:
+          type: object
+          description: Legacy cloud provider keys found in the environment. They are ignored in a local deployment; only a count is reported, never a value.
+          properties:
+            providerKeysPresent: {type: integer}
+            used: {type: boolean}
         caps:
           type: object
           properties:

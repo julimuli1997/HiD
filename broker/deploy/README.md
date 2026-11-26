@@ -7,8 +7,8 @@ inbound firewall rule, no audio leaves the tailnet except to the speech provider
 you configure.
 
 ```
-iPhone  ──WSS 443──▶  tailscaled (TLS, tailnet-only)  ──http──▶  127.0.0.1:8090  ──▶ provider
-         (Bearer)        same Wi-Fi or anywhere          broker      (Azure or local)
+iPhone  ──WSS 443──▶  tailscaled (TLS, tailnet-only)  ──http──▶  127.0.0.1:8090  ──▶ local ASR + MT
+         (Bearer)        same Wi-Fi or anywhere          broker      (in-process, no cloud)
 ```
 
 ## Why the tailnet and not a LAN IP
@@ -31,7 +31,44 @@ and keeps the socket out of the LAN entirely.
 | `ws_probe.py` | one conversation + both bad credentials against an origin; `RESULT PASS` = transport/auth/turn machine |
 | `acceptance_probe.py` | the same matrix as a table, plus the closed minting endpoints, `/openapi.json` and the 404s |
 | `probe_provider_keys.py` | writes **dummy** provider keys (or clears them) to prove the env→provider wiring; prints names and lengths only |
+| `local_stack_probe.py` | the local-stack acceptance probe: health readiness, the three credential stages, one real HU→DE and one real DE→HU turn over WSS, no partials, TTS closed. Exit 0 = all rows passed |
 | `issue-token.sh` / `enable-tailnet.sh` | token issuance/rotation and tailnet publication |
+
+## Local engines (free, self-hosted)
+
+The broker runs both engines **in-process** — no second service, no extra port, nothing new to
+authenticate. ADR-003 is the decision, `docs/RUNBOOK-LOCAL-STACK.md` the install procedure and
+`docs/LOCAL-STACK-EVIDENCE.md` the record of what the deployed host produced.
+
+| Variable (unit, not the env file) | Meaning |
+|---|---|
+| `HID_ASR_MODEL` | Whisper directory: `model.bin` + `config.json` + `tokenizer.json` + `vocabulary.txt` |
+| `HID_MT_DIR` | MT root containing `hu-de/` and `de-hu/` (CT2 int8 + spm + shared vocabulary) |
+| `HID_ASR_THREADS` / `HID_MT_THREADS` | worker threads, 1–4, default **2** (4 is measurably slower on 2 physical cores) |
+| `HID_ASR_DEADLINE_MS` | end-of-turn ASR deadline, default **3000**; the same number is advertised in `ready` and in `/v1/healthz` |
+| `HF_HUB_OFFLINE` / `TRANSFORMERS_OFFLINE` | `1` — the cache is complete and nothing may be fetched at runtime |
+
+Rules the code enforces, so an operator does not have to remember them:
+
+- **Both paths or neither.** One without the other refuses to boot; the local stack is a
+  *personal-mode* feature, so setting it in `cloud`/`fixture` mode is a boot error too.
+- **A missing or half-copied model is a closed provider**, not a degraded one:
+  `/v1/healthz` → `local.<engine>.ready: false` with a `detail`, and every turn fails with
+  `asr.provider_unavailable` / `mt.provider_unavailable`. There is no fallback engine and no
+  network fetch.
+- **One turn at a time.** A second `start` gets the retryable `429`/`4429 limit.concurrency`.
+- **No synthesis.** `providers.tts = "none"`; `POST /v1/synthesize` answers
+  `422 tts.voice_unavailable` and the device speaks with its own Apple voice.
+- **Legacy cloud keys are inert.** `AZURE_SPEECH_KEY`/`AZURE_TRANSLATOR_KEY` are counted and
+  reported (`healthz.legacy`), never read. Delete them whenever you like — nothing depends on them.
+
+Operator restart (the unit is `Restart=always`, so a graceful stop comes straight back):
+
+```bash
+kill -TERM "$(systemctl --user show hid-broker -p MainPID --value)"
+# or, with an approval-capable shell:
+systemctl --user restart hid-broker
+```
 
 ## One-time setup on the host
 

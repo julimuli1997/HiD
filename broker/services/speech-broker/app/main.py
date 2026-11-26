@@ -31,6 +31,31 @@ logger = logging.getLogger("speech_broker.main")
 
 VERSION = "1.0.0"
 
+#: Largest request body accepted on any REST route (the typed-translation path
+#: carries <= 4000 characters of text, so this is ~8x headroom).
+#:
+#: The body is parsed *before* the bearer is checked, so an unbounded body is an
+#: unauthenticated memory amplifier on a 7 GiB host. A ``Transfer-Encoding:
+#: chunked`` body has no length to check, so it is refused before buffering rather
+#: than read to completion. The answer reuses the stable ``request.invalid`` code:
+#: the error registry is closed and adding "request.too_large" would be invisible to
+#: the shipped client.
+MAX_REQUEST_BODY_BYTES: int = 32 * 1024
+_BODY_METHODS: frozenset[str] = frozenset({"POST", "PUT", "PATCH"})
+
+
+def _rejects_body(method: str, content_length: str | None) -> bool:
+    """True when this request body must be refused before it is read."""
+    if method.upper() not in _BODY_METHODS:
+        return False
+    if content_length is None:
+        return True                     # chunked/unknown: no bound we can enforce
+    try:
+        length = int(content_length)
+    except ValueError:
+        return True
+    return length < 0 or length > MAX_REQUEST_BODY_BYTES
+
 
 @dataclass(frozen=True, slots=True)
 class AppState:
@@ -94,6 +119,12 @@ def create_app(settings: Settings | None = None, *,
 
     @app.middleware("http")
     async def no_store(request: Request, call_next: Any):  # type: ignore[no-untyped-def]
+        if _rejects_body(request.method, request.headers.get("content-length")):
+            log_event(logger, "request.body_rejected", stage="protocol",
+                      code="request.invalid", status="error")
+            return JSONResponse(
+                {"type": "error", **BrokerError("request.invalid").spec.as_event_fields()},
+                status_code=422, headers={"Cache-Control": "no-store"})
         response = await call_next(request)
         response.headers.setdefault("Cache-Control", "no-store")
         response.headers.setdefault("X-Content-Type-Options", "nosniff")
@@ -128,6 +159,12 @@ def create_app(settings: Settings | None = None, *,
 
     log_event(logger, "app.started", mode=settings.mode, region=settings.region,
               build=settings.build, version=VERSION)
+    if settings.local_enabled:
+        # Named honestly at startup: this deployment runs on-device engines and the
+        # legacy cloud keys, if any, are inert. Only a count is logged -- never a
+        # value -- so the old credentials can be removed deliberately, not blindly.
+        log_event(logger, "provider.local_stack", stage="provider", status="ok",
+                  count=settings.legacy_provider_key_count)
     return app
 
 

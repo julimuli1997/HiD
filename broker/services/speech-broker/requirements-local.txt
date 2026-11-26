@@ -1,0 +1,19 @@
+# Local (free, self-hosted) engine extras — personal mode only.
+#
+# Pinned to exactly the versions measured in docs/evidence/local-benchmark.json
+# (ADR-003 §6). Do not "upgrade to latest": the ASR/MT numbers, the int8 compute
+# type and the `av` caveat were established on these versions.
+#
+# `av` is installed because faster-whisper declares it, and it must NOT be on the
+# decode path: with av>=19, faster-whisper <=1.2.1 passes `metadata_errors` to
+# av.open() and *file* decoding raises TypeError. app/providers/local_asr.py hands
+# the model a float32 numpy array instead, so that path is never taken.
+faster-whisper==1.2.1
+ctranslate2==4.9.1
+sentencepiece==0.2.3
+numpy==2.5.5
+tokenizers==0.23.3
+huggingface_hub==2.4.0
+onnxruntime==1.32.0
+av==19.0.2
+tqdm==4.68.0

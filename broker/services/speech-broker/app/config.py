@@ -111,6 +111,49 @@ class AppAttestSettings:
                     and self.root_ca_path.exists())
 
 
+def local_engine_env(env: Mapping[str, str]) -> tuple[Path | None, Path | None]:
+    """Read the local engine locations; a half-configured cache is a boot error."""
+    asr = (env.get("HID_ASR_MODEL") or "").strip() or None
+    mt = (env.get("HID_MT_DIR") or "").strip() or None
+    if (asr is None) != (mt is None):
+        raise ConfigError("the local stack needs both HID_ASR_MODEL and HID_MT_DIR "
+                          "(one path without the other is a half-local stack)")
+    return (Path(asr) if asr else None), (Path(mt) if mt else None)
+
+
+def local_threads(env: Mapping[str, str], name: str) -> int:
+    """Bounded worker threads.
+
+    Measured on this host: two physical cores, and 4 threads is *slower* than 2
+    under load (ADR-003 §4). Accepting 8 because "more is better" would make the
+    deployment a lie, so the ceiling is 4.
+    """
+    raw = (env.get(name) or "").strip()
+    if not raw:
+        return 2
+    try:
+        value = int(raw)
+    except ValueError as exc:
+        raise ConfigError(f"{name} must be an integer") from exc
+    if not 1 <= value <= 4:
+        raise ConfigError(f"{name} must be between 1 and 4 (this host has 2 physical cores)")
+    return value
+
+
+def local_asr_deadline_s(env: Mapping[str, str]) -> float:
+    """End-of-turn ASR deadline: the one number advertised *and* enforced."""
+    raw = (env.get("HID_ASR_DEADLINE_MS") or "").strip()
+    if not raw:
+        return 3.0                      # base int8 + prompt: p95 2 248 ms, near-cap turn 3 389 ms
+    try:
+        value = int(raw)
+    except ValueError as exc:
+        raise ConfigError("HID_ASR_DEADLINE_MS must be an integer") from exc
+    if not 500 <= value <= 60_000:
+        raise ConfigError("HID_ASR_DEADLINE_MS must be between 500 and 60000")
+    return value / 1000.0
+
+
 @dataclass(frozen=True, slots=True)
 class Settings:
     mode: Mode
@@ -129,11 +172,25 @@ class Settings:
     region: str = REGION
     provider_timeout_s: float = 3.0
     build: str = "dev"
+    # Local (free, self-hosted) engines: the provider layer of personal mode.
+    local_asr_dir: Path | None = None
+    local_mt_dir: Path | None = None
+    local_asr_threads: int = 2
+    local_mt_threads: int = 2
+    # How many legacy cloud provider keys are present in the environment. Only the
+    # count is kept: with a local stack they are ignored, not read and not required.
+    legacy_provider_key_count: int = 0
 
     # ---- derived helpers -------------------------------------------------
     @property
     def is_fixture(self) -> bool:
         return self.mode == "fixture"
+
+    @property
+    def local_enabled(self) -> bool:
+        """True when this personal deployment runs the local engines."""
+        return self.local_asr_dir is not None and self.local_mt_dir is not None
+
 
     @property
     def is_personal(self) -> bool:
@@ -260,6 +317,20 @@ def settings_from_env(env: Mapping[str, str] | None = None) -> Settings:
         if not fixtures_dir.is_dir():
             raise ConfigError(f"fixture mode requires the fixtures directory: {fixtures_dir}")
 
+    # ---- local engines (personal mode only) ------------------------------
+    local_asr_dir, local_mt_dir = local_engine_env(env)
+    if local_asr_dir is not None and mode != "personal":
+        raise ConfigError("HID_ASR_MODEL/HID_MT_DIR are a personal-mode feature: "
+                          "cloud keeps its providers and fixture keeps the fakes")
+    local = local_asr_dir is not None
+    budgets = Budgets(asr_final_deadline_s=local_asr_deadline_s(env)) if local else Budgets()
+    limits = Limits(max_concurrent_turns=1) if local else Limits()
+
+    # Legacy cloud keys: never required, never read when the local stack is on.
+    # Only the count is remembered, so health/diagnostics can say they are ignored.
+    legacy_keys = sum(1 for name in ("AZURE_SPEECH_KEY", "AZURE_TRANSLATOR_KEY")
+                      if (env.get(name) or "").strip())
+
     return Settings(
         mode=mode,
         auth_store_kind=store,  # type: ignore[arg-type]
@@ -270,5 +341,12 @@ def settings_from_env(env: Mapping[str, str] | None = None) -> Settings:
         key_vault_uri=key_vault_uri,
         fixtures_dir=fixtures_dir,
         app_attest=attest,
+        limits=limits,
+        budgets=budgets,
         build=(env.get("BROKER_BUILD") or "dev").strip()[:32],
+        local_asr_dir=local_asr_dir,
+        local_mt_dir=local_mt_dir,
+        local_asr_threads=local_threads(env, "HID_ASR_THREADS"),
+        local_mt_threads=local_threads(env, "HID_MT_THREADS"),
+        legacy_provider_key_count=legacy_keys,
     )
