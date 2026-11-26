@@ -7,11 +7,13 @@ exactly one credential, keeps only its SHA-256, and refuses to mint anything.
 
 from __future__ import annotations
 
+import contextlib
 import hashlib
 from collections.abc import Iterator
 
 import pytest
 from fastapi.testclient import TestClient
+from starlette.testclient import WebSocketDenialResponse
 
 from app.auth import (AuthService, NoAttestationVerifier, TokenMinter,
                       AttestationUnavailable)
@@ -148,9 +150,22 @@ def test_healthz_reports_personal_mode_without_attestation(client: TestClient):
 
 
 def test_ws_upgrade_without_token_is_refused(client: TestClient):
-    with pytest.raises(Exception):
+    # The stage matters: no upgrade at all, and the code says "no credential"
+    # rather than "bad credential" -- the two are deliberately different.
+    with pytest.raises(WebSocketDenialResponse) as denied:
         with client.websocket_connect("/v1/conversation"):
             pass
+    assert denied.value.status_code == 401
+    assert denied.value.json()["code"] == "auth.unauthorized"
+
+
+def test_ws_upgrade_with_a_wrong_token_is_refused(client: TestClient):
+    with pytest.raises(WebSocketDenialResponse) as denied:
+        with client.websocket_connect("/v1/conversation",
+                                      headers={"authorization": "Bearer " + TOKEN + "x"}):
+            pass
+    assert denied.value.status_code == 401
+    assert denied.value.json()["code"] == "auth.token_invalid"
 
 
 def test_challenge_endpoint_is_closed(client: TestClient):
@@ -187,3 +202,156 @@ def test_rest_auth_distinguishes_missing_from_wrong_credential(client: TestClien
                        headers={"Authorization": "Bearer " + TOKEN})
     assert good.status_code == 503
     assert good.json()["code"] == "cloud.not_configured"
+
+
+# --------------------------------------------------------------------------- #
+# Provider credentials from the host environment
+#
+# A home host has no managed identity and personal mode refuses a Key Vault URI,
+# so the process environment (systemd ``EnvironmentFile``) is the only place an
+# owner can put the two Azure keys. These are behavioural tests through the app
+# factory: the point is what ``/v1/healthz`` reports, not how the resolver is
+# wired. Dummy values only -- no real credential is ever used here.
+# --------------------------------------------------------------------------- #
+DUMMY_SPEECH = "dummy-speech-key-not-a-credential-0001"
+DUMMY_TRANSLATOR = "dummy-translator-key-not-a-credential-0001"
+
+
+def _healthz(monkeypatch, *, env_secrets: bool = True):
+    """Boot the app the way the systemd unit does: the whole env file is exported.
+
+    ``BROKER_ALLOW_ENV_SECRETS`` is therefore present (or absent) in the process
+    environment as well as in the mapping handed to ``settings_from_env`` -- the
+    resolver reads the flag from the environment it inspects for keys.
+    """
+    if env_secrets:
+        monkeypatch.setenv("BROKER_ALLOW_ENV_SECRETS", "1")
+        settings = personal_settings()
+    else:
+        monkeypatch.delenv("BROKER_ALLOW_ENV_SECRETS", raising=False)
+        settings = personal_settings(BROKER_ALLOW_ENV_SECRETS="0")
+    with TestClient(create_app(settings)) as test_client:
+        response = test_client.get("/v1/healthz")
+    assert response.status_code == 200
+    return response
+
+
+def test_personal_mode_reads_provider_keys_from_the_environment(monkeypatch):
+    monkeypatch.setenv("AZURE_SPEECH_KEY", DUMMY_SPEECH)
+    monkeypatch.setenv("AZURE_TRANSLATOR_KEY", DUMMY_TRANSLATOR)
+
+    response = _healthz(monkeypatch)
+
+    assert response.json()["providers"] == {"asr": "azure", "mt": "azure", "tts": "azure"}
+    # The keys stay server-side: the health answer names providers, never values.
+    assert DUMMY_SPEECH not in response.text
+    assert DUMMY_TRANSLATOR not in response.text
+
+
+def test_personal_mode_without_keys_reports_unconfigured(monkeypatch):
+    monkeypatch.delenv("AZURE_SPEECH_KEY", raising=False)
+    monkeypatch.delenv("AZURE_TRANSLATOR_KEY", raising=False)
+
+    providers = _healthz(monkeypatch).json()["providers"]
+
+    assert providers == {"asr": "unconfigured", "mt": "unconfigured", "tts": "unconfigured"}
+
+
+def test_personal_mode_requires_the_env_secret_opt_in(monkeypatch):
+    monkeypatch.setenv("AZURE_SPEECH_KEY", DUMMY_SPEECH)
+    monkeypatch.setenv("AZURE_TRANSLATOR_KEY", DUMMY_TRANSLATOR)
+
+    providers = _healthz(monkeypatch, env_secrets=False).json()["providers"]
+
+    # Reading keys from the environment is a deliberate double opt-in; without
+    # the flag a stray AZURE_* variable in the unit's environment changes nothing.
+    assert providers == {"asr": "unconfigured", "mt": "unconfigured", "tts": "unconfigured"}
+
+
+def test_personal_mode_gates_each_provider_on_its_own_key(monkeypatch):
+    monkeypatch.setenv("AZURE_SPEECH_KEY", DUMMY_SPEECH)
+    monkeypatch.delenv("AZURE_TRANSLATOR_KEY", raising=False)
+
+    providers = _healthz(monkeypatch).json()["providers"]
+
+    # Speech covers ASR and TTS; the typed-translation path stays gated until
+    # its own key exists. One missing key must not disable the working stages.
+    assert providers == {"asr": "azure", "mt": "unconfigured", "tts": "azure"}
+
+
+# --------------------------------------------------------------------------- #
+# Revocation, limits, sockets and redirects
+# --------------------------------------------------------------------------- #
+ROTATED_TOKEN = "hidr0tated-personal-bearer-token-0002"
+ROTATED_DIGEST = hashlib.sha256(ROTATED_TOKEN.encode("ascii")).hexdigest()
+
+TRANSLATE_BODY = {"text": "Szeretnék egy asztalt foglalni.", "sourceLocale": "hu-HU",
+                  "targetLocale": "de-DE"}
+
+
+def _bearer(token: str) -> dict[str, str]:
+    return {"Authorization": f"Bearer {token}"}
+
+
+def test_rotating_the_digest_revokes_the_previous_token():
+    # Revocation is "write a new digest, restart": the host never stores the
+    # token, so there is nothing to delete -- the old credential simply stops
+    # matching.
+    with TestClient(create_app(personal_settings())) as before:
+        assert before.post("/v1/translate", json=TRANSLATE_BODY,
+                           headers=_bearer(TOKEN)).json()["code"] == "cloud.not_configured"
+
+    rotated = personal_settings(BROKER_STATIC_TOKEN_SHA256=ROTATED_DIGEST)
+    with TestClient(create_app(rotated)) as after:
+        stale = after.post("/v1/translate", json=TRANSLATE_BODY, headers=_bearer(TOKEN))
+        assert stale.status_code == 401
+        assert stale.json()["code"] == "auth.token_invalid"
+
+        # The new credential clears auth and stops at the provider gate, which is
+        # what proves it was authentication (not a blanket refusal) that let it in.
+        fresh = after.post("/v1/translate", json=TRANSLATE_BODY,
+                           headers=_bearer(ROTATED_TOKEN))
+        assert fresh.status_code == 503
+        assert fresh.json()["code"] == "cloud.not_configured"
+
+
+def test_connection_ceiling_is_enforced_and_released_on_close():
+    with TestClient(create_app(personal_settings())) as client:
+        headers = _bearer(TOKEN)
+        with contextlib.ExitStack() as held:
+            held.enter_context(client.websocket_connect("/v1/conversation", headers=headers))
+            held.enter_context(client.websocket_connect("/v1/conversation", headers=headers))
+
+            with pytest.raises(WebSocketDenialResponse) as denied:
+                with client.websocket_connect("/v1/conversation", headers=headers):
+                    pass
+            assert denied.value.status_code == 429
+            assert denied.value.json()["code"] == "limit.concurrency"
+
+        # Closing the two sockets returns their slots; a leaked counter would
+        # lock the owner out until the service restarted.
+        with client.websocket_connect("/v1/conversation", headers=headers):
+            pass
+
+
+def test_translate_rate_limit_applies_to_the_single_personal_identity(client: TestClient):
+    headers = _bearer(TOKEN)
+    for _ in range(60):
+        assert client.post("/v1/translate", json=TRANSLATE_BODY,
+                           headers=headers).status_code == 503
+
+    limited = client.post("/v1/translate", json=TRANSLATE_BODY, headers=headers)
+
+    assert limited.status_code == 429
+    assert limited.json()["code"] == "limit.rate"
+    assert int(limited.headers["Retry-After"]) >= 1
+
+
+def test_trailing_slash_paths_are_not_redirected(client: TestClient):
+    raw = client.post("/v1/translate/", json=TRANSLATE_BODY, follow_redirects=False)
+
+    # The contract uses exact paths. Starlette's automatic slash redirect builds
+    # an absolute Location from the request URL, which behind the TLS terminator
+    # is http://<host>/... -- a redirect straight into ATS rejection. An unknown
+    # path must be an honest 404 instead.
+    assert raw.status_code == 404

@@ -1,19 +1,24 @@
-"""Server-side provider credentials via Key Vault + managed identity.
+"""Server-side provider credentials.
 
-Cloud mode reads the two provider keys from Azure Key Vault using
-``DefaultAzureCredential`` (container app managed identity). Environment
-variables exist only as an explicit, opt-in local-development escape hatch:
-``BROKER_ALLOW_ENV_SECRETS=1``. Without either source the providers are left
-unconfigured and every upload is refused with ``cloud.not_configured`` — the app
-still starts so ``/v1/healthz`` can report the gate.
+``cloud`` mode reads the two provider keys from Azure Key Vault using
+``DefaultAzureCredential`` (container app managed identity). ``personal`` mode
+has no managed identity and refuses a Key Vault URI, so the **process
+environment** -- the systemd ``EnvironmentFile`` at ``~/.config/hid-broker/env``
+-- is its only source. Both modes keep the environment behind the explicit
+``BROKER_ALLOW_ENV_SECRETS=1`` opt-in. Without either source the providers are
+left unconfigured and every upload is refused with ``cloud.not_configured`` --
+the app still starts so ``/v1/healthz`` can report the gate. A fixture provider
+is never a fallback here.
 
-Nothing here is exercised by the fixture smoke: no Key Vault, no managed
-identity and no provider resource exist in this environment.
+Nothing in the Key Vault path is exercised by the fixture smoke: no Key Vault,
+no managed identity and no provider resource exist in this environment.
 """
 
 from __future__ import annotations
 
 import logging
+import os
+from collections.abc import Mapping
 from dataclasses import dataclass
 
 from .config import Settings
@@ -37,9 +42,14 @@ class ProviderKeys:
 
 
 class SecretResolver:
-    def __init__(self, settings: Settings, env: dict[str, str] | None = None) -> None:
+    def __init__(self, settings: Settings, env: Mapping[str, str] | None = None) -> None:
         self._settings = settings
-        self._env = env or {}
+        # No explicit mapping means the process environment. A home host has no
+        # managed identity, so for ``personal`` mode the systemd EnvironmentFile
+        # is the only place the owner can put provider keys; defaulting to an
+        # empty dict made those variables invisible to ``_get``. Still gated by
+        # BROKER_ALLOW_ENV_SECRETS below, and never consulted in fixture mode.
+        self._env: Mapping[str, str] = os.environ if env is None else env
         self._cache: dict[str, str] = {}
 
     def _from_key_vault(self, name: str) -> str | None:

@@ -76,7 +76,7 @@ def create_app(settings: Settings | None = None, *,
                      limiters=Limiters(settings.limits))
 
     app = FastAPI(title="speech-broker", version=VERSION, docs_url=None,
-                  redoc_url=None, openapi_url=None)
+                  redoc_url=None, openapi_url=None, redirect_slashes=False)
     app.state.broker = state
 
     app.include_router(api.router)
