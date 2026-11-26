@@ -17,6 +17,7 @@ struct SettingsView: View {
     @State private var showPrivacy = false
     @State private var showClearConfirmation = false
     @State private var showBrokerSetup = false
+    @State private var showLanguages = false
     @State private var showMicRationale = false
     @State private var showRestrictedExplanation = false
     @State private var showConsentOffAlert = false
@@ -28,13 +29,26 @@ struct SettingsView: View {
         ScrollViewReader { proxy in
             List {
                 Section {
-                    row(model.copy(.settingsLanguagesLabel)) {
-                        Text(model.copy(.pairChip)).font(.system(size: 13, weight: .semibold))
-                    } subline: {
-                        Text(model.copy(.settingsLanguagesSubline))
+                    // A destination, so it carries the one trailing value style and a chevron
+                    // (design §Settings): `Languages · Magyar ⇄ Deutsch ›`.
+                    Button {
+                        showLanguages = true
+                    } label: {
+                        row(model.copy(.settingsLanguagesLabel)) {
+                            HStack(spacing: 6) {
+                                Text(model.copy(.pairChip))
+                                    .font(.system(size: 15.5))
+                                    .foregroundStyle(Theme.inkTertiary(scheme))
+                                    .lineLimit(1)
+                                chevron()
+                            }
+                        } subline: {
+                            Text(model.copy(.settingsLanguagesSubline))
+                        }
                     }
+                    .buttonStyle(.plain)
                 } header: {
-                    Text(model.copy(.settingsSectionConversation))
+                    sectionHeader(model.copy(.settingsSectionConversation))
                 }
 
                 Section {
@@ -50,13 +64,13 @@ struct SettingsView: View {
                         Text(model.copy(.settingsAutoplaySubline))
                     }
                 } header: {
-                    Text(model.copy(.settingsSectionAudio))
+                    sectionHeader(model.copy(.settingsSectionAudio))
                 }
 
                 Section {
                     micAccessRow
                 } header: {
-                    Text(model.copy(.settingsSectionMicrophone))
+                    sectionHeader(model.copy(.settingsSectionMicrophone))
                 }
 
                 Section {
@@ -121,7 +135,7 @@ struct SettingsView: View {
                     .buttonStyle(.plain)
                     .id(SettingsEntry.service)
                 } header: {
-                    Text(model.copy(.settingsSectionService))
+                    sectionHeader(model.copy(.settingsSectionService))
                 }
 
                 Section {
@@ -144,7 +158,7 @@ struct SettingsView: View {
                                         + "\(model.copy(.settingsOfflinePillNotAvailable)), "
                                         + "\(model.copy(.settingsOfflineSublineNotAvailable))")
                 } header: {
-                    Text(model.copy(.settingsSectionOffline))
+                    sectionHeader(model.copy(.settingsSectionOffline))
                 }
 
                 Section {
@@ -171,23 +185,28 @@ struct SettingsView: View {
                     }
                     .buttonStyle(.plain)
                 } header: {
-                    Text(model.copy(.settingsSectionPrivacy))
+                    sectionHeader(model.copy(.settingsSectionPrivacy))
                 } footer: {
-                    Text(model.copy(.settingsFooter))
-                }
-
-                Section {
-                    row(model.copy(.settingsVersionLabel)) {
-                        Text(Self.versionLine).font(.system(size: 13))
-                    } subline: { Text("") }
-                } header: {
-                    Text(model.copy(.settingsSectionAbout))
+                    // Design §Settings: the safety sentence and the version are centred in the
+                    // footer, outside any card. The version is read back from the bundle so this
+                    // line can never drift from `project.yml`.
+                    VStack(spacing: 10) {
+                        Text(model.copy(.settingsFooter))
+                        Text(Self.versionLine)
+                    }
+                    .font(.system(size: 11.5))
+                    .foregroundStyle(Theme.inkTertiary(scheme))
+                    .multilineTextAlignment(.center)
+                    .frame(maxWidth: .infinity)
+                    .padding(.horizontal, 24)
+                    .padding(.top, 22)
                 }
             }
             .navigationTitle(model.copy(.settingsTitle))
             .navigationBarTitleDisplayMode(.inline)
             .navigationDestination(isPresented: $showPrivacy) { PrivacyView(model: model) }
             .navigationDestination(isPresented: $showBrokerSetup) { BrokerSetupView(model: model) }
+            .sheet(isPresented: $showLanguages) { LanguageSheetView(model: model) }
             // `P1` is presented from here as well as from the dock. On a fresh install the dock is
             // disabled by `B01` (rank 3), so this row is the only surface that can reach the
             // microphone prompt at all.
@@ -337,6 +356,25 @@ struct SettingsView: View {
         let short = info?["CFBundleShortVersionString"] as? String ?? "?"
         let build = info?["CFBundleVersion"] as? String ?? "?"
         return "Híd \(short) (\(build)) · iPhone"
+    }
+
+    /// One chevron, one inset: every destination row ends in the same glyph at the same place,
+    /// which is what stops the right edge from going ragged (design §Settings).
+    private func chevron() -> some View {
+        Image(systemName: "chevron.right")
+            .font(.system(size: 12, weight: .semibold))
+            .foregroundStyle(Theme.inkTertiary(scheme))
+    }
+
+    /// The group label above each card: 11 pt / 700 / +0.55, tertiary (design
+    /// §Settings). The casing stays the deck's own — the design pins typography, not case — and
+    /// the inset is the list's own, which already aligns the label with the card's inner edge.
+    private func sectionHeader(_ text: String) -> some View {
+        Text(text)
+            .font(.system(size: 11, weight: .bold))
+            .tracking(0.55)
+            .foregroundStyle(Theme.inkTertiary(scheme))
+            .accessibilityAddTraits(.isHeader)
     }
 
     private func pill(_ text: String, ok: Bool) -> some View {
