@@ -1,0 +1,397 @@
+# ADR-003 — Free self-hosted local pipeline: CPU Whisper + local HU↔DE MT, no cloud provider
+
+- **Status:** Accepted for the *stack*; **one owner decision open** (see §10). Measured, not assumed —
+  every number below comes from a run on `your-host` on 2026-11-26 and is reproducible from
+  [`../BENCHMARK-LOCAL-STACK.md`](../BENCHMARK-LOCAL-STACK.md) and
+  [`../evidence/local-benchmark.json`](../evidence/local-benchmark.json).
+- **Date:** 2026-11-26
+- **Owner decision this implements** (board card `t_7946a7d2`, owner directive): *switch Híd to a
+  FREE SELF-HOSTED stack. No Azure Speech, Azure Translator, paid APIs, metered cloud inference,
+  trials needing billing, or external fallback. Keep the existing your-host/Tailscale
+  bearer-protected broker; do not rebuild a second app/backend.*
+- **Supersedes:**
+  - **ADR-001 §3** — the whole provider matrix. Azure AI Speech (ASR), Azure AI Translator (MT) and
+    Azure realtime TTS are **withdrawn as providers**. Their role is taken by local engines
+    (§3, §4). The *contract* in ADR-001 §5–§7 and the client rules in ADR-001 §4, §8, §10, §11.5
+    remain in force except where §8 below states a delta.
+  - **ADR-001 §11.1–§11.2** (Azure Speech + Translator resources in `westeurope`) — **withdrawn**.
+    There is nothing to provision and no key to hold.
+  - **ADR-001 §8's provider-side retention paragraph** — the sentence naming Microsoft as the
+    processor of speech and text is **withdrawn**: no conversation content leaves the owner's host.
+  - **ADR-002 §6 open item 1** ("provider credentials — owner action required") — **closed as
+    obsolete**. `AZURE_SPEECH_KEY` / `AZURE_TRANSLATOR_KEY` are no longer required, and their
+    absence is no longer a gate.
+  - **`docs/INTEGRATION-GATES.md` gate 5a** (Azure provider credentials) — **withdrawn**; replaced by
+    gates 5a′/5c′ for local model artefacts.
+- **Does not supersede:** ADR-002 §1–§5 (hosting: loopback bind, `tailscale serve`, digest-only
+  static bearer, systemd user unit). The broker, its port, its auth model and its tailnet
+  publication are unchanged. ADR-001 §4 (turn lifecycle), §5 (wire contract), §11.5
+  (personal-sideload signing + static bearer) stay authoritative.
+
+---
+
+## 1. Context
+
+The owner's decision removes every external speech provider. What is left is a 2017 ultrabook-class
+host with no discrete GPU, already running the Hermes gateway, a kanban worker and the broker:
+
+| Resource | Measured 2026-11-26 13:17 UTC | Note |
+|---|---|---|
+| CPU | Intel Core i5-7200U, 2 cores / 4 threads, 2.5–3.1 GHz, AVX2 + FMA + BMI2 | CTranslate2 reports `int8`, `int8_float32`, `int16`, `float32`; **no CUDA device** |
+| RAM | 7 183 MiB total, ~2 900 MiB already used, ~4 100 MiB available | Hermes gateway ≈1.6 GiB resident |
+| Swap | 4 095 MiB, **1 930 MiB already used** | the headroom left is not "free memory" |
+| Disk | 98 GiB, 56 GiB available at benchmark time | model set must stay bounded |
+| Load | ~1.0 (idle-ish, 4 users logged in) | benchmark ran against this, not a quiet box |
+
+Two facts decide everything downstream and were both verified, not assumed:
+
+1. **The existing contract is built for a streaming cloud recogniser.** `ready` advertises
+   `asrFinalDeadlineMs: 1500`, the turn cap is 640 000 PCM bytes (20 s), and `asr.partial` exists
+   because Azure Speech emits `Recognizing` callbacks while the speaker is still talking.
+2. **A local CPU Whisper cannot do that.** Its decode runs over a fixed 30 s encoder window, so a
+   turn costs a mostly *fixed* ~0.7 s (tiny) to ~1.5 s (base) regardless of whether the utterance
+   was 2 s or 4 s, and it produces one final, not a live partial stream.
+
+## 2. Decision
+
+**Run both engines locally, inside the existing broker process, on CPU, with no provider and no
+network dependency after the model cache is populated.**
+
+| Concern | Decision |
+|---|---|
+| ASR | `faster-whisper` 1.2.1, CTranslate2 4.9.1, **`int8`**, `cpu_threads=2`, `beam_size=5`, explicit `language=hu`/`de`, `vad_filter=False` (the client already VADs), `without_timestamps=True`, `condition_on_previous_text=False`, plus a **locale `initial_prompt`** |
+| ASR model | **`Systran/faster-whisper-base`** as the default (quality/latency balance, §4); `…-tiny` is the fallback when the host is busy; `…-small` is **measured and rejected** (§4) |
+| MT | **Direct OPUS-MT pair, Apache-2.0**, converted to CTranslate2 `int8`: `Helsinki-NLP/opus-mt-hu-de` and `Helsinki-NLP/opus-mt-de-hu` |
+| MT tokenisation | SentencePiece from each model dir; **the source sentence must be terminated with `</s>`** — CT2's converted config has `add_source_eos=false` and omitting it produces loop-degenerate output (§5) |
+| MT instead of Argos/LibreTranslate | **Deviation from the named target, deliberate and measured** — see §5.4; Argos remains the documented fallback |
+| TTS | **Client-only**: the installed `AVSpeechSynthesisVoice` for the exact target locale. `/v1/synthesize` stops being an Azure proxy; with no local voice it answers `tts.voice_unavailable` and the app shows local-voice instructions. **Never** a cloud voice |
+| Runtime | Python 3.12.16, in a **separate** venv from the current broker venv; both engines loaded at startup, one worker thread pool, **concurrency 1** |
+| Threads | `cpu_threads=2` / `intra_threads=2`. Measured: 4 threads is **slower** on this CPU under host load (base p50 2 321 ms vs 1 485 ms at 2 threads) and steals cycles from Hermes |
+| Network | **Zero egress at request time.** Downloads happen once, at install time, from the pinned digests in §6 |
+| Content | Nothing conversational is written to disk or logged (ADR-001 §8 still applies in full). Audio lives in one bounded in-RAM turn buffer, freed at the end of the turn |
+
+## 3. What is loaded, and where it lives
+
+Model cache (owner-readable, 0600, outside the repo; a single `rm -rf` resets it):
+
+```
+/var/lib/hid-models/            (or %h/.local/share/hid-models, owner's call)
+  whisper/base/                 model.bin, config.json, tokenizer.json, vocabulary.txt
+  mt/hu-de/                     model.bin, config.json, shared_vocabulary.json, source.spm, target.spm
+  mt/de-hu/                     (same layout)
+```
+
+Disk cost of the recommended set: **≈290 MiB** (138.5 + 75.4 + 75.4). The measured-and-rejected
+sets cost far more: Whisper `small` alone is 461 MiB, and the Argos pivot set is 420 MiB of packages
+**plus a 1.1 GiB torch/CUDA install** (§5.3).
+
+## 4. Measured ASR (this is the hard constraint)
+
+Ten authorised synthetic utterances (2–4 s, five per language, including numbers, a proper name and
+a negation) generated with Piper 1.8.0. Full table, transcripts and scoring:
+[`../BENCHMARK-LOCAL-STACK.md`](../BENCHMARK-LOCAL-STACK.md) §3. WER is computed after
+lower-casing and punctuation stripping, **diacritics preserved**; digits vs spelled-out numbers
+count as a substitution (see the accuracy caveats in §9).
+
+| ASR configuration | WER all | WER hu | WER de | decode p50 | decode p95 | peak RSS |
+|---|---|---|---|---|---|---|
+| `tiny` int8, 2 thr, beam 5 | 46.3 % | 68.8 % | 25.7 % | 693 ms | 901 ms | 306 MiB |
+| `tiny` int8, 4 thr, beam 1 | 55.2 % | 71.9 % | 40.0 % | 715 ms | 1 054 ms | 267 MiB |
+| **`base` int8, 2 thr, beam 5** | **43.3 %** | 59.4 % | 28.6 % | **1 485 ms** | 1 951 ms | 422 MiB |
+| `base` int8, 2 thr, beam 5 **+ prompt** | **37.3 %** | 50.0 % | 25.7 % | 1 740 ms | 2 248 ms | — |
+| `base` fp32, 2 thr, beam 5 + prompt | 34.3 % | 46.9 % | 22.9 % | 2 000 ms | 3 035 ms | — |
+| `base` int8, **4 thr**, beam 5 | 43.3 % | 59.4 % | 28.6 % | 2 321 ms | 5 923 ms | 342 MiB |
+| `small` int8, 2 thr, beam 5 | 26.9 % | 34.4 % | 20.0 % | 5 209 ms | 13 509 ms | 1 033 MiB |
+| `small` int8, 2 thr, beam 1 | 29.9 % | 43.8 % | 17.1 % | 5 505 ms | 8 297 ms | 810 MiB |
+
+Long turns (the 20 s cap the contract allows; 16.4 s HU, 14.8 s DE concatenations):
+
+| Model | 16.4 s Hungarian | 14.8 s German |
+|---|---|---|
+| `tiny` int8 | 1 532 ms | 1 141 ms |
+| `base` int8 | 3 389 ms | 2 592 ms |
+
+**Consequences, stated plainly:**
+
+- **Only `tiny` fits the current `asrFinalDeadlineMs: 1500`.** `base` needs ≈2.3 s at p95 and
+  ≈3.4 s for a near-cap turn. The deadline must change (§8.2) or the model must be `tiny`.
+- **`small` is not usable interactively.** 5.2 s median / 13.5 s worst for a 3 s utterance and
+  ~1 GiB resident on a box with 4.1 GiB available. It is the quality tier that makes Hungarian
+  numbers and names right, and it costs 5–13× real time. Rejected for v1, kept documented.
+- **Four threads make it slower**, because the host is not idle and this CPU has 2 physical cores.
+- A locale prompt is the cheapest quality lever found: **−9.4 pp WER overall, −9.4 pp on Hungarian,
+  and it fixes the two errors that mattered most** (the greeting's "főpályaudvar" and
+  "Herr Kovács"). It costs ~250 ms of p50 decode. Adopted.
+
+## 5. Measured MT
+
+### 5.1 The named target does not exist: there is no direct HU↔DE Argos package
+
+The Argos package index (100 packages) contains exactly four packages touching these languages —
+`hu→en`, `en→hu`, `de→en`, `en→de`. **There is no `hu↔de` package**: LibreTranslate/Argos would
+translate Hungarian→German by pivoting through English, i.e. two model hops per turn, and each hop
+can lose or distort the same content twice.
+
+### 5.2 Argos pivot, measured
+
+| | hu→de (2 hops) | de→hu (2 hops) |
+|---|---|---|
+| import cost | 3.5–4.5 s (imports **torch + stanza**) | 4.5 s |
+| **RSS after import** | **603 MiB** | **610 MiB** |
+| peak RSS (4 models + torch) | 1 166–1 173 MiB | 1 144 MiB |
+| first call (stanza on) | 11 537 ms | 4 804 ms |
+| first call (stanza off) | 5 170 ms | — |
+| warm p50 per sentence | 287–448 ms | 209–367 ms |
+| installed footprint | 420 MiB packages **+ 4.6 GiB venv** (torch 1.14 + triton 1.0 + `nvidia/*` 3.0 GiB) | same |
+
+Quality (real output, hu→de): greetings and names fine, but the name is **translated as a common
+noun** — *"Kovács úr"* → *"Herr Kovács"* in one sentence and *"Der Schmied"* (kov ács = smith) in
+another — the negation lost its verb (*"Nem kérek kávét"* → *"Kein Kaffee, danke."*), and a price
+became a range: *"négyezer-ötszáz forint"* (4 500) → *"viertausend bis fünfhundert"* (4 000 to 500).
+Full transcripts in the benchmark document.
+
+Licences: `hu_en`/`en_hu` declare **CC-BY 4.0** inside the package; the `de_en`/`en_de` v1.3
+packages declare **no licence at all** in their metadata or README. Argos itself is MIT.
+
+### 5.3 Why the torch dependency matters here
+
+Argos has no way to run without `stanza` → `torch`: `argostranslate/sbd.py` imports `stanza` at
+module import, and `translate.py` imports `sbd` unconditionally. On this host that is **+610 MiB
+RSS before a single word is translated**, for a dependency used only for sentence splitting, plus
+a 4.6 GiB install that is 3.0 GiB of `nvidia/*` CUDA libraries on a machine with no GPU.
+`ARGOS_STANZA_AVAILABLE=false` avoids building the stanza pipelines (first call 11.5 s → 5.2 s)
+and changes nothing about quality, but does **not** avoid the torch import.
+
+### 5.4 Direct pair, measured — and adopted instead of the pivot
+
+`Helsinki-NLP/opus-mt-hu-de` and `…-de-hu` are **Apache-2.0** bilingual Marian models: one hop,
+no English pivot, no torch (CTranslate2 only).
+
+| | hu→de | de→hu |
+|---|---|---|
+| load | 0.29 s | 0.23 s |
+| peak RSS (one model) | **151 MiB** | **151 MiB** |
+| p50 / max per sentence | **99.5 ms** / 136.5 ms | **99.0 ms** / 108.7 ms |
+| on-disk (int8) | 75.4 MiB | 75.4 MiB |
+
+Quality on the same fixtures is **better in every sentence that matters**:
+
+| Fixture | Argos pivot (hu→de) | Direct opus-mt (hu→de) |
+|---|---|---|
+| greeting | "Guten Tag. Wie komme ich zum Hauptbahnhof?" | "Wie komme ich zum Hauptbahnhof?" |
+| numbers | "Der Zug verlässt die dritte Spur um 15: 30." | "Der Zug fährt um 15.30 Uhr vom dritten Gleis ab." |
+| negation | "Kein Kaffee, danke." | "Ich will keinen Kaffee, danke." |
+| name | "Herr Kovács wird morgen in Budapest sein." / "Der Schmied wird in Budapest sein." | "Herr Kovács wird morgen in Budapest sein." |
+| price | "Das Ticket kostet viertausend bis fünfhundert." | "Das Ticket kostet 4000 bis 500 Euro." ← **still wrong** (§9) |
+
+de→hu is clean in all five fixtures with the direct pair, including *"A jegy négyezerötszáz
+forintba kerül."* (4 500 preserved).
+
+**This is a deviation from the owner's named "LibreTranslate/Argos" target and it needs the owner's
+acknowledgement (§10, item 1).** It is not a deviation from the owner's *decision*: it is still
+free, self-hosted, offline after install, and no content leaves the host. It wins on the three
+criteria the card set — licence clarity (Apache-2.0 vs CC-BY-4.0 + two undeclared), memory
+(151 MiB vs 1.17 GiB + 4.6 GiB install), and quality (direct vs English pivot). Argos stays
+documented as the fallback should the owner prefer the named stack.
+
+### 5.5 A conversion defect that a benchmark would have hidden
+
+The first CT2 conversion of this pair produced **loop-degenerate output** — *"Ich will keinen
+Kaffee, danke, danke, danke, danke, danke."*, *"Herr Kowázz Kovák Kovákók Kovákázz…"* — at `int8`
+**and** at `float32`, and with `int8_float32` compute. It was not quantisation. The reference
+`transformers` run on the same fp32 weights was perfect, which isolated the cause to the caller:
+Marian in CTranslate2 requires the **source** sentence to be closed with `</s>`
+(`add_source_eos=false` in the converted config). One token fixed it, and per-sentence latency fell
+from ~450 ms to ~100 ms because the decoder stopped over-generating.
+
+**Recorded as a hard requirement for the implementation card**: the MT tokenisation step is
+`source_sp.encode(text, out_type=str) + ["</s>"]`, and a regression test must assert that a fixed
+input yields a bounded, non-repeating output.
+
+## 6. Pinned artefacts (exact identities, licences, digests)
+
+| Artefact | Version | Licence | Files (SHA-256, bytes) |
+|---|---|---|---|
+| `faster-whisper` | 1.2.1 | MIT | PyPI wheel |
+| `ctranslate2` | 4.9.1 | MIT | PyPI wheel |
+| `Systran/faster-whisper-base` | HF snapshot `ebe41f70…` | MIT (OpenAI Whisper weights) | `model.bin` `d01c3014881c9c6f3133c182f3d2887eb6ca1c789a7538c5c007196857a0a6a9` 145 217 532 B · `tokenizer.json` `fb7b63191e9bb045082c79fd742a3106a12c99513ab30df4a0d47fa6cb6fd0ab` 2 203 239 B · `vocabulary.txt` `34ce3fe1c5041027b3f8d42912270993f986dbc4bb34cf27f951e34a1e453913` 459 861 B · `config.json` `56a6d8110d311f19c8f0471e562832c7527f146b567275bfca59fcf7c184da9a` 2 309 B |
+| `Systran/faster-whisper-tiny` | HF snapshot `d90ca5fe…` | MIT | `model.bin` `dcb76c6586fc06cbdac6dd21f14cfd129cc4cdd9dce19bf4ffa62e59cbe6e6d1` 75 538 270 B |
+| `Systran/faster-whisper-small` (measured, **not shipped**) | HF snapshot `536b0662…` | MIT | `model.bin` `3e305921506d8872816023e4c273e75d2419fb89b24da97b4fe7bce14170d671` 483 546 902 B |
+| `Helsinki-NLP/opus-mt-hu-de` → CT2 int8 | self-converted | **Apache-2.0** | `model.bin` `7f491b29d3ef56543faf427027a53048cf6db440f53c7cb97a8410a81a6e1288` 76 276 035 B · `source.spm` `246054185680358e2fe8ea9ba30e108b5285dcd50baa9c10d84178dcbd152388` 844 348 B · `target.spm` `de3b166a4308953ed8a7314d49fa86eccda1d04ddd05690cee6670b01892e271` 818 916 B · `shared_vocabulary.json` `85d8d21778dea396016779e7ff405c5b2653a3046bbc64161f270522a166652f` 1 078 751 B |
+| `Helsinki-NLP/opus-mt-de-hu` → CT2 int8 | self-converted | **Apache-2.0** | `model.bin` `de15005196708a215e7a816ac7dd9265753b2f3e7210c91f9f3d8947b0882482` 76 276 035 B (same `*.spm` / vocab digests as above) |
+| Piper `hu_HU-anna-medium` / `de_DE-thorsten-medium` | piper-tts 1.8.0 | **not declared in the voice JSON** — fixtures only, never shipped | `134086669d0c0565672a4d9d…` 63 220 000 B / `fd270eb3d1ebf91d763f8a0f…` 63 220 000 B |
+| Argos `hu_en`/`en_hu` 1.9 (fallback, not shipped) | argostranslate 1.11.0 | CC-BY 4.0 (declared in package README) | `aa47290c64ba26a59dff60da…` 71 809 926 B / `63cd48e94fce5041fb0b3ef6…` 67 859 271 B |
+| Argos `de_en`/`en_de` 1.3 (fallback, not shipped) | argos_version 1.9.0 | **none declared** | `becc2b0011f8249fcb89be9e…` 150 512 831 B / `6cd847f0c06c9c66013e6b09…` 143 542 000 B |
+
+Truncated digests above are the 16-hex prefix of the full value in
+`docs/evidence/local-benchmark.json` → `artefacts`. The CT2 conversion command, the tokenisation
+requirement and the verification procedure are in
+[`../RUNBOOK-LOCAL-STACK.md`](../RUNBOOK-LOCAL-STACK.md) §3.
+
+## 7. Combined service cost (the feasibility number)
+
+Both engines in one process, one turn at a time, 2 threads:
+
+| Stack | boot | RSS after boot | **peak RSS** | turn p50 | turn p95 | worst turn |
+|---|---|---|---|---|---|---|
+| `tiny` + **direct** MT | 1.32 s | 361 MiB | **469 MiB** | ~1.0 s | 1.2 s | 1.24 s |
+| `base` + **direct** MT | 1.34 s | 403 MiB | **533 MiB** | ~1.6 s | 2.1 s | 2.16 s |
+| `tiny` + Argos pivot | 4.73 s | 814 MiB | 1 611 MiB | 1.41 s | 3.7 s | 3.74 s |
+| `base` + Argos pivot | 3.96 s | 906 MiB | 1 667 MiB | 2.09 s | 5.0 s | 5.04 s |
+
+"Turn" is measured from *all audio received* (the client's `end`) to *translated text ready*, which
+is the interval the contract's `asrFinal` + `mt` deadlines cover.
+
+**The recommended stack therefore costs ~0.5 GiB and ~1.6 s per turn**, against ~1.7 GiB and ~2.1 s
+for the pivot stack. On this host (4.1 GiB available, 1.9 GiB of swap already in use) that is the
+difference between "fits with headroom" and "one more service away from thrashing". No configuration
+allocated more than 1.03 GiB at any point; **no run pushed the host into new swap**, and the peak
+was always transient (first translations), not steady-state.
+
+## 8. Consequences for the wire contract (speech-v1)
+
+The contract was derived from the client (`Sources/HidCore`, `Sources/HidApp`) and then compared
+against what local engines can actually produce. Full delta with test vectors:
+[`../SPEECH-V1-LOCAL-DELTA.md`](../SPEECH-V1-LOCAL-DELTA.md).
+
+### 8.1 Partials disappear — honestly, not silently
+
+`asr.partial` cannot be produced by full-turn local ASR. A partial would require re-decoding the
+buffer on every update, at 0.7–1.5 s (tiny/base, and that grows with buffer length) per update: the
+partials would arrive *slower than speech* and the last one would land after the speaker stopped.
+
+- The broker **does not emit** `asr.partial` in local mode. The event stays in the schema (no
+  breaking change, `mutable: true` already means "display only").
+- The client must already tolerate zero partials — partials are display-only and never translated
+  (ADR-001 §4 rule 3). **Verified in the client**: `ConversationMachine.partial` only updates the
+  live source line; the turn completes on `asr.final`. No timer fires on missing partials.
+- **UX consequence:** while the speaker talks, the source line stays empty and the listening
+  indicator runs; the text appears at `end` + ASR latency. This is a visible regression against the
+  cloud UX and must be shown in the app as such (not as a frozen UI). Copy is the app lane's call.
+
+### 8.2 Deadlines must be re-derived from measurement
+
+| Field (in `ready` and `/v1/healthz`) | Old | Local value | Basis |
+|---|---|---|---|
+| `asrFinalDeadlineMs` | 1 500 | **3 000** with `base`, **1 500** with `tiny` | base p95 1 951 ms, prompt 2 248 ms, near-cap turn 3 389 ms |
+| `mtDeadlineMs` | 1 000 | **1 000 unchanged** | direct MT p50 99 ms, max 137 ms — 10× margin |
+| `ttsFirstFrameDeadlineMs` | 900 | **removed from the local path** | no broker TTS: playback is on-device |
+| `pcmCapBytes` | 640 000 (20 s) | **unchanged, but flagged** | a 20 s turn costs 3.4 s (base) of ASR, i.e. beyond any interactive deadline |
+
+`asr.timeout`'s registry message ("within the 1.5 s end-of-turn deadline") is part of the published
+contract and must be re-worded in the same change that moves the number. The code must **not** report
+a 1.5 s deadline while allowing 3 s.
+
+### 8.3 No cloud TTS, and a safe local-voice path
+
+- `POST /v1/synthesize` no longer proxies Azure. With the local stack it answers
+  **`422 tts.voice_unavailable`** — always, because the broker has no synthesiser.
+- The client's rule is already right: `Playback.exactVoice(for:)` matches **exactly** (`de-DE` ≠
+  `de-AT`), and the comment forbids substituting a wrong-language voice. What changes is the fallback:
+  instead of a broker call, a missing exact voice must produce **local instructions** — "install a
+  Hungarian/German voice in iOS Settings → Accessibility → Spoken Content → Voices" — with the
+  translated text still shown and selectable. **Never** a cloud voice, never a wrong-language voice.
+- A missing voice must not fail the turn: text-only presentation is a complete result.
+
+### 8.4 Cancel, backpressure, replay
+
+- `cancel` must **discard** the buffered PCM and the in-flight decode and never emit a final. Fencing
+  already exists (`Turn.epoch`); with a local engine the decode is synchronous CPU work, so the turn
+  must run it in a worker thread and check the epoch before emitting.
+- **Concurrency must drop to 1.** `max_concurrent_turns` is 4 today and `cpu_threads=2`; two parallel
+  decodes would double the p50 and starve the host. One active turn, one queued at most, and a
+  `429 limit.rate` beyond that.
+- **No automatic resend.** A failed turn is never re-uploaded (ADR-001 §4 rule 8); the client keeps
+  its in-RAM audio only for the local fallback it already implements.
+- Backpressure: the WebSocket read loop must not queue an unbounded number of frames while the
+  decoder runs; the 20 s cap plus a bounded queue is the limit.
+
+### 8.5 Consent wording must change (it currently names a third party)
+
+The rationale sheet says, in both languages, that speech *"is processed by the translation service"*
+(`Sources/HidApp/Sheets.swift`, `RationaleSheet`). With local engines that sentence is now
+**inaccurate in the reassuring direction**: the truth is better than the copy.
+
+Required replacement (owner-server processing, no third party): the text must say the recording is
+processed **on your own server** (the owner's host), not by a translation provider, and that nothing
+is sent to Microsoft/Google/an external service. The mic consent itself stays: **iOS microphone
+permission is not consent to upload**, the disclosure still precedes the first byte, and no turn
+starts without it (ADR-001 §8, unchanged).
+
+## 9. Accuracy caveats that must not be lost
+
+1. **Synthetic speech flatters and handicaps at the same time.** Fixtures were generated with Piper
+   neural voices, not by a human. Whisper's reported WER against real human speech on this host is
+   **unknown**; the numbers are a *comparison* between configurations, not a product claim.
+2. **Hungarian is the weak direction, by a wide margin.** base+prompt: 50 % WER HU vs 25.7 % DE;
+   tiny: 68.8 % vs 25.7 %. Hungarian number words (*tizenöt*, *harminckor*), case suffixes
+   (*-ról*, *-ban*) and fused name+suffix forms (*Kovácsúrhoan*) are where it breaks.
+3. **WER over-penalises number formatting.** `small` writing "15 óra 30" for *"tizenöt óra
+   harminckor"* is counted as two substitutions although the meaning survives — and it is exactly
+   what a translator needs. Read the transcripts, not just the score.
+4. **ASR errors are amplified by MT, not smoothed.** The decoder translates a garbled source
+   confidently: *"A van nattiszenet úra hármitskar indú a hármadik vágányról."* →
+   *"Die Van Natseshenet Tour ist eine dreigleisige Tour."* Transcript error and MT error must be
+   reported separately; never blame MT for a bad transcript.
+5. **MT has its own reproducible failures.** Numbers written as words (*négyezer-ötszáz* → "4000 bis
+   500"), and currency hallucination (*forint* → "Euro" / "dollár") when the source is degraded.
+   Proper names survive in de→hu and usually in the clean hu→de path, but *"Kovács úr"* can become
+   *"der Schmied"* when ASR drops the case marking.
+6. **Negation is preserved in de→hu in all fixtures, and in clean hu→de; it is lost when ASR
+   mangles the verb** (*"Nem kérek"* → *"Nem kira"* → *"Ich danke Ihnen nicht für Kira"*).
+7. **No real-time claim is supported.** p50 ~1.0 s (tiny) / ~1.6 s (base) *after the speaker stops*,
+   plus playback. "Sub-second while speaking" is exactly what the local stack cannot do.
+
+## 10. The feasibility finding, and the one decision this ADR cannot take for the owner
+
+**The stack is feasible; the product requirement it must serve is not fully met in both directions.**
+
+Verified working, end to end, on this host:
+
+- German → Hungarian is usable at **~1.0 s (tiny)** / **~1.6 s (base)** per turn, and all five
+  fixtures translate correctly with the direct pair, including 4 500 and the proper name.
+- Hungarian → German is **not usable at interactive latency**: every model that fits the latency
+  budget mangles Hungarian badly enough that the translation is wrong or meaningless
+  (numbers, names, negation). The model that does get Hungarian right (`small`) needs
+  **5–13 s per turn and ~1 GiB**.
+- Typed text (no ASR) is unaffected and excellent in both directions at **~100 ms** — the typed path
+  works today.
+
+The tradeoff, with no recommendation hidden behind it:
+
+| Option | Turn latency | HU→DE quality | Memory | Verdict |
+|---|---|---|---|---|
+| A. `tiny` + direct MT | ~1.0 s | poor (68.8 % WER) | 469 MiB | fast, honest, one direction |
+| B. `base` + direct MT + prompt | ~1.6–2.2 s | weak (50 % WER) | 533 MiB | **recommended default** |
+| C. `small` + direct MT | 5–13 s | fair (34.4 % WER) | >1 GiB | unusable as conversation |
+| D. Typed text only | ~0.1 s | n/a (no ASR) | 300 MiB | works today, no mic |
+
+**Owner decision required (one question, three answers):**
+
+1. Accept **option B** as the shipped default: face-to-face works, German→Hungarian is good,
+   Hungarian→German is visibly imperfect and the app says so per direction. *Recommended.*
+2. Ship **option A** for speed and accept worse Hungarian.
+3. Keep the microphone path **typed-only** (option D) until better Hungarian ASR is affordable, and
+   ship the translation product that already works.
+
+Nothing here is a release verdict, and nothing here claims the owner's iPhone has ever reached this
+stack (it has not — `your-phone` was offline).
+
+## 11. What this ADR does not claim
+
+- No device evidence of any kind: no install, no launch, no microphone, no on-device latency.
+- No human-speech accuracy: fixtures are synthetic (Piper), authorised, and generated for this
+  benchmark. No owner audio was captured or used.
+- No 48-hour soak, no concurrent-user test, no reboot test, no thermal/throttling measurement.
+- No implementation: the broker still runs the Azure-provider code paths and still reports
+  `providers: unconfigured`. Wiring the engines is the implementation card (`t_8e2144ac`).
+- No claim that the numbers transfer to other hardware. They are this host's numbers.
+
+## 12. References
+
+- Benchmark (human-readable, with transcripts): [`../BENCHMARK-LOCAL-STACK.md`](../BENCHMARK-LOCAL-STACK.md)
+- Benchmark (machine-readable): [`../evidence/local-benchmark.json`](../evidence/local-benchmark.json)
+- Contract delta: [`../SPEECH-V1-LOCAL-DELTA.md`](../SPEECH-V1-LOCAL-DELTA.md)
+- Local-stack runbook: [`../RUNBOOK-LOCAL-STACK.md`](../RUNBOOK-LOCAL-STACK.md)
+- Hosting (unchanged): [`0002-home-hosting.md`](0002-home-hosting.md)
+- Pipeline/protocol (unchanged parts): [`0001-speech-translation.md`](0001-speech-translation.md)

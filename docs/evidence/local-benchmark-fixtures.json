@@ -1,0 +1,157 @@
+{
+  "voices": {
+    "hu": "hu_HU-anna-medium",
+    "de": "de_DE-thorsten-medium"
+  },
+  "piper": "piper-tts 1.8.0",
+  "items": [
+    {
+      "id": "hu_01_greeting",
+      "lang": "hu",
+      "ref": "J\u00f3 napot k\u00edv\u00e1nok! Hogyan jutok el a f\u0151p\u00e1lyaudvarra?",
+      "tags": [
+        "greeting",
+        "question"
+      ],
+      "voice": "hu_HU-anna-medium",
+      "native_rate": 22050,
+      "seconds": 4.11,
+      "wire_file": "hu_01_greeting.16k.wav",
+      "wire_sha256": "ea1e5d26fda370f09a7bb000158687da90f9fcf221c7963fbfc44dd40086a135",
+      "wire_pcm_bytes": 131517
+    },
+    {
+      "id": "hu_02_numbers",
+      "lang": "hu",
+      "ref": "A vonat tizen\u00f6t \u00f3ra harminckor indul a harmadik v\u00e1g\u00e1nyr\u00f3l.",
+      "tags": [
+        "numbers",
+        "time"
+      ],
+      "voice": "hu_HU-anna-medium",
+      "native_rate": 22050,
+      "seconds": 3.808,
+      "wire_file": "hu_02_numbers.16k.wav",
+      "wire_sha256": "58f07cc81573203c29f20f1da1772f4398ffc500a2b1377f11180715cec2da06",
+      "wire_pcm_bytes": 121858
+    },
+    {
+      "id": "hu_03_negation",
+      "lang": "hu",
+      "ref": "Nem k\u00e9rek k\u00e1v\u00e9t, k\u00f6sz\u00f6n\u00f6m.",
+      "tags": [
+        "negation"
+      ],
+      "voice": "hu_HU-anna-medium",
+      "native_rate": 22050,
+      "seconds": 2.043,
+      "wire_file": "hu_03_negation.16k.wav",
+      "wire_sha256": "94d792d870b63c53a11516e3530b71f1bc50b695ea49fa8f647732dd265fc984",
+      "wire_pcm_bytes": 65387
+    },
+    {
+      "id": "hu_04_name",
+      "lang": "hu",
+      "ref": "Kov\u00e1cs \u00far holnap Budapesten lesz.",
+      "tags": [
+        "name",
+        "place"
+      ],
+      "voice": "hu_HU-anna-medium",
+      "native_rate": 22050,
+      "seconds": 2.496,
+      "wire_file": "hu_04_name.16k.wav",
+      "wire_sha256": "1478723c3d998cbea5825a5646bbb8a9588fb0faffc2caa6888e7d53f521e2d9",
+      "wire_pcm_bytes": 79876
+    },
+    {
+      "id": "hu_05_price",
+      "lang": "hu",
+      "ref": "A jegy n\u00e9gyezer-\u00f6tsz\u00e1z forintba ker\u00fcl.",
+      "tags": [
+        "numbers",
+        "price"
+      ],
+      "voice": "hu_HU-anna-medium",
+      "native_rate": 22050,
+      "seconds": 2.554,
+      "wire_file": "hu_05_price.16k.wav",
+      "wire_sha256": "844b784b5fcede8f5282a63a874462197106706c3897243f3e2b507aae532b2f",
+      "wire_pcm_bytes": 81734
+    },
+    {
+      "id": "de_01_greeting",
+      "lang": "de",
+      "ref": "Guten Tag! Wie komme ich zum Hauptbahnhof?",
+      "tags": [
+        "greeting",
+        "question"
+      ],
+      "voice": "de_DE-thorsten-medium",
+      "native_rate": 22050,
+      "seconds": 2.612,
+      "wire_file": "de_01_greeting.16k.wav",
+      "wire_sha256": "d8d1015da7c4bb7c4d8a02c2db2b11234d40ca00d4d0833a1a96b17e37e52bc5",
+      "wire_pcm_bytes": 83591
+    },
+    {
+      "id": "de_02_numbers",
+      "lang": "de",
+      "ref": "Der Zug f\u00e4hrt um f\u00fcnfzehn Uhr drei\u00dfig von Gleis drei ab.",
+      "tags": [
+        "numbers",
+        "time"
+      ],
+      "voice": "de_DE-thorsten-medium",
+      "native_rate": 22050,
+      "seconds": 3.39,
+      "wire_file": "de_02_numbers.16k.wav",
+      "wire_sha256": "b58ae7d2af222e9164cb2ff92a710f68edd659fe20ded24235a17f08eec1ed23",
+      "wire_pcm_bytes": 108483
+    },
+    {
+      "id": "de_03_negation",
+      "lang": "de",
+      "ref": "Ich m\u00f6chte keinen Kaffee, danke.",
+      "tags": [
+        "negation"
+      ],
+      "voice": "de_DE-thorsten-medium",
+      "native_rate": 22050,
+      "seconds": 1.974,
+      "wire_file": "de_03_negation.16k.wav",
+      "wire_sha256": "3bc0705ab7265744404a87b1b2feb5097ef24691ce6835d3f27bff48dccb6c75",
+      "wire_pcm_bytes": 63158
+    },
+    {
+      "id": "de_04_name",
+      "lang": "de",
+      "ref": "Herr Kov\u00e1cs wird morgen in Budapest sein.",
+      "tags": [
+        "name",
+        "place"
+      ],
+      "voice": "de_DE-thorsten-medium",
+      "native_rate": 22050,
+      "seconds": 2.415,
+      "wire_file": "de_04_name.16k.wav",
+      "wire_sha256": "f86135535027502b092d27f3f91ecdf50c7b027173a5653456131e9b66277bae",
+      "wire_pcm_bytes": 77276
+    },
+    {
+      "id": "de_05_price",
+      "lang": "de",
+      "ref": "Die Fahrkarte kostet viertausendf\u00fcnfhundert Forint.",
+      "tags": [
+        "numbers",
+        "price"
+      ],
+      "voice": "de_DE-thorsten-medium",
+      "native_rate": 22050,
+      "seconds": 3.03,
+      "wire_file": "de_05_price.16k.wav",
+      "wire_sha256": "266caec3a7135c938ebbc63f2fbd3a3bb4dafbdd0707d29db5cbd0a71affe301",
+      "wire_pcm_bytes": 96966
+    }
+  ]
+}

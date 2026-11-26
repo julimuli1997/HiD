@@ -55,9 +55,12 @@ The forces that decide this ADR:
 4. **ATS must stay closed.** The app refuses a non-`https://` origin and ships
    `NSAllowsArbitraryLoads=false`, so a LAN URL with a private CA is not an option. A
    publicly trusted certificate on a name that only resolves inside the tailnet is.
-5. **Providers are a separate axis.** Azure AI Speech and Translator stay external providers.
-   Whether their keys are present has nothing to do with whether the host, the service, the
-   credential or the transport work — and the health endpoint must say so honestly.
+5. **Providers are a separate axis.** ~~Azure AI Speech and Translator stay external providers.~~
+   **Amended 2026-11-26 by [ADR-003](0003-free-self-hosted-local-pipeline.md)**: they do not stay —
+   they are withdrawn and replaced by local engines. The *principle* survives and is why this ADR
+   stays readable: whether the recogniser works has nothing to do with whether the host, the
+   service, the credential or the transport work, and the health endpoint must keep saying so
+   honestly.
 
 ## 2. Decision
 
@@ -170,13 +173,23 @@ machine are verified. Translation is not: with no provider keys the first turn f
 
 ## 6. Open items this ADR does not close
 
-1. **Provider credentials (owner action; host side ready).** `AZURE_SPEECH_KEY` and
+1. ~~**Provider credentials (owner action; host side ready).**~~ **Closed as obsolete —
+   2026-11-26 by [ADR-003](0003-free-self-hosted-local-pipeline.md).** There is no provider to
+   credential: the owner decision removes Azure Speech and Azure Translator entirely, and the local
+   engines need no key. `AZURE_SPEECH_KEY` / `AZURE_TRANSLATOR_KEY` stay empty; **do not create
+   resources and do not add keys.** What replaces this item is a *model* prerequisite, not a
+   credential one: install the pinned local weights per [`../RUNBOOK-LOCAL-STACK.md`](../RUNBOOK-LOCAL-STACK.md)
+   and wire them behind the existing provider seams. The historical text is kept below for the audit
+   trail only.
+   <details><summary>withdrawn text</summary>
+   `AZURE_SPEECH_KEY` and
    `AZURE_TRANSLATOR_KEY` are empty; both resources must be **West Europe** (the code pins
    `westeurope` and `api-eur.cognitive.microsofttranslator.com`; a key from another region
    yields 401). The `personal`-mode wiring defect recorded in the audit is **fixed in `e278667`**
    and proven live with dummy keys, so an owner-supplied key now reaches the provider. Exact
    steps and the verification sequence are in the runbook §6. Keys go into the file by the
    owner's own hand — never through chat, a task comment, or a commit.
+   </details>
 2. **Tailnet publication — done 2026-11-26 11:14 UTC.** `broker/deploy/enable-tailnet.sh` ran
    `tailscale serve --bg --https=443 http://127.0.0.1:8090`; the origin answers `200` over HTTPS
    and the serve config is marked `(tailnet only)` (no Funnel). Nothing is exposed beyond the

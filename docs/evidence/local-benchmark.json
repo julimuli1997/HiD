@@ -1,0 +1,1441 @@
+{
+  "schema": "hid-bench/1",
+  "fixtures": {
+    "source": "Piper 1.8.0 neural TTS, hu_HU-anna-medium + de_DE-thorsten-medium (synthetic, authorised)",
+    "manifest_sha256": "0d27fd0088ef0aaf9e0932287d5dd820ef39d2297777af60cac8bbfb8c3a8da7",
+    "count": 10,
+    "speech_s": [
+      4.11,
+      3.808,
+      2.043,
+      2.496,
+      2.554,
+      2.612,
+      3.39,
+      1.974,
+      2.415,
+      3.03
+    ]
+  },
+  "environment": {
+    "host": "your-host",
+    "cpu": "Intel Core i5-7200U @2.50GHz, 2C/4T, AVX2",
+    "ram_mib_total": 7183,
+    "swap_mib": 4095,
+    "measured_while": "Hermes gateway + kanban worker resident (~1.6-2.0 GiB)",
+    "python": "3.12.16",
+    "benchmark_threads": 2,
+    "concurrency": 1
+  },
+  "asr": [
+    {
+      "config": "base float32  (t2, b5)",
+      "load_s": 1.6,
+      "wer_all_pct": 44.8,
+      "wer_by_lang_pct": {
+        "hu": 62.5,
+        "de": 28.6
+      },
+      "decode_ms": {
+        "p50": 2594.5,
+        "p95": 5180.5,
+        "max": 5180.5,
+        "n": 10
+      },
+      "per_utterance": [
+        {
+          "id": "hu_01_greeting",
+          "ms": 5180.5,
+          "ref": "Jó napot kívánok! Hogyan jutok el a főpályaudvarra?",
+          "hyp": "Jó napot kívánok, hogy a jutok el a főpályó dolar."
+        },
+        {
+          "id": "hu_02_numbers",
+          "ms": 3389.4,
+          "ref": "A vonat tizenöt óra harminckor indul a harmadik vágányról.",
+          "hyp": "A van nattiszen át óra harminzkor indul a harmadik vágányról."
+        },
+        {
+          "id": "hu_03_negation",
+          "ms": 3079.4,
+          "ref": "Nem kérek kávét, köszönöm.",
+          "hyp": "Nám kéra kávet köszönöm."
+        },
+        {
+          "id": "hu_04_name",
+          "ms": 4196.6,
+          "ref": "Kovács úr holnap Budapesten lesz.",
+          "hyp": "Kovácsorhoan a Budapestállász."
+        },
+        {
+          "id": "hu_05_price",
+          "ms": 2656.7,
+          "ref": "A jegy négyezer-ötszáz forintba kerül.",
+          "hyp": "A jednényezer a cászforínba kerül."
+        },
+        {
+          "id": "de_01_greeting",
+          "ms": 2335.8,
+          "ref": "Guten Tag! Wie komme ich zum Hauptbahnhof?",
+          "hyp": "Guten Tag, wie komme ich zum Hauptbahnhof?"
+        },
+        {
+          "id": "de_02_numbers",
+          "ms": 2594.5,
+          "ref": "Der Zug fährt um fünfzehn Uhr dreißig von Gleis drei ab.",
+          "hyp": "Der Zug fährt um 15 Uhr 30 von Leis 3 ab."
+        },
+        {
+          "id": "de_03_negation",
+          "ms": 1985.9,
+          "ref": "Ich möchte keinen Kaffee, danke.",
+          "hyp": "Ich möchte kein Kaffee, danke."
+        },
+        {
+          "id": "de_04_name",
+          "ms": 1648.6,
+          "ref": "Herr Kovács wird morgen in Budapest sein.",
+          "hyp": "Herko wachs mit morgen in Budapest sein."
+        },
+        {
+          "id": "de_05_price",
+          "ms": 1883.0,
+          "ref": "Die Fahrkarte kostet viertausendfünfhundert Forint.",
+          "hyp": "Die Fahrkarte kostet 4500 Wohrend."
+        }
+      ]
+    },
+    {
+      "config": "base float32 +prompt (t2, b5)",
+      "load_s": 0.81,
+      "wer_all_pct": 34.3,
+      "wer_by_lang_pct": {
+        "hu": 46.9,
+        "de": 22.9
+      },
+      "decode_ms": {
+        "p50": 2000.4,
+        "p95": 3035.1,
+        "max": 3035.1,
+        "n": 10
+      },
+      "per_utterance": [
+        {
+          "id": "hu_01_greeting",
+          "ms": 2075.7,
+          "ref": "Jó napot kívánok! Hogyan jutok el a főpályaudvarra?",
+          "hyp": "Jó napot kívánok, hagyan jutok el a főpályaudvar."
+        },
+        {
+          "id": "hu_02_numbers",
+          "ms": 2287.0,
+          "ref": "A vonat tizenöt óra harminckor indul a harmadik vágányról.",
+          "hyp": "Avonat tizenöt óra harmitskor indul a harmadik vágányról."
+        },
+        {
+          "id": "hu_03_negation",
+          "ms": 1943.8,
+          "ref": "Nem kérek kávét, köszönöm.",
+          "hyp": "Nám kéra kávet köszönöm."
+        },
+        {
+          "id": "hu_04_name",
+          "ms": 2000.4,
+          "ref": "Kovács úr holnap Budapesten lesz.",
+          "hyp": "Kovács úrhoan a Budapesten lesz."
+        },
+        {
+          "id": "hu_05_price",
+          "ms": 1934.3,
+          "ref": "A jegy négyezer-ötszáz forintba kerül.",
+          "hyp": "A jednégyezer a cászforint bakáról."
+        },
+        {
+          "id": "de_01_greeting",
+          "ms": 1900.8,
+          "ref": "Guten Tag! Wie komme ich zum Hauptbahnhof?",
+          "hyp": "Guten Tag, wie komme ich zum Hauptbahnhof?"
+        },
+        {
+          "id": "de_02_numbers",
+          "ms": 1875.1,
+          "ref": "Der Zug fährt um fünfzehn Uhr dreißig von Gleis drei ab.",
+          "hyp": "Der Zug fährt um 15 Uhr 30 von Leis 3 ab."
+        },
+        {
+          "id": "de_03_negation",
+          "ms": 2119.2,
+          "ref": "Ich möchte keinen Kaffee, danke.",
+          "hyp": "Ich möchte kein Kaffee, danke."
+        },
+        {
+          "id": "de_04_name",
+          "ms": 2562.3,
+          "ref": "Herr Kovács wird morgen in Budapest sein.",
+          "hyp": "Herr Kovács, mit morgen in Budapest sein."
+        },
+        {
+          "id": "de_05_price",
+          "ms": 3035.1,
+          "ref": "Die Fahrkarte kostet viertausendfünfhundert Forint.",
+          "hyp": "Die Fahrkarte kostet 4500 Wohrend."
+        }
+      ]
+    },
+    {
+      "config": "base int8 +prompt (t2, b5)",
+      "load_s": 0.68,
+      "wer_all_pct": 37.3,
+      "wer_by_lang_pct": {
+        "hu": 50.0,
+        "de": 25.7
+      },
+      "decode_ms": {
+        "p50": 1740.3,
+        "p95": 2248.3,
+        "max": 2248.3,
+        "n": 10
+      },
+      "per_utterance": [
+        {
+          "id": "hu_01_greeting",
+          "ms": 2248.3,
+          "ref": "Jó napot kívánok! Hogyan jutok el a főpályaudvarra?",
+          "hyp": "Jó napot kívánok, hogyan jutok el a főpályaudvar."
+        },
+        {
+          "id": "hu_02_numbers",
+          "ms": 2076.8,
+          "ref": "A vonat tizenöt óra harminckor indul a harmadik vágányról.",
+          "hyp": "Avonat, tizenet, óra harmitskor indó a harmadik vágányról."
+        },
+        {
+          "id": "hu_03_negation",
+          "ms": 1740.3,
+          "ref": "Nem kérek kávét, köszönöm.",
+          "hyp": "Nám két akávet köszönöm."
+        },
+        {
+          "id": "hu_04_name",
+          "ms": 1667.4,
+          "ref": "Kovács úr holnap Budapesten lesz.",
+          "hyp": "Kovács úrhoan a Budapesten lesz."
+        },
+        {
+          "id": "hu_05_price",
+          "ms": 1976.7,
+          "ref": "A jegy négyezer-ötszáz forintba kerül.",
+          "hyp": "A jednégyezer a cászforint bakáról."
+        },
+        {
+          "id": "de_01_greeting",
+          "ms": 1888.9,
+          "ref": "Guten Tag! Wie komme ich zum Hauptbahnhof?",
+          "hyp": "Guten Tag, wie komme ich zum Hauptbahnhof?"
+        },
+        {
+          "id": "de_02_numbers",
+          "ms": 2015.6,
+          "ref": "Der Zug fährt um fünfzehn Uhr dreißig von Gleis drei ab.",
+          "hyp": "Der Zug fährt um 15 Uhr 30 von Leis 3 ab."
+        },
+        {
+          "id": "de_03_negation",
+          "ms": 1616.0,
+          "ref": "Ich möchte keinen Kaffee, danke.",
+          "hyp": "Ich möchte kein Kaffee, danke."
+        },
+        {
+          "id": "de_04_name",
+          "ms": 1499.1,
+          "ref": "Herr Kovács wird morgen in Budapest sein.",
+          "hyp": "Herr Kovács, mit morgen in Budapest sein."
+        },
+        {
+          "id": "de_05_price",
+          "ms": 1446.1,
+          "ref": "Die Fahrkarte kostet viertausendfünfhundert Forint.",
+          "hyp": "Die Fahrkarte kostet 4.500 Wohrend."
+        }
+      ]
+    },
+    {
+      "config": "base int8 (t2, b1)",
+      "load_s": 1.0,
+      "rss_after_load_mib": 338.2,
+      "rss_peak_mib": 442.2,
+      "wer_all_pct": 49.3,
+      "wer_by_lang_pct": {
+        "hu": 71.9,
+        "de": 28.6
+      },
+      "decode_ms": {
+        "p50": 1443.0,
+        "p95": 2047.5,
+        "max": 2047.5,
+        "n": 10
+      },
+      "per_utterance": [
+        {
+          "id": "hu_01_greeting",
+          "ms": 1915.7,
+          "ref": "Jó napot kívánok! Hogyan jutok el a főpályaudvarra?",
+          "hyp": "Jó napot kívánok, hogy a jutok el a főpályó dolar."
+        },
+        {
+          "id": "hu_02_numbers",
+          "ms": 1757.6,
+          "ref": "A vonat tizenöt óra harminckor indul a harmadik vágányról.",
+          "hyp": "A van nattiszen állt óra harmit szikor indó a harmadik vágányról."
+        },
+        {
+          "id": "hu_03_negation",
+          "ms": 1443.0,
+          "ref": "Nem kérek kávét, köszönöm.",
+          "hyp": "Nem kéra kávet köszönöm."
+        },
+        {
+          "id": "hu_04_name",
+          "ms": 2047.5,
+          "ref": "Kovács úr holnap Budapesten lesz.",
+          "hyp": "Kovácsúrhoan a Budapestálness."
+        },
+        {
+          "id": "hu_05_price",
+          "ms": 1287.8,
+          "ref": "A jegy négyezer-ötszáz forintba kerül.",
+          "hyp": "A 1-égy a 0 cászforínba karúj."
+        },
+        {
+          "id": "de_01_greeting",
+          "ms": 1363.5,
+          "ref": "Guten Tag! Wie komme ich zum Hauptbahnhof?",
+          "hyp": "Guten Tag, wie komme ich zum Hauptbahnhof?"
+        },
+        {
+          "id": "de_02_numbers",
+          "ms": 1324.9,
+          "ref": "Der Zug fährt um fünfzehn Uhr dreißig von Gleis drei ab.",
+          "hyp": "Der Zug fährt um 15 Uhr 30 von Leis 3 ab."
+        },
+        {
+          "id": "de_03_negation",
+          "ms": 1654.2,
+          "ref": "Ich möchte keinen Kaffee, danke.",
+          "hyp": "Ich möchte kein Kaffee, danke."
+        },
+        {
+          "id": "de_04_name",
+          "ms": 1296.2,
+          "ref": "Herr Kovács wird morgen in Budapest sein.",
+          "hyp": "Herko wachs mit morgen in Budapest sein."
+        },
+        {
+          "id": "de_05_price",
+          "ms": 1504.0,
+          "ref": "Die Fahrkarte kostet viertausendfünfhundert Forint.",
+          "hyp": "Die Fahrkarte kostet 4500 Wohrend."
+        }
+      ]
+    },
+    {
+      "config": "base int8 (t2, b5)",
+      "load_s": 5.94,
+      "rss_after_load_mib": 379.6,
+      "rss_peak_mib": 422.1,
+      "wer_all_pct": 43.3,
+      "wer_by_lang_pct": {
+        "hu": 59.4,
+        "de": 28.6
+      },
+      "decode_ms": {
+        "p50": 1485.2,
+        "p95": 1951.2,
+        "max": 1951.2,
+        "n": 10
+      },
+      "per_utterance": [
+        {
+          "id": "hu_01_greeting",
+          "ms": 1951.2,
+          "ref": "Jó napot kívánok! Hogyan jutok el a főpályaudvarra?",
+          "hyp": "Jó napot kívánok, hogy a jutok el a főpályó dolar."
+        },
+        {
+          "id": "hu_02_numbers",
+          "ms": 1647.8,
+          "ref": "A vonat tizenöt óra harminckor indul a harmadik vágányról.",
+          "hyp": "A van nattiszen át óra harmitszkor indul a harmadik vágányról."
+        },
+        {
+          "id": "hu_03_negation",
+          "ms": 1539.1,
+          "ref": "Nem kérek kávét, köszönöm.",
+          "hyp": "Nám kéra kávet köszönöm."
+        },
+        {
+          "id": "hu_04_name",
+          "ms": 1560.0,
+          "ref": "Kovács úr holnap Budapesten lesz.",
+          "hyp": "Kovácsúrholyan a Budapesten lesz."
+        },
+        {
+          "id": "hu_05_price",
+          "ms": 1366.0,
+          "ref": "A jegy négyezer-ötszáz forintba kerül.",
+          "hyp": "A jednényezer a cászforinbakarú."
+        },
+        {
+          "id": "de_01_greeting",
+          "ms": 1639.5,
+          "ref": "Guten Tag! Wie komme ich zum Hauptbahnhof?",
+          "hyp": "Guten Tag, wie komme ich zum Hauptbahnhof?"
+        },
+        {
+          "id": "de_02_numbers",
+          "ms": 1431.2,
+          "ref": "Der Zug fährt um fünfzehn Uhr dreißig von Gleis drei ab.",
+          "hyp": "Der Zug fährt um 15 Uhr 30 von Leis 3 ab."
+        },
+        {
+          "id": "de_03_negation",
+          "ms": 1435.9,
+          "ref": "Ich möchte keinen Kaffee, danke.",
+          "hyp": "Ich möchte kein Kaffee, danke."
+        },
+        {
+          "id": "de_04_name",
+          "ms": 1465.9,
+          "ref": "Herr Kovács wird morgen in Budapest sein.",
+          "hyp": "Herko wachs mit morgen in Budapest sein."
+        },
+        {
+          "id": "de_05_price",
+          "ms": 1485.2,
+          "ref": "Die Fahrkarte kostet viertausendfünfhundert Forint.",
+          "hyp": "Die Fahrkarte kostet 4500 Wohrend."
+        }
+      ]
+    },
+    {
+      "config": "base int8 (t4, b5)",
+      "load_s": 0.87,
+      "rss_after_load_mib": 338.4,
+      "rss_peak_mib": 342.1,
+      "wer_all_pct": 43.3,
+      "wer_by_lang_pct": {
+        "hu": 59.4,
+        "de": 28.6
+      },
+      "decode_ms": {
+        "p50": 2321.2,
+        "p95": 5923.4,
+        "max": 5923.4,
+        "n": 10
+      },
+      "per_utterance": [
+        {
+          "id": "hu_01_greeting",
+          "ms": 1849.2,
+          "ref": "Jó napot kívánok! Hogyan jutok el a főpályaudvarra?",
+          "hyp": "Jó napot kívánok, hogy a jutok el a főpályó dolar."
+        },
+        {
+          "id": "hu_02_numbers",
+          "ms": 2045.8,
+          "ref": "A vonat tizenöt óra harminckor indul a harmadik vágányról.",
+          "hyp": "A van nattiszen át óra harmitszkor indul a harmadik vágányról."
+        },
+        {
+          "id": "hu_03_negation",
+          "ms": 2182.5,
+          "ref": "Nem kérek kávét, köszönöm.",
+          "hyp": "Nám kéra kávet köszönöm."
+        },
+        {
+          "id": "hu_04_name",
+          "ms": 2443.9,
+          "ref": "Kovács úr holnap Budapesten lesz.",
+          "hyp": "Kovácsúrholyan a Budapesten lesz."
+        },
+        {
+          "id": "hu_05_price",
+          "ms": 2321.2,
+          "ref": "A jegy négyezer-ötszáz forintba kerül.",
+          "hyp": "A jednényezer a cászforinbakarú."
+        },
+        {
+          "id": "de_01_greeting",
+          "ms": 5923.4,
+          "ref": "Guten Tag! Wie komme ich zum Hauptbahnhof?",
+          "hyp": "Guten Tag, wie komme ich zum Hauptbahnhof?"
+        },
+        {
+          "id": "de_02_numbers",
+          "ms": 2164.7,
+          "ref": "Der Zug fährt um fünfzehn Uhr dreißig von Gleis drei ab.",
+          "hyp": "Der Zug fährt um 15 Uhr 30 von Leis 3 ab."
+        },
+        {
+          "id": "de_03_negation",
+          "ms": 2938.0,
+          "ref": "Ich möchte keinen Kaffee, danke.",
+          "hyp": "Ich möchte kein Kaffee, danke."
+        },
+        {
+          "id": "de_04_name",
+          "ms": 5073.2,
+          "ref": "Herr Kovács wird morgen in Budapest sein.",
+          "hyp": "Herko wachs mit morgen in Budapest sein."
+        },
+        {
+          "id": "de_05_price",
+          "ms": 3005.4,
+          "ref": "Die Fahrkarte kostet viertausendfünfhundert Forint.",
+          "hyp": "Die Fahrkarte kostet 4500 Wohrend."
+        }
+      ]
+    },
+    {
+      "config": "small int8 (t2, b1)",
+      "load_s": 3.47,
+      "rss_after_load_mib": 622.4,
+      "rss_peak_mib": 810.0,
+      "wer_all_pct": 29.9,
+      "wer_by_lang_pct": {
+        "hu": 43.8,
+        "de": 17.1
+      },
+      "decode_ms": {
+        "p50": 5505.2,
+        "p95": 8296.9,
+        "max": 8296.9,
+        "n": 10
+      },
+      "per_utterance": [
+        {
+          "id": "hu_01_greeting",
+          "ms": 4971.2,
+          "ref": "Jó napot kívánok! Hogyan jutok el a főpályaudvarra?",
+          "hyp": "Jó napot kívánok! Hogy anyutok el a fő pelyódvara?"
+        },
+        {
+          "id": "hu_02_numbers",
+          "ms": 5282.2,
+          "ref": "A vonat tizenöt óra harminckor indul a harmadik vágányról.",
+          "hyp": "A vannat 15 óra 30 kb. indul a 3. vágányról."
+        },
+        {
+          "id": "hu_03_negation",
+          "ms": 8296.9,
+          "ref": "Nem kérek kávét, köszönöm.",
+          "hyp": "Namkéra kávét, köszönöm!"
+        },
+        {
+          "id": "hu_04_name",
+          "ms": 5592.1,
+          "ref": "Kovács úr holnap Budapesten lesz.",
+          "hyp": "Kovács úr holnap Budapesten lesz."
+        },
+        {
+          "id": "hu_05_price",
+          "ms": 4535.4,
+          "ref": "A jegy négyezer-ötszáz forintba kerül.",
+          "hyp": "a 1.5500 forintba kerül."
+        },
+        {
+          "id": "de_01_greeting",
+          "ms": 5505.2,
+          "ref": "Guten Tag! Wie komme ich zum Hauptbahnhof?",
+          "hyp": "Guten Tag, wie komme ich zum Hauptbahnhof?"
+        },
+        {
+          "id": "de_02_numbers",
+          "ms": 5966.6,
+          "ref": "Der Zug fährt um fünfzehn Uhr dreißig von Gleis drei ab.",
+          "hyp": "Der Zug fährt um 15 Uhr 30 von Gleis 3 ab."
+        },
+        {
+          "id": "de_03_negation",
+          "ms": 4941.8,
+          "ref": "Ich möchte keinen Kaffee, danke.",
+          "hyp": "Ich möchte keinen Kaffee. Danke."
+        },
+        {
+          "id": "de_04_name",
+          "ms": 6056.8,
+          "ref": "Herr Kovács wird morgen in Budapest sein.",
+          "hyp": "Herr Kowax wird morgen in Budapest sein."
+        },
+        {
+          "id": "de_05_price",
+          "ms": 5716.4,
+          "ref": "Die Fahrkarte kostet viertausendfünfhundert Forint.",
+          "hyp": "Die Fahrkarte kostet 4500 Vorhent."
+        }
+      ]
+    },
+    {
+      "config": "small int8 (t2, b5)",
+      "load_s": 13.51,
+      "rss_after_load_mib": 777.6,
+      "rss_peak_mib": 1032.9,
+      "wer_all_pct": 26.9,
+      "wer_by_lang_pct": {
+        "hu": 34.4,
+        "de": 20.0
+      },
+      "decode_ms": {
+        "p50": 5208.9,
+        "p95": 13509.3,
+        "max": 13509.3,
+        "n": 10
+      },
+      "per_utterance": [
+        {
+          "id": "hu_01_greeting",
+          "ms": 5208.9,
+          "ref": "Jó napot kívánok! Hogyan jutok el a főpályaudvarra?",
+          "hyp": "Jó napot kívánok. Hogyan jutok el a főpályódvára?"
+        },
+        {
+          "id": "hu_02_numbers",
+          "ms": 5062.4,
+          "ref": "A vonat tizenöt óra harminckor indul a harmadik vágányról.",
+          "hyp": "A vannat 15 óra 30 kb. indul a 3. vágányról."
+        },
+        {
+          "id": "hu_03_negation",
+          "ms": 4711.1,
+          "ref": "Nem kérek kávét, köszönöm.",
+          "hyp": "Namkér a kávét, köszönöm!"
+        },
+        {
+          "id": "hu_04_name",
+          "ms": 4516.0,
+          "ref": "Kovács úr holnap Budapesten lesz.",
+          "hyp": "Kovács úr holnap Budapesten lesz."
+        },
+        {
+          "id": "hu_05_price",
+          "ms": 5152.8,
+          "ref": "A jegy négyezer-ötszáz forintba kerül.",
+          "hyp": "a 14.500 forintba kerül."
+        },
+        {
+          "id": "de_01_greeting",
+          "ms": 6637.5,
+          "ref": "Guten Tag! Wie komme ich zum Hauptbahnhof?",
+          "hyp": "Guten Tag, wie komme ich zum Hauptbahnhof?"
+        },
+        {
+          "id": "de_02_numbers",
+          "ms": 13509.3,
+          "ref": "Der Zug fährt um fünfzehn Uhr dreißig von Gleis drei ab.",
+          "hyp": "Der Zug fährt um 15.30 Uhr von Gleis 3 ab."
+        },
+        {
+          "id": "de_03_negation",
+          "ms": 10181.9,
+          "ref": "Ich möchte keinen Kaffee, danke.",
+          "hyp": "Ich möchte keinen Kaffee. Danke."
+        },
+        {
+          "id": "de_04_name",
+          "ms": 8392.9,
+          "ref": "Herr Kovács wird morgen in Budapest sein.",
+          "hyp": "Herr Kowax wird morgen in Budapest sein."
+        },
+        {
+          "id": "de_05_price",
+          "ms": 6920.1,
+          "ref": "Die Fahrkarte kostet viertausendfünfhundert Forint.",
+          "hyp": "Die Fahrkarte kostet 4500 vorhand."
+        }
+      ]
+    },
+    {
+      "config": "tiny int8 (t2, b5)",
+      "load_s": 3.44,
+      "rss_after_load_mib": 271.0,
+      "rss_peak_mib": 305.9,
+      "wer_all_pct": 46.3,
+      "wer_by_lang_pct": {
+        "hu": 68.8,
+        "de": 25.7
+      },
+      "decode_ms": {
+        "p50": 692.8,
+        "p95": 900.6,
+        "max": 900.6,
+        "n": 10
+      },
+      "per_utterance": [
+        {
+          "id": "hu_01_greeting",
+          "ms": 833.2,
+          "ref": "Jó napot kívánok! Hogyan jutok el a főpályaudvarra?",
+          "hyp": "Jó napot kívánok, hogy a jutok el a főpájó doelre."
+        },
+        {
+          "id": "hu_02_numbers",
+          "ms": 900.6,
+          "ref": "A vonat tizenöt óra harminckor indul a harmadik vágányról.",
+          "hyp": "A van nattiszenet úra hármitskar indú a hármadik vágányról."
+        },
+        {
+          "id": "hu_03_negation",
+          "ms": 669.2,
+          "ref": "Nem kérek kávét, köszönöm.",
+          "hyp": "Nem kérre kávet köszönöm."
+        },
+        {
+          "id": "hu_04_name",
+          "ms": 674.1,
+          "ref": "Kovács úr holnap Budapesten lesz.",
+          "hyp": "Kovácsurban a Budapestálesz."
+        },
+        {
+          "id": "hu_05_price",
+          "ms": 702.0,
+          "ref": "A jegy négyezer-ötszáz forintba kerül.",
+          "hyp": "A jednédjezer a cászforin bakarú."
+        },
+        {
+          "id": "de_01_greeting",
+          "ms": 671.9,
+          "ref": "Guten Tag! Wie komme ich zum Hauptbahnhof?",
+          "hyp": "Guten Tag! Wie komme ich zum Hauptbahnhof?"
+        },
+        {
+          "id": "de_02_numbers",
+          "ms": 739.3,
+          "ref": "Der Zug fährt um fünfzehn Uhr dreißig von Gleis drei ab.",
+          "hyp": "Der Zug fährt um 15 Uhr 30 von Leist 3 ab."
+        },
+        {
+          "id": "de_03_negation",
+          "ms": 633.4,
+          "ref": "Ich möchte keinen Kaffee, danke.",
+          "hyp": "Ich möchte kein Kaffee, danke."
+        },
+        {
+          "id": "de_04_name",
+          "ms": 692.8,
+          "ref": "Herr Kovács wird morgen in Budapest sein.",
+          "hyp": "Herr Kovaks wird morgen in Budapest sein."
+        },
+        {
+          "id": "de_05_price",
+          "ms": 894.7,
+          "ref": "Die Fahrkarte kostet viertausendfünfhundert Forint.",
+          "hyp": "Die Fahrkarte kostet 4.500 v."
+        }
+      ]
+    },
+    {
+      "config": "tiny int8 (t4, b1)",
+      "load_s": 0.76,
+      "rss_after_load_mib": 246.2,
+      "rss_peak_mib": 266.5,
+      "wer_all_pct": 55.2,
+      "wer_by_lang_pct": {
+        "hu": 71.9,
+        "de": 40.0
+      },
+      "decode_ms": {
+        "p50": 714.8,
+        "p95": 1054.0,
+        "max": 1054.0,
+        "n": 10
+      },
+      "per_utterance": [
+        {
+          "id": "hu_01_greeting",
+          "ms": 1054.0,
+          "ref": "Jó napot kívánok! Hogyan jutok el a főpályaudvarra?",
+          "hyp": "Jó napot kívánok. A gyönjutok el a főpájó doel a."
+        },
+        {
+          "id": "hu_02_numbers",
+          "ms": 791.0,
+          "ref": "A vonat tizenöt óra harminckor indul a harmadik vágányról.",
+          "hyp": "A vanattis ennötóra harvint szkor indú a harmadik vágányról."
+        },
+        {
+          "id": "hu_03_negation",
+          "ms": 664.0,
+          "ref": "Nem kérek kávét, köszönöm.",
+          "hyp": "Nem kérre kávetkö szönöm."
+        },
+        {
+          "id": "hu_04_name",
+          "ms": 736.5,
+          "ref": "Kovács úr holnap Budapesten lesz.",
+          "hyp": "Kovácsurban, napud a pestálesz."
+        },
+        {
+          "id": "hu_05_price",
+          "ms": 714.8,
+          "ref": "A jegy négyezer-ötszáz forintba kerül.",
+          "hyp": "A jednyégy az erötszásforin bakarú."
+        },
+        {
+          "id": "de_01_greeting",
+          "ms": 724.6,
+          "ref": "Guten Tag! Wie komme ich zum Hauptbahnhof?",
+          "hyp": "Guten Tag, wie komme ich zum Hauptbahnhof?"
+        },
+        {
+          "id": "de_02_numbers",
+          "ms": 698.5,
+          "ref": "Der Zug fährt um fünfzehn Uhr dreißig von Gleis drei ab.",
+          "hyp": "Der Zug fährt um 15 Uhr 30 von Leist 3 ab."
+        },
+        {
+          "id": "de_03_negation",
+          "ms": 848.2,
+          "ref": "Ich möchte keinen Kaffee, danke.",
+          "hyp": "Ich möchte kein Kaffee, danke."
+        },
+        {
+          "id": "de_04_name",
+          "ms": 687.9,
+          "ref": "Herr Kovács wird morgen in Budapest sein.",
+          "hyp": "Herr Kovaks mit Normen Buddha Pestsan"
+        },
+        {
+          "id": "de_05_price",
+          "ms": 703.3,
+          "ref": "Die Fahrkarte kostet viertausendfünfhundert Forint.",
+          "hyp": "Die Fahrkarte kostet 4.500 vorhin."
+        }
+      ]
+    }
+  ],
+  "mt_argos_pivot": [
+    {
+      "engine": "argos-translate pivot",
+      "direction": "de-hu",
+      "stanza": "1",
+      "import_s": 4.51,
+      "rss_after_import_mib": 610.4,
+      "rss_peak_mib": 1143.8,
+      "latency_ms": {
+        "first_call": 4803.7,
+        "p50_warm": 337.3,
+        "max_warm": 367.3
+      },
+      "per_sentence": [
+        {
+          "id": "de_01_greeting",
+          "src": "Guten Tag! Wie komme ich zum Hauptbahnhof?",
+          "out": "Jó napot! Hogy jutok el a központi állomásra?",
+          "ms": 4803.7
+        },
+        {
+          "id": "de_02_numbers",
+          "src": "Der Zug fährt um fünfzehn Uhr dreißig von Gleis drei ab.",
+          "out": "A vonat 15: 30-kor indul a hármas vágányról.",
+          "ms": 337.3
+        },
+        {
+          "id": "de_03_negation",
+          "src": "Ich möchte keinen Kaffee, danke.",
+          "out": "Nem kérek kávét, köszönöm.",
+          "ms": 209.3
+        },
+        {
+          "id": "de_04_name",
+          "src": "Herr Kovács wird morgen in Budapest sein.",
+          "out": "Kovács úr holnap Budapesten lesz.",
+          "ms": 271.1
+        },
+        {
+          "id": "de_05_price",
+          "src": "Die Fahrkarte kostet viertausendfünfhundert Forint.",
+          "out": "A jegy négyezer ötszáz forintba kerül.",
+          "ms": 367.3
+        }
+      ]
+    },
+    {
+      "engine": "argos-translate pivot",
+      "direction": "hu-de",
+      "stanza": "0",
+      "import_s": 3.53,
+      "rss_after_import_mib": 610.6,
+      "rss_peak_mib": 1172.5,
+      "latency_ms": {
+        "first_call": 5170.3,
+        "p50_warm": 440.8,
+        "max_warm": 448.5
+      },
+      "per_sentence": [
+        {
+          "id": "hu_01_greeting",
+          "src": "Jó napot kívánok! Hogyan jutok el a főpályaudvarra?",
+          "out": "Guten Tag. Wie komme ich zum Hauptbahnhof?",
+          "ms": 5170.3
+        },
+        {
+          "id": "hu_02_numbers",
+          "src": "A vonat tizenöt óra harminckor indul a harmadik vágányról.",
+          "out": "Der Zug verlässt die dritte Spur um 15: 30.",
+          "ms": 448.5
+        },
+        {
+          "id": "hu_03_negation",
+          "src": "Nem kérek kávét, köszönöm.",
+          "out": "Kein Kaffee, danke.",
+          "ms": 440.8
+        },
+        {
+          "id": "hu_04_name",
+          "src": "Kovács úr holnap Budapesten lesz.",
+          "out": "Herr Kovács wird morgen in Budapest sein.",
+          "ms": 395.1
+        },
+        {
+          "id": "hu_05_price",
+          "src": "A jegy négyezer-ötszáz forintba kerül.",
+          "out": "Das Ticket kostet viertausend bis fünfhundert.",
+          "ms": 287.4
+        }
+      ]
+    },
+    {
+      "engine": "argos-translate pivot",
+      "direction": "hu-de",
+      "stanza": "1",
+      "import_s": 7.74,
+      "rss_after_import_mib": 602.8,
+      "rss_peak_mib": 1165.9,
+      "latency_ms": {
+        "first_call": 11537.9,
+        "p50_warm": 445.9,
+        "max_warm": 698.7
+      },
+      "per_sentence": [
+        {
+          "id": "hu_01_greeting",
+          "src": "Jó napot kívánok! Hogyan jutok el a főpályaudvarra?",
+          "out": "Guten Tag. Wie komme ich zum Hauptbahnhof?",
+          "ms": 11537.9
+        },
+        {
+          "id": "hu_02_numbers",
+          "src": "A vonat tizenöt óra harminckor indul a harmadik vágányról.",
+          "out": "Der Zug verlässt die dritte Spur um 15: 30.",
+          "ms": 399.9
+        },
+        {
+          "id": "hu_03_negation",
+          "src": "Nem kérek kávét, köszönöm.",
+          "out": "Kein Kaffee, danke.",
+          "ms": 698.7
+        },
+        {
+          "id": "hu_04_name",
+          "src": "Kovács úr holnap Budapesten lesz.",
+          "out": "Herr Kovács wird morgen in Budapest sein.",
+          "ms": 445.9
+        },
+        {
+          "id": "hu_05_price",
+          "src": "A jegy négyezer-ötszáz forintba kerül.",
+          "out": "Das Ticket kostet viertausend bis fünfhundert.",
+          "ms": 370.6
+        }
+      ]
+    }
+  ],
+  "mt_direct_negative_control": [
+    {
+      "engine": "opus-mt direct (ct2 int8, no pivot)",
+      "direction": "de-hu",
+      "load_s": 0.26,
+      "rss_after_load_mib": 151.4,
+      "rss_peak_mib": 151.4,
+      "latency_ms": {
+        "p50": 574.9,
+        "p95": 823.5,
+        "max": 823.5
+      },
+      "note": "DEAD-ON-ARRIVAL conversion: no source </s> -> loop degeneration. Kept as the negative control.",
+      "per_sentence": [
+        {
+          "id": "de_01_greeting",
+          "src": "Guten Tag! Wie komme ich zum Hauptbahnhof?",
+          "out": "Hogy jutok el a pályaudvarra? hogyan jutok el a pályaudvarra?",
+          "ms": 462.4
+        },
+        {
+          "id": "de_02_numbers",
+          "src": "Der Zug fährt um fünfzehn Uhr dreißig von Gleis drei ab.",
+          "out": "A vonat 15:30-30-kor indul a 3-as vágánytól a 3-as vágánytól. A vonat a 3-as vágánytól a 3-as vágánytól indul 15:15:30-30-kor.",
+          "ms": 823.5
+        },
+        {
+          "id": "de_03_negation",
+          "src": "Ich möchte keinen Kaffee, danke.",
+          "out": "Nem kérek kávét, köszönöm... köszönöm szépen köszönöm, köszönöm szépen köszönöm, nem kérek kávét, nem kérek kávét.",
+          "ms": 574.9
+        },
+        {
+          "id": "de_04_name",
+          "src": "Herr Kovács wird morgen in Budapest sein.",
+          "out": "Kovács úr úr úr holnap reggel Budapesten lesz Budapesten. Kovács úr holnapra Budapesten lesz. Kovács úr úr úr holnapra Budapesten lesz Budapesten.",
+          "ms": 401.4
+        },
+        {
+          "id": "de_05_price",
+          "src": "Die Fahrkarte kostet viertausendfünfhundert Forint.",
+          "out": "A menetjegyjegy ára négyezerötszázötötszáz for for for for for for for. négyezerötszázötötszáz for for for for for for for. négyezer és négyezerötötötszáz for for for for for for..",
+          "ms": 617.4
+        }
+      ]
+    },
+    {
+      "engine": "opus-mt direct (ct2 int8, no pivot)",
+      "direction": "hu-de",
+      "load_s": 0.35,
+      "rss_after_load_mib": 151.1,
+      "rss_peak_mib": 151.1,
+      "latency_ms": {
+        "p50": 248.4,
+        "p95": 514.2,
+        "max": 514.2
+      },
+      "note": "DEAD-ON-ARRIVAL conversion: no source </s> -> loop degeneration. Kept as the negative control.",
+      "per_sentence": [
+        {
+          "id": "hu_01_greeting",
+          "src": "Jó napot kívánok! Hogyan jutok el a főpályaudvarra?",
+          "out": "Wie komme ich zum Hauptbahnhof? Wie komme ich zum Hauptbahnhof?",
+          "ms": 171.3
+        },
+        {
+          "id": "hu_02_numbers",
+          "src": "A vonat tizenöt óra harminckor indul a harmadik vágányról.",
+          "out": "Der Zug fährt vom dritten Gleis ab. Der Zug fährt vom dritten Gleis ab.",
+          "ms": 514.2
+        },
+        {
+          "id": "hu_03_negation",
+          "src": "Nem kérek kávét, köszönöm.",
+          "out": "Ich will keinen Kaffee, danke, danke, danke, danke, danke.",
+          "ms": 186.0
+        },
+        {
+          "id": "hu_04_name",
+          "src": "Kovács úr holnap Budapesten lesz.",
+          "out": "Herr Kowázz Kovák Kovákók Kovákázz wird morgen in Budapest in Budapest sein. Morgen ist es in Budapest, Budapest, Budapest.",
+          "ms": 392.5
+        },
+        {
+          "id": "hu_05_price",
+          "src": "A jegy négyezer-ötszáz forintba kerül.",
+          "out": "Die Tickets kosten 4000 500 500 HUF. Die Tickets kosten 4000 500 Pfund.",
+          "ms": 248.4
+        }
+      ]
+    }
+  ],
+  "mt_direct_corrected": [
+    {
+      "engine": "opus-mt direct (ct2 int8, source-EOS fix)",
+      "direction": "hu-de",
+      "rss_after_load_mib": 151.1,
+      "rss_peak_mib": 151.1,
+      "load_s": 0.29,
+      "latency_ms": {
+        "p50": 99.5,
+        "p95": 136.5,
+        "max": 136.5
+      },
+      "per_sentence": [
+        {
+          "id": "hu_01_greeting",
+          "tags": [
+            "greeting",
+            "question"
+          ],
+          "src": "Jó napot kívánok! Hogyan jutok el a főpályaudvarra?",
+          "out": "Wie komme ich zum Hauptbahnhof?",
+          "ms": 119.4
+        },
+        {
+          "id": "hu_02_numbers",
+          "tags": [
+            "numbers",
+            "time"
+          ],
+          "src": "A vonat tizenöt óra harminckor indul a harmadik vágányról.",
+          "out": "Der Zug fährt um 15.30 Uhr vom dritten Gleis ab.",
+          "ms": 136.5
+        },
+        {
+          "id": "hu_03_negation",
+          "tags": [
+            "negation"
+          ],
+          "src": "Nem kérek kávét, köszönöm.",
+          "out": "Ich will keinen Kaffee, danke.",
+          "ms": 87.0
+        },
+        {
+          "id": "hu_04_name",
+          "tags": [
+            "name",
+            "place"
+          ],
+          "src": "Kovács úr holnap Budapesten lesz.",
+          "out": "Herr Kovács wird morgen in Budapest sein.",
+          "ms": 99.5
+        },
+        {
+          "id": "hu_05_price",
+          "tags": [
+            "numbers",
+            "price"
+          ],
+          "src": "A jegy négyezer-ötszáz forintba kerül.",
+          "out": "Das Ticket kostet 4000 bis 500 Euro.",
+          "ms": 97.9
+        }
+      ]
+    },
+    {
+      "engine": "opus-mt direct (ct2 int8, source-EOS fix)",
+      "direction": "de-hu",
+      "rss_after_load_mib": 151.2,
+      "rss_peak_mib": 151.2,
+      "load_s": 0.23,
+      "latency_ms": {
+        "p50": 99.0,
+        "p95": 108.7,
+        "max": 108.7
+      },
+      "per_sentence": [
+        {
+          "id": "de_01_greeting",
+          "tags": [
+            "greeting",
+            "question"
+          ],
+          "src": "Guten Tag! Wie komme ich zum Hauptbahnhof?",
+          "out": "Hogy jutok el a főpályaudvarra?",
+          "ms": 103.1
+        },
+        {
+          "id": "de_02_numbers",
+          "tags": [
+            "numbers",
+            "time"
+          ],
+          "src": "Der Zug fährt um fünfzehn Uhr dreißig von Gleis drei ab.",
+          "out": "A vonat 15:30-kor indul a hármas vágányról.",
+          "ms": 108.7
+        },
+        {
+          "id": "de_03_negation",
+          "tags": [
+            "negation"
+          ],
+          "src": "Ich möchte keinen Kaffee, danke.",
+          "out": "Nem kérek kávét, köszönöm.",
+          "ms": 69.0
+        },
+        {
+          "id": "de_04_name",
+          "tags": [
+            "name",
+            "place"
+          ],
+          "src": "Herr Kovács wird morgen in Budapest sein.",
+          "out": "Kovács úr holnap Budapesten lesz.",
+          "ms": 84.8
+        },
+        {
+          "id": "de_05_price",
+          "tags": [
+            "numbers",
+            "price"
+          ],
+          "src": "Die Fahrkarte kostet viertausendfünfhundert Forint.",
+          "out": "A jegy négyezerötszáz forintba kerül.",
+          "ms": 99.0
+        }
+      ]
+    }
+  ],
+  "pipeline_combined": [
+    {
+      "asr_model": "base",
+      "threads": 2,
+      "beam": 5,
+      "boot_s": 3.96,
+      "rss_both_engines_loaded_mib": 906.4,
+      "rss_peak_mib": 1666.5,
+      "turn_ms": {
+        "p50": 2085.1,
+        "p95": 5039.1,
+        "max": 5039.1
+      },
+      "asr_ms": {
+        "p50": 1788.0,
+        "p95": 2338.4
+      },
+      "mt_ms": {
+        "p50": 277.3,
+        "p95": 3273.4
+      },
+      "per_turn": [
+        {
+          "id": "hu_01_greeting",
+          "lang": "hu",
+          "ref": "Jó napot kívánok! Hogyan jutok el a főpályaudvarra?",
+          "audio_s": 4.11,
+          "transcript": "Jó napot kívánok, hogy a jutok el a főpályó dolar.",
+          "translation": "Guten Tag, um zur Hauptbahn zu gelangen.",
+          "asr_ms": 1765.7,
+          "mt_ms": 3273.4,
+          "turn_ms": 5039.1
+        },
+        {
+          "id": "hu_02_numbers",
+          "lang": "hu",
+          "ref": "A vonat tizenöt óra harminckor indul a harmadik vágányról.",
+          "audio_s": 3.808,
+          "transcript": "A van nattiszen át óra harmitszkor indul a harmadik vágányról.",
+          "translation": "Er verlässt die dritte Spur zur Zeit des Van Naturals.",
+          "asr_ms": 1626.2,
+          "mt_ms": 458.9,
+          "turn_ms": 2085.1
+        },
+        {
+          "id": "hu_03_negation",
+          "lang": "hu",
+          "ref": "Nem kérek kávét, köszönöm.",
+          "audio_s": 2.043,
+          "transcript": "Nám kéra kávet köszönöm.",
+          "translation": "Vielen Dank.",
+          "asr_ms": 2028.7,
+          "mt_ms": 182.3,
+          "turn_ms": 2211.0
+        },
+        {
+          "id": "hu_04_name",
+          "lang": "hu",
+          "ref": "Kovács úr holnap Budapesten lesz.",
+          "audio_s": 2.496,
+          "transcript": "Kovácsúrholyan a Budapesten lesz.",
+          "translation": "Der Schmied wird in Budapest sein.",
+          "asr_ms": 2338.4,
+          "mt_ms": 277.3,
+          "turn_ms": 2615.7
+        },
+        {
+          "id": "hu_05_price",
+          "lang": "hu",
+          "ref": "A jegy négyezer-ötszáz forintba kerül.",
+          "audio_s": 2.554,
+          "transcript": "A jednényezer a cászforinbakarú.",
+          "translation": "Der Jednényék ist der Cashforinbakar.",
+          "asr_ms": 2208.2,
+          "mt_ms": 447.9,
+          "turn_ms": 2656.0
+        },
+        {
+          "id": "de_01_greeting",
+          "lang": "de",
+          "ref": "Guten Tag! Wie komme ich zum Hauptbahnhof?",
+          "audio_s": 2.612,
+          "transcript": "Guten Tag, wie komme ich zum Hauptbahnhof?",
+          "translation": "Halló, hogy jutok el a központi állomásra?",
+          "asr_ms": 2328.6,
+          "mt_ms": 1118.8,
+          "turn_ms": 3447.4
+        },
+        {
+          "id": "de_02_numbers",
+          "lang": "de",
+          "ref": "Der Zug fährt um fünfzehn Uhr dreißig von Gleis drei ab.",
+          "audio_s": 3.39,
+          "transcript": "Der Zug fährt um 15 Uhr 30 von Leis 3 ab.",
+          "translation": "A vonat 15: 30-kor indul Leis 3-ról.",
+          "asr_ms": 1623.6,
+          "mt_ms": 367.7,
+          "turn_ms": 1991.3
+        },
+        {
+          "id": "de_03_negation",
+          "lang": "de",
+          "ref": "Ich möchte keinen Kaffee, danke.",
+          "audio_s": 1.974,
+          "transcript": "Ich möchte kein Kaffee, danke.",
+          "translation": "Nem kérek kávét, köszönöm.",
+          "asr_ms": 1788.0,
+          "mt_ms": 192.4,
+          "turn_ms": 1980.4
+        },
+        {
+          "id": "de_04_name",
+          "lang": "de",
+          "ref": "Herr Kovács wird morgen in Budapest sein.",
+          "audio_s": 2.415,
+          "transcript": "Herko wachs mit morgen in Budapest sein.",
+          "translation": "Herko viasz holnap Budapesten.",
+          "asr_ms": 1548.4,
+          "mt_ms": 210.7,
+          "turn_ms": 1759.1
+        },
+        {
+          "id": "de_05_price",
+          "lang": "de",
+          "ref": "Die Fahrkarte kostet viertausendfünfhundert Forint.",
+          "audio_s": 3.03,
+          "transcript": "Die Fahrkarte kostet 4500 Wohrend.",
+          "translation": "A jegy 4500 helyre kerül.",
+          "asr_ms": 1805.6,
+          "mt_ms": 197.4,
+          "turn_ms": 2003.0
+        }
+      ]
+    },
+    {
+      "asr_model": "tiny",
+      "threads": 2,
+      "beam": 5,
+      "boot_s": 4.73,
+      "rss_both_engines_loaded_mib": 813.8,
+      "rss_peak_mib": 1610.5,
+      "turn_ms": {
+        "p50": 1407.8,
+        "p95": 3743.6,
+        "max": 3743.6
+      },
+      "asr_ms": {
+        "p50": 910.4,
+        "p95": 1096.1
+      },
+      "mt_ms": {
+        "p50": 371.2,
+        "p95": 2833.2
+      },
+      "per_turn": [
+        {
+          "id": "hu_01_greeting",
+          "lang": "hu",
+          "ref": "Jó napot kívánok! Hogyan jutok el a főpályaudvarra?",
+          "audio_s": 4.11,
+          "transcript": "Jó napot kívánok, hogy a jutok el a főpájó doelre.",
+          "translation": "Guten Tag zum Hauptpfau Doel.",
+          "asr_ms": 910.4,
+          "mt_ms": 2833.2,
+          "turn_ms": 3743.6
+        },
+        {
+          "id": "hu_02_numbers",
+          "lang": "hu",
+          "ref": "A vonat tizenöt óra harminckor indul a harmadik vágányról.",
+          "audio_s": 3.808,
+          "transcript": "A van nattiszenet úra hármitskar indú a hármadik vágányról.",
+          "translation": "Die Van Natseshenet Tour ist eine dreigleisige Tour.",
+          "asr_ms": 952.5,
+          "mt_ms": 458.5,
+          "turn_ms": 1411.0
+        },
+        {
+          "id": "hu_03_negation",
+          "lang": "hu",
+          "ref": "Nem kérek kávét, köszönöm.",
+          "audio_s": 2.043,
+          "transcript": "Nem kérre kávet köszönöm.",
+          "translation": "Kein Kaffee, danke.",
+          "asr_ms": 681.4,
+          "mt_ms": 220.1,
+          "turn_ms": 901.5
+        },
+        {
+          "id": "hu_04_name",
+          "lang": "hu",
+          "ref": "Kovács úr holnap Budapesten lesz.",
+          "audio_s": 2.496,
+          "transcript": "Kovácsurban a Budapestálesz.",
+          "translation": "Kovácseur, Budapest.",
+          "asr_ms": 909.3,
+          "mt_ms": 249.0,
+          "turn_ms": 1158.3
+        },
+        {
+          "id": "hu_05_price",
+          "lang": "hu",
+          "ref": "A jegy négyezer-ötszáz forintba kerül.",
+          "audio_s": 2.554,
+          "transcript": "A jednédjezer a cászforin bakarú.",
+          "translation": "Der Jedédjéjék ist das Cashforin.",
+          "asr_ms": 844.1,
+          "mt_ms": 392.0,
+          "turn_ms": 1236.1
+        },
+        {
+          "id": "de_01_greeting",
+          "lang": "de",
+          "ref": "Guten Tag! Wie komme ich zum Hauptbahnhof?",
+          "audio_s": 2.612,
+          "transcript": "Guten Tag! Wie komme ich zum Hauptbahnhof?",
+          "translation": "Jó napot! Hogy jutok el a központi állomásra?",
+          "asr_ms": 843.4,
+          "mt_ms": 1147.9,
+          "turn_ms": 1991.3
+        },
+        {
+          "id": "de_02_numbers",
+          "lang": "de",
+          "ref": "Der Zug fährt um fünfzehn Uhr dreißig von Gleis drei ab.",
+          "audio_s": 3.39,
+          "transcript": "Der Zug fährt um 15 Uhr 30 von Leist 3 ab.",
+          "translation": "A vonat 15: 30-kor indul a Leist 3-ról.",
+          "asr_ms": 1032.1,
+          "mt_ms": 437.2,
+          "turn_ms": 1469.3
+        },
+        {
+          "id": "de_03_negation",
+          "lang": "de",
+          "ref": "Ich möchte keinen Kaffee, danke.",
+          "audio_s": 1.974,
+          "transcript": "Ich möchte kein Kaffee, danke.",
+          "translation": "Nem kérek kávét, köszönöm.",
+          "asr_ms": 1040.7,
+          "mt_ms": 367.1,
+          "turn_ms": 1407.8
+        },
+        {
+          "id": "de_04_name",
+          "lang": "de",
+          "ref": "Herr Kovács wird morgen in Budapest sein.",
+          "audio_s": 2.415,
+          "transcript": "Herr Kovaks wird morgen in Budapest sein.",
+          "translation": "Kovak úr holnap Budapesten lesz.",
+          "asr_ms": 1096.1,
+          "mt_ms": 335.0,
+          "turn_ms": 1431.1
+        },
+        {
+          "id": "de_05_price",
+          "lang": "de",
+          "ref": "Die Fahrkarte kostet viertausendfünfhundert Forint.",
+          "audio_s": 3.03,
+          "transcript": "Die Fahrkarte kostet 4.500 v.",
+          "translation": "A jegy ára 4,500 v.",
+          "asr_ms": 980.3,
+          "mt_ms": 371.2,
+          "turn_ms": 1351.6
+        }
+      ]
+    }
+  ]
+}

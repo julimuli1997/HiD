@@ -74,6 +74,14 @@ Container Apps (West Europe, one warm replica).**
 
 ## 3. Provider matrix and fallback order
 
+> **Superseded — 2026-11-26 by [ADR-003](0003-free-self-hosted-local-pipeline.md).** Every provider
+> named in this section (Azure AI Speech, Azure AI Translator, Azure realtime TTS) is **withdrawn**.
+> The owner decision of 2026-11-26 replaces them with local, free engines: CPU `faster-whisper` on
+> the broker and a direct Apache-2.0 OPUS-MT pair, with playback on the installed Apple voice.
+> There is no cloud fallback and no cloud TTS. Read ADR-003 §3–§5 for what is actually used and §10
+> for the measured quality limits. The *rules* this section was written to serve — one final per
+> stage, partials never translated, no partial promotion on failure — remain in force (ADR-001 §4).
+
 ### ASR
 
 Primary: Azure Speech standard realtime, `westeurope`, push stream. Rationale: interim

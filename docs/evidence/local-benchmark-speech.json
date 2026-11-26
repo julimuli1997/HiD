@@ -1,0 +1,17 @@
+{
+  "note": "Authorized synthetic speech fixtures. Text is generated for this benchmark; no owner audio is used or captured. References are the exact strings spoken, used to score transcript error (WER) separately from MT error.",
+  "hu": [
+    {"id": "hu_01_greeting", "ref": "Jó napot kívánok! Hogyan jutok el a főpályaudvarra?", "tags": ["greeting", "question"]},
+    {"id": "hu_02_numbers", "ref": "A vonat tizenöt óra harminckor indul a harmadik vágányról.", "tags": ["numbers", "time"]},
+    {"id": "hu_03_negation", "ref": "Nem kérek kávét, köszönöm.", "tags": ["negation"]},
+    {"id": "hu_04_name", "ref": "Kovács úr holnap Budapesten lesz.", "tags": ["name", "place"]},
+    {"id": "hu_05_price", "ref": "A jegy négyezer-ötszáz forintba kerül.", "tags": ["numbers", "price"]}
+  ],
+  "de": [
+    {"id": "de_01_greeting", "ref": "Guten Tag! Wie komme ich zum Hauptbahnhof?", "tags": ["greeting", "question"]},
+    {"id": "de_02_numbers", "ref": "Der Zug fährt um fünfzehn Uhr dreißig von Gleis drei ab.", "tags": ["numbers", "time"]},
+    {"id": "de_03_negation", "ref": "Ich möchte keinen Kaffee, danke.", "tags": ["negation"]},
+    {"id": "de_04_name", "ref": "Herr Kovács wird morgen in Budapest sein.", "tags": ["name", "place"]},
+    {"id": "de_05_price", "ref": "Die Fahrkarte kostet viertausendfünfhundert Forint.", "tags": ["numbers", "price"]}
+  ]
+}

@@ -7,6 +7,47 @@ document supersedes which.
 Format: newest first. Each entry names the files, the decision behind the change, and what it
 supersedes.
 
+## 2026-11-26 — Free self-hosted stack: measured, and the provider gates withdrawn (ADR-003)
+
+**What changed:** the owner decided Híd runs with **no external speech provider at all** — no Azure
+Speech, no Azure Translator, no paid or metered cloud inference, no cloud TTS fallback. This entry
+records the measurement that decision required and the documents that now supersede the provider
+half of ADR-001.
+
+- **New:** [`adr/0003-free-self-hosted-local-pipeline.md`](adr/0003-free-self-hosted-local-pipeline.md) —
+  local CPU `faster-whisper` ASR + a **direct Apache-2.0** OPUS-MT HU↔DE pair, converted to
+  CTranslate2 int8; playback stays on the installed Apple voice. Supersedes ADR-001 §3, §11.1–§11.2
+  and the provider-side sentence of §8; closes ADR-002 §6 item 1 as obsolete.
+- **New:** [`BENCHMARK-LOCAL-STACK.md`](BENCHMARK-LOCAL-STACK.md) +
+  [`evidence/local-benchmark.json`](evidence/local-benchmark.json) +
+  `evidence/benchmark-scripts/` — 10 synthetic fixtures, 10 ASR configurations, both MT engines in
+  both directions, combined-service cost, and the verbatim transcripts. Peak RSS, p50/p95 and WER
+  per configuration, with model digests and licences.
+- **New:** [`SPEECH-V1-LOCAL-DELTA.md`](SPEECH-V1-LOCAL-DELTA.md) — what local engines change in the
+  wire contract: no `asr.partial` (**and the shipped client discards every turn without one**, so a
+  client change is mandatory), `asrFinalDeadlineMs` 1 500 → 3 000, synthesis closed with
+  `tts.voice_unavailable`, consent copy corrected, concurrency 1.
+- **New:** [`RUNBOOK-LOCAL-STACK.md`](RUNBOOK-LOCAL-STACK.md) — cache layout and disk bound, install,
+  the two Marian conversion defects that must not ship, service limits, rollback.
+- **Changed:** `INTEGRATION-GATES.md` gate 5a is **withdrawn** (no Azure resource, no key), gate 2
+  (on-device whisper.cpp) is marked superseded for v1, and gates 5a′/5c′ now track the local model
+  artefacts instead. `INDEX.md` carries the new decision and the headline finding. ADR-001 §3 and
+  ADR-002 §1.5/§6.1 carry superseded banners instead of silently wrong text.
+
+**What the measurement says** (this is the point of the entry): German→Hungarian is usable at
+~1.0 s (`tiny`) / ~1.6 s (`base`) per turn; **Hungarian→German is not usable at interactive
+latency** — every model that fits the latency budget mangles Hungarian enough that the translation
+is wrong (50 % WER with `base`+prompt, 68.8 % with `tiny`), and the model that gets Hungarian right
+(`small`) needs 5–13 s per turn and >1 GiB. The direct Apache-2.0 pair beats the named
+LibreTranslate/Argos stack on licence, memory (151 MiB vs 1.17 GiB plus a 4.6 GiB venv) and quality,
+**but that substitution deviates from the owner's named target and is therefore an open owner
+decision** (ADR-003 §10), not a silent choice.
+
+**Not changed:** no broker code, no unit, no service restart, no `tailscale serve`, no Azure
+resource touched (none exists), no model installed on a live path, no credential anywhere. The
+running service is untouched and still reports `providers: unconfigured`. No release approval is
+implied and no device evidence exists.
+
 ## 2026-11-26 — Broker completed and deployed on the tailnet (`e278667`)
 
 **What changed:** the host-side blocker the previous entry handed off is fixed, and the deployment
