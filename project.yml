@@ -54,6 +54,7 @@ targets:
         # breaks MANIFEST.sha256 on the first documented build step.
         INFOPLIST_FILE: Sources/HidApp/Info.plist
         GENERATE_INFOPLIST_FILE: NO
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         # Must be repeated here: XcodeGen writes its own target-level default ("1,2") which
         # overrides the project-level value above, and spec §13.3 is iPhone-only.
         TARGETED_DEVICE_FAMILY: "1"
